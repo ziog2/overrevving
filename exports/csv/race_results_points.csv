@@ -1,7 +1,7 @@
 Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_Points,Points_Earned,Cumulative_Points,Gap_To_Leader,Is_Zero_Points,Weather
 2026,MOTOGP,1,Thailand,2026-03-01,Marc Marquez,9,0,9,9,-23,0,Dry
-2026,MOTOGP,1,Thailand,2026-03-01,Jorge Martin,5,13,18,18,-14,0,Dry
 2026,MOTOGP,1,Thailand,2026-03-01,Marco Bezzecchi,0,25,25,25,-7,0,Dry
+2026,MOTOGP,1,Thailand,2026-03-01,Jorge Martin,5,13,18,18,-14,0,Dry
 2026,MOTOGP,1,Thailand,2026-03-01,Pedro Acosta,12,20,32,32,0,0,Dry
 2026,MOTOGP,1,Thailand,2026-03-01,Ai Ogura,6,11,17,17,-15,0,Dry
 2026,MOTOGP,1,Thailand,2026-03-01,Fabio Di Giannantonio,2,10,12,12,-20,0,Dry
@@ -22,8 +22,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,1,Thailand,2026-03-01,Iker Lecuona,0,0,0,0,-32,1,Dry
 2026,MOTOGP,1,Thailand,2026-03-01,Toprak Razgatlioglu,0,0,0,0,-32,1,Dry
 2026,MOTOGP,1,Thailand,2026-03-01,Maverick Viñales,0,0,0,0,-32,1,Dry
-2026,MOTOGP,1,Thailand,2026-03-01,Augusto Fernandez,0,0,0,0,-32,1,Dry
 2026,MOTOGP,1,Thailand,2026-03-01,Pol Espargaro,0,0,0,0,-32,1,Dry
+2026,MOTOGP,1,Thailand,2026-03-01,Augusto Fernandez,0,0,0,0,-32,1,Dry
 2026,MOTOGP,1,Thailand,2026-03-01,Somkiat Chantra,0,0,0,0,-32,1,Dry
 2026,MOTOGP,1,Thailand,2026-03-01,Takaaki Nakagami,0,0,0,0,-32,1,Dry
 2026,MOTOGP,1,Thailand,2026-03-01,Jake Dixon,0,0,0,0,-32,1,Dry
@@ -33,8 +33,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,1,Thailand,2026-03-01,Michele Pirro,0,0,0,0,-32,1,Dry
 2026,MOTOGP,1,Thailand,2026-03-01,Aleix Espargaro,0,0,0,0,-32,1,Dry
 2026,MOTOGP,2,Brazil,2026-03-22,Marc Marquez,12,13,25,34,-22,0,Dry
-2026,MOTOGP,2,Brazil,2026-03-22,Jorge Martin,7,20,27,45,-11,0,Dry
 2026,MOTOGP,2,Brazil,2026-03-22,Marco Bezzecchi,6,25,31,56,0,0,Dry
+2026,MOTOGP,2,Brazil,2026-03-22,Jorge Martin,7,20,27,45,-11,0,Dry
 2026,MOTOGP,2,Brazil,2026-03-22,Pedro Acosta,1,9,10,42,-14,0,Dry
 2026,MOTOGP,2,Brazil,2026-03-22,Ai Ogura,5,11,16,33,-23,0,Dry
 2026,MOTOGP,2,Brazil,2026-03-22,Fabio Di Giannantonio,9,16,25,37,-19,0,Dry
@@ -55,8 +55,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,2,Brazil,2026-03-22,Iker Lecuona,0,0,0,0,-56,1,Dry
 2026,MOTOGP,2,Brazil,2026-03-22,Toprak Razgatlioglu,0,0,0,0,-56,1,Dry
 2026,MOTOGP,2,Brazil,2026-03-22,Maverick Viñales,0,0,0,0,-56,1,Dry
-2026,MOTOGP,2,Brazil,2026-03-22,Augusto Fernandez,0,0,0,0,-56,1,Dry
 2026,MOTOGP,2,Brazil,2026-03-22,Pol Espargaro,0,0,0,0,-56,1,Dry
+2026,MOTOGP,2,Brazil,2026-03-22,Augusto Fernandez,0,0,0,0,-56,1,Dry
 2026,MOTOGP,2,Brazil,2026-03-22,Somkiat Chantra,0,0,0,0,-56,1,Dry
 2026,MOTOGP,2,Brazil,2026-03-22,Takaaki Nakagami,0,0,0,0,-56,1,Dry
 2026,MOTOGP,2,Brazil,2026-03-22,Jake Dixon,0,0,0,0,-56,1,Dry
@@ -66,8 +66,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,2,Brazil,2026-03-22,Michele Pirro,0,0,0,0,-56,1,Dry
 2026,MOTOGP,2,Brazil,2026-03-22,Aleix Espargaro,0,0,0,0,-56,1,Dry
 2026,MOTOGP,3,USA,2026-03-29,Marc Marquez,0,11,11,45,-36,0,Dry
-2026,MOTOGP,3,USA,2026-03-29,Jorge Martin,12,20,32,77,-4,0,Dry
 2026,MOTOGP,3,USA,2026-03-29,Marco Bezzecchi,0,25,25,81,0,0,Dry
+2026,MOTOGP,3,USA,2026-03-29,Jorge Martin,12,20,32,77,-4,0,Dry
 2026,MOTOGP,3,USA,2026-03-29,Pedro Acosta,2,16,18,60,-21,0,Dry
 2026,MOTOGP,3,USA,2026-03-29,Ai Ogura,4,0,4,37,-44,0,Dry
 2026,MOTOGP,3,USA,2026-03-29,Fabio Di Giannantonio,0,13,13,50,-31,0,Dry
@@ -88,8 +88,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,3,USA,2026-03-29,Iker Lecuona,0,0,0,0,-81,1,Dry
 2026,MOTOGP,3,USA,2026-03-29,Toprak Razgatlioglu,0,1,1,1,-80,0,Dry
 2026,MOTOGP,3,USA,2026-03-29,Maverick Viñales,0,0,0,0,-81,1,Dry
-2026,MOTOGP,3,USA,2026-03-29,Augusto Fernandez,0,0,0,0,-81,1,Dry
 2026,MOTOGP,3,USA,2026-03-29,Pol Espargaro,0,0,0,0,-81,1,Dry
+2026,MOTOGP,3,USA,2026-03-29,Augusto Fernandez,0,0,0,0,-81,1,Dry
 2026,MOTOGP,3,USA,2026-03-29,Somkiat Chantra,0,0,0,0,-81,1,Dry
 2026,MOTOGP,3,USA,2026-03-29,Takaaki Nakagami,0,0,0,0,-81,1,Dry
 2026,MOTOGP,3,USA,2026-03-29,Jake Dixon,0,0,0,0,-81,1,Dry
@@ -99,8 +99,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,3,USA,2026-03-29,Michele Pirro,0,0,0,0,-81,1,Dry
 2026,MOTOGP,3,USA,2026-03-29,Aleix Espargaro,0,0,0,0,-81,1,Dry
 2026,MOTOGP,4,Spain,2026-04-26,Marc Marquez,12,0,12,57,-44,0,Dry
-2026,MOTOGP,4,Spain,2026-04-26,Jorge Martin,0,13,13,90,-11,0,Dry
 2026,MOTOGP,4,Spain,2026-04-26,Marco Bezzecchi,0,20,20,101,0,0,Dry
+2026,MOTOGP,4,Spain,2026-04-26,Jorge Martin,0,13,13,90,-11,0,Dry
 2026,MOTOGP,4,Spain,2026-04-26,Pedro Acosta,0,6,6,66,-35,0,Dry
 2026,MOTOGP,4,Spain,2026-04-26,Ai Ogura,0,11,11,48,-53,0,Dry
 2026,MOTOGP,4,Spain,2026-04-26,Fabio Di Giannantonio,5,16,21,71,-30,0,Dry
@@ -121,8 +121,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,4,Spain,2026-04-26,Iker Lecuona,0,0,0,0,-101,1,Dry
 2026,MOTOGP,4,Spain,2026-04-26,Toprak Razgatlioglu,0,0,0,1,-100,1,Dry
 2026,MOTOGP,4,Spain,2026-04-26,Maverick Viñales,0,0,0,0,-101,1,Dry
-2026,MOTOGP,4,Spain,2026-04-26,Augusto Fernandez,0,0,0,0,-101,1,Dry
 2026,MOTOGP,4,Spain,2026-04-26,Pol Espargaro,0,0,0,0,-101,1,Dry
+2026,MOTOGP,4,Spain,2026-04-26,Augusto Fernandez,0,0,0,0,-101,1,Dry
 2026,MOTOGP,4,Spain,2026-04-26,Somkiat Chantra,0,0,0,0,-101,1,Dry
 2026,MOTOGP,4,Spain,2026-04-26,Takaaki Nakagami,0,0,0,0,-101,1,Dry
 2026,MOTOGP,4,Spain,2026-04-26,Jake Dixon,0,0,0,0,-101,1,Dry
@@ -132,8 +132,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,4,Spain,2026-04-26,Michele Pirro,0,0,0,0,-101,1,Dry
 2026,MOTOGP,4,Spain,2026-04-26,Aleix Espargaro,0,0,0,0,-101,1,Dry
 2026,MOTOGP,5,France,2026-05-10,Marc Marquez,0,0,0,57,-71,1,Dry
-2026,MOTOGP,5,France,2026-05-10,Jorge Martin,12,25,37,127,-1,0,Dry
 2026,MOTOGP,5,France,2026-05-10,Marco Bezzecchi,7,20,27,128,0,0,Dry
+2026,MOTOGP,5,France,2026-05-10,Jorge Martin,12,25,37,127,-1,0,Dry
 2026,MOTOGP,5,France,2026-05-10,Pedro Acosta,6,11,17,83,-45,0,Dry
 2026,MOTOGP,5,France,2026-05-10,Ai Ogura,3,16,19,67,-61,0,Dry
 2026,MOTOGP,5,France,2026-05-10,Fabio Di Giannantonio,0,13,13,84,-44,0,Dry
@@ -154,8 +154,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,5,France,2026-05-10,Iker Lecuona,0,0,0,0,-128,1,Dry
 2026,MOTOGP,5,France,2026-05-10,Toprak Razgatlioglu,0,3,3,4,-124,0,Dry
 2026,MOTOGP,5,France,2026-05-10,Maverick Viñales,0,0,0,0,-128,1,Dry
-2026,MOTOGP,5,France,2026-05-10,Augusto Fernandez,0,0,0,0,-128,1,Dry
 2026,MOTOGP,5,France,2026-05-10,Pol Espargaro,0,0,0,0,-128,1,Dry
+2026,MOTOGP,5,France,2026-05-10,Augusto Fernandez,0,0,0,0,-128,1,Dry
 2026,MOTOGP,5,France,2026-05-10,Somkiat Chantra,0,0,0,0,-128,1,Dry
 2026,MOTOGP,5,France,2026-05-10,Takaaki Nakagami,0,0,0,0,-128,1,Dry
 2026,MOTOGP,5,France,2026-05-10,Jake Dixon,0,0,0,0,-128,1,Dry
@@ -165,8 +165,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,5,France,2026-05-10,Michele Pirro,0,0,0,0,-128,1,Dry
 2026,MOTOGP,5,France,2026-05-10,Aleix Espargaro,0,0,0,0,-128,1,Dry
 2026,MOTOGP,6,Catalonia,2026-05-17,Marc Marquez,0,0,0,57,-85,1,Dry
-2026,MOTOGP,6,Catalonia,2026-05-17,Jorge Martin,0,0,0,127,-15,1,Dry
 2026,MOTOGP,6,Catalonia,2026-05-17,Marco Bezzecchi,1,13,14,142,0,0,Dry
+2026,MOTOGP,6,Catalonia,2026-05-17,Jorge Martin,0,0,0,127,-15,1,Dry
 2026,MOTOGP,6,Catalonia,2026-05-17,Pedro Acosta,9,0,9,92,-50,0,Dry
 2026,MOTOGP,6,Catalonia,2026-05-17,Ai Ogura,2,8,10,77,-65,0,Dry
 2026,MOTOGP,6,Catalonia,2026-05-17,Fabio Di Giannantonio,7,25,32,116,-26,0,Dry
@@ -187,8 +187,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,6,Catalonia,2026-05-17,Iker Lecuona,0,0,0,0,-142,1,Dry
 2026,MOTOGP,6,Catalonia,2026-05-17,Toprak Razgatlioglu,0,0,0,4,-138,1,Dry
 2026,MOTOGP,6,Catalonia,2026-05-17,Maverick Viñales,0,5,5,5,-137,0,Dry
-2026,MOTOGP,6,Catalonia,2026-05-17,Augusto Fernandez,0,4,4,4,-138,0,Dry
 2026,MOTOGP,6,Catalonia,2026-05-17,Pol Espargaro,0,0,0,0,-142,1,Dry
+2026,MOTOGP,6,Catalonia,2026-05-17,Augusto Fernandez,0,4,4,4,-138,0,Dry
 2026,MOTOGP,6,Catalonia,2026-05-17,Somkiat Chantra,0,0,0,0,-142,1,Dry
 2026,MOTOGP,6,Catalonia,2026-05-17,Takaaki Nakagami,0,0,0,0,-142,1,Dry
 2026,MOTOGP,6,Catalonia,2026-05-17,Jake Dixon,0,0,0,0,-142,1,Dry
@@ -198,8 +198,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,6,Catalonia,2026-05-17,Michele Pirro,0,0,0,0,-142,1,Dry
 2026,MOTOGP,6,Catalonia,2026-05-17,Aleix Espargaro,0,0,0,0,-142,1,Dry
 2026,MOTOGP,7,Italy,2026-05-31,Marc Marquez,5,9,14,71,-102,0,Dry
-2026,MOTOGP,7,Italy,2026-05-31,Jorge Martin,9,20,29,156,-17,0,Dry
 2026,MOTOGP,7,Italy,2026-05-31,Marco Bezzecchi,6,25,31,173,0,0,Dry
+2026,MOTOGP,7,Italy,2026-05-31,Jorge Martin,9,20,29,156,-17,0,Dry
 2026,MOTOGP,7,Italy,2026-05-31,Pedro Acosta,1,10,11,103,-70,0,Dry
 2026,MOTOGP,7,Italy,2026-05-31,Ai Ogura,2,13,15,92,-81,0,Dry
 2026,MOTOGP,7,Italy,2026-05-31,Fabio Di Giannantonio,7,11,18,134,-39,0,Dry
@@ -220,8 +220,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,7,Italy,2026-05-31,Iker Lecuona,0,0,0,0,-173,1,Dry
 2026,MOTOGP,7,Italy,2026-05-31,Toprak Razgatlioglu,0,0,0,4,-169,1,Dry
 2026,MOTOGP,7,Italy,2026-05-31,Maverick Viñales,0,0,0,5,-168,1,Dry
-2026,MOTOGP,7,Italy,2026-05-31,Augusto Fernandez,0,0,0,4,-169,1,Dry
 2026,MOTOGP,7,Italy,2026-05-31,Pol Espargaro,0,0,0,0,-173,1,Dry
+2026,MOTOGP,7,Italy,2026-05-31,Augusto Fernandez,0,0,0,4,-169,1,Dry
 2026,MOTOGP,7,Italy,2026-05-31,Somkiat Chantra,0,0,0,0,-173,1,Dry
 2026,MOTOGP,7,Italy,2026-05-31,Takaaki Nakagami,0,0,0,0,-173,1,Dry
 2026,MOTOGP,7,Italy,2026-05-31,Jake Dixon,0,0,0,0,-173,1,Dry
@@ -231,8 +231,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,7,Italy,2026-05-31,Michele Pirro,0,0,0,0,-173,1,Dry
 2026,MOTOGP,7,Italy,2026-05-31,Aleix Espargaro,0,0,0,0,-173,1,Dry
 2026,MOTOGP,8,Hungary,2026-06-07,Marc Marquez,12,25,37,108,-72,0,Dry
-2026,MOTOGP,8,Hungary,2026-06-07,Jorge Martin,4,0,4,160,-20,0,Dry
 2026,MOTOGP,8,Hungary,2026-06-07,Marco Bezzecchi,7,0,7,180,0,0,Dry
+2026,MOTOGP,8,Hungary,2026-06-07,Jorge Martin,4,0,4,160,-20,0,Dry
 2026,MOTOGP,8,Hungary,2026-06-07,Pedro Acosta,9,20,29,132,-48,0,Dry
 2026,MOTOGP,8,Hungary,2026-06-07,Ai Ogura,0,13,13,105,-75,0,Dry
 2026,MOTOGP,8,Hungary,2026-06-07,Fabio Di Giannantonio,0,4,4,138,-42,0,Dry
@@ -253,8 +253,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,8,Hungary,2026-06-07,Iker Lecuona,0,9,9,9,-171,0,Dry
 2026,MOTOGP,8,Hungary,2026-06-07,Toprak Razgatlioglu,0,5,5,9,-171,0,Dry
 2026,MOTOGP,8,Hungary,2026-06-07,Maverick Viñales,0,1,1,6,-174,0,Dry
-2026,MOTOGP,8,Hungary,2026-06-07,Augusto Fernandez,0,0,0,4,-176,1,Dry
 2026,MOTOGP,8,Hungary,2026-06-07,Pol Espargaro,0,0,0,0,-180,1,Dry
+2026,MOTOGP,8,Hungary,2026-06-07,Augusto Fernandez,0,0,0,4,-176,1,Dry
 2026,MOTOGP,8,Hungary,2026-06-07,Somkiat Chantra,0,0,0,0,-180,1,Dry
 2026,MOTOGP,8,Hungary,2026-06-07,Takaaki Nakagami,0,0,0,0,-180,1,Dry
 2026,MOTOGP,8,Hungary,2026-06-07,Jake Dixon,0,0,0,0,-180,1,Dry
@@ -264,8 +264,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,8,Hungary,2026-06-07,Michele Pirro,0,0,0,0,-180,1,Dry
 2026,MOTOGP,8,Hungary,2026-06-07,Aleix Espargaro,0,0,0,0,-180,1,Dry
 2026,MOTOGP,9,Czechia,2026-06-21,Marc Marquez,7,25,32,140,-40,0,Dry
-2026,MOTOGP,9,Czechia,2026-06-21,Jorge Martin,5,7,12,172,-8,0,Dry
 2026,MOTOGP,9,Czechia,2026-06-21,Marco Bezzecchi,0,0,0,180,0,1,Dry
+2026,MOTOGP,9,Czechia,2026-06-21,Jorge Martin,5,7,12,172,-8,0,Dry
 2026,MOTOGP,9,Czechia,2026-06-21,Pedro Acosta,0,0,0,132,-48,1,Dry
 2026,MOTOGP,9,Czechia,2026-06-21,Ai Ogura,9,20,29,134,-46,0,Dry
 2026,MOTOGP,9,Czechia,2026-06-21,Fabio Di Giannantonio,6,13,19,157,-23,0,Dry
@@ -286,8 +286,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,9,Czechia,2026-06-21,Iker Lecuona,0,0,0,9,-171,1,Dry
 2026,MOTOGP,9,Czechia,2026-06-21,Toprak Razgatlioglu,0,2,2,11,-169,0,Dry
 2026,MOTOGP,9,Czechia,2026-06-21,Maverick Viñales,0,1,1,7,-173,0,Dry
-2026,MOTOGP,9,Czechia,2026-06-21,Augusto Fernandez,0,0,0,4,-176,1,Dry
 2026,MOTOGP,9,Czechia,2026-06-21,Pol Espargaro,0,0,0,0,-180,1,Dry
+2026,MOTOGP,9,Czechia,2026-06-21,Augusto Fernandez,0,0,0,4,-176,1,Dry
 2026,MOTOGP,9,Czechia,2026-06-21,Somkiat Chantra,0,0,0,0,-180,1,Dry
 2026,MOTOGP,9,Czechia,2026-06-21,Takaaki Nakagami,0,0,0,0,-180,1,Dry
 2026,MOTOGP,9,Czechia,2026-06-21,Jake Dixon,0,0,0,0,-180,1,Dry
@@ -297,8 +297,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,9,Czechia,2026-06-21,Michele Pirro,0,0,0,0,-180,1,Dry
 2026,MOTOGP,9,Czechia,2026-06-21,Aleix Espargaro,0,0,0,0,-180,1,Dry
 2026,MOTOGP,10,Netherlands,2026-06-28,Marc Marquez,4,9,13,153,-40,0,Dry
-2026,MOTOGP,10,Netherlands,2026-06-28,Jorge Martin,5,16,21,193,0,0,Dry
 2026,MOTOGP,10,Netherlands,2026-06-28,Marco Bezzecchi,6,0,6,186,-7,0,Dry
+2026,MOTOGP,10,Netherlands,2026-06-28,Jorge Martin,5,16,21,193,0,0,Dry
 2026,MOTOGP,10,Netherlands,2026-06-28,Pedro Acosta,1,0,1,133,-60,0,Dry
 2026,MOTOGP,10,Netherlands,2026-06-28,Ai Ogura,9,25,34,168,-25,0,Dry
 2026,MOTOGP,10,Netherlands,2026-06-28,Fabio Di Giannantonio,7,13,20,177,-16,0,Dry
@@ -319,8 +319,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,10,Netherlands,2026-06-28,Iker Lecuona,0,0,0,9,-184,1,Dry
 2026,MOTOGP,10,Netherlands,2026-06-28,Toprak Razgatlioglu,0,0,0,11,-182,1,Dry
 2026,MOTOGP,10,Netherlands,2026-06-28,Maverick Viñales,0,3,3,10,-183,0,Dry
-2026,MOTOGP,10,Netherlands,2026-06-28,Augusto Fernandez,0,1,1,5,-188,0,Dry
 2026,MOTOGP,10,Netherlands,2026-06-28,Pol Espargaro,0,0,0,0,-193,1,Dry
+2026,MOTOGP,10,Netherlands,2026-06-28,Augusto Fernandez,0,1,1,5,-188,0,Dry
 2026,MOTOGP,10,Netherlands,2026-06-28,Somkiat Chantra,0,0,0,0,-193,1,Dry
 2026,MOTOGP,10,Netherlands,2026-06-28,Takaaki Nakagami,0,0,0,0,-193,1,Dry
 2026,MOTOGP,10,Netherlands,2026-06-28,Jake Dixon,0,0,0,0,-193,1,Dry
@@ -330,8 +330,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,10,Netherlands,2026-06-28,Michele Pirro,0,0,0,0,-193,1,Dry
 2026,MOTOGP,10,Netherlands,2026-06-28,Aleix Espargaro,0,0,0,0,-193,1,Dry
 2026,MOTOGP,11,Germany,2026-07-12,Marc Marquez,12,25,37,190,-18,0,Dry
-2026,MOTOGP,11,Germany,2026-07-12,Jorge Martin,4,11,15,208,0,0,Dry
 2026,MOTOGP,11,Germany,2026-07-12,Marco Bezzecchi,0,0,0,186,-22,1,Dry
+2026,MOTOGP,11,Germany,2026-07-12,Jorge Martin,4,11,15,208,0,0,Dry
 2026,MOTOGP,11,Germany,2026-07-12,Pedro Acosta,2,13,15,148,-60,0,Dry
 2026,MOTOGP,11,Germany,2026-07-12,Ai Ogura,6,20,26,194,-14,0,Dry
 2026,MOTOGP,11,Germany,2026-07-12,Fabio Di Giannantonio,7,0,7,184,-24,0,Dry
@@ -352,8 +352,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,11,Germany,2026-07-12,Iker Lecuona,0,0,0,9,-199,1,Dry
 2026,MOTOGP,11,Germany,2026-07-12,Toprak Razgatlioglu,0,1,1,12,-196,0,Dry
 2026,MOTOGP,11,Germany,2026-07-12,Maverick Viñales,0,0,0,10,-198,1,Dry
-2026,MOTOGP,11,Germany,2026-07-12,Augusto Fernandez,0,0,0,5,-203,1,Dry
 2026,MOTOGP,11,Germany,2026-07-12,Pol Espargaro,0,0,0,0,-208,1,Dry
+2026,MOTOGP,11,Germany,2026-07-12,Augusto Fernandez,0,0,0,5,-203,1,Dry
 2026,MOTOGP,11,Germany,2026-07-12,Somkiat Chantra,0,0,0,0,-208,1,Dry
 2026,MOTOGP,11,Germany,2026-07-12,Takaaki Nakagami,0,0,0,0,-208,1,Dry
 2026,MOTOGP,11,Germany,2026-07-12,Jake Dixon,0,0,0,0,-208,1,Dry
@@ -363,8 +363,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,11,Germany,2026-07-12,Michele Pirro,0,0,0,0,-208,1,Dry
 2026,MOTOGP,11,Germany,2026-07-12,Aleix Espargaro,0,0,0,0,-208,1,Dry
 2026,MOTOGP,12,Great Britain,2026-08-09,Marc Marquez,1,9,10,200,-40,0,Dry
-2026,MOTOGP,12,Great Britain,2026-08-09,Jorge Martin,12,20,32,240,0,0,Dry
 2026,MOTOGP,12,Great Britain,2026-08-09,Marco Bezzecchi,7,16,23,209,-31,0,Dry
+2026,MOTOGP,12,Great Britain,2026-08-09,Jorge Martin,12,20,32,240,0,0,Dry
 2026,MOTOGP,12,Great Britain,2026-08-09,Pedro Acosta,4,11,15,163,-77,0,Dry
 2026,MOTOGP,12,Great Britain,2026-08-09,Ai Ogura,9,0,9,203,-37,0,Dry
 2026,MOTOGP,12,Great Britain,2026-08-09,Fabio Di Giannantonio,5,10,15,199,-41,0,Dry
@@ -385,8 +385,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,12,Great Britain,2026-08-09,Iker Lecuona,0,0,0,9,-231,1,Dry
 2026,MOTOGP,12,Great Britain,2026-08-09,Toprak Razgatlioglu,0,2,2,14,-226,0,Dry
 2026,MOTOGP,12,Great Britain,2026-08-09,Maverick Viñales,0,0,0,10,-230,1,Dry
-2026,MOTOGP,12,Great Britain,2026-08-09,Augusto Fernandez,0,1,1,6,-234,0,Dry
 2026,MOTOGP,12,Great Britain,2026-08-09,Pol Espargaro,0,3,3,3,-237,0,Dry
+2026,MOTOGP,12,Great Britain,2026-08-09,Augusto Fernandez,0,1,1,6,-234,0,Dry
 2026,MOTOGP,12,Great Britain,2026-08-09,Somkiat Chantra,0,0,0,0,-240,1,Dry
 2026,MOTOGP,12,Great Britain,2026-08-09,Takaaki Nakagami,0,0,0,0,-240,1,Dry
 2026,MOTOGP,12,Great Britain,2026-08-09,Jake Dixon,0,0,0,0,-240,1,Dry
@@ -396,8 +396,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,12,Great Britain,2026-08-09,Michele Pirro,0,0,0,0,-240,1,Dry
 2026,MOTOGP,12,Great Britain,2026-08-09,Aleix Espargaro,0,0,0,0,-240,1,Dry
 2026,MOTOGP,13,Aragon,2026-08-30,Marc Marquez,12,25,37,237,-19,0,Dry
-2026,MOTOGP,13,Aragon,2026-08-30,Jorge Martin,5,11,16,256,0,0,Dry
 2026,MOTOGP,13,Aragon,2026-08-30,Marco Bezzecchi,7,16,23,232,-24,0,Dry
+2026,MOTOGP,13,Aragon,2026-08-30,Jorge Martin,5,11,16,256,0,0,Dry
 2026,MOTOGP,13,Aragon,2026-08-30,Pedro Acosta,6,20,26,189,-67,0,Dry
 2026,MOTOGP,13,Aragon,2026-08-30,Ai Ogura,0,0,0,203,-53,1,Dry
 2026,MOTOGP,13,Aragon,2026-08-30,Fabio Di Giannantonio,0,9,9,208,-48,0,Dry
@@ -418,8 +418,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,13,Aragon,2026-08-30,Iker Lecuona,0,0,0,9,-247,1,Dry
 2026,MOTOGP,13,Aragon,2026-08-30,Toprak Razgatlioglu,0,0,0,14,-242,1,Dry
 2026,MOTOGP,13,Aragon,2026-08-30,Maverick Viñales,0,0,0,10,-246,1,Dry
-2026,MOTOGP,13,Aragon,2026-08-30,Augusto Fernandez,0,0,0,6,-250,1,Dry
 2026,MOTOGP,13,Aragon,2026-08-30,Pol Espargaro,0,0,0,3,-253,1,Dry
+2026,MOTOGP,13,Aragon,2026-08-30,Augusto Fernandez,0,0,0,6,-250,1,Dry
 2026,MOTOGP,13,Aragon,2026-08-30,Somkiat Chantra,0,0,0,0,-256,1,Dry
 2026,MOTOGP,13,Aragon,2026-08-30,Takaaki Nakagami,0,0,0,0,-256,1,Dry
 2026,MOTOGP,13,Aragon,2026-08-30,Jake Dixon,0,0,0,0,-256,1,Dry
@@ -429,8 +429,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,13,Aragon,2026-08-30,Michele Pirro,0,0,0,0,-256,1,Dry
 2026,MOTOGP,13,Aragon,2026-08-30,Aleix Espargaro,0,0,0,0,-256,1,Dry
 2026,MOTOGP,14,San Marino,2026-09-13,Marc Marquez,12,25,37,274,0,0,Dry
-2026,MOTOGP,14,San Marino,2026-09-13,Jorge Martin,7,11,18,274,0,0,Dry
 2026,MOTOGP,14,San Marino,2026-09-13,Marco Bezzecchi,9,0,9,241,-33,0,Dry
+2026,MOTOGP,14,San Marino,2026-09-13,Jorge Martin,7,11,18,274,0,0,Dry
 2026,MOTOGP,14,San Marino,2026-09-13,Pedro Acosta,4,16,20,209,-65,0,Dry
 2026,MOTOGP,14,San Marino,2026-09-13,Ai Ogura,0,0,0,203,-71,1,Dry
 2026,MOTOGP,14,San Marino,2026-09-13,Fabio Di Giannantonio,6,9,15,223,-51,0,Dry
@@ -451,8 +451,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,14,San Marino,2026-09-13,Iker Lecuona,0,0,0,9,-265,1,Dry
 2026,MOTOGP,14,San Marino,2026-09-13,Toprak Razgatlioglu,0,4,4,18,-256,0,Dry
 2026,MOTOGP,14,San Marino,2026-09-13,Maverick Viñales,0,0,0,10,-264,1,Dry
-2026,MOTOGP,14,San Marino,2026-09-13,Augusto Fernandez,0,0,0,6,-268,1,Dry
 2026,MOTOGP,14,San Marino,2026-09-13,Pol Espargaro,0,2,2,5,-269,0,Dry
+2026,MOTOGP,14,San Marino,2026-09-13,Augusto Fernandez,0,0,0,6,-268,1,Dry
 2026,MOTOGP,14,San Marino,2026-09-13,Somkiat Chantra,0,0,0,0,-274,1,Dry
 2026,MOTOGP,14,San Marino,2026-09-13,Takaaki Nakagami,0,0,0,0,-274,1,Dry
 2026,MOTOGP,14,San Marino,2026-09-13,Jake Dixon,0,0,0,0,-274,1,Dry
@@ -462,8 +462,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,14,San Marino,2026-09-13,Michele Pirro,0,0,0,0,-274,1,Dry
 2026,MOTOGP,14,San Marino,2026-09-13,Aleix Espargaro,0,0,0,0,-274,1,Dry
 2026,MOTOGP,15,Austria,2026-09-20,Marc Marquez,9,11,20,294,-12,0,Dry
-2026,MOTOGP,15,Austria,2026-09-20,Jorge Martin,12,20,32,306,0,0,Dry
 2026,MOTOGP,15,Austria,2026-09-20,Marco Bezzecchi,7,16,23,264,-42,0,Dry
+2026,MOTOGP,15,Austria,2026-09-20,Jorge Martin,12,20,32,306,0,0,Dry
 2026,MOTOGP,15,Austria,2026-09-20,Pedro Acosta,0,25,25,234,-72,0,Dry
 2026,MOTOGP,15,Austria,2026-09-20,Ai Ogura,6,13,19,222,-84,0,Dry
 2026,MOTOGP,15,Austria,2026-09-20,Fabio Di Giannantonio,0,7,7,230,-76,0,Dry
@@ -484,8 +484,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,15,Austria,2026-09-20,Iker Lecuona,0,0,0,9,-297,1,Dry
 2026,MOTOGP,15,Austria,2026-09-20,Toprak Razgatlioglu,0,0,0,18,-288,1,Dry
 2026,MOTOGP,15,Austria,2026-09-20,Maverick Viñales,0,0,0,10,-296,1,Dry
-2026,MOTOGP,15,Austria,2026-09-20,Augusto Fernandez,0,0,0,6,-300,1,Dry
 2026,MOTOGP,15,Austria,2026-09-20,Pol Espargaro,0,0,0,5,-301,1,Dry
+2026,MOTOGP,15,Austria,2026-09-20,Augusto Fernandez,0,0,0,6,-300,1,Dry
 2026,MOTOGP,15,Austria,2026-09-20,Somkiat Chantra,0,0,0,0,-306,1,Dry
 2026,MOTOGP,15,Austria,2026-09-20,Takaaki Nakagami,0,3,3,3,-303,0,Dry
 2026,MOTOGP,15,Austria,2026-09-20,Jake Dixon,0,0,0,0,-306,1,Dry
@@ -495,8 +495,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,15,Austria,2026-09-20,Michele Pirro,0,0,0,0,-306,1,Dry
 2026,MOTOGP,15,Austria,2026-09-20,Aleix Espargaro,0,0,0,0,-306,1,Dry
 2026,MOTOGP,16,Japan,2026-10-04,Marc Marquez,12,25,37,331,-2,0,Dry
-2026,MOTOGP,16,Japan,2026-10-04,Jorge Martin,7,20,27,333,0,0,Dry
 2026,MOTOGP,16,Japan,2026-10-04,Marco Bezzecchi,4,16,20,284,-49,0,Dry
+2026,MOTOGP,16,Japan,2026-10-04,Jorge Martin,7,20,27,333,0,0,Dry
 2026,MOTOGP,16,Japan,2026-10-04,Pedro Acosta,0,9,9,243,-90,0,Dry
 2026,MOTOGP,16,Japan,2026-10-04,Ai Ogura,5,10,15,237,-96,0,Dry
 2026,MOTOGP,16,Japan,2026-10-04,Fabio Di Giannantonio,0,0,0,230,-103,1,Dry
@@ -517,8 +517,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,16,Japan,2026-10-04,Iker Lecuona,0,0,0,9,-324,1,Dry
 2026,MOTOGP,16,Japan,2026-10-04,Toprak Razgatlioglu,0,0,0,18,-315,1,Dry
 2026,MOTOGP,16,Japan,2026-10-04,Maverick Viñales,0,2,2,12,-321,0,Dry
-2026,MOTOGP,16,Japan,2026-10-04,Augusto Fernandez,0,0,0,6,-327,1,Dry
 2026,MOTOGP,16,Japan,2026-10-04,Pol Espargaro,0,0,0,5,-328,1,Dry
+2026,MOTOGP,16,Japan,2026-10-04,Augusto Fernandez,0,0,0,6,-327,1,Dry
 2026,MOTOGP,16,Japan,2026-10-04,Somkiat Chantra,0,3,3,3,-330,0,Dry
 2026,MOTOGP,16,Japan,2026-10-04,Takaaki Nakagami,0,0,0,3,-330,1,Dry
 2026,MOTOGP,16,Japan,2026-10-04,Jake Dixon,0,0,0,0,-333,1,Dry
@@ -528,8 +528,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,16,Japan,2026-10-04,Michele Pirro,0,0,0,0,-333,1,Dry
 2026,MOTOGP,16,Japan,2026-10-04,Aleix Espargaro,0,0,0,0,-333,1,Dry
 2026,MOTOGP,17,Indonesia,2026-10-11,Marc Marquez,12,10,22,353,-2,0,Dry
-2026,MOTOGP,17,Indonesia,2026-10-11,Jorge Martin,6,16,22,355,0,0,Dry
 2026,MOTOGP,17,Indonesia,2026-10-11,Marco Bezzecchi,0,25,25,309,-46,0,Dry
+2026,MOTOGP,17,Indonesia,2026-10-11,Jorge Martin,6,16,22,355,0,0,Dry
 2026,MOTOGP,17,Indonesia,2026-10-11,Pedro Acosta,4,11,15,258,-97,0,Dry
 2026,MOTOGP,17,Indonesia,2026-10-11,Ai Ogura,9,13,22,259,-96,0,Dry
 2026,MOTOGP,17,Indonesia,2026-10-11,Fabio Di Giannantonio,7,8,15,245,-110,0,Dry
@@ -550,8 +550,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,17,Indonesia,2026-10-11,Iker Lecuona,0,0,0,9,-346,1,Dry
 2026,MOTOGP,17,Indonesia,2026-10-11,Toprak Razgatlioglu,0,0,0,18,-337,1,Dry
 2026,MOTOGP,17,Indonesia,2026-10-11,Maverick Viñales,0,0,0,12,-343,1,Dry
-2026,MOTOGP,17,Indonesia,2026-10-11,Augusto Fernandez,0,0,0,6,-349,1,Dry
 2026,MOTOGP,17,Indonesia,2026-10-11,Pol Espargaro,0,0,0,5,-350,1,Dry
+2026,MOTOGP,17,Indonesia,2026-10-11,Augusto Fernandez,0,0,0,6,-349,1,Dry
 2026,MOTOGP,17,Indonesia,2026-10-11,Somkiat Chantra,0,0,0,3,-352,1,Dry
 2026,MOTOGP,17,Indonesia,2026-10-11,Takaaki Nakagami,0,0,0,3,-352,1,Dry
 2026,MOTOGP,17,Indonesia,2026-10-11,Jake Dixon,0,0,0,0,-355,1,Dry
@@ -561,8 +561,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,17,Indonesia,2026-10-11,Michele Pirro,0,0,0,0,-355,1,Dry
 2026,MOTOGP,17,Indonesia,2026-10-11,Aleix Espargaro,0,0,0,0,-355,1,Dry
 2026,MOTOGP,18,Australia,2026-10-25,Marc Marquez,12,0,12,365,0,0,Dry
-2026,MOTOGP,18,Australia,2026-10-25,Jorge Martin,0,0,0,355,-10,1,Dry
 2026,MOTOGP,18,Australia,2026-10-25,Marco Bezzecchi,6,0,6,315,-50,0,Dry
+2026,MOTOGP,18,Australia,2026-10-25,Jorge Martin,0,0,0,355,-10,1,Dry
 2026,MOTOGP,18,Australia,2026-10-25,Pedro Acosta,5,0,5,263,-102,0,Dry
 2026,MOTOGP,18,Australia,2026-10-25,Ai Ogura,0,0,0,259,-106,1,Dry
 2026,MOTOGP,18,Australia,2026-10-25,Fabio Di Giannantonio,7,0,7,252,-113,0,Dry
@@ -583,8 +583,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,18,Australia,2026-10-25,Iker Lecuona,1,0,1,10,-355,0,Dry
 2026,MOTOGP,18,Australia,2026-10-25,Toprak Razgatlioglu,0,0,0,18,-347,1,Dry
 2026,MOTOGP,18,Australia,2026-10-25,Maverick Viñales,0,0,0,12,-353,1,Dry
-2026,MOTOGP,18,Australia,2026-10-25,Augusto Fernandez,0,0,0,6,-359,1,Dry
 2026,MOTOGP,18,Australia,2026-10-25,Pol Espargaro,0,0,0,5,-360,1,Dry
+2026,MOTOGP,18,Australia,2026-10-25,Augusto Fernandez,0,0,0,6,-359,1,Dry
 2026,MOTOGP,18,Australia,2026-10-25,Somkiat Chantra,0,0,0,3,-362,1,Dry
 2026,MOTOGP,18,Australia,2026-10-25,Takaaki Nakagami,0,0,0,3,-362,1,Dry
 2026,MOTOGP,18,Australia,2026-10-25,Jake Dixon,0,0,0,0,-365,1,Dry
@@ -594,8 +594,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,18,Australia,2026-10-25,Michele Pirro,0,0,0,0,-365,1,Dry
 2026,MOTOGP,18,Australia,2026-10-25,Aleix Espargaro,0,0,0,0,-365,1,Dry
 2026,MOTOGP,19,Malaysia,2026-11-01,Marc Marquez,9,25,34,399,0,0,Dry
-2026,MOTOGP,19,Malaysia,2026-11-01,Jorge Martin,0,0,0,355,-44,1,Dry
 2026,MOTOGP,19,Malaysia,2026-11-01,Marco Bezzecchi,7,10,17,332,-67,0,Dry
+2026,MOTOGP,19,Malaysia,2026-11-01,Jorge Martin,0,0,0,355,-44,1,Dry
 2026,MOTOGP,19,Malaysia,2026-11-01,Pedro Acosta,12,20,32,295,-104,0,Dry
 2026,MOTOGP,19,Malaysia,2026-11-01,Ai Ogura,6,13,19,278,-121,0,Dry
 2026,MOTOGP,19,Malaysia,2026-11-01,Fabio Di Giannantonio,5,8,13,265,-134,0,Dry
@@ -616,8 +616,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,19,Malaysia,2026-11-01,Iker Lecuona,0,1,1,11,-388,0,Dry
 2026,MOTOGP,19,Malaysia,2026-11-01,Toprak Razgatlioglu,0,0,0,18,-381,1,Dry
 2026,MOTOGP,19,Malaysia,2026-11-01,Maverick Viñales,0,2,2,14,-385,0,Dry
-2026,MOTOGP,19,Malaysia,2026-11-01,Augusto Fernandez,0,0,0,6,-393,1,Dry
 2026,MOTOGP,19,Malaysia,2026-11-01,Pol Espargaro,0,0,0,5,-394,1,Dry
+2026,MOTOGP,19,Malaysia,2026-11-01,Augusto Fernandez,0,0,0,6,-393,1,Dry
 2026,MOTOGP,19,Malaysia,2026-11-01,Somkiat Chantra,0,0,0,3,-396,1,Dry
 2026,MOTOGP,19,Malaysia,2026-11-01,Takaaki Nakagami,0,0,0,3,-396,1,Dry
 2026,MOTOGP,19,Malaysia,2026-11-01,Jake Dixon,0,0,0,0,-399,1,Dry
@@ -627,8 +627,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,19,Malaysia,2026-11-01,Michele Pirro,0,0,0,0,-399,1,Dry
 2026,MOTOGP,19,Malaysia,2026-11-01,Aleix Espargaro,0,0,0,0,-399,1,Dry
 2026,MOTOGP,20,Qatar,2026-11-08,Marc Marquez,12,20,32,431,0,0,Dry
-2026,MOTOGP,20,Qatar,2026-11-08,Jorge Martin,7,9,16,371,-60,0,Dry
 2026,MOTOGP,20,Qatar,2026-11-08,Marco Bezzecchi,0,25,25,357,-74,0,Dry
+2026,MOTOGP,20,Qatar,2026-11-08,Jorge Martin,7,9,16,371,-60,0,Dry
 2026,MOTOGP,20,Qatar,2026-11-08,Pedro Acosta,4,10,14,309,-122,0,Dry
 2026,MOTOGP,20,Qatar,2026-11-08,Ai Ogura,3,13,16,294,-137,0,Dry
 2026,MOTOGP,20,Qatar,2026-11-08,Fabio Di Giannantonio,9,8,17,282,-149,0,Dry
@@ -649,8 +649,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,20,Qatar,2026-11-08,Iker Lecuona,1,6,7,18,-413,0,Dry
 2026,MOTOGP,20,Qatar,2026-11-08,Toprak Razgatlioglu,0,0,0,18,-413,1,Dry
 2026,MOTOGP,20,Qatar,2026-11-08,Maverick Viñales,0,3,3,17,-414,0,Dry
-2026,MOTOGP,20,Qatar,2026-11-08,Augusto Fernandez,0,0,0,6,-425,1,Dry
 2026,MOTOGP,20,Qatar,2026-11-08,Pol Espargaro,0,0,0,5,-426,1,Dry
+2026,MOTOGP,20,Qatar,2026-11-08,Augusto Fernandez,0,0,0,6,-425,1,Dry
 2026,MOTOGP,20,Qatar,2026-11-08,Somkiat Chantra,0,0,0,3,-428,1,Dry
 2026,MOTOGP,20,Qatar,2026-11-08,Takaaki Nakagami,0,0,0,3,-428,1,Dry
 2026,MOTOGP,20,Qatar,2026-11-08,Jake Dixon,0,2,2,2,-429,0,Dry
@@ -660,8 +660,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,20,Qatar,2026-11-08,Michele Pirro,0,0,0,0,-431,1,Dry
 2026,MOTOGP,20,Qatar,2026-11-08,Aleix Espargaro,0,0,0,0,-431,1,Dry
 2026,MOTOGP,21,Portugal,2026-11-22,Marc Marquez,0,8,8,439,0,0,Dry
-2026,MOTOGP,21,Portugal,2026-11-22,Jorge Martin,5,20,25,396,-43,0,Dry
 2026,MOTOGP,21,Portugal,2026-11-22,Marco Bezzecchi,12,25,37,394,-45,0,Dry
+2026,MOTOGP,21,Portugal,2026-11-22,Jorge Martin,5,20,25,396,-43,0,Dry
 2026,MOTOGP,21,Portugal,2026-11-22,Pedro Acosta,6,0,6,315,-124,0,Dry
 2026,MOTOGP,21,Portugal,2026-11-22,Ai Ogura,4,11,15,309,-130,0,Dry
 2026,MOTOGP,21,Portugal,2026-11-22,Fabio Di Giannantonio,3,13,16,298,-141,0,Dry
@@ -682,8 +682,8 @@ Season,Category,Round_Number,Event_Name,Date,Rider_Name,Sprint_Points,Main_Race_
 2026,MOTOGP,21,Portugal,2026-11-22,Iker Lecuona,1,6,7,25,-414,0,Dry
 2026,MOTOGP,21,Portugal,2026-11-22,Toprak Razgatlioglu,0,0,0,18,-421,1,Dry
 2026,MOTOGP,21,Portugal,2026-11-22,Maverick Viñales,0,0,0,17,-422,1,Dry
-2026,MOTOGP,21,Portugal,2026-11-22,Augusto Fernandez,0,0,0,6,-433,1,Dry
 2026,MOTOGP,21,Portugal,2026-11-22,Pol Espargaro,0,0,0,5,-434,1,Dry
+2026,MOTOGP,21,Portugal,2026-11-22,Augusto Fernandez,0,0,0,6,-433,1,Dry
 2026,MOTOGP,21,Portugal,2026-11-22,Somkiat Chantra,0,0,0,3,-436,1,Dry
 2026,MOTOGP,21,Portugal,2026-11-22,Takaaki Nakagami,0,0,0,3,-436,1,Dry
 2026,MOTOGP,21,Portugal,2026-11-22,Jake Dixon,0,0,0,2,-437,1,Dry
