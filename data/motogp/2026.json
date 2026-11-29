@@ -1,7 +1,7 @@
 {
   "season": 2026,
   "category": "motogp",
-  "lastUpdated": "2026-11-29 15:28:31 · Auto (Domenica)",
+  "lastUpdated": "2026-11-29 23:29:06 · Auto (Domenica)",
   "calendar": [
     {
       "round": 1,
@@ -133,7 +133,7 @@
   "riders": [
     {
       "name": "Marc Marquez",
-      "pts": 439,
+      "pts": 459,
       "history": [
         9,
         25,
@@ -156,7 +156,7 @@
         34,
         32,
         8,
-        0
+        20
       ],
       "sprint_pts": 164,
       "sprint_history": [
@@ -183,7 +183,7 @@
         0,
         0
       ],
-      "long_pts": 275,
+      "long_pts": 295,
       "long_history": [
         0,
         13,
@@ -206,12 +206,12 @@
         25,
         20,
         8,
-        0
+        20
       ]
     },
     {
       "name": "Marco Bezzecchi",
-      "pts": 406,
+      "pts": 419,
       "history": [
         25,
         31,
@@ -234,7 +234,7 @@
         17,
         25,
         37,
-        12
+        25
       ],
       "sprint_pts": 104,
       "sprint_history": [
@@ -261,7 +261,7 @@
         12,
         12
       ],
-      "long_pts": 302,
+      "long_pts": 315,
       "long_history": [
         25,
         25,
@@ -284,12 +284,12 @@
         10,
         25,
         25,
-        0
+        13
       ]
     },
     {
       "name": "Jorge Martin",
-      "pts": 405,
+      "pts": 416,
       "history": [
         18,
         27,
@@ -312,7 +312,7 @@
         0,
         16,
         25,
-        9
+        20
       ],
       "sprint_pts": 133,
       "sprint_history": [
@@ -339,7 +339,7 @@
         5,
         9
       ],
-      "long_pts": 272,
+      "long_pts": 283,
       "long_history": [
         13,
         20,
@@ -362,12 +362,12 @@
         0,
         9,
         20,
-        0
+        11
       ]
     },
     {
       "name": "Pedro Acosta",
-      "pts": 318,
+      "pts": 334,
       "history": [
         32,
         10,
@@ -390,7 +390,7 @@
         32,
         14,
         6,
-        3
+        19
       ],
       "sprint_pts": 91,
       "sprint_history": [
@@ -417,7 +417,7 @@
         6,
         3
       ],
-      "long_pts": 227,
+      "long_pts": 243,
       "long_history": [
         20,
         9,
@@ -440,12 +440,12 @@
         20,
         10,
         0,
-        0
+        16
       ]
     },
     {
       "name": "Ai Ogura",
-      "pts": 315,
+      "pts": 325,
       "history": [
         17,
         16,
@@ -468,7 +468,7 @@
         19,
         16,
         15,
-        6
+        16
       ],
       "sprint_pts": 94,
       "sprint_history": [
@@ -495,7 +495,7 @@
         4,
         6
       ],
-      "long_pts": 221,
+      "long_pts": 231,
       "long_history": [
         11,
         11,
@@ -518,12 +518,12 @@
         13,
         13,
         11,
-        0
+        10
       ]
     },
     {
       "name": "Fabio Di Giannantonio",
-      "pts": 303,
+      "pts": 310,
       "history": [
         12,
         25,
@@ -546,7 +546,7 @@
         13,
         17,
         16,
-        5
+        12
       ],
       "sprint_pts": 97,
       "sprint_history": [
@@ -573,7 +573,7 @@
         3,
         5
       ],
-      "long_pts": 206,
+      "long_pts": 213,
       "long_history": [
         10,
         16,
@@ -596,12 +596,12 @@
         8,
         8,
         13,
-        0
+        7
       ]
     },
     {
       "name": "Raul Fernandez",
-      "pts": 283,
+      "pts": 308,
       "history": [
         23,
         6,
@@ -624,7 +624,7 @@
         0,
         22,
         25,
-        0
+        25
       ],
       "sprint_pts": 81,
       "sprint_history": [
@@ -651,7 +651,7 @@
         9,
         0
       ],
-      "long_pts": 202,
+      "long_pts": 227,
       "long_history": [
         16,
         6,
@@ -674,7 +674,7 @@
         0,
         16,
         16,
-        0
+        25
       ]
     },
     {
@@ -835,7 +835,7 @@
     },
     {
       "name": "Enea Bastianini",
-      "pts": 159,
+      "pts": 167,
       "history": [
         4,
         1,
@@ -858,7 +858,7 @@
         12,
         13,
         5,
-        7
+        15
       ],
       "sprint_pts": 30,
       "sprint_history": [
@@ -885,7 +885,7 @@
         0,
         7
       ],
-      "long_pts": 129,
+      "long_pts": 137,
       "long_history": [
         4,
         1,
@@ -908,12 +908,12 @@
         11,
         11,
         5,
-        0
+        8
       ]
     },
     {
       "name": "Fermin Aldeguer",
-      "pts": 139,
+      "pts": 148,
       "history": [
         0,
         8,
@@ -936,7 +936,7 @@
         0,
         4,
         10,
-        0
+        9
       ],
       "sprint_pts": 22,
       "sprint_history": [
@@ -963,7 +963,7 @@
         0,
         0
       ],
-      "long_pts": 117,
+      "long_pts": 126,
       "long_history": [
         0,
         8,
@@ -986,7 +986,7 @@
         0,
         4,
         10,
-        0
+        9
       ]
     },
     {
@@ -1069,7 +1069,7 @@
     },
     {
       "name": "Luca Marini",
-      "pts": 124,
+      "pts": 125,
       "history": [
         6,
         5,
@@ -1092,7 +1092,7 @@
         9,
         0,
         7,
-        0
+        1
       ],
       "sprint_pts": 7,
       "sprint_history": [
@@ -1119,7 +1119,7 @@
         0,
         0
       ],
-      "long_pts": 117,
+      "long_pts": 118,
       "long_history": [
         6,
         5,
@@ -1142,12 +1142,12 @@
         9,
         0,
         7,
-        0
+        1
       ]
     },
     {
       "name": "Fabio Quartararo",
-      "pts": 85,
+      "pts": 87,
       "history": [
         2,
         4,
@@ -1170,7 +1170,7 @@
         5,
         0,
         6,
-        0
+        2
       ],
       "sprint_pts": 17,
       "sprint_history": [
@@ -1197,7 +1197,7 @@
         2,
         0
       ],
-      "long_pts": 68,
+      "long_pts": 70,
       "long_history": [
         2,
         0,
@@ -1220,12 +1220,12 @@
         5,
         0,
         4,
-        0
+        2
       ]
     },
     {
       "name": "Diogo Moreira",
-      "pts": 78,
+      "pts": 82,
       "history": [
         3,
         3,
@@ -1248,7 +1248,7 @@
         2,
         0,
         0,
-        0
+        4
       ],
       "sprint_pts": 20,
       "sprint_history": [
@@ -1275,7 +1275,7 @@
         0,
         0
       ],
-      "long_pts": 58,
+      "long_pts": 62,
       "long_history": [
         3,
         3,
@@ -1298,7 +1298,7 @@
         0,
         0,
         0,
-        0
+        4
       ]
     },
     {
@@ -1381,7 +1381,7 @@
     },
     {
       "name": "Johann Zarco",
-      "pts": 63,
+      "pts": 66,
       "history": [
         5,
         7,
@@ -1404,7 +1404,7 @@
         0,
         12,
         0,
-        0
+        3
       ],
       "sprint_pts": 20,
       "sprint_history": [
@@ -1431,7 +1431,7 @@
         0,
         0
       ],
-      "long_pts": 43,
+      "long_pts": 46,
       "long_history": [
         5,
         7,
@@ -1454,7 +1454,85 @@
         0,
         7,
         0,
+        3
+      ]
+    },
+    {
+      "name": "Joan Mir",
+      "pts": 39,
+      "history": [
+        3,
+        0,
+        0,
+        1,
+        4,
+        3,
+        4,
+        0,
+        11,
+        0,
+        0,
+        3,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
+      ],
+      "sprint_pts": 10,
+      "sprint_history": [
+        3,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0
+      ],
+      "long_pts": 29,
+      "long_history": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        3,
+        4,
+        0,
+        11,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
       ]
     },
     {
@@ -1532,84 +1610,6 @@
         0,
         0,
         3,
-        0
-      ]
-    },
-    {
-      "name": "Joan Mir",
-      "pts": 33,
-      "history": [
-        3,
-        0,
-        0,
-        1,
-        4,
-        3,
-        4,
-        0,
-        11,
-        0,
-        0,
-        3,
-        4,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "sprint_pts": 10,
-      "sprint_history": [
-        3,
-        0,
-        0,
-        0,
-        4,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        3,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "long_pts": 23,
-      "long_history": [
-        0,
-        0,
-        0,
-        1,
-        0,
-        3,
-        4,
-        0,
-        11,
-        0,
-        0,
-        0,
-        4,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
         0
       ]
     },
@@ -1927,7 +1927,7 @@
     },
     {
       "name": "Pol Espargaro",
-      "pts": 6,
+      "pts": 11,
       "history": [
         0,
         0,
@@ -1950,7 +1950,7 @@
         0,
         0,
         0,
-        1
+        6
       ],
       "sprint_pts": 1,
       "sprint_history": [
@@ -1977,7 +1977,7 @@
         0,
         1
       ],
-      "long_pts": 5,
+      "long_pts": 10,
       "long_history": [
         0,
         0,
@@ -2000,7 +2000,7 @@
         0,
         0,
         0,
-        0
+        5
       ]
     },
     {
@@ -2709,65 +2709,65 @@
   "constructors": [
     {
       "name": "APRILIA",
-      "pts": 598
+      "pts": 635
     },
     {
       "name": "DUCATI",
-      "pts": 589
+      "pts": 614
     },
     {
       "name": "KTM",
-      "pts": 378
+      "pts": 401
     },
     {
       "name": "HONDA",
-      "pts": 197
+      "pts": 203
     },
     {
       "name": "YAMAHA",
-      "pts": 111
+      "pts": 113
     }
   ],
   "teams": [
     {
       "name": "Aprilia Racing",
-      "pts": 790
+      "pts": 835
     },
     {
       "name": "Ducati Lenovo Team",
-      "pts": 619
+      "pts": 639
     },
     {
       "name": "SuperFile Trackhouse MotoGP Team",
-      "pts": 592
+      "pts": 633
     },
     {
       "name": "Red Bull KTM Factory Racing",
-      "pts": 442
+      "pts": 463
     },
     {
       "name": "Pertamina Enduro VR46 Racing Team",
-      "pts": 369
+      "pts": 381
     },
     {
       "name": "BK8 Gresini Racing MotoGP",
-      "pts": 361
+      "pts": 374
     },
     {
       "name": "Red Bull KTM Tech3",
-      "pts": 174
+      "pts": 195
     },
     {
       "name": "Honda HRC",
-      "pts": 165
+      "pts": 172
     },
     {
       "name": "LCR Honda",
-      "pts": 141
+      "pts": 148
     },
     {
       "name": "Monster Energy Yamaha MotoGP Team",
-      "pts": 116
+      "pts": 118
     },
     {
       "name": "Prima Pramac Yamaha MotoGP",
