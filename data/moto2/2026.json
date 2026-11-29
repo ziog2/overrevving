@@ -1,7 +1,7 @@
 {
   "season": 2026,
   "category": "moto2",
-  "lastUpdated": "2026-11-29 06:00:05 · Auto (Domenica)",
+  "lastUpdated": "2026-11-29 15:28:31 · Auto (Domenica)",
   "calendar": [
     {
       "round": 1,
@@ -117,7 +117,7 @@
   "riders": [
     {
       "name": "Manuel Gonzalez",
-      "pts": 286.5,
+      "pts": 297.5,
       "history": [
         12.5,
         16,
@@ -140,7 +140,7 @@
         11,
         10,
         0,
-        0
+        11
       ],
       "sprint_pts": 0,
       "sprint_history": [
@@ -167,7 +167,7 @@
         0,
         0
       ],
-      "long_pts": 286.5,
+      "long_pts": 297.5,
       "long_history": [
         12.5,
         16,
@@ -190,12 +190,12 @@
         11,
         10,
         0,
-        0
+        11
       ]
     },
     {
       "name": "Izan Guevara",
-      "pts": 282,
+      "pts": 295,
       "history": [
         10,
         10,
@@ -218,7 +218,7 @@
         13,
         0,
         9,
-        0
+        13
       ],
       "sprint_pts": 0,
       "sprint_history": [
@@ -245,7 +245,7 @@
         0,
         0
       ],
-      "long_pts": 282,
+      "long_pts": 295,
       "long_history": [
         10,
         10,
@@ -268,7 +268,7 @@
         13,
         0,
         9,
-        0
+        13
       ]
     },
     {
@@ -507,7 +507,7 @@
     },
     {
       "name": "Senna Agius",
-      "pts": 191,
+      "pts": 216,
       "history": [
         0,
         0,
@@ -530,7 +530,7 @@
         1,
         9,
         16,
-        0
+        25
       ],
       "sprint_pts": 0,
       "sprint_history": [
@@ -557,7 +557,7 @@
         0,
         0
       ],
-      "long_pts": 191,
+      "long_pts": 216,
       "long_history": [
         0,
         0,
@@ -580,12 +580,12 @@
         1,
         9,
         16,
-        0
+        25
       ]
     },
     {
       "name": "Filip Salac",
-      "pts": 162,
+      "pts": 167,
       "history": [
         0,
         1,
@@ -608,7 +608,7 @@
         2,
         7,
         0,
-        0
+        5
       ],
       "sprint_pts": 0,
       "sprint_history": [
@@ -635,7 +635,7 @@
         0,
         0
       ],
-      "long_pts": 162,
+      "long_pts": 167,
       "long_history": [
         0,
         1,
@@ -658,7 +658,7 @@
         2,
         7,
         0,
-        0
+        5
       ]
     },
     {
@@ -741,7 +741,7 @@
     },
     {
       "name": "Celestino Vietti",
-      "pts": 146,
+      "pts": 153,
       "history": [
         5,
         7,
@@ -764,7 +764,7 @@
         7,
         6,
         0,
-        0
+        7
       ],
       "sprint_pts": 0,
       "sprint_history": [
@@ -791,7 +791,7 @@
         0,
         0
       ],
-      "long_pts": 146,
+      "long_pts": 153,
       "long_history": [
         5,
         7,
@@ -814,12 +814,12 @@
         7,
         6,
         0,
-        0
+        7
       ]
     },
     {
       "name": "Daniel Muñoz",
-      "pts": 122,
+      "pts": 128,
       "history": [
         4,
         20,
@@ -842,7 +842,7 @@
         3,
         11,
         25,
-        0
+        6
       ],
       "sprint_pts": 0,
       "sprint_history": [
@@ -869,7 +869,7 @@
         0,
         0
       ],
-      "long_pts": 122,
+      "long_pts": 128,
       "long_history": [
         4,
         20,
@@ -892,12 +892,12 @@
         3,
         11,
         25,
-        0
+        6
       ]
     },
     {
       "name": "Collin Veijer",
-      "pts": 96.5,
+      "pts": 112.5,
       "history": [
         5.5,
         8,
@@ -920,7 +920,7 @@
         9,
         0,
         7,
-        0
+        16
       ],
       "sprint_pts": 0,
       "sprint_history": [
@@ -947,7 +947,7 @@
         0,
         0
       ],
-      "long_pts": 96.5,
+      "long_pts": 112.5,
       "long_history": [
         5.5,
         8,
@@ -970,12 +970,12 @@
         9,
         0,
         7,
-        0
+        16
       ]
     },
     {
       "name": "Alex Escrig",
-      "pts": 90,
+      "pts": 110,
       "history": [
         2,
         13,
@@ -998,7 +998,7 @@
         6,
         16,
         5,
-        0
+        20
       ],
       "sprint_pts": 0,
       "sprint_history": [
@@ -1025,7 +1025,7 @@
         0,
         0
       ],
-      "long_pts": 90,
+      "long_pts": 110,
       "long_history": [
         2,
         13,
@@ -1048,12 +1048,12 @@
         6,
         16,
         5,
-        0
+        20
       ]
     },
     {
       "name": "Tony Arbolino",
-      "pts": 82.5,
+      "pts": 85.5,
       "history": [
         1.5,
         9,
@@ -1076,7 +1076,7 @@
         0,
         0,
         0,
-        0
+        3
       ],
       "sprint_pts": 0,
       "sprint_history": [
@@ -1103,7 +1103,7 @@
         0,
         0
       ],
-      "long_pts": 82.5,
+      "long_pts": 85.5,
       "long_history": [
         1.5,
         9,
@@ -1126,12 +1126,12 @@
         0,
         0,
         0,
-        0
+        3
       ]
     },
     {
       "name": "Adrian Huertas",
-      "pts": 64,
+      "pts": 72,
       "history": [
         0,
         4,
@@ -1154,7 +1154,7 @@
         10,
         4,
         8,
-        0
+        8
       ],
       "sprint_pts": 0,
       "sprint_history": [
@@ -1181,7 +1181,7 @@
         0,
         0
       ],
-      "long_pts": 64,
+      "long_pts": 72,
       "long_history": [
         0,
         4,
@@ -1204,12 +1204,12 @@
         10,
         4,
         8,
-        0
+        8
       ]
     },
     {
       "name": "Barry Baltus",
-      "pts": 61,
+      "pts": 65,
       "history": [
         1,
         2,
@@ -1232,7 +1232,7 @@
         0,
         1,
         0,
-        0
+        4
       ],
       "sprint_pts": 0,
       "sprint_history": [
@@ -1259,7 +1259,7 @@
         0,
         0
       ],
-      "long_pts": 61,
+      "long_pts": 65,
       "long_history": [
         1,
         2,
@@ -1282,12 +1282,12 @@
         0,
         1,
         0,
-        0
+        4
       ]
     },
     {
       "name": "Jose Antonio Rueda",
-      "pts": 56,
+      "pts": 65,
       "history": [
         0,
         0,
@@ -1310,7 +1310,7 @@
         5,
         8,
         0,
-        0
+        9
       ],
       "sprint_pts": 0,
       "sprint_history": [
@@ -1337,7 +1337,7 @@
         0,
         0
       ],
-      "long_pts": 56,
+      "long_pts": 65,
       "long_history": [
         0,
         0,
@@ -1360,12 +1360,12 @@
         5,
         8,
         0,
-        0
+        9
       ]
     },
     {
       "name": "Deniz öncü",
-      "pts": 47.5,
+      "pts": 49.5,
       "history": [
         3.5,
         0,
@@ -1388,7 +1388,7 @@
         0,
         0,
         0,
-        0
+        2
       ],
       "sprint_pts": 0,
       "sprint_history": [
@@ -1415,7 +1415,7 @@
         0,
         0
       ],
-      "long_pts": 47.5,
+      "long_pts": 49.5,
       "long_history": [
         3.5,
         0,
@@ -1438,7 +1438,7 @@
         0,
         0,
         0,
-        0
+        2
       ]
     },
     {
@@ -1521,7 +1521,7 @@
     },
     {
       "name": "Luca Lunetta",
-      "pts": 27,
+      "pts": 37,
       "history": [
         0,
         0,
@@ -1544,7 +1544,7 @@
         0,
         0,
         0,
-        0
+        10
       ],
       "sprint_pts": 0,
       "sprint_history": [
@@ -1571,7 +1571,7 @@
         0,
         0
       ],
-      "long_pts": 27,
+      "long_pts": 37,
       "long_history": [
         0,
         0,
@@ -1594,7 +1594,7 @@
         0,
         0,
         0,
-        0
+        10
       ]
     },
     {
@@ -1677,7 +1677,7 @@
     },
     {
       "name": "Angel Piqueras",
-      "pts": 24,
+      "pts": 25,
       "history": [
         0,
         0,
@@ -1700,7 +1700,7 @@
         16,
         0,
         4,
-        0
+        1
       ],
       "sprint_pts": 0,
       "sprint_history": [
@@ -1727,7 +1727,7 @@
         0,
         0
       ],
-      "long_pts": 24,
+      "long_pts": 25,
       "long_history": [
         0,
         0,
@@ -1750,7 +1750,7 @@
         16,
         0,
         4,
-        0
+        1
       ]
     },
     {
