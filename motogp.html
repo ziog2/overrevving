@@ -618,11 +618,11 @@ const CALENDAR = [
 ];
 
 const TEST_CALENDAR = [
-  { code: 'MY2', year: 2026, name: 'Sepang Test',    date: '2026-02-03', endDate: '2026-02-05', status: 'FINISHED', weather: 'D1–D3: Dry',      weatherDetails: 'Day 1: Dry (Air 33°C, Track 45–51°C) · Day 2: Dry/Light Rain (Air 32–33°C, Track 36–53°C) · Day 3: Dry (Air 31–32°C, Track 47–53°C)' },
-  { code: 'TH1', year: 2026, name: 'Buriram Test',   date: '2026-02-21', endDate: '2026-02-22', status: 'FINISHED', weather: 'D1–D2: Dry',      weatherDetails: 'Day 1: Dry/Clear (Air 32–34°C, Track 41–51°C) · Day 2: Dry/Clear (Air 34–35°C, Track 40–52°C)' },
-  { code: 'ES3', year: 2026, name: 'Jerez Test',     date: '2026-04-27', endDate: '2026-04-27', status: 'FINISHED', weather: 'S1: Dry S2: Dry', weatherDetails: 'S1: Dry/Clear (Air 22°C, Track 26°C, 57%) · S2: Dry/Clear (Air 26°C, Track 36°C, 46%)' },
-  { code: 'CT1', year: 2026, name: 'Barcelona Test', date: '2026-05-18', endDate: '2026-05-18', status: 'FINISHED', weather: 'S1: Dry',         weatherDetails: 'S1: Dry/Partly-Cloudy (Air 17°C, Track 22°C, 76%)' },
-  { code: 'VC1', year: 2027, name: 'Valencia Test',  date: '2026-12-01', endDate: '2026-12-01', status: 'FINISHED', weather: 'S1: Dry S2: Dry', weatherDetails: 'S1: Dry/Clear (Air 16°C, Track 20°C, 64%) · S2: Dry/Partly-Cloudy (Air 15°C, Track 16°C, 76%)' },
+  { round: 'T01', code: 'MY2', year: 2026, name: 'Sepang Test',    date: '2026-02-03', endDate: '2026-02-05', status: 'FINISHED', weather: 'D1–D3: Dry',      weatherDetails: 'Day 1: Dry (Air 33°C, Track 45–51°C) · Day 2: Dry/Light Rain (Air 32–33°C, Track 36–53°C) · Day 3: Dry (Air 31–32°C, Track 47–53°C)' },
+  { round: 'T02', code: 'TH1', year: 2026, name: 'Buriram Test',   date: '2026-02-21', endDate: '2026-02-22', status: 'FINISHED', weather: 'D1–D2: Dry',      weatherDetails: 'Day 1: Dry/Clear (Air 32–34°C, Track 41–51°C) · Day 2: Dry/Clear (Air 34–35°C, Track 40–52°C)' },
+  { round: 'T03', code: 'ES3', year: 2026, name: 'Jerez Test',     date: '2026-04-27', endDate: '2026-04-27', status: 'FINISHED', weather: 'S1: Dry S2: Dry', weatherDetails: 'S1: Dry/Clear (Air 22°C, Track 26°C, 57%) · S2: Dry/Clear (Air 26°C, Track 36°C, 46%)' },
+  { round: 'T04', code: 'CT1', year: 2026, name: 'Barcelona Test', date: '2026-05-18', endDate: '2026-05-18', status: 'FINISHED', weather: 'S1: Dry',         weatherDetails: 'S1: Dry/Partly-Cloudy (Air 17°C, Track 22°C, 76%)' },
+  { round: 'T05', code: 'VC1', year: 2027, name: 'Valencia Test',  date: '2026-12-01', endDate: '2026-12-01', status: 'FINISHED', weather: 'S1: Dry S2: Dry', weatherDetails: 'S1: Dry/Clear (Air 16°C, Track 20°C, 64%) · S2: Dry/Partly-Cloudy (Air 15°C, Track 16°C, 76%)' },
 ];
 
 const FAV_KEY = 'overrevving_favorites';
@@ -852,10 +852,10 @@ function renderTestCalendar() {
       ? `<span class="cal-weather-badge"${weatherTitle}>${ev.weather}</span>`
       : '';
 
-    html += `<div class="cal-item${isPast ? ' past' : (isOngoing ? ' ongoing' : '')}" style="cursor:default;">
+    html += `<a href="test_event.html?year=2026&test=${ev.round}" class="cal-item${isPast ? ' past' : (isOngoing ? ' ongoing' : '')}">
       <span class="cal-name">${statusIcon}${ev.name}${weatherBadge}</span>
       <span class="cal-date">${dateStr}</span>
-    </div>`;
+    </a>`;
   });
 
   const pct = TEST_CALENDAR.length ? Math.round((completedCount / TEST_CALENDAR.length) * 100) : 0;
