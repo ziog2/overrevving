@@ -6,6 +6,7 @@
   <title>Test Details · Overrevving</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="js/motogp_tests_data.js"></script>
+  <script src="js/motogp_tests_laps.js"></script>
   <style>
     :root {
       --bg: #18181c;
@@ -281,6 +282,56 @@
     .s5-header { background: #6c5ce7; color: #fff; }
     .s6-header { background: #00b894; color: #fff; }
     .combined-header { background: #b8860b; color: #fff; }
+    .pace-header { background: #2980b9; color: #fff; }
+
+    .pace-toggle-bar {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .pace-toggle-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      font-family: inherit;
+      text-transform: none;
+      transition: background 0.15s, color 0.15s;
+      line-height: 1.1;
+    }
+
+    .pace-toggle-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .pace-toggle-btn.active {
+      background: #fff;
+      color: #1b4f72;
+    }
+
+    .pace-note {
+      padding: 7px 12px;
+      background: rgba(243, 156, 18, 0.12);
+      border-bottom: 1px solid rgba(243, 156, 18, 0.28);
+      color: #f5c56b;
+      font-size: 11px;
+      line-height: 1.35;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
 
     /* Standings Tables (Identical to event.html) */
     .standings-table {
@@ -898,6 +949,105 @@
       `;
     }
 
+    let currentPaceN = 3;
+    let currentTestLapsData = null;
+
+    function formatSecondsToLapTime(sec) {
+      if (sec === null || sec === undefined || isNaN(sec)) return '-';
+      const mins = Math.floor(sec / 60);
+      const rem = sec - mins * 60;
+      const minStr = String(mins).padStart(2, '0');
+      const secStr = rem.toFixed(3).padStart(6, '0');
+      return `${minStr}:${secStr}`;
+    }
+
+    function buildPaceAvgResults(lapsData, topN) {
+      if (!lapsData || !lapsData.riders) return [];
+      const entries = Object.entries(lapsData.riders).map(([rider, laps]) => {
+        const sorted = Array.isArray(laps) ? laps : [];
+        if (sorted.length >= topN) {
+          let sum = 0;
+          for (let i = 0; i < topN; i++) sum += sorted[i];
+          const avg = sum / topN;
+          return { rider, avgSec: avg, time: formatSecondsToLapTime(avg), laps: sorted.length };
+        }
+        return { rider, avgSec: null, time: '-', laps: sorted.length };
+      });
+
+      entries.sort((a, b) => {
+        if (a.avgSec === null && b.avgSec === null) return b.laps - a.laps || a.rider.localeCompare(b.rider);
+        if (a.avgSec === null) return 1;
+        if (b.avgSec === null) return -1;
+        return a.avgSec - b.avgSec;
+      });
+
+      return entries.map((r, idx) => ({
+        pos: r.avgSec !== null ? idx + 1 : 'NC',
+        rider: r.rider,
+        laps: r.laps,
+        time: r.time,
+        status: r.avgSec !== null ? 'INSTND' : 'OUTSTND'
+      }));
+    }
+
+    function buildPaceColumnCardHtml(lapsData, topN) {
+      const results = buildPaceAvgResults(lapsData, topN);
+      const missing = (lapsData && Array.isArray(lapsData.missingSessions)) ? lapsData.missingSessions : [];
+      const avail = (lapsData && Array.isArray(lapsData.availableSessions)) ? lapsData.availableSessions : [];
+
+      let noteHtml = '';
+      if (missing.length > 0) {
+        const missNames = missing.map(s => s.label).join(', ');
+        const availNames = avail.map(s => s.label).join(', ');
+        const detail = availNames
+          ? `Lap-by-lap data unavailable for <strong>${missNames}</strong> (calculated on ${availNames} only).`
+          : `Lap-by-lap data unavailable for <strong>${missNames}</strong>.`;
+        noteHtml = `<div class="pace-note"><span>&#x26A0;&#xFE0F;</span><span>${detail}</span></div>`;
+      }
+
+      return `
+        <div class="col-card" data-session="pace">
+          <div class="col-header pace-header">
+            <div class="col-header-title">&#x1F4CA; AVG PACE</div>
+            <div class="pace-toggle-bar" role="group" aria-label="Average best laps">
+              <button class="pace-toggle-btn${topN === 3 ? ' active' : ''}" data-pace-n="3" onclick="switchPaceAvg(3)">Top 3</button>
+              <button class="pace-toggle-btn${topN === 5 ? ' active' : ''}" data-pace-n="5" onclick="switchPaceAvg(5)">Top 5</button>
+              <button class="pace-toggle-btn${topN === 8 ? ' active' : ''}" data-pace-n="8" onclick="switchPaceAvg(8)">Top 8</button>
+            </div>
+          </div>
+          ${noteHtml}
+          <table class="standings-table" style="table-layout: fixed;">
+            <colgroup><col style="width: 22px;"><col style="width: 22px;"><col style="width: 130px;"><col style="width: 42px;"><col style="width: 72px;"><col style="width: 62px;"></colgroup>
+            <thead>
+              <tr>
+                <th class="star-col"></th>
+                <th style="text-align:center">#</th>
+                <th>Rider</th>
+                <th style="text-align:center" title="Valid full flying laps">Laps</th>
+                <th style="text-align:right">Avg</th>
+                <th style="text-align:right">Gap</th>
+              </tr>
+            </thead>
+            <tbody id="pace-avg-tbody">
+              ${buildTimedRowsHtml(results, 'No lap-by-lap data available for this test.')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function switchPaceAvg(topN) {
+      currentPaceN = topN;
+      document.querySelectorAll('.pace-toggle-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.paceN) === topN);
+      });
+      const tbody = document.getElementById('pace-avg-tbody');
+      if (tbody && currentTestLapsData) {
+        const results = buildPaceAvgResults(currentTestLapsData, topN);
+        tbody.innerHTML = buildTimedRowsHtml(results, 'No lap-by-lap data available for this test.');
+      }
+    }
+
     function toggleSidebar() {
       const sb = document.getElementById('sidebar');
       const sbo = document.getElementById('sidebar-overlay');
@@ -991,6 +1141,7 @@
       const testData = (window.MOTOGP_TESTS_DATA && window.MOTOGP_TESTS_DATA[ev.round]) || { sessions: [] };
       const sessions = testData.sessions || [];
       const combinedResults = buildCombinedResults(sessions);
+      currentTestLapsData = (window.MOTOGP_TESTS_LAPS && window.MOTOGP_TESTS_LAPS[ev.round]) || null;
 
       currentSessionDefs = [];
       let columnsHtml = '';
@@ -1027,6 +1178,14 @@
         combinedResults,
         'No combined data available.'
       );
+
+      currentSessionDefs.push({
+        id: 'pace',
+        label: 'Avg Pace (Top 3/5/8)',
+        color: '#2980b9',
+        width: '350px'
+      });
+      columnsHtml += buildPaceColumnCardHtml(currentTestLapsData, currentPaceN);
 
       visibleSessions = new Set(currentSessionDefs.map(s => s.id));
 
