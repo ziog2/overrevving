@@ -299,7 +299,7 @@
       background: transparent;
       border: none;
       color: rgba(255, 255, 255, 0.78);
-      padding: 4px 8px;
+      padding: 4px 6px;
       border-radius: 5px;
       font-size: 11px;
       font-weight: 700;
@@ -309,6 +309,7 @@
       text-transform: none;
       transition: background 0.15s, color 0.15s;
       line-height: 1.1;
+      white-space: nowrap;
     }
 
     .pace-toggle-btn:hover {
@@ -1013,6 +1014,7 @@
               <button class="pace-toggle-btn${topN === 3 ? ' active' : ''}" data-pace-n="3" onclick="switchPaceAvg(3)">Top 3</button>
               <button class="pace-toggle-btn${topN === 5 ? ' active' : ''}" data-pace-n="5" onclick="switchPaceAvg(5)">Top 5</button>
               <button class="pace-toggle-btn${topN === 8 ? ' active' : ''}" data-pace-n="8" onclick="switchPaceAvg(8)">Top 8</button>
+              <button class="pace-toggle-btn${topN === 10 ? ' active' : ''}" data-pace-n="10" onclick="switchPaceAvg(10)">Top 10</button>
             </div>
           </div>
           ${noteHtml}
@@ -1181,7 +1183,7 @@
 
       currentSessionDefs.push({
         id: 'pace',
-        label: 'Avg Pace (Top 3/5/8)',
+        label: 'Avg Pace (Top 3/5/8/10)',
         color: '#2980b9',
         width: '350px'
       });
