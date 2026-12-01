@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Test Details · Overrevving</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/chart.min.js"></script>
   <script src="js/motogp_tests_data.js"></script>
   <script src="js/motogp_tests_laps.js"></script>
   <script src="js/motogp_tests_stints.js"></script>
@@ -810,6 +811,40 @@
       gap: 6px;
     }
 
+    .fp1-toggle-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .fp1-toggle-btn {
+      background: transparent;
+      border: none;
+      color: #8b949e;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: inherit;
+      padding: 2px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.3;
+    }
+
+    .fp1-toggle-btn:hover {
+      color: #ffffff;
+    }
+
+    .fp1-toggle-btn.active {
+      background: #8e44ad;
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(142, 68, 173, 0.4);
+    }
+
     @media (max-width: 768px) {
       .round-nav-bar { flex-direction: column; gap: 20px; }
       .nav-spacer { display: none; }
@@ -1369,6 +1404,7 @@
         if (btn) btn.setAttribute('title', 'Minimize');
         if (icon) icon.innerHTML = '<path d="M2 6H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
         renderTestSessionStintsChart(sessId);
+        renderTestSessionDensityChart(sessId);
       }
     }
 
@@ -1384,7 +1420,7 @@
                 <span>&#x23F1; ${sess.label} - Analysis &amp; Stints Strategy</span>
                 ${weatherBadge}
               </div>
-              <div class="sector-subtitle">Comparing selected favorite riders (&#x2605;) &middot; Stints progression</div>
+              <div class="sector-subtitle">Comparing selected favorite riders (&#x2605;) &middot; Stints progression &amp; lap times range &amp; density</div>
             </div>
             <button class="win-btn" id="test-min-btn-${sess.id}" onclick="toggleTestSessionMinimize('${sess.id}')" title="Minimize / Expand">
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" id="test-min-icon-${sess.id}">
@@ -1402,6 +1438,20 @@
                 <canvas id="chart-test-${sess.id}-stints"></canvas>
                 <div class="stints-tooltip" id="tooltip-test-${sess.id}"></div>
                 <div class="stints-empty-msg" id="empty-test-${sess.id}" style="display:none;"></div>
+              </div>
+            </div>
+
+            <div class="sector-card">
+              <div class="sector-card-title">
+                <span>Lap Times Range &amp; Density</span>
+                <div class="fp1-toggle-group">
+                  <button type="button" class="fp1-toggle-btn active" id="density-btn-${sess.id}-runs" onclick="setTestDensityMode('${sess.id}', 'runs')">Progression</button>
+                  <button type="button" class="fp1-toggle-btn" id="density-btn-${sess.id}-overall" onclick="setTestDensityMode('${sess.id}', 'overall')">Overall</button>
+                </div>
+              </div>
+              <div class="progression-canvas-container" id="container-test-${sess.id}-density">
+                <canvas id="chart-test-${sess.id}-density" style="width: 100%; height: 100%; display: block;"></canvas>
+                <div class="stints-empty-msg" id="empty-test-${sess.id}-density" style="display:none;"></div>
               </div>
             </div>
           </div>
@@ -1742,8 +1792,466 @@
       };
     }
 
+    const logoImg = typeof Image !== 'undefined' ? new Image() : null;
+    if (logoImg) {
+      logoImg.src = 'logo.png';
+      logoImg.onload = () => {
+        Object.values(testDensityCharts).forEach(ch => {
+          if (ch) { try { ch.update('none'); } catch (e) {} }
+        });
+      };
+    }
+
+    const watermarkPlugin = {
+      id: 'watermarkLogo',
+      beforeDraw: (chart) => {
+        if (!logoImg || !logoImg.complete || logoImg.naturalWidth === 0) return;
+        const ctx = chart.ctx;
+        const { chartArea } = chart;
+        if (!chartArea) return;
+        ctx.save();
+        ctx.globalAlpha = 0.09;
+        const targetWidth = Math.min(220, (chartArea.right - chartArea.left) * 0.45);
+        const targetHeight = (logoImg.naturalHeight / logoImg.naturalWidth) * targetWidth;
+        ctx.drawImage(logoImg, chartArea.left + 12, chartArea.top + 10, targetWidth, targetHeight);
+        ctx.restore();
+      }
+    };
+
+    const testDensityModes = {};
+    const testDensityCharts = {};
+
+    function formatLapTimeQuote(sec) {
+      if (sec === null || sec === undefined || isNaN(sec) || sec <= 0) return '-';
+      const m = Math.floor(sec / 60);
+      const rem = (sec - m * 60).toFixed(3).padStart(6, '0');
+      return `${m}'${rem}`;
+    }
+
+    function getSignificantTestLaps(flying, runFastestSec, riderPbSec) {
+      if (!flying || !flying.length) return [];
+      const base = (riderPbSec && riderPbSec > 0 && riderPbSec < 990)
+        ? riderPbSec
+        : ((runFastestSec && runFastestSec > 0) ? runFastestSec : Math.min(...flying));
+      const maxAllowed = Math.min(base * 1.035, base + 3.5);
+      return flying.filter(s => s > 0 && s <= maxAllowed);
+    }
+
+    const testDensityTicksPlugin = {
+      id: 'testDensityTicks',
+      afterDatasetsDraw: (chart) => {
+        const ctx = chart.ctx;
+        const meta = chart.getDatasetMeta(0);
+        if (!meta || !meta.data) return;
+        const yAxis = chart.scales.y;
+        const items = chart.customDensityItems || [];
+
+        // 1. Subtle vertical dividers between different riders in 'runs' mode
+        if (chart.customDensityMode === 'runs') {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.10)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([2, 3]);
+          for (let i = 0; i < meta.data.length - 1; i++) {
+            const curIt = items[i];
+            const nextIt = items[i + 1];
+            if (curIt && nextIt && curIt.riderIdx !== nextIt.riderIdx) {
+              const divX = (meta.data[i].x + meta.data[i + 1].x) / 2;
+              ctx.beginPath();
+              ctx.moveTo(divX, chart.chartArea.top);
+              ctx.lineTo(divX, chart.chartArea.bottom);
+              ctx.stroke();
+            }
+          }
+          ctx.restore();
+        }
+
+        // 2. Progression trendlines between runs of the same rider
+        if (chart.customDensityMode === 'runs') {
+          const riderGroups = {};
+          meta.data.forEach((bar, idx) => {
+            const it = items[idx];
+            if (!it) return;
+            if (!riderGroups[it.code]) riderGroups[it.code] = [];
+            riderGroups[it.code].push({ bar, it });
+          });
+          ctx.save();
+          Object.keys(riderGroups).forEach(code => {
+            const group = riderGroups[code];
+            if (group.length >= 2) {
+              ctx.strokeStyle = group[0].it.color;
+              ctx.lineWidth = 2.2;
+              ctx.setLineDash([3, 3]);
+              ctx.globalAlpha = 0.75;
+              ctx.beginPath();
+              group.forEach((pt, pIdx) => {
+                const x = pt.bar.x;
+                const y = yAxis.getPixelForValue(pt.it.avg);
+                if (pIdx === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+              });
+              ctx.stroke();
+
+              ctx.setLineDash([]);
+              ctx.globalAlpha = 1.0;
+              ctx.fillStyle = '#ffffff';
+              group.forEach(pt => {
+                const x = pt.bar.x;
+                const y = yAxis.getPixelForValue(pt.it.avg);
+                ctx.beginPath();
+                ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+              });
+            }
+          });
+          ctx.restore();
+        }
+
+        // 3. Pillars, internal lap ticks, white average line, green/red min/max labels
+        meta.data.forEach((bar, idx) => {
+          const it = items[idx];
+          if (!it || !it.laps || !it.laps.length) return;
+          const left = bar.x - bar.width / 2;
+          const right = bar.x + bar.width / 2;
+          const width = bar.width;
+          const top = Math.min(bar.y, bar.base);
+          const height = Math.abs(bar.y - bar.base);
+          if (width <= 0) return;
+
+          ctx.save();
+          ctx.strokeStyle = it.color;
+          ctx.lineWidth = 1.8;
+          ctx.fillStyle = it.color + '26';
+          if (height < 2) {
+            ctx.beginPath();
+            ctx.moveTo(left, bar.base);
+            ctx.lineTo(right, bar.base);
+            ctx.stroke();
+          } else if (ctx.roundRect) {
+            ctx.beginPath();
+            ctx.roundRect(left, top, width, height, 4);
+            ctx.fill();
+            ctx.stroke();
+          } else {
+            ctx.fillRect(left, top, width, height);
+            ctx.strokeRect(left, top, width, height);
+          }
+          ctx.restore();
+
+          // Internal lap ticks
+          ctx.save();
+          ctx.strokeStyle = it.color;
+          ctx.globalAlpha = 0.9;
+          ctx.lineWidth = 1.4;
+          it.laps.forEach(lSec => {
+            const yTick = yAxis.getPixelForValue(lSec);
+            if (yTick >= chart.chartArea.top && yTick <= chart.chartArea.bottom) {
+              ctx.beginPath();
+              ctx.moveTo(left + 2, yTick);
+              ctx.lineTo(right - 2, yTick);
+              ctx.stroke();
+            }
+          });
+          ctx.restore();
+
+          // White average line + label
+          const yAvg = yAxis.getPixelForValue(it.avg);
+          if (yAvg >= chart.chartArea.top && yAvg <= chart.chartArea.bottom) {
+            ctx.save();
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+            ctx.shadowBlur = 4;
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(left - 3, yAvg);
+            ctx.lineTo(right + 3, yAvg);
+            ctx.stroke();
+
+            const minHForAvgText = chart.customDensityMode === 'runs' ? 36 : 28;
+            if (height >= minHForAvgText && width >= 18) {
+              const avgText = formatLapTimeQuote(it.avg);
+              ctx.font = '700 8.5px Inter, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'bottom';
+              ctx.strokeStyle = '#111114';
+              ctx.lineWidth = 2.5;
+              ctx.strokeText(avgText, bar.x, yAvg - 2);
+              ctx.fillStyle = '#ffffff';
+              ctx.fillText(avgText, bar.x, yAvg - 2);
+            }
+            ctx.restore();
+          }
+
+          // Fastest (Green top) and Slowest (Red bottom) labels
+          if (width >= 16) {
+            ctx.save();
+            ctx.font = '600 8.5px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            const yFast = yAxis.getPixelForValue(it.fastest);
+            const ySlow = yAxis.getPixelForValue(it.slowest);
+
+            ctx.fillStyle = '#00e676';
+            let fastY = yFast - 4;
+            if (fastY < chart.chartArea.top + 8) fastY = yFast + 11;
+            ctx.fillText(formatLapTimeQuote(it.fastest), bar.x, fastY);
+
+            if (height >= 20) {
+              ctx.fillStyle = '#ff4d4d';
+              let slowY = ySlow + 11;
+              if (slowY > chart.chartArea.bottom - 2) slowY = ySlow - 4;
+              ctx.fillText(formatLapTimeQuote(it.slowest), bar.x, slowY);
+            }
+            ctx.restore();
+          }
+        });
+      }
+    };
+
+    function setTestDensityMode(sessId, mode) {
+      testDensityModes[sessId] = mode;
+      const btnRuns = document.getElementById(`density-btn-${sessId}-runs`);
+      const btnOverall = document.getElementById(`density-btn-${sessId}-overall`);
+      if (btnRuns) btnRuns.classList.toggle('active', mode === 'runs');
+      if (btnOverall) btnOverall.classList.toggle('active', mode === 'overall');
+      renderTestSessionDensityChart(sessId);
+    }
+
+    function renderTestSessionDensityChart(sessId) {
+      if (!currentTestEventObj) return;
+      const section = document.getElementById(`test-analysis-${sessId}`);
+      if (!section || section.style.display === 'none' || section.classList.contains('minimized')) return;
+
+      const cvs = document.getElementById(`chart-test-${sessId}-density`);
+      const emptyEl = document.getElementById(`empty-test-${sessId}-density`);
+      if (!cvs) return;
+
+      const destroyExisting = () => {
+        if (testDensityCharts[sessId]) {
+          try { testDensityCharts[sessId].destroy(); } catch (e) {}
+          testDensityCharts[sessId] = null;
+        }
+      };
+
+      const showEmpty = (msgHtml) => {
+        destroyExisting();
+        cvs.style.display = 'none';
+        if (emptyEl) {
+          emptyEl.innerHTML = msgHtml;
+          emptyEl.style.display = 'flex';
+        }
+      };
+
+      const roundStints = (window.MOTOGP_TESTS_STINTS && window.MOTOGP_TESTS_STINTS[currentTestEventObj.round]) || {};
+      const sessStints = roundStints[sessId];
+      const sessObj = currentTestSessions.find(s => s.id === sessId);
+
+      if (!sessStints || !Object.keys(sessStints).length) {
+        const sessName = sessObj ? sessObj.label : sessId.toUpperCase();
+        showEmpty(`<span>&#x26A0;&#xFE0F; Lap-by-lap data is not available for <strong>${sessName}</strong>.</span><span style="font-size:11px;color:#666;">Official Dorna Analysis.pdf not published for this session.</span>`);
+        return;
+      }
+
+      // Strictly selected favorite riders only, ordered by session classification
+      const orderedNames = [];
+      const seenNorm = new Set();
+      if (sessObj && Array.isArray(sessObj.results)) {
+        sessObj.results.forEach(r => {
+          const n = r.rider;
+          if (n && sessStints[n] && isRiderFavorite(n) && (sessStints[n].runs || []).length > 0) {
+            orderedNames.push(n);
+            seenNorm.add(normalizeRiderKey(n));
+          }
+        });
+      }
+      Object.keys(sessStints).forEach(n => {
+        const nk = normalizeRiderKey(n);
+        if (!seenNorm.has(nk) && isRiderFavorite(n) && (sessStints[n].runs || []).length > 0) {
+          orderedNames.push(n);
+          seenNorm.add(nk);
+        }
+      });
+
+      if (!orderedNames.length) {
+        showEmpty(`<span>&#x2605; No favorite riders selected for this session.</span><span style="font-size:11px;color:#666;">Click &#x2605; next to riders in the tables above to compare lap times density.</span>`);
+        return;
+      }
+
+      const mode = testDensityModes[sessId] || 'runs';
+      const items = [];
+      let globalMin = 999;
+      let globalMax = 0;
+
+      if (mode === 'runs') {
+        orderedNames.forEach((rName, rIdx) => {
+          const rData = sessStints[rName];
+          if (!rData) return;
+          const style = getTestRiderStyle(rName, rIdx);
+          const color = style.color || '#3498db';
+          const code = rData.code || rName.slice(0, 3).toUpperCase();
+          const runs = (rData.runs || []).filter(r => r.lapsCount > 0);
+          const validFastest = runs.filter(r => r.fastestSec > 0).map(r => r.fastestSec);
+          const riderPbSec = validFastest.length ? Math.min(...validFastest) : 999;
+
+          runs.forEach((r, idx) => {
+            const sig = getSignificantTestLaps(r.flying, r.fastestSec, riderPbSec);
+            if (!sig.length) return;
+            const fastest = Math.min(...sig);
+            const slowest = Math.max(...sig);
+            const avg = sig.reduce((a, b) => a + b, 0) / sig.length;
+            if (fastest < globalMin) globalMin = fastest;
+            if (slowest > globalMax) globalMax = slowest;
+
+            items.push({
+              riderName: rName,
+              code,
+              riderIdx: rIdx,
+              color,
+              runIdx: idx + 1,
+              lapsCount: sig.length,
+              laps: sig,
+              fastest,
+              slowest,
+              avg,
+              xLabel: [code, `R${idx + 1} · ${sig.length}L`]
+            });
+          });
+        });
+      } else {
+        orderedNames.forEach((rName, rIdx) => {
+          const rData = sessStints[rName];
+          if (!rData) return;
+          const style = getTestRiderStyle(rName, rIdx);
+          const color = style.color || '#3498db';
+          const code = rData.code || rName.slice(0, 3).toUpperCase();
+          const runs = (rData.runs || []).filter(r => r.lapsCount > 0);
+          const validFastest = runs.filter(r => r.fastestSec > 0).map(r => r.fastestSec);
+          const riderPbSec = validFastest.length ? Math.min(...validFastest) : 999;
+
+          const allLaps = [];
+          runs.forEach(r => {
+            allLaps.push(...getSignificantTestLaps(r.flying, r.fastestSec, riderPbSec));
+          });
+          if (!allLaps.length) return;
+          const fastest = Math.min(...allLaps);
+          const slowest = Math.max(...allLaps);
+          const avg = allLaps.reduce((a, b) => a + b, 0) / allLaps.length;
+          if (fastest < globalMin) globalMin = fastest;
+          if (slowest > globalMax) globalMax = slowest;
+
+          items.push({
+            riderName: rName,
+            code,
+            riderIdx: rIdx,
+            color,
+            lapsCount: allLaps.length,
+            laps: allLaps,
+            fastest,
+            slowest,
+            avg,
+            xLabel: [code, `${allLaps.length} laps`]
+          });
+        });
+      }
+
+      if (!items.length || typeof Chart === 'undefined') {
+        showEmpty(`<span>No valid flying laps found for the selected riders in this session.</span>`);
+        return;
+      }
+
+      if (emptyEl) emptyEl.style.display = 'none';
+      cvs.style.display = 'block';
+      destroyExisting();
+
+      const yMin = Math.floor((globalMin - 0.25) * 2) / 2;
+      const yMax = Math.ceil((globalMax + 0.35) * 2) / 2;
+      const ctx = cvs.getContext('2d');
+
+      const chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: items.map(it => it.xLabel),
+          datasets: [{
+            data: items.map(it => [it.fastest, it.slowest]),
+            backgroundColor: 'transparent',
+            borderWidth: 0,
+            borderRadius: 4,
+            barPercentage: mode === 'runs' ? 0.72 : 0.6,
+            categoryPercentage: 0.86
+          }]
+        },
+        plugins: [watermarkPlugin, testDensityTicksPlugin],
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 250 },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#1b1c24',
+              titleColor: '#fff',
+              bodyColor: '#ddd',
+              borderColor: '#2e2f3d',
+              borderWidth: 1,
+              padding: 10,
+              callbacks: {
+                title: (ctxList) => {
+                  const it = items[ctxList[0].dataIndex];
+                  return it ? (it.riderName + ' · ' + (mode === 'runs' ? ('Run ' + it.runIdx) : 'Overall')) : '';
+                },
+                label: (c) => {
+                  const it = items[c.dataIndex];
+                  if (!it) return '';
+                  return [
+                    ' Average pace: ' + formatLapTimeQuote(it.avg),
+                    ' Best lap: ' + formatLapTimeQuote(it.fastest),
+                    ' Slowest lap: ' + formatLapTimeQuote(it.slowest),
+                    ' Pace dispersion: +' + (it.slowest - it.fastest).toFixed(3) + 's',
+                    ' Significant laps: ' + it.lapsCount
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(255, 255, 255, 0.05)' },
+              ticks: {
+                color: '#aaa',
+                font: { family: 'Inter', size: mode === 'runs' ? 8.5 : 10, weight: '700' },
+                maxRotation: 0
+              }
+            },
+            y: {
+              reverse: true,
+              min: yMin,
+              max: yMax,
+              grid: { color: 'rgba(255, 255, 255, 0.05)' },
+              ticks: {
+                color: '#888',
+                font: { family: 'Inter', size: 9.5, weight: '600' },
+                callback: (v) => {
+                  if (!v || isNaN(v)) return '';
+                  const m = Math.floor(v / 60);
+                  const s = (v % 60).toFixed(1);
+                  return m + "'" + (Number(s) < 10 ? '0' : '') + s;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      chart.customDensityItems = items;
+      chart.customDensityMode = mode;
+      chart.update('none');
+      testDensityCharts[sessId] = chart;
+    }
+
     function renderAllTestStintsCharts() {
-      currentTestSessions.forEach(sess => renderTestSessionStintsChart(sess.id));
+      currentTestSessions.forEach(sess => {
+        renderTestSessionStintsChart(sess.id);
+        renderTestSessionDensityChart(sess.id);
+      });
     }
 
     function toggleSidebar() {
