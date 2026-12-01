@@ -7,6 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="js/motogp_tests_data.js"></script>
   <script src="js/motogp_tests_laps.js"></script>
+  <script src="js/motogp_tests_stints.js"></script>
   <style>
     :root {
       --bg: #18181c;
@@ -616,9 +617,203 @@
     .social-icon:hover { background: #3a3a50; transform: translateY(-2px); }
     .social-icon svg { width: 18px; height: 18px; fill: currentColor; }
 
+    /* Session Analysis & Stints Strategy Sections (Identical to event_moto2.html) */
+    .sector-section {
+      background: #202026;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .sector-section.minimized {
+      padding-bottom: 18px;
+    }
+
+    .sector-section.minimized .sector-header {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .sector-section.minimized .sector-subtitle,
+    .sector-section.minimized .test-analysis-grid {
+      display: none !important;
+    }
+
+    .sector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 12px;
+    }
+
+    .sector-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #eee;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .fp1-weather-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    .sector-subtitle {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .win-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 6px;
+      cursor: pointer;
+      color: var(--text-sub);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .win-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .test-analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+
+    @media (max-width: 1400px) {
+      .test-analysis-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .sector-card {
+      background: #272730;
+      border: 1px solid #363642;
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .sector-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #bbb;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sector-card-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.06);
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    .progression-canvas-container {
+      position: relative;
+      height: 330px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .stints-tooltip {
+      position: absolute;
+      display: none;
+      pointer-events: none;
+      z-index: 100;
+      background: #181c24;
+      border: 1px solid #384252;
+      border-radius: 8px;
+      padding: 10px 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      font-size: 11px;
+      color: #e6edf3;
+      min-width: 185px;
+    }
+
+    .stints-tooltip .tt-title {
+      font-weight: 800;
+      font-size: 12px;
+      color: #fff;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #2d3542;
+      padding-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stints-tooltip .tt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 3px;
+      color: #8b949e;
+    }
+
+    .stints-tooltip .tt-val {
+      font-weight: 700;
+      color: #f0f6fc;
+    }
+
+    .stints-empty-msg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: #888;
+      font-size: 12.5px;
+      line-height: 1.5;
+      gap: 6px;
+    }
+
     @media (max-width: 768px) {
       .round-nav-bar { flex-direction: column; gap: 20px; }
       .nav-spacer { display: none; }
+      .test-analysis-grid { grid-template-columns: 1fr !important; }
     }
   </style>
 </head>
@@ -805,6 +1000,8 @@
           if (b) b.classList.toggle('active', isFavNow);
         }
       });
+
+      renderAllTestStintsCharts();
     }
 
     function formatName(fullName) {
@@ -1050,6 +1247,505 @@
       }
     }
 
+    const STINT_COLOR_PACE = '#a855f7';
+    const STINT_COLOR_TA = '#ff7a00';
+    const FALLBACK_RIDER_COLORS = [
+      '#3498db', '#e74c3c', '#2ecc71', '#f1c40f', '#9b59b6',
+      '#1abc9c', '#e67e22', '#00b0ff', '#ec4899', '#84cc16'
+    ];
+
+    const RIDER_STYLES_2026 = {
+      'Marc Marquez': { color: '#e74c3c' },
+      'Francesco Bagnaia': { color: '#e74c3c', borderDash: [6, 4] },
+      'Marco Bezzecchi': { color: '#a8b0bd' },
+      'Jorge Martin': { color: '#a8b0bd', borderDash: [6, 4] },
+      'Fabio Di Giannantonio': { color: '#d8ff00' },
+      'Franco Morbidelli': { color: '#d8ff00', borderDash: [6, 4] },
+      'Ai Ogura': { color: '#8ec0e4' },
+      'Raul Fernandez': { color: '#8ec0e4', borderDash: [6, 4] },
+      'Pedro Acosta': { color: '#ff6600' },
+      'Brad Binder': { color: '#ff6600', borderDash: [6, 4] },
+      'Luca Marini': { color: '#ff0000' },
+      'Joan Mir': { color: '#ff0000', borderDash: [6, 4] },
+      'Alex Marquez': { color: '#9cb2e6' },
+      'Fermin Aldeguer': { color: '#9cb2e6', borderDash: [6, 4] },
+      'Enea Bastianini': { color: '#ff9f43' },
+      'Maverick Viñales': { color: '#ff9f43', borderDash: [6, 4] },
+      'Maverick Vinales': { color: '#ff9f43', borderDash: [6, 4] },
+      'Fabio Quartararo': { color: '#0055ff' },
+      'Alex Rins': { color: '#0055ff', borderDash: [6, 4] },
+      'Jack Miller': { color: '#3388ff' },
+      'Toprak Razgatlioglu': { color: '#3388ff', borderDash: [6, 4] },
+      'Diogo Moreira': { color: '#ffffff' },
+      'Johann Zarco': { color: '#ffffff', borderDash: [6, 4] },
+      'Michele Pirro': { color: '#e74c3c', borderDash: [4, 4] },
+      'Lorenzo Savadori': { color: '#a8b0bd', borderDash: [4, 4] },
+      'Aleix Espargaro': { color: '#ff0000', borderDash: [4, 4] },
+      'Pol Espargaro': { color: '#ff6600', borderDash: [4, 4] },
+      'Augusto Fernandez': { color: '#0055ff', borderDash: [4, 4] },
+      'Andrea Dovizioso': { color: '#0055ff', borderDash: [3, 3] },
+      'Dani Pedrosa': { color: '#ff6600', borderDash: [3, 3] }
+    };
+
+    const RIDER_STYLES_2027 = {
+      'Marc Marquez': { color: '#e74c3c' },
+      'Pedro Acosta': { color: '#e74c3c', borderDash: [6, 4] },
+      'Marco Bezzecchi': { color: '#a8b0bd' },
+      'Francesco Bagnaia': { color: '#a8b0bd', borderDash: [6, 4] },
+      'Fermin Aldeguer': { color: '#d8ff00' },
+      'Nicolo Bulega': { color: '#d8ff00', borderDash: [6, 4] },
+      'Raul Fernandez': { color: '#8ec0e4' },
+      'Enea Bastianini': { color: '#8ec0e4', borderDash: [6, 4] },
+      'Fabio Di Giannantonio': { color: '#ff6600' },
+      'Alex Marquez': { color: '#ff6600', borderDash: [6, 4] },
+      'Pol Espargaro': { color: '#ff6600', borderDash: [4, 4] },
+      'Fabio Quartararo': { color: '#ff0000' },
+      'Diogo Moreira': { color: '#ff0000', borderDash: [6, 4] },
+      'Daniel Holgado': { color: '#9cb2e6' },
+      'Joan Mir': { color: '#9cb2e6', borderDash: [6, 4] },
+      'Senna Agius': { color: '#ff9f43' },
+      'Luca Marini': { color: '#ff9f43', borderDash: [6, 4] },
+      'Ai Ogura': { color: '#0055ff' },
+      'Jorge Martin': { color: '#0055ff', borderDash: [6, 4] },
+      'Augusto Fernandez': { color: '#3388ff' },
+      'Izan Guevara': { color: '#3388ff', borderDash: [6, 4] },
+      'Johann Zarco': { color: '#ffffff' },
+      'David Alonso': { color: '#ffffff', borderDash: [6, 4] }
+    };
+
+    let currentTestEventObj = null;
+    let currentTestSessions = [];
+
+    function normalizeRiderKey(name) {
+      if (!name) return '';
+      return String(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+    }
+
+    function getTestRiderStyle(rName, fallbackIdx) {
+      const palette = (currentTestEventObj && currentTestEventObj.apiSeason >= 2027) ? RIDER_STYLES_2027 : RIDER_STYLES_2026;
+      if (rName) {
+        if (palette[rName]) return palette[rName];
+        const target = normalizeRiderKey(rName);
+        for (const k of Object.keys(palette)) {
+          if (normalizeRiderKey(k) === target) return palette[k];
+        }
+      }
+      const idx = typeof fallbackIdx === 'number' ? fallbackIdx : 0;
+      return { color: FALLBACK_RIDER_COLORS[idx % FALLBACK_RIDER_COLORS.length] };
+    }
+
+    function classifyTestRuns(runs) {
+      if (!runs || !runs.length) return [];
+      const validFastest = runs.filter(r => r.fastestSec > 0).map(r => r.fastestSec);
+      const pbSec = validFastest.length ? Math.min(...validFastest) : 999;
+      return runs.map((r, idx) => {
+        const flying = (r.flying || []).slice().sort((a, b) => a - b);
+        const fastestSec = r.fastestSec || (flying[0] || 999);
+        const rhythmLaps = flying.filter(s => s <= fastestSec + 1.25);
+        const deltaToPB = +(fastestSec - pbSec).toFixed(3);
+        const lapsCount = r.lapsCount || 0;
+        let isTA = false;
+        if (rhythmLaps.length <= 2 && deltaToPB <= 0.45) {
+          isTA = true;
+        } else if (idx === runs.length - 1 && lapsCount <= 5 && deltaToPB <= 0.05 && rhythmLaps.length <= 3) {
+          isTA = true;
+        } else if (lapsCount <= 4 && deltaToPB <= 0.30) {
+          isTA = true;
+        }
+        return { ...r, isTA, stintType: isTA ? 'TA' : 'PACE' };
+      });
+    }
+
+    function toggleTestSessionMinimize(sessId) {
+      const section = document.getElementById(`test-analysis-${sessId}`);
+      if (!section) return;
+      const isMin = section.classList.toggle('minimized');
+      const btn = document.getElementById(`test-min-btn-${sessId}`);
+      const icon = document.getElementById(`test-min-icon-${sessId}`);
+      if (isMin) {
+        if (btn) btn.setAttribute('title', 'Expand');
+        if (icon) icon.innerHTML = '<rect x="2" y="2" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.6" fill="none"/>';
+      } else {
+        if (btn) btn.setAttribute('title', 'Minimize');
+        if (icon) icon.innerHTML = '<path d="M2 6H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
+        renderTestSessionStintsChart(sessId);
+      }
+    }
+
+    function buildSessionAnalysisBlockHtml(sess) {
+      const weatherBadge = sess.weather
+        ? `<span class="fp1-weather-badge">${sess.weather}</span>`
+        : '';
+      return `
+        <div class="sector-section" id="test-analysis-${sess.id}" data-analysis-session="${sess.id}">
+          <div class="sector-header">
+            <div>
+              <div class="sector-title">
+                <span>&#x23F1; ${sess.label} - Analysis &amp; Stints Strategy</span>
+                ${weatherBadge}
+              </div>
+              <div class="sector-subtitle">Comparing selected favorite riders (&#x2605;) &middot; Stints progression</div>
+            </div>
+            <button class="win-btn" id="test-min-btn-${sess.id}" onclick="toggleTestSessionMinimize('${sess.id}')" title="Minimize / Expand">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" id="test-min-icon-${sess.id}">
+                <path d="M2 6H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="test-analysis-grid">
+            <div class="sector-card">
+              <div class="sector-card-title">
+                <span>Stints Progression</span>
+                <span class="sector-card-badge">Run by Run &middot; Laps &amp; Pace</span>
+              </div>
+              <div class="progression-canvas-container" id="container-test-${sess.id}-stints">
+                <canvas id="chart-test-${sess.id}-stints"></canvas>
+                <div class="stints-tooltip" id="tooltip-test-${sess.id}"></div>
+                <div class="stints-empty-msg" id="empty-test-${sess.id}" style="display:none;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTestSessionStintsChart(sessId) {
+      if (!currentTestEventObj) return;
+      const section = document.getElementById(`test-analysis-${sessId}`);
+      if (!section || section.style.display === 'none' || section.classList.contains('minimized')) return;
+
+      const cvs = document.getElementById(`chart-test-${sessId}-stints`);
+      const container = document.getElementById(`container-test-${sessId}-stints`);
+      const tooltipEl = document.getElementById(`tooltip-test-${sessId}`);
+      const emptyEl = document.getElementById(`empty-test-${sessId}`);
+      if (!cvs || !container) return;
+
+      const ctx = cvs.getContext('2d');
+      const roundStints = (window.MOTOGP_TESTS_STINTS && window.MOTOGP_TESTS_STINTS[currentTestEventObj.round]) || {};
+      const sessStints = roundStints[sessId];
+
+      const showEmpty = (msgHtml) => {
+        container.style.height = '330px';
+        cvs.width = 0;
+        cvs.height = 0;
+        cvs.style.display = 'none';
+        cvs.onmousemove = null;
+        cvs.onmouseleave = null;
+        if (tooltipEl) tooltipEl.style.display = 'none';
+        if (emptyEl) {
+          emptyEl.innerHTML = msgHtml;
+          emptyEl.style.display = 'flex';
+        }
+      };
+
+      if (!sessStints || !Object.keys(sessStints).length) {
+        const sessObj = currentTestSessions.find(s => s.id === sessId);
+        const sessName = sessObj ? sessObj.label : sessId.toUpperCase();
+        showEmpty(`<span>&#x26A0;&#xFE0F; Lap-by-lap stint data is not available for <strong>${sessName}</strong>.</span><span style="font-size:11px;color:#666;">Official Dorna Analysis.pdf not published for this session.</span>`);
+        return;
+      }
+
+      // Order favorite riders following session classification order (strictly selected riders only)
+      const sessObj = currentTestSessions.find(s => s.id === sessId);
+      const orderedNames = [];
+      const seenNorm = new Set();
+      if (sessObj && Array.isArray(sessObj.results)) {
+        sessObj.results.forEach(r => {
+          const n = r.rider;
+          if (n && sessStints[n] && isRiderFavorite(n) && (sessStints[n].runs || []).length > 0) {
+            orderedNames.push(n);
+            seenNorm.add(normalizeRiderKey(n));
+          }
+        });
+      }
+      Object.keys(sessStints).forEach(n => {
+        const nk = normalizeRiderKey(n);
+        if (!seenNorm.has(nk) && isRiderFavorite(n) && (sessStints[n].runs || []).length > 0) {
+          orderedNames.push(n);
+          seenNorm.add(nk);
+        }
+      });
+
+      const riders = orderedNames.map(name => ({ name, ...sessStints[name] }));
+      if (!riders.length) {
+        showEmpty(`<span>&#x2605; No favorite riders selected for this session.</span><span style="font-size:11px;color:#666;">Click &#x2605; next to riders in the tables above to compare their stints.</span>`);
+        return;
+      }
+
+      if (emptyEl) emptyEl.style.display = 'none';
+      cvs.style.display = 'block';
+
+      const targetHeight = Math.max(330, riders.length * 56 + 46);
+      container.style.height = targetHeight + 'px';
+
+      const rect = container.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const width = rect.width || 360;
+      const height = targetHeight;
+
+      cvs.width = Math.round(width * dpr);
+      cvs.height = Math.round(height * dpr);
+      cvs.style.width = width + 'px';
+      cvs.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const leftPad = 54;
+      const rightPad = 16;
+      const topPad = 25;
+      const bottomPad = 16;
+      const chartW = width - leftPad - rightPad;
+      const chartH = height - topPad - bottomPad;
+
+      const maxLaps = Math.max(...riders.map(r => r.totalLaps || 0), 15);
+      const xScale = (lap) => leftPad + (lap / maxLaps) * chartW;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Watermark
+      ctx.save();
+      ctx.font = '900 24px Inter, sans-serif';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.025)';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('OVERREVVING', width / 2, height / 2);
+      ctx.restore();
+
+      // Top-right legend (Pace = Purple, Time Attack = Orange)
+      const legW = 160;
+      const legX = Math.max(leftPad + 10, width - rightPad - legW);
+      const legY = 13;
+      ctx.save();
+      ctx.font = '600 10px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+
+      ctx.fillStyle = STINT_COLOR_PACE;
+      if (ctx.roundRect) {
+        ctx.beginPath(); ctx.roundRect(legX, legY - 2.5, 14, 5, 2); ctx.fill();
+      } else {
+        ctx.fillRect(legX, legY - 2.5, 14, 5);
+      }
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText('Pace', legX + 18, legY);
+
+      ctx.fillStyle = STINT_COLOR_TA;
+      if (ctx.roundRect) {
+        ctx.beginPath(); ctx.roundRect(legX + 62, legY - 2.5, 14, 5, 2); ctx.fill();
+      } else {
+        ctx.fillRect(legX + 62, legY - 2.5, 14, 5);
+      }
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText('Time Attack', legX + 80, legY);
+      ctx.restore();
+
+      // Faint vertical grid lines
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.lineWidth = 1;
+      const tickStep = maxLaps > 25 ? 5 : (maxLaps > 15 ? 3 : 2);
+      for (let l = 0; l <= maxLaps; l += tickStep) {
+        const x = xScale(l);
+        ctx.beginPath();
+        ctx.moveTo(x, topPad);
+        ctx.lineTo(x, height - bottomPad);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Global best and worst stint times among displayed riders
+      const allFastest = [];
+      riders.forEach(r => {
+        (r.runs || []).forEach(s => {
+          if (s.lapsCount > 0 && s.fastestSec > 0) allFastest.push(s.fastestSec);
+        });
+      });
+      const minFastest = allFastest.length ? Math.min(...allFastest) : 0;
+      const maxFastest = allFastest.length ? Math.max(...allFastest) : 0;
+
+      const hitAreas = [];
+      const numRiders = riders.length;
+      const rowGap = 10;
+      const rowTotalH = Math.min(46, (chartH - (numRiders - 1) * rowGap) / numRiders);
+      const narrowH = Math.round(rowTotalH * 0.38);
+      const wideH = rowTotalH - narrowH;
+      const stintGap = 4;
+
+      riders.forEach((rider, rIdx) => {
+        const rowY = topPad + rIdx * (rowTotalH + rowGap);
+        const style = getTestRiderStyle(rider.name, rIdx);
+        const riderColor = style.color || '#3498db';
+
+        // Stacked rider code + colored line
+        const colCenterX = Math.round((leftPad - 8) / 2);
+        ctx.save();
+        ctx.font = '800 12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(rider.code, colCenterX, rowY + rowTotalH * 0.35);
+
+        const lineW = 26;
+        const lineX = colCenterX - lineW / 2;
+        const lineY = rowY + rowTotalH * 0.72;
+        ctx.strokeStyle = riderColor;
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.setLineDash(style.borderDash && Array.isArray(style.borderDash) ? style.borderDash : []);
+        ctx.beginPath();
+        ctx.moveTo(lineX, lineY);
+        ctx.lineTo(lineX + lineW, lineY);
+        ctx.stroke();
+        ctx.restore();
+
+        const runs = classifyTestRuns((rider.runs || []).filter(s => s.lapsCount > 0));
+        runs.forEach((stint, sIdx) => {
+          const xStart = xScale(stint.startLap - 1) + (sIdx > 0 ? (stintGap / 2) : 0);
+          const xEnd = xScale(stint.endLap) - (stintGap / 2);
+          const blockW = Math.max(8, xEnd - xStart);
+
+          const isBest = (stint.fastestSec > 0 && stint.fastestSec === minFastest);
+          const isWorst = (stint.fastestSec > 0 && stint.fastestSec === maxFastest && maxFastest !== minFastest);
+
+          hitAreas.push({
+            x: xStart, y: rowY, w: blockW, h: rowTotalH,
+            rider, stint, runNum: sIdx + 1
+          });
+
+          ctx.save();
+
+          // Upper narrow bar (Moto2 style: slate #475569, R# · N laps)
+          ctx.fillStyle = '#475569';
+          if (ctx.roundRect) {
+            ctx.beginPath(); ctx.roundRect(xStart, rowY, blockW, narrowH, [4, 4, 0, 0]); ctx.fill();
+          } else {
+            ctx.fillRect(xStart, rowY, blockW, narrowH);
+          }
+
+          ctx.fillStyle = '#f8fafc';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '700 8.5px Inter, sans-serif';
+          let fText = '';
+          if (blockW >= 58) fText = 'R' + (sIdx + 1) + ' · ' + stint.lapsCount + ' laps';
+          else if (blockW >= 34) fText = 'R' + (sIdx + 1) + ' · ' + stint.lapsCount + 'L';
+          else if (blockW >= 18) fText = 'R' + (sIdx + 1);
+          if (fText) ctx.fillText(fText, xStart + blockW / 2, rowY + narrowH / 2);
+
+          // Divider
+          ctx.strokeStyle = 'rgba(0, 0, 0, 0.25)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(xStart, rowY + narrowH);
+          ctx.lineTo(xStart + blockW, rowY + narrowH);
+          ctx.stroke();
+
+          // Lower wide bar (Moto2 style: light #e2e8f0 + fastest lap time)
+          ctx.fillStyle = '#e2e8f0';
+          if (ctx.roundRect) {
+            ctx.beginPath(); ctx.roundRect(xStart, rowY + narrowH, blockW, wideH, [0, 0, 4, 4]); ctx.fill();
+          } else {
+            ctx.fillRect(xStart, rowY + narrowH, blockW, wideH);
+          }
+
+          let rTime = stint.fastest || '-';
+          if (blockW < 56 && rTime.includes("'")) {
+            rTime = rTime.replace(/^\d+'/, "'");
+          }
+          const rText = blockW < 26 ? '' : rTime;
+          const fontSize = blockW < 36 ? 8 : (blockW < 50 ? 9 : (blockW < 65 ? 10 : 10.5));
+          ctx.font = `800 ${fontSize}px Inter, sans-serif`;
+
+          if (isBest || isWorst) {
+            const bgBadge = isBest ? '#063818' : '#4a0808';
+            const borderBadge = isBest ? '#00e676' : '#ff4d4d';
+            const textBadge = isBest ? '#00e676' : '#ff7979';
+            const textMetrics = ctx.measureText(rText);
+            const bW = Math.max(12, Math.min(blockW - 4, textMetrics.width + (rText.length > 2 ? 10 : 6)));
+            const bH = wideH - 5;
+            const bX = xStart + (blockW - bW) / 2;
+            const bY = rowY + narrowH + (wideH - bH) / 2;
+
+            ctx.fillStyle = bgBadge;
+            ctx.strokeStyle = borderBadge;
+            ctx.lineWidth = 1;
+            if (ctx.roundRect) {
+              ctx.beginPath(); ctx.roundRect(bX, bY, bW, bH, 3); ctx.fill(); ctx.stroke();
+            } else {
+              ctx.fillRect(bX, bY, bW, bH); ctx.strokeRect(bX, bY, bW, bH);
+            }
+            ctx.fillStyle = textBadge;
+            if (rText && blockW >= 16) {
+              ctx.fillText(rText, xStart + blockW / 2, rowY + narrowH + wideH / 2);
+            }
+          } else {
+            ctx.fillStyle = '#111114';
+            if (rText && blockW >= 16) {
+              ctx.fillText(rText, xStart + blockW / 2, rowY + narrowH + wideH / 2);
+            }
+          }
+
+          // Bottom Pace vs Time Attack indicator bar
+          const stintTypeColor = stint.isTA ? STINT_COLOR_TA : STINT_COLOR_PACE;
+          const lineH = 3.5;
+          ctx.fillStyle = stintTypeColor;
+          if (ctx.roundRect) {
+            ctx.beginPath(); ctx.roundRect(xStart, rowY + rowTotalH - lineH, blockW, lineH, [0, 0, 4, 4]); ctx.fill();
+          } else {
+            ctx.fillRect(xStart, rowY + rowTotalH - lineH, blockW, lineH);
+          }
+
+          // Stint border
+          ctx.strokeStyle = 'rgba(0, 0, 0, 0.35)';
+          ctx.lineWidth = 1;
+          if (ctx.roundRect) {
+            ctx.beginPath(); ctx.roundRect(xStart, rowY, blockW, rowTotalH, 4); ctx.stroke();
+          }
+
+          ctx.restore();
+        });
+      });
+
+      cvs.onmousemove = (e) => {
+        const cRect = cvs.getBoundingClientRect();
+        const mouseX = e.clientX - cRect.left;
+        const mouseY = e.clientY - cRect.top;
+        const hit = hitAreas.find(ha =>
+          mouseX >= ha.x && mouseX <= ha.x + ha.w &&
+          mouseY >= ha.y && mouseY <= ha.y + ha.h
+        );
+        if (hit && tooltipEl) {
+          const stintTypeLabel = hit.stint.isTA ? 'Time Attack' : 'Pace';
+          const stintTypeColor = hit.stint.isTA ? STINT_COLOR_TA : STINT_COLOR_PACE;
+          tooltipEl.innerHTML = `
+            <div class="tt-title">${hit.rider.code} &middot; ${hit.rider.name} &middot; Run #${hit.runNum}</div>
+            <div class="tt-row"><span>Stint Type:</span> <span class="tt-val" style="color:${stintTypeColor}; font-weight:700;">${stintTypeLabel}</span></div>
+            <div class="tt-row"><span>Stint Length:</span> <span class="tt-val">${hit.stint.lapsCount} laps</span></div>
+            <div class="tt-row"><span>Fastest Lap in Stint:</span> <span class="tt-val" style="color:#2ecc71">${hit.stint.fastest}</span></div>
+            <div class="tt-row"><span>Lap Range:</span> <span class="tt-val">L${hit.stint.startLap} - L${hit.stint.endLap}</span></div>
+          `;
+          tooltipEl.style.display = 'block';
+          let ttX = mouseX + 15;
+          let ttY = mouseY + 15;
+          if (ttX + 220 > cRect.width) ttX = mouseX - 225;
+          if (ttX < 10) ttX = 10;
+          if (ttY + 110 > cRect.height) ttY = mouseY - 115;
+          if (ttY < 10) ttY = 10;
+          tooltipEl.style.left = ttX + 'px';
+          tooltipEl.style.top = ttY + 'px';
+        } else if (tooltipEl) {
+          tooltipEl.style.display = 'none';
+        }
+      };
+
+      cvs.onmouseleave = () => {
+        if (tooltipEl) tooltipEl.style.display = 'none';
+      };
+    }
+
+    function renderAllTestStintsCharts() {
+      currentTestSessions.forEach(sess => renderTestSessionStintsChart(sess.id));
+    }
+
     function toggleSidebar() {
       const sb = document.getElementById('sidebar');
       const sbo = document.getElementById('sidebar-overlay');
@@ -1102,12 +1798,15 @@
       currentSessionDefs.forEach(sess => {
         const col = document.querySelector(`.col-card[data-session="${sess.id}"]`);
         if (col) col.style.display = visibleSessions.has(sess.id) ? '' : 'none';
+        const analysisSec = document.querySelector(`.sector-section[data-analysis-session="${sess.id}"]`);
+        if (analysisSec) analysisSec.style.display = visibleSessions.has(sess.id) ? '' : 'none';
       });
       const activeWidths = currentSessionDefs.filter(s => visibleSessions.has(s.id)).map(s => s.width);
       const gridEl = document.querySelector('.grid-five-col');
       if (gridEl) {
         gridEl.style.gridTemplateColumns = activeWidths.length ? activeWidths.join(' ') : '350px';
       }
+      renderAllTestStintsCharts();
     }
 
     function resolveTestEvent() {
@@ -1135,6 +1834,7 @@
 
     function renderPage() {
       const { ev, prevEv, nextEv, year } = resolveTestEvent();
+      currentTestEventObj = ev;
       const specs = CIRCUIT_SPECS[ev.short] || { length: '—', corners: '—', straight: '—' };
       const flagHtml = `<img src="https://flagcdn.com/w20/${ev.countryCode}.png" srcset="https://flagcdn.com/w40/${ev.countryCode}.png 2x" class="flag-img" alt="${ev.location}">`;
 
@@ -1142,11 +1842,13 @@
 
       const testData = (window.MOTOGP_TESTS_DATA && window.MOTOGP_TESTS_DATA[ev.round]) || { sessions: [] };
       const sessions = testData.sessions || [];
+      currentTestSessions = sessions;
       const combinedResults = buildCombinedResults(sessions);
       currentTestLapsData = (window.MOTOGP_TESTS_LAPS && window.MOTOGP_TESTS_LAPS[ev.round]) || null;
 
       currentSessionDefs = [];
       let columnsHtml = '';
+      let analysisBlocksHtml = '';
 
       sessions.forEach((sess, idx) => {
         const styleInfo = SESSION_HEADER_STYLES[idx % SESSION_HEADER_STYLES.length];
@@ -1164,6 +1866,7 @@
           sess.results || [],
           `No ${sess.label} data available.`
         );
+        analysisBlocksHtml += buildSessionAnalysisBlockHtml(sess);
       });
 
       currentSessionDefs.push({
@@ -1231,6 +1934,8 @@
           </div>
         </div>
 
+        ${analysisBlocksHtml}
+
         <div class="round-nav-bar">
           ${prevEv ? `
             <a href="test_event.html?year=${year}&test=${prevEv.round}" class="nav-link">
@@ -1264,6 +1969,14 @@
 
       buildSidebarList();
       applySessionVisibility();
+    }
+
+    let stintsResizeTimer = null;
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', () => {
+        clearTimeout(stintsResizeTimer);
+        stintsResizeTimer = setTimeout(() => renderAllTestStintsCharts(), 150);
+      });
     }
 
     renderPage();
