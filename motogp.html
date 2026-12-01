@@ -618,9 +618,13 @@ const CALENDAR = [
 ];
 
 const TEST_CALENDAR = [
-  { code: 'VC1', year: 2027, name: 'Valencia Test', date: '2026-12-01', endDate: '2026-12-01', status: 'FINISHED', weather: 'S1: Dry S2: Dry', weatherDetails: 'S1: Dry (Air 16°C, Track 20°C, 64%) · S2: Dry (Air 15°C, Track 16°C, 76%)' },
-  { code: 'MY3', year: 2027, name: 'Sepang Test',   date: '2027-01-31', endDate: '2027-02-01', status: 'NOT-STARTED' },
-  { code: 'TH2', year: 2027, name: 'Buriram Test',  date: '2027-02-06', endDate: '2027-02-07', status: 'NOT-STARTED' },
+  { code: 'MY2', year: 2026, name: 'Sepang Test',    date: '2026-02-03', endDate: '2026-02-05', status: 'FINISHED', weather: 'D1–D3: Dry',      weatherDetails: 'Day 1: Dry (Air 33°C, Track 45–51°C) · Day 2: Dry/Light Rain (Air 32–33°C, Track 36–53°C) · Day 3: Dry (Air 31–32°C, Track 47–53°C)' },
+  { code: 'TH1', year: 2026, name: 'Buriram Test',   date: '2026-02-21', endDate: '2026-02-22', status: 'FINISHED', weather: 'D1–D2: Dry',      weatherDetails: 'Day 1: Dry/Clear (Air 32–34°C, Track 41–51°C) · Day 2: Dry/Clear (Air 34–35°C, Track 40–52°C)' },
+  { code: 'ES3', year: 2026, name: 'Jerez Test',     date: '2026-04-27', endDate: '2026-04-27', status: 'FINISHED', weather: 'S1: Dry S2: Dry', weatherDetails: 'S1: Dry/Clear (Air 22°C, Track 26°C, 57%) · S2: Dry/Clear (Air 26°C, Track 36°C, 46%)' },
+  { code: 'CT1', year: 2026, name: 'Barcelona Test', date: '2026-05-18', endDate: '2026-05-18', status: 'FINISHED', weather: 'S1: Dry',         weatherDetails: 'S1: Dry/Partly-Cloudy (Air 17°C, Track 22°C, 76%)' },
+  { code: 'VC1', year: 2027, name: 'Valencia Test',  date: '2026-12-01', endDate: '2026-12-01', status: 'FINISHED', weather: 'S1: Dry S2: Dry', weatherDetails: 'S1: Dry/Clear (Air 16°C, Track 20°C, 64%) · S2: Dry/Partly-Cloudy (Air 15°C, Track 16°C, 76%)' },
+  { code: 'MY3', year: 2027, name: 'Sepang Test',    date: '2027-01-31', endDate: '2027-02-01', status: 'NOT-STARTED' },
+  { code: 'TH2', year: 2027, name: 'Buriram Test',   date: '2027-02-06', endDate: '2027-02-07', status: 'NOT-STARTED' },
 ];
 
 const FAV_KEY = 'overrevving_favorites';
@@ -810,16 +814,17 @@ function renderCalendar() {
 
 function formatTestDateRange(startIso, endIso) {
   const s = new Date(startIso + 'T12:00:00');
+  const yrSuffix = s.getFullYear() !== 2026 ? ` '${String(s.getFullYear()).slice(-2)}` : '';
   if (!endIso || endIso === startIso) {
-    return s.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    return s.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + yrSuffix;
   }
   const e = new Date(endIso + 'T12:00:00');
   const sMonth = s.toLocaleDateString('en-GB', { month: 'short' });
   const eMonth = e.toLocaleDateString('en-GB', { month: 'short' });
   if (sMonth === eMonth) {
-    return `${s.getDate()}–${e.getDate()} ${eMonth}`;
+    return `${s.getDate()}–${e.getDate()} ${eMonth}${yrSuffix}`;
   }
-  return `${s.getDate()} ${sMonth}–${e.getDate()} ${eMonth}`;
+  return `${s.getDate()} ${sMonth}–${e.getDate()} ${eMonth}${yrSuffix}`;
 }
 
 function renderTestCalendar() {
@@ -866,7 +871,7 @@ function downloadCalendarICS(calendarData, catName) {
   const categoryTitle = catName || 'Motorsport';
   const cleanCat = categoryTitle.toLowerCase().replace(/[^a-z0-9]+/g, '_');
   const isTestCal = calendarData.every(ev => Boolean(ev.code));
-  const calLabel = isTestCal ? `${categoryTitle} 2027 Calendar` : `${categoryTitle} 2026 Season Calendar`;
+  const calLabel = isTestCal ? `${categoryTitle} Calendar` : `${categoryTitle} 2026 Season Calendar`;
 
   let icsLines = [
     'BEGIN:VCALENDAR',
@@ -916,7 +921,7 @@ function downloadCalendarICS(calendarData, catName) {
 
   const link = document.createElement('a');
   link.href = url;
-  link.download = isTestCal ? `${cleanCat}_calendar_2027.ics` : `${cleanCat}_calendar_2026.ics`;
+  link.download = isTestCal ? `${cleanCat}_calendar.ics` : `${cleanCat}_calendar_2026.ics`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
