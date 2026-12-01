@@ -416,6 +416,7 @@
   .social-icon svg { width: 18px; height: 18px; fill: currentColor; }
 </style>
 <script src="js/chart.min.js"></script>
+<script src="js/motogp_rider_styles.js"></script>
 </head>
 <body>
 
@@ -931,31 +932,7 @@ const LINE_COLORS = [
   '#e67e22', '#1abc9c', '#e84393', '#00cec9', '#fdcb6e'
 ];
 
-const RIDER_STYLES = {
-  'Marc Marquez': { color: '#e74c3c' },
-  'Francesco Bagnaia': { color: '#e74c3c', borderDash: [6, 4] },
-  'Jorge Martin': { color: '#a8b0bd', borderDash: [6, 4] },
-  'Marco Bezzecchi': { color: '#a8b0bd' },
-  'Fabio Di Giannantonio': { color: '#d8ff00' },
-  'Franco Morbidelli': { color: '#d8ff00', borderDash: [6, 4] },
-  'Ai Ogura': { color: '#8ec0e4' },
-  'Raul Fernandez': { color: '#8ec0e4', borderDash: [6, 4] },
-  'Pedro Acosta': { color: '#ff6600' },
-  'Brad Binder': { color: '#ff6600', borderDash: [6, 4] },
-  'Luca Marini': { color: '#ff0000' },
-  'Joan Mir': { color: '#ff0000', borderDash: [6, 4] },
-  'Alex Marquez': { color: '#9cb2e6' },
-  'Fermin Aldeguer': { color: '#9cb2e6', borderDash: [6, 4] },
-  'Enea Bastianini': { color: '#ff9f43' },
-  'Maverick Viñales': { color: '#ff9f43', borderDash: [6, 4] },
-  'Fabio Quartararo': { color: '#0055ff' },
-  'Alex Rins': { color: '#0055ff', borderDash: [6, 4] },
-  'Jack Miller': { color: '#3388ff' },
-  'Toprak Razgatlioglu': { color: '#3388ff', borderDash: [6, 4] },
-  'Diogo Moreira': { color: '#ffffff' },
-  'Johann Zarco': { color: '#ffffff', borderDash: [6, 4] },
-  'Cal Crutchlow': { color: '#ffffff', borderDash: [6, 4] }
-};
+const RIDER_STYLES = (typeof getMotoGPRiderStyles === 'function') ? getMotoGPRiderStyles(2026) : {};
 
 const logoImg = new Image();
 logoImg.src = 'logo.png';

@@ -6,6 +6,7 @@
   <title>Test Details · Overrevving</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="js/chart.min.js"></script>
+  <script src="js/motogp_rider_styles.js"></script>
   <script src="js/motogp_tests_data.js"></script>
   <script src="js/motogp_tests_laps.js"></script>
   <script src="js/motogp_tests_stints.js"></script>
@@ -1289,66 +1290,8 @@
       '#1abc9c', '#e67e22', '#00b0ff', '#ec4899', '#84cc16'
     ];
 
-    const RIDER_STYLES_2026 = {
-      'Marc Marquez': { color: '#e74c3c' },
-      'Francesco Bagnaia': { color: '#e74c3c', borderDash: [6, 4] },
-      'Marco Bezzecchi': { color: '#a8b0bd' },
-      'Jorge Martin': { color: '#a8b0bd', borderDash: [6, 4] },
-      'Fabio Di Giannantonio': { color: '#d8ff00' },
-      'Franco Morbidelli': { color: '#d8ff00', borderDash: [6, 4] },
-      'Ai Ogura': { color: '#8ec0e4' },
-      'Raul Fernandez': { color: '#8ec0e4', borderDash: [6, 4] },
-      'Pedro Acosta': { color: '#ff6600' },
-      'Brad Binder': { color: '#ff6600', borderDash: [6, 4] },
-      'Luca Marini': { color: '#ff0000' },
-      'Joan Mir': { color: '#ff0000', borderDash: [6, 4] },
-      'Alex Marquez': { color: '#9cb2e6' },
-      'Fermin Aldeguer': { color: '#9cb2e6', borderDash: [6, 4] },
-      'Enea Bastianini': { color: '#ff9f43' },
-      'Maverick Viñales': { color: '#ff9f43', borderDash: [6, 4] },
-      'Maverick Vinales': { color: '#ff9f43', borderDash: [6, 4] },
-      'Fabio Quartararo': { color: '#0055ff' },
-      'Alex Rins': { color: '#0055ff', borderDash: [6, 4] },
-      'Jack Miller': { color: '#3388ff' },
-      'Toprak Razgatlioglu': { color: '#3388ff', borderDash: [6, 4] },
-      'Diogo Moreira': { color: '#ffffff' },
-      'Johann Zarco': { color: '#ffffff', borderDash: [6, 4] },
-      'Michele Pirro': { color: '#e74c3c', borderDash: [4, 4] },
-      'Lorenzo Savadori': { color: '#a8b0bd', borderDash: [4, 4] },
-      'Aleix Espargaro': { color: '#ff0000', borderDash: [4, 4] },
-      'Pol Espargaro': { color: '#ff6600', borderDash: [4, 4] },
-      'Augusto Fernandez': { color: '#0055ff', borderDash: [4, 4] },
-      'Andrea Dovizioso': { color: '#0055ff', borderDash: [3, 3] },
-      'Dani Pedrosa': { color: '#ff6600', borderDash: [3, 3] }
-    };
-
-    const RIDER_STYLES_2027 = {
-      'Marc Marquez': { color: '#e74c3c' },
-      'Pedro Acosta': { color: '#e74c3c', borderDash: [6, 4] },
-      'Marco Bezzecchi': { color: '#a8b0bd' },
-      'Francesco Bagnaia': { color: '#a8b0bd', borderDash: [6, 4] },
-      'Fermin Aldeguer': { color: '#d8ff00' },
-      'Nicolo Bulega': { color: '#d8ff00', borderDash: [6, 4] },
-      'Raul Fernandez': { color: '#8ec0e4' },
-      'Enea Bastianini': { color: '#8ec0e4', borderDash: [6, 4] },
-      'Fabio Di Giannantonio': { color: '#ff6600' },
-      'Alex Marquez': { color: '#ff6600', borderDash: [6, 4] },
-      'Pol Espargaro': { color: '#ff6600', borderDash: [4, 4] },
-      'Fabio Quartararo': { color: '#ff0000' },
-      'Diogo Moreira': { color: '#ff0000', borderDash: [6, 4] },
-      'Daniel Holgado': { color: '#9cb2e6' },
-      'Joan Mir': { color: '#9cb2e6', borderDash: [6, 4] },
-      'Senna Agius': { color: '#ff9f43' },
-      'Luca Marini': { color: '#ff9f43', borderDash: [6, 4] },
-      'Ai Ogura': { color: '#0055ff' },
-      'Jorge Martin': { color: '#0055ff', borderDash: [6, 4] },
-      'Augusto Fernandez': { color: '#3388ff' },
-      'Izan Guevara': { color: '#3388ff', borderDash: [6, 4] },
-      'Johann Zarco': { color: '#ffffff' },
-      'David Alonso': { color: '#ffffff', borderDash: [6, 4] }
-    };
-
     let currentTestEventObj = null;
+    let currentDisplayYear = 2026;
     let currentTestSessions = [];
 
     function normalizeRiderKey(name) {
@@ -1357,13 +1300,8 @@
     }
 
     function getTestRiderStyle(rName, fallbackIdx) {
-      const palette = (currentTestEventObj && currentTestEventObj.apiSeason >= 2027) ? RIDER_STYLES_2027 : RIDER_STYLES_2026;
-      if (rName) {
-        if (palette[rName]) return palette[rName];
-        const target = normalizeRiderKey(rName);
-        for (const k of Object.keys(palette)) {
-          if (normalizeRiderKey(k) === target) return palette[k];
-        }
+      if (typeof window.getMotoGPRiderStyle === 'function') {
+        return window.getMotoGPRiderStyle(rName, currentDisplayYear, fallbackIdx);
       }
       const idx = typeof fallbackIdx === 'number' ? fallbackIdx : 0;
       return { color: FALLBACK_RIDER_COLORS[idx % FALLBACK_RIDER_COLORS.length] };
@@ -2343,6 +2281,7 @@
     function renderPage() {
       const { ev, prevEv, nextEv, year } = resolveTestEvent();
       currentTestEventObj = ev;
+      currentDisplayYear = Number(year) || 2026;
       const specs = CIRCUIT_SPECS[ev.short] || { length: '—', corners: '—', straight: '—' };
       const flagHtml = `<img src="https://flagcdn.com/w20/${ev.countryCode}.png" srcset="https://flagcdn.com/w40/${ev.countryCode}.png 2x" class="flag-img" alt="${ev.location}">`;
 

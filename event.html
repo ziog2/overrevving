@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <script src="js/chart.min.js"></script>
+  <script src="js/motogp_rider_styles.js"></script>
 
   <script src="js/motogp_fp1_data.js"></script>
   <script src="js/motogp_fp1_sectors.js"></script>
@@ -38371,59 +38372,9 @@
 
 
 
-        const RIDER_STYLES = {
-
-      'Marc Marquez': { color: '#e74c3c', code: 'MM93' },
-
-      'Francesco Bagnaia': { color: '#e74c3c', borderDash: [6, 4], code: 'FB63' },
-
-      'Jorge Martin': { color: '#a8b0bd', borderDash: [6, 4], code: 'JM89' },
-
-      'Marco Bezzecchi': { color: '#a8b0bd', code: 'MB72' },
-
-      'Fabio Di Giannantonio': { color: '#d8ff00', code: 'FG49' },
-
-      'Franco Morbidelli': { color: '#d8ff00', borderDash: [6, 4], code: 'FM21' },
-
-      'Ai Ogura': { color: '#8ec0e4', code: 'AO79' },
-
-      'Raul Fernandez': { color: '#8ec0e4', borderDash: [6, 4], code: 'RF25' },
-
-      'Pedro Acosta': { color: '#ff6600', code: 'PA37' },
-
-      'Brad Binder': { color: '#ff6600', borderDash: [6, 4], code: 'BB33' },
-
-      'Luca Marini': { color: '#ff0000', code: 'LM10' },
-
-      'Joan Mir': { color: '#ff0000', borderDash: [6, 4], code: 'JM36' },
-
-      'Alex Marquez': { color: '#9cb2e6', code: 'AM73' },
-
-      'Fermin Aldeguer': { color: '#9cb2e6', borderDash: [6, 4], code: 'FA54' },
-
-      'Enea Bastianini': { color: '#ff9f43', code: 'EB23' },
-
-      'Maverick Viñales': { color: '#ff9f43', borderDash: [6, 4], code: 'MV12' },
-
-      'Maverick Vinales': { color: '#ff9f43', borderDash: [6, 4], code: 'MV12' },
-
-      'Fabio Quartararo': { color: '#0055ff', code: 'FQ20' },
-
-      'Alex Rins': { color: '#0055ff', borderDash: [6, 4], code: 'AR42' },
-
-      'Jack Miller': { color: '#3388ff', code: 'JM43' },
-
-      'Toprak Razgatlioglu': { color: '#3388ff', borderDash: [6, 4], code: 'TR07' },
-
-      'Diogo Moreira': { color: '#ffffff', code: 'DM11' },
-
-      'Johann Zarco': { color: '#ffffff', borderDash: [6, 4], code: 'JZ5' },
-
-      'Somkiat Chantra': { color: '#ffffff', borderDash: [6, 4], code: 'SC35' },
-
-      'Michele Pirro': { color: '#e74c3c', borderDash: [4, 4], code: 'MP51' }
-
-    };
+    const RIDER_STYLES = (typeof getMotoGPRiderStyles === 'function')
+      ? getMotoGPRiderStyles(new URLSearchParams(window.location.search).get('year') || 2026)
+      : {};
 
     const RIDER_CODES = {
       'Marc Marquez': 'MM93',
