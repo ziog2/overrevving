@@ -10,6 +10,8 @@
   <script src="js/motogp_tests_data.js"></script>
   <script src="js/motogp_tests_laps.js"></script>
   <script src="js/motogp_tests_stints.js"></script>
+  <script src="js/motogp_tests_sectors.js"></script>
+  <script src="js/test_analysis.js"></script>
   <style>
     :root {
       --bg: #18181c;
@@ -639,7 +641,9 @@
     }
 
     .sector-section.minimized .sector-subtitle,
-    .sector-section.minimized .test-analysis-grid {
+    .sector-section.minimized .test-analysis-grid,
+    .sector-section.minimized .fp1-sectors-block,
+    .sector-section.minimized .test-speed-block {
       display: none !important;
     }
 
@@ -846,10 +850,103 @@
       box-shadow: 0 1px 4px rgba(142, 68, 173, 0.4);
     }
 
+    .deg-stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .deg-stat-pill {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 5px;
+      padding: 4px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .deg-stat-head {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      color: #cbd5e1;
+    }
+    .deg-stat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .deg-stat-val {
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffffff;
+      font-feature-settings: "tnum";
+    }
+    .deg-stat-sub {
+      font-size: 8px;
+      color: #8b949e;
+    }
+
+    .fp1-sectors-block,
+    .test-speed-block {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sector-grid-1row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+
+    @media (max-width: 1300px) {
+      .sector-grid-1row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .sector-canvas-container {
+      position: relative;
+      height: 250px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .speed-canvas-container {
+      position: relative;
+      height: 220px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .badge-t1 { background: rgba(52, 152, 219, 0.2); color: #3498db; }
+    .badge-t2 { background: rgba(230, 126, 34, 0.2); color: #e67e22; }
+    .badge-t3 { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
+    .badge-t4 { background: rgba(155, 89, 182, 0.2); color: #9b59b6; }
+
+    .stints-empty-msg-inline {
+      background: #272730;
+      border: 1px solid #363642;
+      border-radius: 10px;
+      padding: 18px 20px;
+      text-align: center;
+      color: #888;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
     @media (max-width: 768px) {
       .round-nav-bar { flex-direction: column; gap: 20px; }
       .nav-spacer { display: none; }
-      .test-analysis-grid { grid-template-columns: 1fr !important; }
+      .test-analysis-grid,
+      .sector-grid-1row { grid-template-columns: 1fr !important; }
     }
   </style>
 </head>
@@ -1283,914 +1380,8 @@
       }
     }
 
-    const STINT_COLOR_PACE = '#a855f7';
-    const STINT_COLOR_TA = '#ff7a00';
-    const FALLBACK_RIDER_COLORS = [
-      '#3498db', '#e74c3c', '#2ecc71', '#f1c40f', '#9b59b6',
-      '#1abc9c', '#e67e22', '#00b0ff', '#ec4899', '#84cc16'
-    ];
-
-    let currentTestEventObj = null;
-    let currentDisplayYear = 2026;
-    let currentTestSessions = [];
-
-    function normalizeRiderKey(name) {
-      if (!name) return '';
-      return String(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
-    }
-
-    function getTestRiderStyle(rName, fallbackIdx) {
-      if (typeof window.getMotoGPRiderStyle === 'function') {
-        return window.getMotoGPRiderStyle(rName, currentDisplayYear, fallbackIdx);
-      }
-      const idx = typeof fallbackIdx === 'number' ? fallbackIdx : 0;
-      return { color: FALLBACK_RIDER_COLORS[idx % FALLBACK_RIDER_COLORS.length] };
-    }
-
-    function classifyTestRuns(runs) {
-      if (!runs || !runs.length) return [];
-      const validFastest = runs.filter(r => r.fastestSec > 0).map(r => r.fastestSec);
-      const pbSec = validFastest.length ? Math.min(...validFastest) : 999;
-      return runs.map((r, idx) => {
-        const flying = (r.flying || []).slice().sort((a, b) => a - b);
-        const fastestSec = r.fastestSec || (flying[0] || 999);
-        const rhythmLaps = flying.filter(s => s <= fastestSec + 1.25);
-        const deltaToPB = +(fastestSec - pbSec).toFixed(3);
-        const lapsCount = r.lapsCount || 0;
-        let isTA = false;
-        if (rhythmLaps.length <= 2 && deltaToPB <= 0.45) {
-          isTA = true;
-        } else if (idx === runs.length - 1 && lapsCount <= 5 && deltaToPB <= 0.05 && rhythmLaps.length <= 3) {
-          isTA = true;
-        } else if (lapsCount <= 4 && deltaToPB <= 0.30) {
-          isTA = true;
-        }
-        return { ...r, isTA, stintType: isTA ? 'TA' : 'PACE' };
-      });
-    }
-
-    function toggleTestSessionMinimize(sessId) {
-      const section = document.getElementById(`test-analysis-${sessId}`);
-      if (!section) return;
-      const isMin = section.classList.toggle('minimized');
-      const btn = document.getElementById(`test-min-btn-${sessId}`);
-      const icon = document.getElementById(`test-min-icon-${sessId}`);
-      if (isMin) {
-        if (btn) btn.setAttribute('title', 'Expand');
-        if (icon) icon.innerHTML = '<rect x="2" y="2" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.6" fill="none"/>';
-      } else {
-        if (btn) btn.setAttribute('title', 'Minimize');
-        if (icon) icon.innerHTML = '<path d="M2 6H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
-        renderTestSessionStintsChart(sessId);
-        renderTestSessionDensityChart(sessId);
-      }
-    }
-
-    function buildSessionAnalysisBlockHtml(sess) {
-      const weatherBadge = sess.weather
-        ? `<span class="fp1-weather-badge">${sess.weather}</span>`
-        : '';
-      return `
-        <div class="sector-section" id="test-analysis-${sess.id}" data-analysis-session="${sess.id}">
-          <div class="sector-header">
-            <div>
-              <div class="sector-title">
-                <span>&#x23F1; ${sess.label} - Analysis &amp; Stints Strategy</span>
-                ${weatherBadge}
-              </div>
-              <div class="sector-subtitle">Comparing selected favorite riders (&#x2605;) &middot; Stints progression &amp; lap times range &amp; density</div>
-            </div>
-            <button class="win-btn" id="test-min-btn-${sess.id}" onclick="toggleTestSessionMinimize('${sess.id}')" title="Minimize / Expand">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" id="test-min-icon-${sess.id}">
-                <path d="M2 6H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-            </button>
-          </div>
-          <div class="test-analysis-grid">
-            <div class="sector-card">
-              <div class="sector-card-title">
-                <span>Stints Progression</span>
-                <span class="sector-card-badge">Run by Run &middot; Laps &amp; Pace</span>
-              </div>
-              <div class="progression-canvas-container" id="container-test-${sess.id}-stints">
-                <canvas id="chart-test-${sess.id}-stints"></canvas>
-                <div class="stints-tooltip" id="tooltip-test-${sess.id}"></div>
-                <div class="stints-empty-msg" id="empty-test-${sess.id}" style="display:none;"></div>
-              </div>
-            </div>
-
-            <div class="sector-card">
-              <div class="sector-card-title">
-                <span>Lap Times Range &amp; Density</span>
-                <div class="fp1-toggle-group">
-                  <button type="button" class="fp1-toggle-btn active" id="density-btn-${sess.id}-runs" onclick="setTestDensityMode('${sess.id}', 'runs')">Progression</button>
-                  <button type="button" class="fp1-toggle-btn" id="density-btn-${sess.id}-overall" onclick="setTestDensityMode('${sess.id}', 'overall')">Overall</button>
-                </div>
-              </div>
-              <div class="progression-canvas-container" id="container-test-${sess.id}-density">
-                <canvas id="chart-test-${sess.id}-density" style="width: 100%; height: 100%; display: block;"></canvas>
-                <div class="stints-empty-msg" id="empty-test-${sess.id}-density" style="display:none;"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderTestSessionStintsChart(sessId) {
-      if (!currentTestEventObj) return;
-      const section = document.getElementById(`test-analysis-${sessId}`);
-      if (!section || section.style.display === 'none' || section.classList.contains('minimized')) return;
-
-      const cvs = document.getElementById(`chart-test-${sessId}-stints`);
-      const container = document.getElementById(`container-test-${sessId}-stints`);
-      const tooltipEl = document.getElementById(`tooltip-test-${sessId}`);
-      const emptyEl = document.getElementById(`empty-test-${sessId}`);
-      if (!cvs || !container) return;
-
-      const ctx = cvs.getContext('2d');
-      const roundStints = (window.MOTOGP_TESTS_STINTS && window.MOTOGP_TESTS_STINTS[currentTestEventObj.round]) || {};
-      const sessStints = roundStints[sessId];
-
-      const showEmpty = (msgHtml) => {
-        container.style.height = '330px';
-        cvs.width = 0;
-        cvs.height = 0;
-        cvs.style.display = 'none';
-        cvs.onmousemove = null;
-        cvs.onmouseleave = null;
-        if (tooltipEl) tooltipEl.style.display = 'none';
-        if (emptyEl) {
-          emptyEl.innerHTML = msgHtml;
-          emptyEl.style.display = 'flex';
-        }
-      };
-
-      if (!sessStints || !Object.keys(sessStints).length) {
-        const sessObj = currentTestSessions.find(s => s.id === sessId);
-        const sessName = sessObj ? sessObj.label : sessId.toUpperCase();
-        showEmpty(`<span>&#x26A0;&#xFE0F; Lap-by-lap stint data is not available for <strong>${sessName}</strong>.</span><span style="font-size:11px;color:#666;">Official Dorna Analysis.pdf not published for this session.</span>`);
-        return;
-      }
-
-      // Order favorite riders following session classification order (strictly selected riders only)
-      const sessObj = currentTestSessions.find(s => s.id === sessId);
-      const orderedNames = [];
-      const seenNorm = new Set();
-      if (sessObj && Array.isArray(sessObj.results)) {
-        sessObj.results.forEach(r => {
-          const n = r.rider;
-          if (n && sessStints[n] && isRiderFavorite(n) && (sessStints[n].runs || []).length > 0) {
-            orderedNames.push(n);
-            seenNorm.add(normalizeRiderKey(n));
-          }
-        });
-      }
-      Object.keys(sessStints).forEach(n => {
-        const nk = normalizeRiderKey(n);
-        if (!seenNorm.has(nk) && isRiderFavorite(n) && (sessStints[n].runs || []).length > 0) {
-          orderedNames.push(n);
-          seenNorm.add(nk);
-        }
-      });
-
-      const riders = orderedNames.map(name => ({ name, ...sessStints[name] }));
-      if (!riders.length) {
-        showEmpty(`<span>&#x2605; No favorite riders selected for this session.</span><span style="font-size:11px;color:#666;">Click &#x2605; next to riders in the tables above to compare their stints.</span>`);
-        return;
-      }
-
-      if (emptyEl) emptyEl.style.display = 'none';
-      cvs.style.display = 'block';
-
-      const targetHeight = Math.max(330, riders.length * 56 + 46);
-      container.style.height = targetHeight + 'px';
-
-      const rect = container.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      const width = rect.width || 360;
-      const height = targetHeight;
-
-      cvs.width = Math.round(width * dpr);
-      cvs.height = Math.round(height * dpr);
-      cvs.style.width = width + 'px';
-      cvs.style.height = height + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const leftPad = 54;
-      const rightPad = 16;
-      const topPad = 25;
-      const bottomPad = 16;
-      const chartW = width - leftPad - rightPad;
-      const chartH = height - topPad - bottomPad;
-
-      const maxLaps = Math.max(...riders.map(r => r.totalLaps || 0), 15);
-      const xScale = (lap) => leftPad + (lap / maxLaps) * chartW;
-
-      ctx.clearRect(0, 0, width, height);
-
-      // Watermark
-      ctx.save();
-      ctx.font = '900 24px Inter, sans-serif';
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.025)';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('OVERREVVING', width / 2, height / 2);
-      ctx.restore();
-
-      // Top-right legend (Pace = Purple, Time Attack = Orange)
-      const legW = 160;
-      const legX = Math.max(leftPad + 10, width - rightPad - legW);
-      const legY = 13;
-      ctx.save();
-      ctx.font = '600 10px Inter, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-
-      ctx.fillStyle = STINT_COLOR_PACE;
-      if (ctx.roundRect) {
-        ctx.beginPath(); ctx.roundRect(legX, legY - 2.5, 14, 5, 2); ctx.fill();
-      } else {
-        ctx.fillRect(legX, legY - 2.5, 14, 5);
-      }
-      ctx.fillStyle = '#cbd5e1';
-      ctx.fillText('Pace', legX + 18, legY);
-
-      ctx.fillStyle = STINT_COLOR_TA;
-      if (ctx.roundRect) {
-        ctx.beginPath(); ctx.roundRect(legX + 62, legY - 2.5, 14, 5, 2); ctx.fill();
-      } else {
-        ctx.fillRect(legX + 62, legY - 2.5, 14, 5);
-      }
-      ctx.fillStyle = '#cbd5e1';
-      ctx.fillText('Time Attack', legX + 80, legY);
-      ctx.restore();
-
-      // Faint vertical grid lines
-      ctx.save();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
-      ctx.lineWidth = 1;
-      const tickStep = maxLaps > 25 ? 5 : (maxLaps > 15 ? 3 : 2);
-      for (let l = 0; l <= maxLaps; l += tickStep) {
-        const x = xScale(l);
-        ctx.beginPath();
-        ctx.moveTo(x, topPad);
-        ctx.lineTo(x, height - bottomPad);
-        ctx.stroke();
-      }
-      ctx.restore();
-
-      // Global best and worst stint times among displayed riders
-      const allFastest = [];
-      riders.forEach(r => {
-        (r.runs || []).forEach(s => {
-          if (s.lapsCount > 0 && s.fastestSec > 0) allFastest.push(s.fastestSec);
-        });
-      });
-      const minFastest = allFastest.length ? Math.min(...allFastest) : 0;
-      const maxFastest = allFastest.length ? Math.max(...allFastest) : 0;
-
-      const hitAreas = [];
-      const numRiders = riders.length;
-      const rowGap = 10;
-      const rowTotalH = Math.min(46, (chartH - (numRiders - 1) * rowGap) / numRiders);
-      const narrowH = Math.round(rowTotalH * 0.38);
-      const wideH = rowTotalH - narrowH;
-      const stintGap = 4;
-
-      riders.forEach((rider, rIdx) => {
-        const rowY = topPad + rIdx * (rowTotalH + rowGap);
-        const style = getTestRiderStyle(rider.name, rIdx);
-        const riderColor = style.color || '#3498db';
-
-        // Stacked rider code + colored line
-        const colCenterX = Math.round((leftPad - 8) / 2);
-        ctx.save();
-        ctx.font = '800 12px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText(rider.code, colCenterX, rowY + rowTotalH * 0.35);
-
-        const lineW = 26;
-        const lineX = colCenterX - lineW / 2;
-        const lineY = rowY + rowTotalH * 0.72;
-        ctx.strokeStyle = riderColor;
-        ctx.lineWidth = 3;
-        ctx.lineCap = 'round';
-        ctx.setLineDash(style.borderDash && Array.isArray(style.borderDash) ? style.borderDash : []);
-        ctx.beginPath();
-        ctx.moveTo(lineX, lineY);
-        ctx.lineTo(lineX + lineW, lineY);
-        ctx.stroke();
-        ctx.restore();
-
-        const runs = classifyTestRuns((rider.runs || []).filter(s => s.lapsCount > 0));
-        runs.forEach((stint, sIdx) => {
-          const xStart = xScale(stint.startLap - 1) + (sIdx > 0 ? (stintGap / 2) : 0);
-          const xEnd = xScale(stint.endLap) - (stintGap / 2);
-          const blockW = Math.max(8, xEnd - xStart);
-
-          const isBest = (stint.fastestSec > 0 && stint.fastestSec === minFastest);
-          const isWorst = (stint.fastestSec > 0 && stint.fastestSec === maxFastest && maxFastest !== minFastest);
-
-          hitAreas.push({
-            x: xStart, y: rowY, w: blockW, h: rowTotalH,
-            rider, stint, runNum: sIdx + 1
-          });
-
-          ctx.save();
-
-          // Upper narrow bar (Moto2 style: slate #475569, R# · N laps)
-          ctx.fillStyle = '#475569';
-          if (ctx.roundRect) {
-            ctx.beginPath(); ctx.roundRect(xStart, rowY, blockW, narrowH, [4, 4, 0, 0]); ctx.fill();
-          } else {
-            ctx.fillRect(xStart, rowY, blockW, narrowH);
-          }
-
-          ctx.fillStyle = '#f8fafc';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.font = '700 8.5px Inter, sans-serif';
-          let fText = '';
-          if (blockW >= 58) fText = 'R' + (sIdx + 1) + ' · ' + stint.lapsCount + ' laps';
-          else if (blockW >= 34) fText = 'R' + (sIdx + 1) + ' · ' + stint.lapsCount + 'L';
-          else if (blockW >= 18) fText = 'R' + (sIdx + 1);
-          if (fText) ctx.fillText(fText, xStart + blockW / 2, rowY + narrowH / 2);
-
-          // Divider
-          ctx.strokeStyle = 'rgba(0, 0, 0, 0.25)';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(xStart, rowY + narrowH);
-          ctx.lineTo(xStart + blockW, rowY + narrowH);
-          ctx.stroke();
-
-          // Lower wide bar (Moto2 style: light #e2e8f0 + fastest lap time)
-          ctx.fillStyle = '#e2e8f0';
-          if (ctx.roundRect) {
-            ctx.beginPath(); ctx.roundRect(xStart, rowY + narrowH, blockW, wideH, [0, 0, 4, 4]); ctx.fill();
-          } else {
-            ctx.fillRect(xStart, rowY + narrowH, blockW, wideH);
-          }
-
-          let rTime = stint.fastest || '-';
-          if (blockW < 56 && rTime.includes("'")) {
-            rTime = rTime.replace(/^\d+'/, "'");
-          }
-          const rText = blockW < 26 ? '' : rTime;
-          const fontSize = blockW < 36 ? 8 : (blockW < 50 ? 9 : (blockW < 65 ? 10 : 10.5));
-          ctx.font = `800 ${fontSize}px Inter, sans-serif`;
-
-          if (isBest || isWorst) {
-            const bgBadge = isBest ? '#063818' : '#4a0808';
-            const borderBadge = isBest ? '#00e676' : '#ff4d4d';
-            const textBadge = isBest ? '#00e676' : '#ff7979';
-            const textMetrics = ctx.measureText(rText);
-            const bW = Math.max(12, Math.min(blockW - 4, textMetrics.width + (rText.length > 2 ? 10 : 6)));
-            const bH = wideH - 5;
-            const bX = xStart + (blockW - bW) / 2;
-            const bY = rowY + narrowH + (wideH - bH) / 2;
-
-            ctx.fillStyle = bgBadge;
-            ctx.strokeStyle = borderBadge;
-            ctx.lineWidth = 1;
-            if (ctx.roundRect) {
-              ctx.beginPath(); ctx.roundRect(bX, bY, bW, bH, 3); ctx.fill(); ctx.stroke();
-            } else {
-              ctx.fillRect(bX, bY, bW, bH); ctx.strokeRect(bX, bY, bW, bH);
-            }
-            ctx.fillStyle = textBadge;
-            if (rText && blockW >= 16) {
-              ctx.fillText(rText, xStart + blockW / 2, rowY + narrowH + wideH / 2);
-            }
-          } else {
-            ctx.fillStyle = '#111114';
-            if (rText && blockW >= 16) {
-              ctx.fillText(rText, xStart + blockW / 2, rowY + narrowH + wideH / 2);
-            }
-          }
-
-          // Bottom Pace vs Time Attack indicator bar
-          const stintTypeColor = stint.isTA ? STINT_COLOR_TA : STINT_COLOR_PACE;
-          const lineH = 3.5;
-          ctx.fillStyle = stintTypeColor;
-          if (ctx.roundRect) {
-            ctx.beginPath(); ctx.roundRect(xStart, rowY + rowTotalH - lineH, blockW, lineH, [0, 0, 4, 4]); ctx.fill();
-          } else {
-            ctx.fillRect(xStart, rowY + rowTotalH - lineH, blockW, lineH);
-          }
-
-          // Stint border
-          ctx.strokeStyle = 'rgba(0, 0, 0, 0.35)';
-          ctx.lineWidth = 1;
-          if (ctx.roundRect) {
-            ctx.beginPath(); ctx.roundRect(xStart, rowY, blockW, rowTotalH, 4); ctx.stroke();
-          }
-
-          ctx.restore();
-        });
-      });
-
-      cvs.onmousemove = (e) => {
-        const cRect = cvs.getBoundingClientRect();
-        const mouseX = e.clientX - cRect.left;
-        const mouseY = e.clientY - cRect.top;
-        const hit = hitAreas.find(ha =>
-          mouseX >= ha.x && mouseX <= ha.x + ha.w &&
-          mouseY >= ha.y && mouseY <= ha.y + ha.h
-        );
-        if (hit && tooltipEl) {
-          const stintTypeLabel = hit.stint.isTA ? 'Time Attack' : 'Pace';
-          const stintTypeColor = hit.stint.isTA ? STINT_COLOR_TA : STINT_COLOR_PACE;
-          tooltipEl.innerHTML = `
-            <div class="tt-title">${hit.rider.code} &middot; ${hit.rider.name} &middot; Run #${hit.runNum}</div>
-            <div class="tt-row"><span>Stint Type:</span> <span class="tt-val" style="color:${stintTypeColor}; font-weight:700;">${stintTypeLabel}</span></div>
-            <div class="tt-row"><span>Stint Length:</span> <span class="tt-val">${hit.stint.lapsCount} laps</span></div>
-            <div class="tt-row"><span>Fastest Lap in Stint:</span> <span class="tt-val" style="color:#2ecc71">${hit.stint.fastest}</span></div>
-            <div class="tt-row"><span>Lap Range:</span> <span class="tt-val">L${hit.stint.startLap} - L${hit.stint.endLap}</span></div>
-          `;
-          tooltipEl.style.display = 'block';
-          let ttX = mouseX + 15;
-          let ttY = mouseY + 15;
-          if (ttX + 220 > cRect.width) ttX = mouseX - 225;
-          if (ttX < 10) ttX = 10;
-          if (ttY + 110 > cRect.height) ttY = mouseY - 115;
-          if (ttY < 10) ttY = 10;
-          tooltipEl.style.left = ttX + 'px';
-          tooltipEl.style.top = ttY + 'px';
-        } else if (tooltipEl) {
-          tooltipEl.style.display = 'none';
-        }
-      };
-
-      cvs.onmouseleave = () => {
-        if (tooltipEl) tooltipEl.style.display = 'none';
-      };
-    }
-
-    const logoImg = typeof Image !== 'undefined' ? new Image() : null;
-    if (logoImg) {
-      logoImg.src = 'logo.png';
-      logoImg.onload = () => {
-        Object.values(testDensityCharts).forEach(ch => {
-          if (ch) { try { ch.update('none'); } catch (e) {} }
-        });
-      };
-    }
-
-    const watermarkPlugin = {
-      id: 'watermarkLogo',
-      beforeDraw: (chart) => {
-        if (!logoImg || !logoImg.complete || logoImg.naturalWidth === 0) return;
-        const ctx = chart.ctx;
-        const { chartArea } = chart;
-        if (!chartArea) return;
-        ctx.save();
-        ctx.globalAlpha = 0.09;
-        const targetWidth = Math.min(220, (chartArea.right - chartArea.left) * 0.45);
-        const targetHeight = (logoImg.naturalHeight / logoImg.naturalWidth) * targetWidth;
-        ctx.drawImage(logoImg, chartArea.left + 12, chartArea.top + 10, targetWidth, targetHeight);
-        ctx.restore();
-      }
-    };
-
-    const testDensityModes = {};
-    const testDensityCharts = {};
-
-    function formatLapTimeQuote(sec) {
-      if (sec === null || sec === undefined || isNaN(sec) || sec <= 0) return '-';
-      const m = Math.floor(sec / 60);
-      const rem = (sec - m * 60).toFixed(3).padStart(6, '0');
-      return `${m}'${rem}`;
-    }
-
-    function getSignificantTestLaps(flying, runFastestSec, riderPbSec) {
-      if (!flying || !flying.length) return [];
-      const base = (riderPbSec && riderPbSec > 0 && riderPbSec < 990)
-        ? riderPbSec
-        : ((runFastestSec && runFastestSec > 0) ? runFastestSec : Math.min(...flying));
-      const maxAllowed = Math.min(base * 1.035, base + 3.5);
-      return flying.filter(s => s > 0 && s <= maxAllowed);
-    }
-
-    const testDensityTicksPlugin = {
-      id: 'testDensityTicks',
-      afterDatasetsDraw: (chart) => {
-        const ctx = chart.ctx;
-        const meta = chart.getDatasetMeta(0);
-        if (!meta || !meta.data) return;
-        const yAxis = chart.scales.y;
-        const items = chart.customDensityItems || [];
-
-        // 1. Subtle vertical dividers between different riders in 'runs' mode
-        if (chart.customDensityMode === 'runs') {
-          ctx.save();
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.10)';
-          ctx.lineWidth = 1;
-          ctx.setLineDash([2, 3]);
-          for (let i = 0; i < meta.data.length - 1; i++) {
-            const curIt = items[i];
-            const nextIt = items[i + 1];
-            if (curIt && nextIt && curIt.riderIdx !== nextIt.riderIdx) {
-              const divX = (meta.data[i].x + meta.data[i + 1].x) / 2;
-              ctx.beginPath();
-              ctx.moveTo(divX, chart.chartArea.top);
-              ctx.lineTo(divX, chart.chartArea.bottom);
-              ctx.stroke();
-            }
-          }
-          ctx.restore();
-        }
-
-        // 2. Progression trendlines between runs of the same rider
-        if (chart.customDensityMode === 'runs') {
-          const riderGroups = {};
-          meta.data.forEach((bar, idx) => {
-            const it = items[idx];
-            if (!it) return;
-            if (!riderGroups[it.code]) riderGroups[it.code] = [];
-            riderGroups[it.code].push({ bar, it });
-          });
-          ctx.save();
-          Object.keys(riderGroups).forEach(code => {
-            const group = riderGroups[code];
-            if (group.length >= 2) {
-              ctx.strokeStyle = group[0].it.color;
-              ctx.lineWidth = 2.2;
-              ctx.setLineDash([3, 3]);
-              ctx.globalAlpha = 0.75;
-              ctx.beginPath();
-              group.forEach((pt, pIdx) => {
-                const x = pt.bar.x;
-                const y = yAxis.getPixelForValue(pt.it.avg);
-                if (pIdx === 0) ctx.moveTo(x, y);
-                else ctx.lineTo(x, y);
-              });
-              ctx.stroke();
-
-              ctx.setLineDash([]);
-              ctx.globalAlpha = 1.0;
-              ctx.fillStyle = '#ffffff';
-              group.forEach(pt => {
-                const x = pt.bar.x;
-                const y = yAxis.getPixelForValue(pt.it.avg);
-                ctx.beginPath();
-                ctx.arc(x, y, 3.5, 0, Math.PI * 2);
-                ctx.fill();
-              });
-            }
-          });
-          ctx.restore();
-        }
-
-        // 3. Pillars, internal lap ticks, white average line, green/red min/max labels
-        meta.data.forEach((bar, idx) => {
-          const it = items[idx];
-          if (!it || !it.laps || !it.laps.length) return;
-          const left = bar.x - bar.width / 2;
-          const right = bar.x + bar.width / 2;
-          const width = bar.width;
-          const top = Math.min(bar.y, bar.base);
-          const height = Math.abs(bar.y - bar.base);
-          if (width <= 0) return;
-
-          ctx.save();
-          ctx.strokeStyle = it.color;
-          ctx.lineWidth = 1.8;
-          ctx.fillStyle = it.color + '26';
-          if (height < 2) {
-            ctx.beginPath();
-            ctx.moveTo(left, bar.base);
-            ctx.lineTo(right, bar.base);
-            ctx.stroke();
-          } else if (ctx.roundRect) {
-            ctx.beginPath();
-            ctx.roundRect(left, top, width, height, 4);
-            ctx.fill();
-            ctx.stroke();
-          } else {
-            ctx.fillRect(left, top, width, height);
-            ctx.strokeRect(left, top, width, height);
-          }
-          ctx.restore();
-
-          // Internal lap ticks
-          ctx.save();
-          ctx.strokeStyle = it.color;
-          ctx.globalAlpha = 0.9;
-          ctx.lineWidth = 1.4;
-          it.laps.forEach(lSec => {
-            const yTick = yAxis.getPixelForValue(lSec);
-            if (yTick >= chart.chartArea.top && yTick <= chart.chartArea.bottom) {
-              ctx.beginPath();
-              ctx.moveTo(left + 2, yTick);
-              ctx.lineTo(right - 2, yTick);
-              ctx.stroke();
-            }
-          });
-          ctx.restore();
-
-          // White average line + label
-          const yAvg = yAxis.getPixelForValue(it.avg);
-          if (yAvg >= chart.chartArea.top && yAvg <= chart.chartArea.bottom) {
-            ctx.save();
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
-            ctx.shadowBlur = 4;
-            ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 2.4;
-            ctx.beginPath();
-            ctx.moveTo(left - 3, yAvg);
-            ctx.lineTo(right + 3, yAvg);
-            ctx.stroke();
-
-            const minHForAvgText = chart.customDensityMode === 'runs' ? 36 : 28;
-            if (height >= minHForAvgText && width >= 18) {
-              const avgText = formatLapTimeQuote(it.avg);
-              ctx.font = '700 8.5px Inter, sans-serif';
-              ctx.textAlign = 'center';
-              ctx.textBaseline = 'bottom';
-              ctx.strokeStyle = '#111114';
-              ctx.lineWidth = 2.5;
-              ctx.strokeText(avgText, bar.x, yAvg - 2);
-              ctx.fillStyle = '#ffffff';
-              ctx.fillText(avgText, bar.x, yAvg - 2);
-            }
-            ctx.restore();
-          }
-
-          // Fastest (Green top) and Slowest (Red bottom) labels
-          if (width >= 16) {
-            ctx.save();
-            ctx.font = '600 8.5px Inter, sans-serif';
-            ctx.textAlign = 'center';
-            const yFast = yAxis.getPixelForValue(it.fastest);
-            const ySlow = yAxis.getPixelForValue(it.slowest);
-
-            ctx.fillStyle = '#00e676';
-            let fastY = yFast - 4;
-            if (fastY < chart.chartArea.top + 8) fastY = yFast + 11;
-            ctx.fillText(formatLapTimeQuote(it.fastest), bar.x, fastY);
-
-            if (height >= 20) {
-              ctx.fillStyle = '#ff4d4d';
-              let slowY = ySlow + 11;
-              if (slowY > chart.chartArea.bottom - 2) slowY = ySlow - 4;
-              ctx.fillText(formatLapTimeQuote(it.slowest), bar.x, slowY);
-            }
-            ctx.restore();
-          }
-        });
-      }
-    };
-
-    function setTestDensityMode(sessId, mode) {
-      testDensityModes[sessId] = mode;
-      const btnRuns = document.getElementById(`density-btn-${sessId}-runs`);
-      const btnOverall = document.getElementById(`density-btn-${sessId}-overall`);
-      if (btnRuns) btnRuns.classList.toggle('active', mode === 'runs');
-      if (btnOverall) btnOverall.classList.toggle('active', mode === 'overall');
-      renderTestSessionDensityChart(sessId);
-    }
-
-    function renderTestSessionDensityChart(sessId) {
-      if (!currentTestEventObj) return;
-      const section = document.getElementById(`test-analysis-${sessId}`);
-      if (!section || section.style.display === 'none' || section.classList.contains('minimized')) return;
-
-      const cvs = document.getElementById(`chart-test-${sessId}-density`);
-      const emptyEl = document.getElementById(`empty-test-${sessId}-density`);
-      if (!cvs) return;
-
-      const destroyExisting = () => {
-        if (testDensityCharts[sessId]) {
-          try { testDensityCharts[sessId].destroy(); } catch (e) {}
-          testDensityCharts[sessId] = null;
-        }
-      };
-
-      const showEmpty = (msgHtml) => {
-        destroyExisting();
-        cvs.style.display = 'none';
-        if (emptyEl) {
-          emptyEl.innerHTML = msgHtml;
-          emptyEl.style.display = 'flex';
-        }
-      };
-
-      const roundStints = (window.MOTOGP_TESTS_STINTS && window.MOTOGP_TESTS_STINTS[currentTestEventObj.round]) || {};
-      const sessStints = roundStints[sessId];
-      const sessObj = currentTestSessions.find(s => s.id === sessId);
-
-      if (!sessStints || !Object.keys(sessStints).length) {
-        const sessName = sessObj ? sessObj.label : sessId.toUpperCase();
-        showEmpty(`<span>&#x26A0;&#xFE0F; Lap-by-lap data is not available for <strong>${sessName}</strong>.</span><span style="font-size:11px;color:#666;">Official Dorna Analysis.pdf not published for this session.</span>`);
-        return;
-      }
-
-      // Strictly selected favorite riders only, ordered by session classification
-      const orderedNames = [];
-      const seenNorm = new Set();
-      if (sessObj && Array.isArray(sessObj.results)) {
-        sessObj.results.forEach(r => {
-          const n = r.rider;
-          if (n && sessStints[n] && isRiderFavorite(n) && (sessStints[n].runs || []).length > 0) {
-            orderedNames.push(n);
-            seenNorm.add(normalizeRiderKey(n));
-          }
-        });
-      }
-      Object.keys(sessStints).forEach(n => {
-        const nk = normalizeRiderKey(n);
-        if (!seenNorm.has(nk) && isRiderFavorite(n) && (sessStints[n].runs || []).length > 0) {
-          orderedNames.push(n);
-          seenNorm.add(nk);
-        }
-      });
-
-      if (!orderedNames.length) {
-        showEmpty(`<span>&#x2605; No favorite riders selected for this session.</span><span style="font-size:11px;color:#666;">Click &#x2605; next to riders in the tables above to compare lap times density.</span>`);
-        return;
-      }
-
-      const mode = testDensityModes[sessId] || 'runs';
-      const items = [];
-      let globalMin = 999;
-      let globalMax = 0;
-
-      if (mode === 'runs') {
-        orderedNames.forEach((rName, rIdx) => {
-          const rData = sessStints[rName];
-          if (!rData) return;
-          const style = getTestRiderStyle(rName, rIdx);
-          const color = style.color || '#3498db';
-          const code = rData.code || rName.slice(0, 3).toUpperCase();
-          const runs = (rData.runs || []).filter(r => r.lapsCount > 0);
-          const validFastest = runs.filter(r => r.fastestSec > 0).map(r => r.fastestSec);
-          const riderPbSec = validFastest.length ? Math.min(...validFastest) : 999;
-
-          runs.forEach((r, idx) => {
-            const sig = getSignificantTestLaps(r.flying, r.fastestSec, riderPbSec);
-            if (!sig.length) return;
-            const fastest = Math.min(...sig);
-            const slowest = Math.max(...sig);
-            const avg = sig.reduce((a, b) => a + b, 0) / sig.length;
-            if (fastest < globalMin) globalMin = fastest;
-            if (slowest > globalMax) globalMax = slowest;
-
-            items.push({
-              riderName: rName,
-              code,
-              riderIdx: rIdx,
-              color,
-              runIdx: idx + 1,
-              lapsCount: sig.length,
-              laps: sig,
-              fastest,
-              slowest,
-              avg,
-              xLabel: [code, `R${idx + 1} · ${sig.length}L`]
-            });
-          });
-        });
-      } else {
-        orderedNames.forEach((rName, rIdx) => {
-          const rData = sessStints[rName];
-          if (!rData) return;
-          const style = getTestRiderStyle(rName, rIdx);
-          const color = style.color || '#3498db';
-          const code = rData.code || rName.slice(0, 3).toUpperCase();
-          const runs = (rData.runs || []).filter(r => r.lapsCount > 0);
-          const validFastest = runs.filter(r => r.fastestSec > 0).map(r => r.fastestSec);
-          const riderPbSec = validFastest.length ? Math.min(...validFastest) : 999;
-
-          const allLaps = [];
-          runs.forEach(r => {
-            allLaps.push(...getSignificantTestLaps(r.flying, r.fastestSec, riderPbSec));
-          });
-          if (!allLaps.length) return;
-          const fastest = Math.min(...allLaps);
-          const slowest = Math.max(...allLaps);
-          const avg = allLaps.reduce((a, b) => a + b, 0) / allLaps.length;
-          if (fastest < globalMin) globalMin = fastest;
-          if (slowest > globalMax) globalMax = slowest;
-
-          items.push({
-            riderName: rName,
-            code,
-            riderIdx: rIdx,
-            color,
-            lapsCount: allLaps.length,
-            laps: allLaps,
-            fastest,
-            slowest,
-            avg,
-            xLabel: [code, `${allLaps.length} laps`]
-          });
-        });
-      }
-
-      if (!items.length || typeof Chart === 'undefined') {
-        showEmpty(`<span>No valid flying laps found for the selected riders in this session.</span>`);
-        return;
-      }
-
-      if (emptyEl) emptyEl.style.display = 'none';
-      cvs.style.display = 'block';
-      destroyExisting();
-
-      const yMin = Math.floor((globalMin - 0.25) * 2) / 2;
-      const yMax = Math.ceil((globalMax + 0.35) * 2) / 2;
-      const ctx = cvs.getContext('2d');
-
-      const chart = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: items.map(it => it.xLabel),
-          datasets: [{
-            data: items.map(it => [it.fastest, it.slowest]),
-            backgroundColor: 'transparent',
-            borderWidth: 0,
-            borderRadius: 4,
-            barPercentage: mode === 'runs' ? 0.72 : 0.6,
-            categoryPercentage: 0.86
-          }]
-        },
-        plugins: [watermarkPlugin, testDensityTicksPlugin],
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          animation: { duration: 250 },
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: '#1b1c24',
-              titleColor: '#fff',
-              bodyColor: '#ddd',
-              borderColor: '#2e2f3d',
-              borderWidth: 1,
-              padding: 10,
-              callbacks: {
-                title: (ctxList) => {
-                  const it = items[ctxList[0].dataIndex];
-                  return it ? (it.riderName + ' · ' + (mode === 'runs' ? ('Run ' + it.runIdx) : 'Overall')) : '';
-                },
-                label: (c) => {
-                  const it = items[c.dataIndex];
-                  if (!it) return '';
-                  return [
-                    ' Average pace: ' + formatLapTimeQuote(it.avg),
-                    ' Best lap: ' + formatLapTimeQuote(it.fastest),
-                    ' Slowest lap: ' + formatLapTimeQuote(it.slowest),
-                    ' Pace dispersion: +' + (it.slowest - it.fastest).toFixed(3) + 's',
-                    ' Significant laps: ' + it.lapsCount
-                  ];
-                }
-              }
-            }
-          },
-          scales: {
-            x: {
-              grid: { color: 'rgba(255, 255, 255, 0.05)' },
-              ticks: {
-                color: '#aaa',
-                font: { family: 'Inter', size: mode === 'runs' ? 8.5 : 10, weight: '700' },
-                maxRotation: 0
-              }
-            },
-            y: {
-              reverse: true,
-              min: yMin,
-              max: yMax,
-              grid: { color: 'rgba(255, 255, 255, 0.05)' },
-              ticks: {
-                color: '#888',
-                font: { family: 'Inter', size: 9.5, weight: '600' },
-                callback: (v) => {
-                  if (!v || isNaN(v)) return '';
-                  const m = Math.floor(v / 60);
-                  const s = (v % 60).toFixed(1);
-                  return m + "'" + (Number(s) < 10 ? '0' : '') + s;
-                }
-              }
-            }
-          }
-        }
-      });
-
-      chart.customDensityItems = items;
-      chart.customDensityMode = mode;
-      chart.update('none');
-      testDensityCharts[sessId] = chart;
-    }
-
-    function renderAllTestStintsCharts() {
-      currentTestSessions.forEach(sess => {
-        renderTestSessionStintsChart(sess.id);
-        renderTestSessionDensityChart(sess.id);
-      });
-    }
+    window.isRiderFavorite = isRiderFavorite;
+    window.formatName = formatName;
 
     function toggleSidebar() {
       const sb = document.getElementById('sidebar');
@@ -2252,7 +1443,7 @@
       if (gridEl) {
         gridEl.style.gridTemplateColumns = activeWidths.length ? activeWidths.join(' ') : '350px';
       }
-      renderAllTestStintsCharts();
+      if (typeof renderAllTestAnalysisCharts === 'function') renderAllTestAnalysisCharts();
     }
 
     function resolveTestEvent() {
@@ -2280,8 +1471,8 @@
 
     function renderPage() {
       const { ev, prevEv, nextEv, year } = resolveTestEvent();
-      currentTestEventObj = ev;
-      currentDisplayYear = Number(year) || 2026;
+      window.currentTestEventObj = ev;
+      window.currentDisplayYear = Number(year) || 2026;
       const specs = CIRCUIT_SPECS[ev.short] || { length: '—', corners: '—', straight: '—' };
       const flagHtml = `<img src="https://flagcdn.com/w20/${ev.countryCode}.png" srcset="https://flagcdn.com/w40/${ev.countryCode}.png 2x" class="flag-img" alt="${ev.location}">`;
 
@@ -2289,7 +1480,7 @@
 
       const testData = (window.MOTOGP_TESTS_DATA && window.MOTOGP_TESTS_DATA[ev.round]) || { sessions: [] };
       const sessions = testData.sessions || [];
-      currentTestSessions = sessions;
+      window.currentTestSessions = sessions;
       const combinedResults = buildCombinedResults(sessions);
       currentTestLapsData = (window.MOTOGP_TESTS_LAPS && window.MOTOGP_TESTS_LAPS[ev.round]) || null;
 
