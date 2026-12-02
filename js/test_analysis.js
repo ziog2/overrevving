@@ -11,7 +11,7 @@
 
   const state = {
     densityModes: {},    // sessId -> 'runs' | 'overall'
-    truePaceK: {},       // sessId -> 5 | 8
+    truePaceK: {},       // sessId -> 3 | 5 | 8 | 10
     sectorModes: {},     // sessId -> 'favs' | 'top5' | 'all'
     speedModes: {},      // sessId -> 'favs' | 'top10' | 'all'
     densityCharts: {},   // sessId -> Chart
@@ -245,8 +245,10 @@
             <div class="sector-card-title">
               <span>True Pace &amp; Peak</span>
               <div class="fp1-toggle-group">
+                <button type="button" class="fp1-toggle-btn" id="truepace-btn-${sess.id}-top3" onclick="setTestTruePaceK('${sess.id}', 3)">Top 3</button>
                 <button type="button" class="fp1-toggle-btn active" id="truepace-btn-${sess.id}-top5" onclick="setTestTruePaceK('${sess.id}', 5)">Top 5</button>
                 <button type="button" class="fp1-toggle-btn" id="truepace-btn-${sess.id}-top8" onclick="setTestTruePaceK('${sess.id}', 8)">Top 8</button>
+                <button type="button" class="fp1-toggle-btn" id="truepace-btn-${sess.id}-top10" onclick="setTestTruePaceK('${sess.id}', 10)">Top 10</button>
               </div>
             </div>
             <div class="progression-canvas-container" id="container-test-${sess.id}-truepace">
@@ -295,7 +297,7 @@
           <div class="sector-card-title" style="margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <span style="font-size: 13px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: #fff;">&#x1F680; Top Speed Analysis (km/h)</span>
-              <span class="sector-card-badge">Peak vs Average Speed Trap</span>
+              <span class="sector-card-badge">Min &ndash; Max Range &middot; Avg on Top 5 Laps</span>
             </div>
             <div class="fp1-toggle-group">
               <button type="button" class="fp1-toggle-btn active" id="speed-btn-${sess.id}-favs" onclick="setTestSpeedMode('${sess.id}', 'favs')">Favorites (&#x2605;)</button>
@@ -1175,10 +1177,10 @@
 
   function setTestTruePaceK(sessId, k) {
     state.truePaceK[sessId] = k;
-    const b5 = document.getElementById(`truepace-btn-${sessId}-top5`);
-    const b8 = document.getElementById(`truepace-btn-${sessId}-top8`);
-    if (b5) b5.classList.toggle('active', k === 5);
-    if (b8) b8.classList.toggle('active', k === 8);
+    [3, 5, 8, 10].forEach(val => {
+      const btn = document.getElementById(`truepace-btn-${sessId}-top${val}`);
+      if (btn) btn.classList.toggle('active', val === k);
+    });
     renderTruePaceChart(sessId);
   }
 
@@ -1235,6 +1237,7 @@
         color: style.color || '#3498db',
         bestLap, truePace, spread,
         usedK: topK.length,
+        targetK: k,
         totalLaps: sigLaps.length
       });
     });
@@ -1287,12 +1290,13 @@
               label: (c) => {
                 const it = ridersPace[c.dataIndex];
                 if (!it) return '';
+                const kLabel = it.usedK < it.targetK ? `Top ${it.usedK}/${it.targetK}` : `Top ${it.usedK}`;
                 return [
-                  ` True Pace (Top ${it.usedK} Avg): ${formatLapTimeQuote(it.truePace)}`,
+                  ` True Pace (${kLabel} Avg): ${formatLapTimeQuote(it.truePace)}`,
                   ` Best Single Lap: ${formatLapTimeQuote(it.bestLap)}`,
                   ` Peak ➔ Pace Gap: +${(it.truePace - it.bestLap).toFixed(3)}s`,
                   ` Gap to P1: ${it.delta === 0 ? 'LEADER' : ('+' + it.delta.toFixed(3) + 's')}`,
-                  ` Consistency (Top ${it.usedK} Spread): ${it.spread.toFixed(3)}s`
+                  ` Consistency (${kLabel} Spread): ${it.spread.toFixed(3)}s`
                 ];
               }
             }
@@ -1499,36 +1503,89 @@
   }
 
   // =========================================================================
-  // 6. TOP SPEED ANALYSIS (km/h — Peak vs Average Speed Trap)
+  // 6. TOP SPEED ANALYSIS (km/h — Min to Max Range + Top 5 Avg Marker)
   // =========================================================================
+  function extractRiderSpeedStats(rd) {
+    if (!rd) return null;
+    const speeds = [];
+    (rd.runs || []).forEach(run => {
+      (run.laps || []).forEach(lap => {
+        if (typeof lap.spd === 'number' && lap.spd > 0) speeds.push(lap.spd);
+      });
+    });
+    if (rd.maxSpeed > 0) {
+      const lapsMax = speeds.length ? Math.max(...speeds) : 0;
+      if (!speeds.length || rd.maxSpeed > lapsMax + 0.01) {
+        speeds.push(rd.maxSpeed);
+      }
+    }
+    if (!speeds.length) return null;
+    speeds.sort((a, b) => b - a);
+    const maxSpeed = speeds[0];
+    const minSpeed = speeds[speeds.length - 1];
+    const top5Slice = speeds.slice(0, Math.min(5, speeds.length));
+    const top5AvgSpeed = +(top5Slice.reduce((a, b) => a + b, 0) / top5Slice.length).toFixed(1);
+    return {
+      minSpeed,
+      maxSpeed,
+      top5AvgSpeed,
+      top5Count: top5Slice.length,
+      readingsCount: Math.max(rd.speedsCount || 0, speeds.length)
+    };
+  }
+
   const speedLabelsPlugin = {
     id: 'testSpeedLabels',
     afterDatasetsDraw: (chart) => {
       const ctx = chart.ctx;
       const meta = chart.getDatasetMeta(0);
       const xScale = chart.scales && chart.scales.x;
+      const area = chart.chartArea;
       const items = chart.customSpeedItems || [];
       if (!meta || !meta.data) return;
       ctx.save();
-      ctx.font = '700 10.5px Inter, sans-serif';
       ctx.textBaseline = 'middle';
       meta.data.forEach((bar, idx) => {
         const it = items[idx];
         if (!it) return;
-        if (xScale && it.avgSpeed > xScale.min && it.avgSpeed <= it.maxSpeed) {
-          const avgX = xScale.getPixelForValue(it.avgSpeed);
+
+        // Subtle min speed label to the left of the floating bar
+        if (xScale && area) {
+          const minX = xScale.getPixelForValue(it.minSpeed);
+          if (minX - area.left >= 34) {
+            ctx.font = '600 9.5px Inter, sans-serif';
+            ctx.fillStyle = '#9ca3af';
+            ctx.textAlign = 'right';
+            ctx.fillText(it.minSpeed.toFixed(1), minX - 6, bar.y);
+          }
+        }
+
+        // Crisp white vertical marker for Top 5 speeds average
+        if (xScale && it.top5AvgSpeed >= xScale.min && it.top5AvgSpeed <= xScale.max) {
+          const avgX = xScale.getPixelForValue(it.top5AvgSpeed);
           ctx.save();
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(15, 16, 22, 0.85)';
+          ctx.lineWidth = 4.5;
+          ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.moveTo(avgX, bar.y - 8);
-          ctx.lineTo(avgX, bar.y + 8);
+          ctx.moveTo(avgX, bar.y - 9);
+          ctx.lineTo(avgX, bar.y + 9);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(avgX, bar.y - 9);
+          ctx.lineTo(avgX, bar.y + 9);
           ctx.stroke();
           ctx.restore();
         }
+
+        // Right-side Peak & Top-5 Avg label
+        ctx.font = '700 10.5px Inter, sans-serif';
         ctx.fillStyle = '#f0f6fc';
         ctx.textAlign = 'left';
-        const txt = `${it.maxSpeed.toFixed(1)} km/h (avg ${it.avgSpeed.toFixed(1)})`;
+        const txt = `${it.maxSpeed.toFixed(1)} km/h (avg ${it.top5AvgSpeed.toFixed(1)})`;
         ctx.fillText(txt, bar.x + 8, bar.y);
       });
       ctx.restore();
@@ -1583,18 +1640,23 @@
       targetRiders = allSpeedRiders;
     }
 
-    const items = targetRiders.map((rName, rIdx) => {
-      const rd = rawSectors[rName];
+    const items = [];
+    targetRiders.forEach((rName, rIdx) => {
+      const stats = extractRiderSpeedStats(rawSectors[rName]);
+      if (!stats) return;
       const style = getRiderStyle(rName, rIdx);
-      return {
+      items.push({
         name: rName,
         code: getRiderCode(rName, sessStints),
         color: style.color || '#3498db',
-        maxSpeed: rd.maxSpeed,
-        avgSpeed: rd.avgSpeed,
-        speedsCount: rd.speedsCount || 0
-      };
-    }).sort((a, b) => b.maxSpeed - a.maxSpeed || b.avgSpeed - a.avgSpeed);
+        minSpeed: stats.minSpeed,
+        maxSpeed: stats.maxSpeed,
+        top5AvgSpeed: stats.top5AvgSpeed,
+        top5Count: stats.top5Count,
+        speedsCount: stats.readingsCount
+      });
+    });
+    items.sort((a, b) => b.maxSpeed - a.maxSpeed || b.top5AvgSpeed - a.top5AvgSpeed);
 
     if (!items.length || typeof root.Chart === 'undefined') {
       showEmpty(`<span>No speed trap readings available for this session.</span>`);
@@ -1607,21 +1669,22 @@
     container.style.height = targetH + 'px';
     destroyChartIn(state.speedCharts, sessId);
 
-    const minSpd = Math.min(...items.map(x => Math.min(x.avgSpeed, x.maxSpeed)));
+    const minSpd = Math.min(...items.map(x => x.minSpeed));
     const maxSpd = Math.max(...items.map(x => x.maxSpeed));
-    const xMin = Math.floor((minSpd - 8) / 5) * 5;
-    const xMax = Math.ceil((maxSpd + 10) / 5) * 5;
+    const xMin = Math.floor((minSpd - 10) / 5) * 5;
+    const xMax = Math.ceil((maxSpd + 6) / 5) * 5;
 
     const chart = new root.Chart(cvs.getContext('2d'), {
       type: 'bar',
       data: {
         labels: items.map(it => `${it.code} · ${typeof root.formatName === 'function' ? root.formatName(it.name) : it.name}`),
         datasets: [{
-          label: 'Peak Top Speed (km/h)',
-          data: items.map(it => it.maxSpeed),
+          label: 'Speed Range (Min – Max km/h)',
+          data: items.map(it => [it.minSpeed === it.maxSpeed ? +(it.minSpeed - 0.3).toFixed(1) : it.minSpeed, it.maxSpeed]),
           backgroundColor: items.map(it => it.color + 'cc'),
           borderColor: items.map(it => it.color),
           borderWidth: 1.5,
+          borderSkipped: false,
           borderRadius: 4,
           barThickness: 16
         }]
@@ -1632,7 +1695,7 @@
         responsive: true,
         maintainAspectRatio: false,
         animation: { duration: 250 },
-        layout: { padding: { right: 115 } },
+        layout: { padding: { right: 148 } },
         plugins: {
           legend: { display: false },
           tooltip: {
@@ -1646,9 +1709,12 @@
               label: (c) => {
                 const it = items[c.dataIndex];
                 if (!it) return '';
+                const avgLbl = it.top5Count < 5 ? `Top ${it.top5Count}/5 Avg Speed` : 'Top 5 Avg Speed';
                 return [
                   ` Peak Top Speed: ${it.maxSpeed.toFixed(1)} km/h`,
-                  ` Average Speed Trap: ${it.avgSpeed.toFixed(1)} km/h`,
+                  ` ${avgLbl}: ${it.top5AvgSpeed.toFixed(1)} km/h`,
+                  ` Min Recorded Speed: ${it.minSpeed.toFixed(1)} km/h`,
+                  ` Range (Max - Min): ${(it.maxSpeed - it.minSpeed).toFixed(1)} km/h`,
                   ` Delta to Fastest: ${(it.maxSpeed - items[0].maxSpeed).toFixed(1)} km/h`,
                   ` Readings: ${it.speedsCount} laps`
                 ];
