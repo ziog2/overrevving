@@ -1671,8 +1671,8 @@
 
     const minSpd = Math.min(...items.map(x => x.minSpeed));
     const maxSpd = Math.max(...items.map(x => x.maxSpeed));
-    const xMin = Math.floor((minSpd - 10) / 5) * 5;
-    const xMax = Math.ceil((maxSpd + 6) / 5) * 5;
+    const xMin = Math.floor(minSpd - 5);
+    const xMax = Math.ceil(maxSpd + 5);
 
     const chart = new root.Chart(cvs.getContext('2d'), {
       type: 'bar',
