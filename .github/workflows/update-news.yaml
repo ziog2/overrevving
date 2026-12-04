@@ -1,9 +1,14 @@
 name: Aggiornamento Notizie Motorsport (Ogni Ora)
 
 on:
+  # Trigger principale: servizio esterno (es. cron-job.org) via workflow_dispatch
+  workflow_dispatch: {}
   schedule:
-    - cron: '0 * * * *'  # Esecuzione automatica ogni ora
-  workflow_dispatch: {}  # Esecuzione manuale da interfaccia GitHub
+    - cron: '17 * * * *'  # Riserva: ogni ora (GitHub può ritardarlo o saltarlo)
+
+concurrency:
+  group: update-news
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -11,6 +16,7 @@ permissions:
 jobs:
   update-news:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -33,7 +39,10 @@ jobs:
           if git diff --staged --quiet; then
             echo "Nessuna nuova notizia da inviare."
           else
-            git commit -m "Aggiornamento orario notizie motorsport [skip ci]"
-            git pull --rebase origin main
-            git push origin main
+            git commit -m "Aggiornamento notizie motorsport [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push origin main && exit 0
+              sleep $((i * 5))
+            done
+            exit 1
           fi
