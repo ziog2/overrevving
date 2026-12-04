@@ -434,6 +434,8 @@ def main():
             add_csv_sheet(fp1_csv_path, "FP1_Stints_Analysis", "E67E22")
         # Statistiche visite del sito (scritte da snapshot_analytics.py)
         add_csv_sheet(os.path.join(CSV_DIR, "site_visits_daily.csv"), "Site_Visits_Daily", "3B82F6")
+        add_csv_sheet(os.path.join(CSV_DIR, "site_breakdowns.csv"), "Site_Breakdowns", "10B981")
+        add_csv_sheet(os.path.join(CSV_DIR, "site_news_clicks.csv"), "Site_News_Clicks", "F59E0B")
 
         xlsx_out = os.path.join(EXPORTS_DIR, "motorsport_database_2026.xlsx")
         wb.save(xlsx_out)

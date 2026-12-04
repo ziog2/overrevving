@@ -202,7 +202,7 @@
   }
   .analytics-kpi-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 14px;
     margin-bottom: 22px;
   }
@@ -310,8 +310,30 @@
     color: #9aa0a6;
     margin-left: 8px;
   }
+  .kpi-card.kpi-etsy::before   { background: #f97316; }
+  .kpi-card.kpi-newret::before { background: #22c55e; }
+  .analytics-charts-grid.halves { grid-template-columns: 1fr 1fr; }
+  .analytics-charts-grid.thirds { grid-template-columns: repeat(3, 1fr); }
+  .chart-canvas-wrap.weekday-wrap { min-height: 200px; height: 210px; }
+  .bar-list { display: flex; flex-direction: column; gap: 7px; }
+  .bar-row { display: grid; grid-template-columns: 110px 1fr 64px; align-items: center; gap: 10px; font-size: 12px; color: #c2c4d1; }
+  .bar-row .bar-track { background: #26262e; border-radius: 4px; height: 10px; overflow: hidden; }
+  .bar-row .bar-fill { height: 100%; border-radius: 4px; background: #3b82f6; }
+  .bar-row .bar-num { text-align: right; color: #8b8e9e; font-variant-numeric: tabular-nums; }
+  .bar-empty { font-size: 12px; color: #6e7182; }
+  .bar-sub { font-size: 11px; font-weight: 700; color: #8b8e9e; text-transform: uppercase; letter-spacing: 0.06em; margin: 14px 0 8px; }
+  .bar-sub:first-child { margin-top: 0; }
+  .news-top { list-style: none; counter-reset: n; }
+  .news-top li { counter-increment: n; display: grid; grid-template-columns: 22px 1fr 54px; gap: 8px; padding: 7px 0; border-bottom: 1px solid #2a2a33; font-size: 12px; color: #d1d4e0; align-items: baseline; }
+  .news-top li:last-child { border-bottom: none; }
+  .news-top li::before { content: counter(n); color: #6e7182; font-weight: 700; }
+  .news-top a { color: #d1d4e0; text-decoration: none; }
+  .news-top a:hover { color: #fff; text-decoration: underline; }
+  .news-top .news-meta { display: block; font-size: 11px; color: #6e7182; margin-top: 2px; }
+  .news-top .bar-num { text-align: right; color: #f0c040; font-weight: 700; }
   @media (max-width: 980px) {
-    .analytics-charts-grid {
+    .analytics-kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .analytics-charts-grid, .analytics-charts-grid.halves, .analytics-charts-grid.thirds {
       grid-template-columns: 1fr;
     }
   }
@@ -418,6 +440,16 @@
         <div class="kpi-value" id="kpi-avg-visits">---</div>
         <div class="kpi-subtext" id="kpi-avg-subtext">Visite / giorno nel periodo</div>
       </div>
+      <div class="kpi-card kpi-newret">
+        <div class="kpi-label">Nuovi / Di ritorno</div>
+        <div class="kpi-value" id="kpi-newret">---</div>
+        <div class="kpi-subtext" id="kpi-newret-sub">Visitatori del periodo</div>
+      </div>
+      <div class="kpi-card kpi-etsy">
+        <div class="kpi-label">Clic verso Etsy</div>
+        <div class="kpi-value"><span id="kpi-etsy">---</span><span class="kpi-delta" id="kpi-etsy-delta"></span></div>
+        <div class="kpi-subtext" id="kpi-etsy-sub">Nel periodo</div>
+      </div>
       <div class="kpi-card kpi-device">
         <div class="kpi-label">Ripartizione Dispositivi</div>
         <div class="kpi-value" id="kpi-device-ratio">---</div>
@@ -432,7 +464,7 @@
           <span>Andamento Visite Giornaliere</span>
           <span style="font-size:11px;color:#8f92a1;font-weight:normal;" id="trend-range-label">Ultimi 30 giorni</span>
         </div>
-        <div class="analytics-chart-subtitle">Confronto tra visite totali e visitatori unici giornalieri</div>
+        <div class="analytics-chart-subtitle" id="trend-subtitle">Visite totali e visitatori unici · fasce grigie = weekend di gara</div>
         <div class="chart-canvas-wrap">
           <canvas id="chart-daily-trend"></canvas>
         </div>
@@ -461,6 +493,58 @@
         <div class="chart-canvas-wrap hourly-wrap">
           <canvas id="chart-hourly-activity"></canvas>
         </div>
+      </div>
+    </div>
+
+    <!-- Row 4: Giorni della settimana + Pagine -->
+    <div class="analytics-charts-grid halves">
+      <div class="analytics-chart-card">
+        <div class="analytics-chart-title">
+          <span>Visite per giorno della settimana</span>
+          <span style="font-size:11px;color:#8f92a1;font-weight:normal;" id="weekday-range-label">Media periodo</span>
+        </div>
+        <div class="analytics-chart-subtitle" id="race-compare">Media visite al giorno</div>
+        <div class="chart-canvas-wrap weekday-wrap">
+          <canvas id="chart-weekday"></canvas>
+        </div>
+      </div>
+      <div class="analytics-chart-card">
+        <div class="analytics-chart-title">
+          <span>Pagine più viste</span>
+          <span style="font-size:11px;color:#8f92a1;font-weight:normal;">Storico</span>
+        </div>
+        <div class="analytics-chart-subtitle">Visualizzazioni per pagina</div>
+        <div class="bar-list" id="bars-page"></div>
+      </div>
+    </div>
+
+    <!-- Row 5: Provenienza, Area/Lingua, Browser/Sistema -->
+    <div class="analytics-charts-grid thirds">
+      <div class="analytics-chart-card">
+        <div class="analytics-chart-title"><span>Da dove arrivano</span><span style="font-size:11px;color:#8f92a1;font-weight:normal;">Sessioni</span></div>
+        <div class="analytics-chart-subtitle">Sito di provenienza all'ingresso</div>
+        <div class="bar-list" id="bars-src"></div>
+      </div>
+      <div class="analytics-chart-card">
+        <div class="analytics-chart-title"><span>Area e lingua</span><span style="font-size:11px;color:#8f92a1;font-weight:normal;">Sessioni</span></div>
+        <div class="analytics-chart-subtitle">Area stimata dal fuso orario, lingua del browser</div>
+        <div class="bar-sub">Area</div><div class="bar-list" id="bars-geo"></div>
+        <div class="bar-sub">Lingua</div><div class="bar-list" id="bars-lang"></div>
+      </div>
+      <div class="analytics-chart-card">
+        <div class="analytics-chart-title"><span>Browser e sistema</span><span style="font-size:11px;color:#8f92a1;font-weight:normal;">Sessioni</span></div>
+        <div class="analytics-chart-subtitle">Con cosa navigano i visitatori</div>
+        <div class="bar-sub">Browser</div><div class="bar-list" id="bars-br"></div>
+        <div class="bar-sub">Sistema</div><div class="bar-list" id="bars-os"></div>
+      </div>
+    </div>
+
+    <!-- Row 6: Notizie più cliccate -->
+    <div class="analytics-charts-grid secondary-row">
+      <div class="analytics-chart-card">
+        <div class="analytics-chart-title"><span>Notizie più cliccate</span><span style="font-size:11px;color:#8f92a1;font-weight:normal;" id="news-top-label">Ultimi giorni</span></div>
+        <div class="analytics-chart-subtitle">Clic su "Read article" nella home (dall'archivio aggiornato da GitHub Actions)</div>
+        <ol class="news-top" id="news-top"></ol>
       </div>
     </div>
   </div>
@@ -1560,6 +1644,108 @@ let analyticsTimer = null;
 const ANALYTICS_REFRESH_MS = 60000;      // aggiornamento automatico ogni minuto
 if (typeof Chart !== 'undefined') Chart.defaults.animation = false; // niente animazioni: refresh ogni minuto più leggero
 const COUNTAPI = 'https://countapi.mileshilliard.com/api/v1/get/overrevving_';
+let chartWeekdayInstance = null;
+let analyticsLoads = 0;
+let liveBreakdowns = null;
+let raceCalendar = null;
+// Ripartizioni scritte da js/stats.js (stesse chiavi di snapshot_analytics.py)
+const BREAKDOWNS = {
+  page: ['index', 'category', 'motogp', 'event', 'event_moto2', 'event_moto3', 'test_event', 'other'],
+  src: ['direct', 'google', 'search', 'social', 'etsy', 'other', 'internal'],
+  lang: ['it', 'en', 'es', 'fr', 'de', 'pt', 'nl', 'other'],
+  geo: ['IT', 'ES', 'FR', 'DE', 'GB', 'NL', 'PT', 'CH', 'AT', 'BE', 'US', 'BR', 'AR', 'AU', 'JP', 'ID', 'TH', 'MY', 'EU', 'AM', 'AS', 'AF', 'OT'],
+  br: ['chrome', 'safari', 'edge', 'firefox', 'samsung', 'opera', 'other'],
+  os: ['windows', 'android', 'ios', 'macos', 'linux', 'other']
+};
+const BREAKDOWN_LABELS = {
+  page: { index: 'Home', category: 'Categorie', motogp: 'MotoGP', event: 'Evento MotoGP', event_moto2: 'Evento Moto2', event_moto3: 'Evento Moto3', test_event: 'Test MotoGP', other: 'Altro' },
+  src: { direct: 'Diretto / app', google: 'Google', search: 'Altri motori', social: 'Social', etsy: 'Etsy', other: 'Altri siti', internal: 'Interno' },
+  lang: { it: 'Italiano', en: 'Inglese', es: 'Spagnolo', fr: 'Francese', de: 'Tedesco', pt: 'Portoghese', nl: 'Olandese', other: 'Altre' },
+  geo: { IT: 'Italia', ES: 'Spagna', FR: 'Francia', DE: 'Germania', GB: 'Regno Unito', NL: 'Paesi Bassi', PT: 'Portogallo', CH: 'Svizzera', AT: 'Austria', BE: 'Belgio', US: 'USA', BR: 'Brasile', AR: 'Argentina', AU: 'Australia', JP: 'Giappone', ID: 'Indonesia', TH: 'Thailandia', MY: 'Malesia', EU: 'Altra Europa', AM: 'Altre Americhe', AS: 'Altra Asia', AF: 'Africa', OT: 'Altro' },
+  br: { chrome: 'Chrome', safari: 'Safari', edge: 'Edge', firefox: 'Firefox', samsung: 'Samsung', opera: 'Opera', other: 'Altro' },
+  os: { windows: 'Windows', android: 'Android', ios: 'iOS', macos: 'macOS', linux: 'Linux', other: 'Altro' }
+};
+const DAILY_FIELDS = { visits: 'daily_', unique: 'daily_unique_', new: 'new_', ret: 'ret_', etsy: 'etsy_click_' };
+const BAR_COLORS = { page: '#3b82f6', src: '#10b981', geo: '#f59e0b', lang: '#8b5cf6', br: '#ec4899', os: '#06b6d4' };
+
+// Weekend di gara dal calendario del database (MotoGP, F1, SBK, MXGP): venerdì-domenica
+async function loadRaceCalendar() {
+  if (raceCalendar) return raceCalendar;
+  raceCalendar = {};
+  try {
+    const res = await fetch('exports/csv/calendar_events.csv');
+    if (!res.ok) return raceCalendar;
+    (await res.text()).trim().split('\n').slice(1).forEach(line => {
+      const c = line.split(',');
+      const cat = c[1], name = c[3], date = c[4];
+      if (!['MOTOGP', 'F1', 'SBK', 'MXGP'].includes(cat) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+      const label = (cat === 'MOTOGP' ? 'MotoGP' : cat) + ' ' + name;
+      for (let i = 0; i < 3; i++) {
+        const k = formatItalianDateKey(new Date(Date.parse(date + 'T12:00:00Z') - i * 86400000));
+        (raceCalendar[k] = raceCalendar[k] || []).includes(label) || raceCalendar[k].push(label);
+      }
+    });
+  } catch (e) {}
+  return raceCalendar;
+}
+
+function renderBars(id, group, values) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const entries = Object.entries(values || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  const total = entries.reduce((s, [, v]) => s + v, 0);
+  if (!total) { el.innerHTML = '<div class="bar-empty">Ancora nessun dato: si riempie con le prossime visite.</div>'; return; }
+  const max = entries[0][1];
+  el.innerHTML = entries.slice(0, 8).map(([k, v]) =>
+    '<div class="bar-row"><span>' + (BREAKDOWN_LABELS[group][k] || k) + '</span>' +
+    '<div class="bar-track"><div class="bar-fill" style="width:' + (v / max * 100).toFixed(1) + '%;background:' + BAR_COLORS[group] + '"></div></div>' +
+    '<span class="bar-num">' + Math.round(v / total * 100) + '% · ' + fmtIt(v) + '</span></div>').join('');
+}
+
+function renderNewsTop(news) {
+  const el = document.getElementById('news-top');
+  if (!el) return;
+  const items = Object.values(news || {}).sort((a, b) => b.clicks - a.clicks).slice(0, 10);
+  if (!items.length) { el.innerHTML = '<div class="bar-empty">Ancora nessun clic registrato sulle notizie.</div>'; return; }
+  const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  el.innerHTML = items.map(n => '<li><span><a href="' + esc(n.link) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a>' +
+    '<span class="news-meta">' + esc(n.category) + ' · ' + esc(n.source) + ' · ' + esc(n.date) + '</span></span>' +
+    '<span class="bar-num">' + fmtIt(n.clicks) + '</span></li>').join('');
+}
+
+function renderWeekdayChart(dayKeys, totals) {
+  const canvas = document.getElementById('chart-weekday');
+  if (!canvas) return;
+  const names = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+  const sum = [0, 0, 0, 0, 0, 0, 0], cnt = [0, 0, 0, 0, 0, 0, 0];
+  dayKeys.forEach((k, i) => { const wd = (new Date(k + 'T12:00:00Z').getUTCDay() + 6) % 7; sum[wd] += totals[i]; cnt[wd]++; });
+  const avg = sum.map((s, i) => cnt[i] ? +(s / cnt[i]).toFixed(1) : 0);
+  if (chartWeekdayInstance) chartWeekdayInstance.destroy();
+  chartWeekdayInstance = new Chart(canvas.getContext('2d'), {
+    type: 'bar',
+    data: { labels: names, datasets: [{ label: 'Media visite', data: avg, backgroundColor: avg.map((v, i) => i >= 4 ? 'rgba(225, 6, 0, 0.7)' : 'rgba(59, 130, 246, 0.65)'), borderRadius: 4 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { backgroundColor: '#1b1b22', borderColor: '#3c3c4a', borderWidth: 1, callbacks: { label: c => ' Media: ' + c.parsed.y.toLocaleString('it-IT') + ' visite' } } },
+      scales: { x: { grid: { display: false }, ticks: { color: '#8b8e9e', font: { size: 11 } } }, y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#8b8e9e', font: { size: 10 }, precision: 0 } } }
+    }
+  });
+}
+
+// Plugin Chart.js: fasce grigie sui giorni di weekend di gara
+const raceBandsPlugin = {
+  id: 'raceBands',
+  beforeDatasetsDraw(chart, args, opts) {
+    const flags = opts && opts.flags;
+    if (!flags) return;
+    const { ctx, chartArea, scales: { x } } = chart;
+    const step = x.getPixelForValue(1) - x.getPixelForValue(0);
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    flags.forEach((f, i) => { if (f) ctx.fillRect(x.getPixelForValue(i) - step / 2, chartArea.top, step, chartArea.bottom - chartArea.top); });
+    ctx.restore();
+  }
+};
 
 function toggleAnalyticsMinimize() {
   const bodyEl = document.getElementById('analytics-body');
@@ -1639,28 +1825,35 @@ async function loadAnalyticsData() {
   const prevKeys = allKeys.slice(0, days);
   const dayLabels = dayKeys.map(k => k.slice(8, 10) + '/' + k.slice(5, 7));
 
-  const archive = await loadAnalyticsArchive();
+  const [archive, races] = await Promise.all([loadAnalyticsArchive(), loadRaceCalendar()]);
   const arch = (archive && archive.daily) || {};
+  // Ripartizioni dal vivo al primo caricamento e poi ogni 5 minuti (sono ~60 richieste)
+  const wantBreakdowns = analyticsLoads++ % 5 === 0;
 
   // Dal vivo: oggi, ieri e i giorni del periodo non ancora in archivio
   const liveDays = dayKeys.filter((k, i) => i >= days - 2 || !arch[k]);
   const hourKeys = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'));
-  const [liveTot, liveUniq, totalUnique, mobileHits, deskHits, hourlyLive] = await Promise.all([
-    Promise.all(liveDays.map(k => safeFetchCount('daily_' + k))),
-    Promise.all(liveDays.map(k => safeFetchCount('daily_unique_' + k))),
+  const fields = Object.keys(DAILY_FIELDS);
+  const [liveDaily, totalUnique, mobileHits, deskHits, hourlyLive, bdLive] = await Promise.all([
+    Promise.all(liveDays.map(k => Promise.all(fields.map(f => safeFetchCount(DAILY_FIELDS[f] + k))))),
     safeFetchCount('unique_visitors'),
     safeFetchCount('device_mobile'),
     safeFetchCount('device_desktop'),
-    Promise.all(hourKeys.map(h => safeFetchCount('hour_' + h)))
+    Promise.all(hourKeys.map(h => safeFetchCount('hour_' + h))),
+    wantBreakdowns ? Promise.all(Object.entries(BREAKDOWNS).map(async ([g, keys]) => {
+      const vals = await Promise.all(keys.map(k => safeFetchCount(g + '_' + k)));
+      return [g, Object.fromEntries(keys.map((k, i) => [k, vals[i]]))];
+    })) : null
   ]);
+  if (bdLive && bdLive.some(([, v]) => Object.values(v).some(x => x !== null))) liveBreakdowns = Object.fromEntries(bdLive);
 
   const live = {};
   let liveFailures = 0;
   liveDays.forEach((k, i) => {
-    if (liveTot[i] === null) { liveFailures++; return; }
-    live[k] = { visits: liveTot[i], unique: liveUniq[i] ?? 0 };
+    if (liveDaily[i][0] === null) { liveFailures++; return; }
+    live[k] = Object.fromEntries(fields.map((f, j) => [f, liveDaily[i][j] ?? (arch[k] && arch[k][f]) ?? 0]));
   });
-  const dayVal = (k, f) => (live[k] ? live[k][f] : arch[k] ? arch[k][f] : 0);
+  const dayVal = (k, f) => (live[k] ? live[k][f] : arch[k] ? (arch[k][f] || 0) : 0);
   const dailyTotals = dayKeys.map(k => dayVal(k, 'visits'));
   const dailyUniques = dayKeys.map(k => dayVal(k, 'unique'));
   const prevSum = prevKeys.reduce((s, k) => s + dayVal(k, 'visits'), 0);
@@ -1700,7 +1893,36 @@ async function loadAnalyticsData() {
     elDevSub.textContent = 'Nessun dato registrato';
   }
 
-  renderDailyTrendChart(dayLabels, dailyTotals, dailyUniques);
+  // Nuovi / ritorno ed Etsy nel periodo
+  const sumF = (keys, f) => keys.reduce((s, k) => s + dayVal(k, f), 0);
+  const nNew = sumF(dayKeys, 'new'), nRet = sumF(dayKeys, 'ret');
+  document.getElementById('kpi-newret').textContent = (nNew + nRet) ? Math.round(nNew / (nNew + nRet) * 100) + '% / ' + Math.round(nRet / (nNew + nRet) * 100) + '%' : '---';
+  document.getElementById('kpi-newret-sub').textContent = (nNew + nRet) ? 'Nuovi: ' + fmtIt(nNew) + ' | Ritorno: ' + fmtIt(nRet) : 'Dati raccolti da oggi in poi';
+  const etsy = sumF(dayKeys, 'etsy');
+  document.getElementById('kpi-etsy').textContent = fmtIt(etsy);
+  setDelta('kpi-etsy-delta', etsy, prevCovered ? sumF(prevKeys, 'etsy') : 0);
+  const etsyTot = (archive && archive.totals && archive.totals.etsy_total) || 0;
+  document.getElementById('kpi-etsy-sub').textContent = 'Nel periodo' + (sumVisits ? ' · ' + (etsy / sumVisits * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '% delle visite' : '') + (etsyTot ? ' · totale ' + fmtIt(etsyTot) : '');
+
+  // Weekend di gara vs altri giorni
+  const raceFlags = dayKeys.map(k => !!races[k]);
+  const avgOf = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+  const raceAvg = avgOf(dailyTotals.filter((v, i) => raceFlags[i]));
+  const otherAvg = avgOf(dailyTotals.filter((v, i) => !raceFlags[i]));
+  const rc = document.getElementById('race-compare');
+  if (rc) rc.textContent = raceFlags.some(Boolean) && otherAvg
+    ? 'Weekend di gara: ' + raceAvg.toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' visite/giorno contro ' + otherAvg.toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' negli altri giorni (' + (raceAvg >= otherAvg ? '+' : '') + Math.round((raceAvg - otherAvg) / otherAvg * 100) + '%)'
+    : 'Nessun weekend di gara nel periodo selezionato';
+  document.getElementById('weekday-range-label').textContent = 'Media ultimi ' + days + ' giorni';
+  renderWeekdayChart(dayKeys, dailyTotals);
+
+  // Ripartizioni (dal vivo se disponibili, altrimenti archivio)
+  const bd = liveBreakdowns || (archive && archive.breakdowns) || {};
+  Object.keys(BREAKDOWNS).forEach(g => renderBars('bars-' + g, g, bd[g]));
+  renderNewsTop(archive && archive.news);
+  document.getElementById('news-top-label').textContent = archive && archive.updated ? 'Archivio del ' + new Date(archive.updated).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'Archivio non ancora creato';
+
+  renderDailyTrendChart(dayLabels, dailyTotals, dailyUniques, raceFlags, dayKeys.map(k => races[k]));
   renderDeviceChart(mob, desk);
   renderHourlyChart(hourKeys, hourly);
 
@@ -1717,7 +1939,7 @@ async function loadAnalyticsData() {
   }
 }
 
-function renderDailyTrendChart(labels, totals, uniques) {
+function renderDailyTrendChart(labels, totals, uniques, raceFlags, raceNames) {
   const canvas = document.getElementById('chart-daily-trend');
   if (!canvas || typeof Chart === 'undefined') return;
 
@@ -1736,6 +1958,7 @@ function renderDailyTrendChart(labels, totals, uniques) {
 
   chartDailyTrendInstance = new Chart(ctx, {
     type: 'line',
+    plugins: [raceBandsPlugin],
     data: {
       labels: labels,
       datasets: [
@@ -1775,6 +1998,7 @@ function renderDailyTrendChart(labels, totals, uniques) {
         intersect: false
       },
       plugins: {
+        raceBands: { flags: raceFlags },
         legend: {
           display: true,
           position: 'top',
@@ -1791,7 +2015,10 @@ function renderDailyTrendChart(labels, totals, uniques) {
           bodyColor: '#e0e0e0',
           borderColor: '#3c3c4a',
           borderWidth: 1,
-          padding: 10
+          padding: 10,
+          callbacks: {
+            afterTitle: items => (raceNames && raceNames[items[0].dataIndex]) ? '🏁 ' + raceNames[items[0].dataIndex].join(', ') : ''
+          }
         }
       },
       scales: {

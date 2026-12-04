@@ -7,7 +7,9 @@ index.html incrementa) e li salva nel repo, cosi restano anche se l'API
 sparisce e si possono usare in Grafana:
 
   - data/analytics/site_visits.json          (letto da admin.html)
-  - exports/csv/site_visits_daily.csv         (data, visite, unici)
+  - exports/csv/site_visits_daily.csv         (data, visite, unici, nuovi, ritorno, clic Etsy, clic news)
+  - exports/csv/site_breakdowns.csv           (pagine, provenienza, lingua, area, browser, sistema)
+  - exports/csv/site_news_clicks.csv          (notizie più cliccate)
   - exports/csv/site_analytics_snapshots.csv  (storico contatori cumulativi:
       unici totali, mobile, desktop, ore 00-23; una riga per esecuzione
       solo se qualcosa e cambiato -> le differenze danno le visite per ora)
@@ -21,6 +23,7 @@ import os
 import sys
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -35,6 +38,24 @@ JSON_PATH = os.path.join(BASE, "data", "analytics", "site_visits.json")
 DAILY_CSV = os.path.join(BASE, "exports", "csv", "site_visits_daily.csv")
 SNAP_CSV = os.path.join(BASE, "exports", "csv", "site_analytics_snapshots.csv")
 HOURS = [f"{h:02d}" for h in range(24)]
+NEWS_PATH = os.path.join(BASE, "data", "news.json")
+BREAKDOWN_CSV = os.path.join(BASE, "exports", "csv", "site_breakdowns.csv")
+NEWS_CSV = os.path.join(BASE, "exports", "csv", "site_news_clicks.csv")
+
+# Contatori cumulativi scritti da js/stats.js (stesse chiavi lette da admin.html)
+BREAKDOWNS = {
+    "page": ["index", "category", "motogp", "event", "event_moto2", "event_moto3", "test_event", "other"],
+    "src": ["direct", "google", "search", "social", "etsy", "other", "internal"],
+    "lang": ["it", "en", "es", "fr", "de", "pt", "nl", "other"],
+    "geo": ["IT", "ES", "FR", "DE", "GB", "NL", "PT", "CH", "AT", "BE", "US", "BR", "AR", "AU", "JP", "ID", "TH", "MY",
+            "EU", "AM", "AS", "AF", "OT"],
+    "br": ["chrome", "safari", "edge", "firefox", "samsung", "opera", "other"],
+    "os": ["windows", "android", "ios", "macos", "linux", "other"],
+}
+# Contatori giornalieri: campo nel json -> prefisso chiave
+DAILY_FIELDS = {"visits": "daily_", "unique": "daily_unique_", "new": "new_", "ret": "ret_",
+                "etsy": "etsy_click_", "news": "news_click_"}
+NEWS_DAYS = 4           # clic contati per le notizie pubblicate negli ultimi giorni
 
 
 class ApiDown(Exception):
@@ -72,15 +93,40 @@ def main():
             "mobile": get_count("device_mobile"),
             "desktop": get_count("device_desktop"),
         }
+        totals["etsy_total"] = get_count("etsy_click")
         hours = {h: get_count("hour_" + h) for h in HOURS}
+        breakdowns = {g: {k: get_count(f"{g}_{k}") for k in keys} for g, keys in BREAKDOWNS.items()}
 
+        todo = []
         for i in range(BACKFILL_DAYS):
             d = (today - timedelta(days=i)).isoformat()
-            if i >= REFRESH_DAYS and d in daily:
+            if i < REFRESH_DAYS or not all(f in daily.get(d, {}) for f in DAILY_FIELDS):
+                todo += [(d, f, prefix + d) for f, prefix in DAILY_FIELDS.items()]
+        # richieste in parallelo (il primo giro ne fa circa mille)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            values = list(pool.map(lambda t: get_count(t[2]), todo))
+        for (d, f, _), v in zip(todo, values):
+            daily.setdefault(d, {})[f] = v
+
+        # Clic sulle notizie recenti (id stabile da data/news.json)
+        news = db.get("news", {})
+        try:
+            with open(NEWS_PATH, encoding="utf-8") as f:
+                items = json.load(f).get("items", [])
+        except Exception:
+            items = []
+        limit = (datetime.now(timezone.utc) - timedelta(days=NEWS_DAYS)).isoformat()
+        for it in items:
+            nid = "".join(c for c in str(it.get("id", "")) if c.isalnum() or c in "_-")[:24]
+            if not nid or (it.get("pubDateISO") or "") < limit:
                 continue
-            visits = get_count("daily_" + d)
-            unique = get_count("daily_unique_" + d)
-            daily[d] = {"visits": visits, "unique": unique}
+            clicks = get_count("news_" + nid)
+            if clicks:
+                news[nid] = {"clicks": clicks, "title": it.get("title", ""), "category": it.get("category", ""),
+                             "source": it.get("source", ""), "date": (it.get("pubDateISO") or "")[:10],
+                             "link": it.get("link", "")}
+        # tiene le 200 notizie più cliccate
+        news = dict(sorted(news.items(), key=lambda kv: -kv[1]["clicks"])[:200])
     except ApiDown as e:
         print(f"CountAPI non raggiungibile ({e}): nessuna modifica.")
         return 0
@@ -92,6 +138,8 @@ def main():
         "source": "countapi.mileshilliard.com",
         "totals": totals,
         "hours": hours,
+        "breakdowns": breakdowns,
+        "news": news,
         "daily": daily,
     }
     os.makedirs(os.path.dirname(JSON_PATH), exist_ok=True)
@@ -101,9 +149,23 @@ def main():
     os.makedirs(os.path.dirname(DAILY_CSV), exist_ok=True)
     with open(DAILY_CSV, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["date", "visits", "unique_visitors"])
+        w.writerow(["date", "visits", "unique_visitors", "new_visitors", "returning_visitors", "etsy_clicks", "news_clicks"])
         for d, v in daily.items():
-            w.writerow([d, v["visits"], v["unique"]])
+            w.writerow([d] + [v.get(f, 0) for f in DAILY_FIELDS])
+
+    # Ripartizioni (valori cumulativi attuali, formato lungo comodo per Grafana)
+    with open(BREAKDOWN_CSV, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["timestamp_utc", "dimension", "value", "count"])
+        for g, vals in breakdowns.items():
+            for k, c in vals.items():
+                w.writerow([now_iso, g, k, c])
+
+    with open(NEWS_CSV, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["news_id", "clicks", "published", "category", "source", "title", "link"])
+        for nid, n in news.items():
+            w.writerow([nid, n["clicks"], n["date"], n["category"], n["source"], n["title"], n["link"]])
 
     # Storico cumulativo: aggiunge una riga solo se i valori sono cambiati
     row_vals = [totals["unique_total"], totals["mobile"], totals["desktop"]] + [hours[h] for h in HOURS]

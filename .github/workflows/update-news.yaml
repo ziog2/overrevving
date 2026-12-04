@@ -27,6 +27,7 @@ jobs:
 
       - name: Salva statistiche visite (CountAPI) nel database
         continue-on-error: true
+        timeout-minutes: 10
         run: |
           python3 .github/scripts/snapshot_analytics.py
 
