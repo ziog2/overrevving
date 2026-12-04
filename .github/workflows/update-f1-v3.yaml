@@ -44,7 +44,7 @@ jobs:
         run: |
           node .github/scripts/update_standings.js
 
-      - name: Aggiorna dati evento (event.html, event_moto2.html, event_moto3.html)
+      - name: Aggiorna dati evento (js/motogp_event_data.js, js/moto2_event_data.js, js/moto3_event_data.js)
         run: |
           python3 .github/scripts/update_event_data.py
 

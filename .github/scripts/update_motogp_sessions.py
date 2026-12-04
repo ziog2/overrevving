@@ -682,9 +682,9 @@ def update_session_datasets(session_name):
 def update_event_html_results():
     """
     Checks Dorna Classification PDFs and PulseLive API to update STATIC_EVENT_DATA
-    and SESSION_WEATHER_DATA in event.html.
+    and SESSION_WEATHER_DATA in js/motogp_event_data.js.
     """
-    event_path = os.path.join(BASE_DIR, 'event.html')
+    event_path = os.path.join(BASE_DIR, 'js', 'motogp_event_data.js')
     if not os.path.exists(event_path):
         return False
 
@@ -696,9 +696,9 @@ def update_event_html_results():
 
     # Extract STATIC_EVENT_DATA
     idx_s_start = html.find('const STATIC_EVENT_DATA = {')
-    idx_s_end = html.find('function getQueryParams()', idx_s_start) if idx_s_start != -1 else -1
+    idx_s_end = html.find('// END_STATIC_EVENT_DATA', idx_s_start) if idx_s_start != -1 else -1
     if idx_s_start == -1 or idx_s_end == -1:
-        print("  Error: Cannot find STATIC_EVENT_DATA in event.html")
+        print("  Error: Cannot find STATIC_EVENT_DATA in js/motogp_event_data.js")
         return False
 
     s_slice = html[idx_s_start:idx_s_end]
@@ -801,14 +801,14 @@ def update_event_html_results():
             idx_w_end = idx_w_start + len(w_slice)
             # Re-locate idx_s_start since w_slice modified text before it
             idx_s_start = html.find('const STATIC_EVENT_DATA = {')
-            idx_s_end = html.find('function getQueryParams()', idx_s_start)
+            idx_s_end = html.find('// END_STATIC_EVENT_DATA', idx_s_start)
             s_slice = html[idx_s_start:idx_s_end]
             updated = True
 
     if updated:
         with open(event_path, 'w', encoding='utf-8') as f:
             f.write(html)
-        print("✓ event.html successfully updated with official Dorna results and weather!")
+        print("✓ js/motogp_event_data.js successfully updated with official Dorna results and weather!")
     return updated
 
 def main():
@@ -816,7 +816,7 @@ def main():
     print("MotoGP Automated Results & Analysis Update Engine")
     print("==================================================")
 
-    # 1. Update event.html with official Dorna classification, PulseLive API, and Sprint/Race lap charts & sectors
+    # 1. Update js/motogp_event_data.js with official Dorna classification, PulseLive API, and Sprint/Race lap charts & sectors
     print("\n[Step 1/5] Checking Dorna Classification PDFs & PulseLive API for MotoGP...")
     class_updated = update_event_html_results()
     try:
