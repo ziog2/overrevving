@@ -21,6 +21,7 @@ import csv
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -29,7 +30,8 @@ from zoneinfo import ZoneInfo
 
 API = "https://countapi.mileshilliard.com/api/v1/get/"
 PREFIX = "overrevving_"
-BACKFILL_DAYS = 180     # al primo avvio recupera fino a 6 mesi
+BACKFILL_DAYS = 180     # recupera fino a 6 mesi, a blocchi
+MAX_BACKFILL = 300      # richieste massime per esecuzione sui giorni vecchi
 REFRESH_DAYS = 3        # gli ultimi giorni vengono sempre riletti
 ROME = ZoneInfo("Europe/Rome")
 
@@ -65,7 +67,9 @@ class ApiDown(Exception):
 def get_count(key):
     """Valore del contatore; 0 se la chiave non esiste; ApiDown se l'API non risponde."""
     req = urllib.request.Request(API + PREFIX + key, headers={"User-Agent": "overrevving-stats"})
-    for _ in range(3):
+    for attempt in range(4):
+        if attempt:
+            time.sleep(2 ** attempt)   # 2, 4, 8 s: rispetta i limiti dell'API
         try:
             with urllib.request.urlopen(req, timeout=10) as r:
                 return int(float(json.load(r).get("value", 0)))
@@ -97,16 +101,33 @@ def main():
         hours = {h: get_count("hour_" + h) for h in HOURS}
         breakdowns = {g: {k: get_count(f"{g}_{k}") for k in keys} for g, keys in BREAKDOWNS.items()}
 
-        todo = []
+        todo, old = [], 0
         for i in range(BACKFILL_DAYS):
             d = (today - timedelta(days=i)).isoformat()
             if i < REFRESH_DAYS or not all(f in daily.get(d, {}) for f in DAILY_FIELDS):
+                if i >= REFRESH_DAYS:
+                    old += len(DAILY_FIELDS)
+                    if old > MAX_BACKFILL:
+                        break   # il resto alla prossima esecuzione
                 todo += [(d, f, prefix + d) for f, prefix in DAILY_FIELDS.items()]
-        # richieste in parallelo (il primo giro ne fa circa mille)
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            values = list(pool.map(lambda t: get_count(t[2]), todo))
+
+        def safe(key):
+            try:
+                return get_count(key)
+            except ApiDown:
+                return None
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            values = list(pool.map(lambda t: safe(t[2]), todo))
+        failed = 0
+        by_day = {}
         for (d, f, _), v in zip(todo, values):
-            daily.setdefault(d, {})[f] = v
+            by_day.setdefault(d, {})[f] = v
+        for d, vals in by_day.items():
+            if any(v is None for v in vals.values()):
+                failed += 1     # giorno incompleto: riprovato alla prossima esecuzione
+                continue
+            daily[d] = vals
 
         # Clic sulle notizie recenti (id stabile da data/news.json)
         news = db.get("news", {})
@@ -120,7 +141,7 @@ def main():
             nid = "".join(c for c in str(it.get("id", "")) if c.isalnum() or c in "_-")[:24]
             if not nid or (it.get("pubDateISO") or "") < limit:
                 continue
-            clicks = get_count("news_" + nid)
+            clicks = safe("news_" + nid)
             if clicks:
                 news[nid] = {"clicks": clicks, "title": it.get("title", ""), "category": it.get("category", ""),
                              "source": it.get("source", ""), "date": (it.get("pubDateISO") or "")[:10],
@@ -183,7 +204,7 @@ def main():
                 w.writerow(["timestamp_utc", "unique_total", "mobile", "desktop"] + [f"hour_{h}" for h in HOURS])
             w.writerow([now_iso] + row_vals)
 
-    print(f"Statistiche salvate: {len(daily)} giorni, unici totali {totals['unique_total']}.")
+    print(f"Statistiche salvate: {len(daily)} giorni ({failed} da riprovare), unici totali {totals['unique_total']}.")
     return 0
 
 
