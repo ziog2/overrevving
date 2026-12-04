@@ -31,15 +31,22 @@ jobs:
         run: |
           python3 .github/scripts/fetch_news.py
 
+      - name: Salva statistiche visite (CountAPI) nel database
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          python3 .github/scripts/snapshot_analytics.py
+
       - name: Commit e push automatico delle notizie
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           git add data/news.json js/news.js
+          git add data/analytics exports/csv 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Nessuna nuova notizia da inviare."
           else
-            git commit -m "Aggiornamento notizie motorsport [skip ci]"
+            git commit -m "Aggiornamento notizie e statistiche visite [skip ci]"
             for i in 1 2 3; do
               git pull --rebase origin main && git push origin main && exit 0
               sleep $((i * 5))
