@@ -84,16 +84,22 @@
   }
   .login-box h2 { font-size: 16px; color: #e0e0e0; margin-bottom: 20px; }
   .login-box input {
-    width: 100%; background: #1e1e22; color: #ddd; border: 1px solid #444;
-    border-radius: 8px; padding: 10px; font-size: 14px; margin-bottom: 12px;
-    text-align: center; letter-spacing: 0.1em;
+    width: 100%; background: #1e1e22; color: #fff; border: 1px solid #444;
+    border-radius: 8px; padding: 10px 10px 10px 0.6em; font-size: 26px; margin-bottom: 12px;
+    text-align: center; letter-spacing: 0.6em; font-family: 'Courier New', monospace;
   }
+  .login-box input:focus { outline: none; border-color: #3d6bbd; }
+  .login-box input:disabled { opacity: 0.5; }
+  .login-hint { font-size: 12px; color: #888; margin-bottom: 14px; }
+  .login-box .passkey-btn { background: #2a2a3a; border: 1px solid #4a4a7a; color: #c8c8f0; margin-top: 4px; }
+  .login-box .passkey-btn:hover { background: #3a3a4a; }
+  .login-box .hidden, .hidden { display: none !important; }
   .login-box button {
     width: 100%; background: #3d6bbd; color: #fff; border: none;
     border-radius: 8px; padding: 10px; font-size: 14px; font-weight: 600; cursor: pointer;
   }
   .login-box button:hover { background: #4d7bcd; }
-  .login-error { color: #ca5f5f; font-size: 12px; margin-top: 8px; display: none; }
+  .login-error { color: #ca5f5f; font-size: 12px; margin-top: 8px; min-height: 15px; }
   /* Modal */
   .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
   .overlay.open { display: flex; }
@@ -196,7 +202,7 @@
   }
   .analytics-kpi-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 14px;
     margin-bottom: 22px;
   }
@@ -222,6 +228,14 @@
   .kpi-card.kpi-total-unique::before { background: #f59e0b; }
   .kpi-card.kpi-avg-visits::before   { background: #8b5cf6; }
   .kpi-card.kpi-device::before       { background: #ec4899; }
+  .kpi-card.kpi-period::before       { background: #06b6d4; }
+  .kpi-delta { font-size: 11px; font-weight: 700; margin-left: 6px; }
+  .kpi-delta.up { color: #4ade80; }
+  .kpi-delta.down { color: #f87171; }
+  .analytics-title .analytics-badge.live { animation: livePulse 2s ease-in-out infinite; }
+  .analytics-title .analytics-badge.off { background: #3a1a1a; color: #ca5f5f; animation: none; }
+  @keyframes livePulse { 50% { opacity: 0.45; } }
+  .analytics-status-tag.err { color: #ca5f5f; }
   .kpi-label {
     font-size: 11px;
     font-weight: 600;
@@ -296,8 +310,30 @@
     color: #9aa0a6;
     margin-left: 8px;
   }
+  .kpi-card.kpi-etsy::before   { background: #f97316; }
+  .kpi-card.kpi-newret::before { background: #22c55e; }
+  .analytics-charts-grid.halves { grid-template-columns: 1fr 1fr; }
+  .analytics-charts-grid.thirds { grid-template-columns: repeat(3, 1fr); }
+  .chart-canvas-wrap.weekday-wrap { min-height: 200px; height: 210px; }
+  .bar-list { display: flex; flex-direction: column; gap: 7px; }
+  .bar-row { display: grid; grid-template-columns: 110px 1fr 64px; align-items: center; gap: 10px; font-size: 12px; color: #c2c4d1; }
+  .bar-row .bar-track { background: #26262e; border-radius: 4px; height: 10px; overflow: hidden; }
+  .bar-row .bar-fill { height: 100%; border-radius: 4px; background: #3b82f6; }
+  .bar-row .bar-num { text-align: right; color: #8b8e9e; font-variant-numeric: tabular-nums; }
+  .bar-empty { font-size: 12px; color: #6e7182; }
+  .bar-sub { font-size: 11px; font-weight: 700; color: #8b8e9e; text-transform: uppercase; letter-spacing: 0.06em; margin: 14px 0 8px; }
+  .bar-sub:first-child { margin-top: 0; }
+  .news-top { list-style: none; counter-reset: n; }
+  .news-top li { counter-increment: n; display: grid; grid-template-columns: 22px 1fr 54px; gap: 8px; padding: 7px 0; border-bottom: 1px solid #2a2a33; font-size: 12px; color: #d1d4e0; align-items: baseline; }
+  .news-top li:last-child { border-bottom: none; }
+  .news-top li::before { content: counter(n); color: #6e7182; font-weight: 700; }
+  .news-top a { color: #d1d4e0; text-decoration: none; }
+  .news-top a:hover { color: #fff; text-decoration: underline; }
+  .news-top .news-meta { display: block; font-size: 11px; color: #6e7182; margin-top: 2px; }
+  .news-top .bar-num { text-align: right; color: #f0c040; font-weight: 700; }
   @media (max-width: 980px) {
-    .analytics-charts-grid {
+    .analytics-kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .analytics-charts-grid, .analytics-charts-grid.halves, .analytics-charts-grid.thirds {
       grid-template-columns: 1fr;
     }
   }
@@ -309,9 +345,11 @@
 <div class="login-screen" id="login-screen">
   <div class="login-box">
     <h2>🔒 Admin — Motorsport 2026</h2>
-    <input type="password" id="pwd-input" placeholder="Password" onkeydown="if(event.key==='Enter') checkPwd()">
-    <button onclick="checkPwd()">Accedi</button>
-    <div class="login-error" id="login-error">Password errata</div>
+    <div class="login-hint" id="login-hint">Inserisci il PIN a 6 cifre</div>
+    <input type="password" id="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="6"
+           autocomplete="off" aria-label="PIN a 6 cifre" placeholder="••••••">
+    <button class="passkey-btn hidden" id="btn-passkey-login" onclick="loginWithPasskey()">🔑 Accedi con Windows Hello</button>
+    <div class="login-error" id="login-error"></div>
   </div>
 </div>
 
@@ -326,6 +364,32 @@
 <div class="edit-bar">
   <button class="edit-btn pdf-main-btn" onclick="fetchSBKFromRepo()">📂 Importa PDF SBK</button>
   <button class="edit-btn" style="background:#27ae60;color:#fff;" onclick="exportStandingsJson()" title="Scarica standings_latest.json aggiornato da salvare nella cartella data/">💾 Esporta JSON Git</button>
+  <button class="edit-btn" onclick="openSecurity()">🔐 Accesso</button>
+  <button class="edit-btn" onclick="logoutAdmin()">🚪 Esci</button>
+</div>
+
+<!-- Modal sicurezza: Windows Hello + cambio PIN -->
+<div class="overlay" id="security-overlay">
+  <div class="modal">
+    <h2>🔐 Accesso all'area admin</h2>
+    <label>Windows Hello / passkey su questo dispositivo</label>
+    <div class="modal-hint" id="passkey-status">—</div>
+    <div class="modal-actions" style="justify-content:flex-start;margin-top:10px;">
+      <button class="btn-save" id="btn-passkey-register" onclick="registerPasskey()">Attiva Windows Hello</button>
+      <button class="btn-cancel hidden" id="btn-passkey-remove" onclick="removePasskey()">Disattiva su questo dispositivo</button>
+    </div>
+    <label>Nuovo PIN a 6 cifre</label>
+    <input type="password" id="new-pin" inputmode="numeric" maxlength="6" autocomplete="off"
+           style="width:100%;background:#1e1e22;color:#ddd;border:1px solid #444;border-radius:8px;padding:8px 10px;font-size:16px;letter-spacing:0.4em;">
+    <div class="modal-actions" style="justify-content:flex-start;margin-top:10px;">
+      <button class="btn-save" onclick="generatePinHash()">Genera configurazione</button>
+    </div>
+    <textarea id="new-pin-out" readonly class="hidden" style="min-height:70px;margin-top:10px;"></textarea>
+    <div class="modal-hint">Il PIN non è salvato in chiaro: nel codice c'è solo un'impronta (PBKDF2-SHA256). Per cambiarlo sostituisci la riga <strong>ADMIN_PIN</strong> in admin.html con quella generata qui.</div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeSecurity()">Chiudi</button>
+    </div>
+  </div>
 </div>
 <div id="global-status"></div>
 
@@ -334,13 +398,14 @@
   <div class="analytics-header">
     <div class="analytics-title">
       <span>📈 Monitoraggio Traffico & Audience</span>
-      <span class="analytics-badge">LIVE METRICS</span>
+      <span class="analytics-badge live" id="analytics-live-badge">LIVE</span>
       <span class="analytics-status-tag" id="analytics-status-tag">Caricamento...</span>
     </div>
     <div class="analytics-controls">
       <div class="analytics-btn-group">
-        <button class="analytics-tab-btn active" id="btn-range-14" onclick="switchAnalyticsDays(14)">14 Giorni</button>
-        <button class="analytics-tab-btn" id="btn-range-30" onclick="switchAnalyticsDays(30)">30 Giorni</button>
+        <button class="analytics-tab-btn" data-days="7" onclick="switchAnalyticsDays(7)">7 Giorni</button>
+        <button class="analytics-tab-btn active" data-days="30" onclick="switchAnalyticsDays(30)">30 Giorni</button>
+        <button class="analytics-tab-btn" data-days="90" onclick="switchAnalyticsDays(90)">90 Giorni</button>
       </div>
       <button class="analytics-btn-icon" onclick="refreshAnalyticsData()" title="Aggiorna metriche">🔄 Aggiorna</button>
       <button class="analytics-btn-icon" id="btn-toggle-analytics" onclick="toggleAnalyticsMinimize()" title="Riduci / Espandi">▼</button>
@@ -352,8 +417,8 @@
     <div class="analytics-kpi-row">
       <div class="kpi-card kpi-today-visits">
         <div class="kpi-label">Visite Oggi</div>
-        <div class="kpi-value" id="kpi-today-visits">---</div>
-        <div class="kpi-subtext" id="kpi-today-date">Visualizzazioni pagina odierne</div>
+        <div class="kpi-value"><span id="kpi-today-visits">---</span><span class="kpi-delta" id="kpi-today-delta"></span></div>
+        <div class="kpi-subtext" id="kpi-today-sub">Rispetto a ieri</div>
       </div>
       <div class="kpi-card kpi-today-unique">
         <div class="kpi-label">Visitatori Unici Oggi</div>
@@ -365,10 +430,25 @@
         <div class="kpi-value" id="kpi-total-unique">---</div>
         <div class="kpi-subtext">Utenti totali dall'apertura</div>
       </div>
+      <div class="kpi-card kpi-period">
+        <div class="kpi-label" id="kpi-period-label">Visite periodo (30gg)</div>
+        <div class="kpi-value"><span id="kpi-period-visits">---</span><span class="kpi-delta" id="kpi-period-delta"></span></div>
+        <div class="kpi-subtext" id="kpi-period-sub">Rispetto ai 30 giorni precedenti</div>
+      </div>
       <div class="kpi-card kpi-avg-visits">
-        <div class="kpi-label" id="kpi-avg-label">Media Giornaliera (14gg)</div>
+        <div class="kpi-label" id="kpi-avg-label">Media Giornaliera (30gg)</div>
         <div class="kpi-value" id="kpi-avg-visits">---</div>
         <div class="kpi-subtext" id="kpi-avg-subtext">Visite / giorno nel periodo</div>
+      </div>
+      <div class="kpi-card kpi-newret">
+        <div class="kpi-label">Nuovi / Di ritorno</div>
+        <div class="kpi-value" id="kpi-newret">---</div>
+        <div class="kpi-subtext" id="kpi-newret-sub">Visitatori del periodo</div>
+      </div>
+      <div class="kpi-card kpi-etsy">
+        <div class="kpi-label">Clic verso Etsy</div>
+        <div class="kpi-value"><span id="kpi-etsy">---</span><span class="kpi-delta" id="kpi-etsy-delta"></span></div>
+        <div class="kpi-subtext" id="kpi-etsy-sub">Nel periodo</div>
       </div>
       <div class="kpi-card kpi-device">
         <div class="kpi-label">Ripartizione Dispositivi</div>
@@ -382,9 +462,9 @@
       <div class="analytics-chart-card">
         <div class="analytics-chart-title">
           <span>Andamento Visite Giornaliere</span>
-          <span style="font-size:11px;color:#8f92a1;font-weight:normal;" id="trend-range-label">Ultimi 14 giorni</span>
+          <span style="font-size:11px;color:#8f92a1;font-weight:normal;" id="trend-range-label">Ultimi 30 giorni</span>
         </div>
-        <div class="analytics-chart-subtitle">Confronto tra visite totali e visitatori unici giornalieri</div>
+        <div class="analytics-chart-subtitle" id="trend-subtitle">Visite totali e visitatori unici · fasce grigie = weekend di gara</div>
         <div class="chart-canvas-wrap">
           <canvas id="chart-daily-trend"></canvas>
         </div>
@@ -407,12 +487,64 @@
       <div class="analytics-chart-card">
         <div class="analytics-chart-title">
           <span>Distribuzione Oraria Visite (00:00 - 23:00)</span>
-          <span style="font-size:11px;color:#8f92a1;font-weight:normal;">Fuso Orario Roma (CET/CEST)</span>
+          <span style="font-size:11px;color:#8f92a1;font-weight:normal;">Storico · Fuso Orario Roma</span>
         </div>
         <div class="analytics-chart-subtitle">Fasce orarie più attive del pubblico (barra accesa = ora attuale)</div>
         <div class="chart-canvas-wrap hourly-wrap">
           <canvas id="chart-hourly-activity"></canvas>
         </div>
+      </div>
+    </div>
+
+    <!-- Row 4: Giorni della settimana + Pagine -->
+    <div class="analytics-charts-grid halves">
+      <div class="analytics-chart-card">
+        <div class="analytics-chart-title">
+          <span>Visite per giorno della settimana</span>
+          <span style="font-size:11px;color:#8f92a1;font-weight:normal;" id="weekday-range-label">Media periodo</span>
+        </div>
+        <div class="analytics-chart-subtitle" id="race-compare">Media visite al giorno</div>
+        <div class="chart-canvas-wrap weekday-wrap">
+          <canvas id="chart-weekday"></canvas>
+        </div>
+      </div>
+      <div class="analytics-chart-card">
+        <div class="analytics-chart-title">
+          <span>Pagine più viste</span>
+          <span style="font-size:11px;color:#8f92a1;font-weight:normal;">Storico</span>
+        </div>
+        <div class="analytics-chart-subtitle">Visualizzazioni per pagina</div>
+        <div class="bar-list" id="bars-page"></div>
+      </div>
+    </div>
+
+    <!-- Row 5: Provenienza, Area/Lingua, Browser/Sistema -->
+    <div class="analytics-charts-grid thirds">
+      <div class="analytics-chart-card">
+        <div class="analytics-chart-title"><span>Da dove arrivano</span><span style="font-size:11px;color:#8f92a1;font-weight:normal;">Sessioni</span></div>
+        <div class="analytics-chart-subtitle">Sito di provenienza all'ingresso</div>
+        <div class="bar-list" id="bars-src"></div>
+      </div>
+      <div class="analytics-chart-card">
+        <div class="analytics-chart-title"><span>Area e lingua</span><span style="font-size:11px;color:#8f92a1;font-weight:normal;">Sessioni</span></div>
+        <div class="analytics-chart-subtitle">Area stimata dal fuso orario, lingua del browser</div>
+        <div class="bar-sub">Area</div><div class="bar-list" id="bars-geo"></div>
+        <div class="bar-sub">Lingua</div><div class="bar-list" id="bars-lang"></div>
+      </div>
+      <div class="analytics-chart-card">
+        <div class="analytics-chart-title"><span>Browser e sistema</span><span style="font-size:11px;color:#8f92a1;font-weight:normal;">Sessioni</span></div>
+        <div class="analytics-chart-subtitle">Con cosa navigano i visitatori</div>
+        <div class="bar-sub">Browser</div><div class="bar-list" id="bars-br"></div>
+        <div class="bar-sub">Sistema</div><div class="bar-list" id="bars-os"></div>
+      </div>
+    </div>
+
+    <!-- Row 6: Notizie più cliccate -->
+    <div class="analytics-charts-grid secondary-row">
+      <div class="analytics-chart-card">
+        <div class="analytics-chart-title"><span>Notizie più cliccate</span><span style="font-size:11px;color:#8f92a1;font-weight:normal;" id="news-top-label">Ultimi giorni</span></div>
+        <div class="analytics-chart-subtitle">Clic su "Read article" nella home (dall'archivio aggiornato da GitHub Actions)</div>
+        <ol class="news-top" id="news-top"></ol>
       </div>
     </div>
   </div>
@@ -466,7 +598,6 @@ pdfjsLib.GlobalWorkerOptions.workerSrc =
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
 // ---- Config ----
-const ADMIN_PWD = 'andrea99!'; // ← CAMBIA QUESTA PASSWORD
 
 const CATEGORIES = [
   { id: 'motogp', label: 'MotoGP',      cls: 'motogp', url: 'https://www.motogp.com/en/world-standing/2026/motogp/championship-standings' },
@@ -489,18 +620,154 @@ const PULSELIVE_CATEGORIES = {
 };
 
 
-// ---- Login ----
-function checkPwd() {
-  const val = document.getElementById('pwd-input').value;
-  if (val === ADMIN_PWD) {
-    document.getElementById('login-screen').style.display = 'none';
-    loadFromBin();
-    initAnalyticsDashboard();
-  } else {
-    document.getElementById('login-error').style.display = 'block';
-    document.getElementById('pwd-input').value = '';
+// ---- Accesso: PIN a 6 cifre + Windows Hello (passkey) ----
+// Nel codice c'è solo l'impronta PBKDF2-SHA256 del PIN, mai il PIN in chiaro.
+// Per cambiarlo: area admin > "🔐 Accesso" > Genera configurazione, poi sostituisci questa riga.
+const ADMIN_PIN = { salt: '7f98955d19c47ed6ad4c51ed2fd56b95', hash: 'c2eda318dcee98c868a52afc82025f24d5fa397c64232ef93ed39cf0858f926c', iter: 310000 };
+const PASSKEY_STORE = 'overrevving_admin_passkey';
+const SESSION_FLAG = 'overrevving_admin_unlocked';
+const LOCK_STORE = 'overrevving_admin_pin_lock';
+
+const hexToBytes = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
+const bytesToHex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join('');
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+
+async function pbkdf2Hex(pin, saltHex, iter) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: hexToBytes(saltHex), iterations: iter }, key, 256);
+  return bytesToHex(bits);
+}
+
+function setLoginMsg(msg) { document.getElementById('login-error').textContent = msg || ''; }
+
+function unlockAdmin() {
+  try { sessionStorage.setItem(SESSION_FLAG, '1'); } catch (e) {}
+  document.getElementById('login-screen').style.display = 'none';
+  loadFromBin();
+  initAnalyticsDashboard();
+}
+
+function logoutAdmin() {
+  try { sessionStorage.removeItem(SESSION_FLAG); } catch (e) {}
+  location.reload();
+}
+
+// Blocco progressivo dopo 5 PIN errati (30 s, poi raddoppia)
+function getLock() { try { return JSON.parse(localStorage.getItem(LOCK_STORE)) || { fails: 0, until: 0 }; } catch (e) { return { fails: 0, until: 0 }; } }
+function saveLock(l) { try { localStorage.setItem(LOCK_STORE, JSON.stringify(l)); } catch (e) {} }
+
+async function checkPin(pin) {
+  const input = document.getElementById('pin-input');
+  const lock = getLock();
+  if (Date.now() < lock.until) {
+    setLoginMsg('Troppi tentativi: riprova tra ' + Math.ceil((lock.until - Date.now()) / 1000) + ' s');
+    input.value = '';
+    return;
+  }
+  input.disabled = true;
+  setLoginMsg('');
+  const ok = (await pbkdf2Hex(pin, ADMIN_PIN.salt, ADMIN_PIN.iter)) === ADMIN_PIN.hash;
+  input.disabled = false;
+  input.value = '';
+  if (ok) {
+    saveLock({ fails: 0, until: 0 });
+    unlockAdmin();
+    return;
+  }
+  lock.fails++;
+  if (lock.fails >= 5) lock.until = Date.now() + 30000 * Math.pow(2, lock.fails - 5);
+  saveLock(lock);
+  setLoginMsg(lock.until > Date.now() ? 'PIN errato. Bloccato per ' + Math.round((lock.until - Date.now()) / 1000) + ' s' : 'PIN errato');
+  input.focus();
+}
+
+async function platformPasskeyAvailable() {
+  try {
+    return !!(window.PublicKeyCredential && window.isSecureContext &&
+      await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable());
+  } catch (e) { return false; }
+}
+
+function storedPasskey() { try { return JSON.parse(localStorage.getItem(PASSKEY_STORE)); } catch (e) { return null; } }
+
+async function loginWithPasskey() {
+  const st = storedPasskey();
+  if (!st) return;
+  setLoginMsg('');
+  try {
+    const challenge = crypto.getRandomValues(new Uint8Array(32));
+    const a = await navigator.credentials.get({ publicKey: {
+      challenge, rpId: location.hostname, timeout: 60000, userVerification: 'required',
+      allowCredentials: [{ type: 'public-key', id: unb64u(st.id), transports: ['internal'] }]
+    }});
+    const client = JSON.parse(new TextDecoder().decode(a.response.clientDataJSON));
+    const flags = new Uint8Array(a.response.authenticatorData)[32];
+    // Controlli locali: tipo, challenge, origine, credenziale e verifica utente (bit UV)
+    if (client.type === 'webauthn.get' && client.challenge === b64u(challenge) &&
+        client.origin === location.origin && b64u(a.rawId) === st.id && (flags & 0x04)) {
+      unlockAdmin();
+    } else {
+      setLoginMsg('Verifica Windows Hello non valida');
+    }
+  } catch (e) {
+    setLoginMsg(e.name === 'NotAllowedError' ? 'Windows Hello annullato: usa il PIN' : 'Windows Hello non disponibile: usa il PIN');
   }
 }
+
+async function registerPasskey() {
+  if (!(await platformPasskeyAvailable())) { alertPasskey('Questo dispositivo/browser non supporta Windows Hello.'); return; }
+  try {
+    const cred = await navigator.credentials.create({ publicKey: {
+      challenge: crypto.getRandomValues(new Uint8Array(32)),
+      rp: { name: 'Overrevving Admin', id: location.hostname },
+      user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'admin@' + location.hostname, displayName: 'Admin Overrevving' },
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' },
+      attestation: 'none', timeout: 60000
+    }});
+    localStorage.setItem(PASSKEY_STORE, JSON.stringify({ id: b64u(cred.rawId), created: new Date().toISOString() }));
+    refreshPasskeyStatus('✅ Windows Hello attivato. Dal prossimo accesso basta l\'impronta, il volto o il PIN di Windows.');
+  } catch (e) {
+    alertPasskey('Attivazione annullata o non riuscita (' + e.name + ').');
+  }
+}
+
+function removePasskey() {
+  localStorage.removeItem(PASSKEY_STORE);
+  refreshPasskeyStatus('Windows Hello disattivato su questo dispositivo. La passkey resta in Windows: puoi eliminarla da Impostazioni > Account > Passkey.');
+}
+
+function alertPasskey(msg) { document.getElementById('passkey-status').textContent = msg; }
+
+async function refreshPasskeyStatus(msg) {
+  const st = storedPasskey();
+  const avail = await platformPasskeyAvailable();
+  document.getElementById('btn-passkey-register').classList.toggle('hidden', !!st || !avail);
+  document.getElementById('btn-passkey-remove').classList.toggle('hidden', !st);
+  alertPasskey(msg || (st ? '✅ Attivo dal ' + new Date(st.created).toLocaleDateString('it-IT') + '.'
+    : avail ? 'Non attivo. Attivalo per entrare senza PIN con impronta, volto o PIN di Windows.'
+    : 'Non disponibile su questo dispositivo o browser (serve Windows Hello o equivalente, su HTTPS).'));
+}
+
+function openSecurity() { refreshPasskeyStatus(); document.getElementById('security-overlay').classList.add('open'); }
+function closeSecurity() {
+  document.getElementById('security-overlay').classList.remove('open');
+  document.getElementById('new-pin').value = '';
+  document.getElementById('new-pin-out').classList.add('hidden');
+}
+
+async function generatePinHash() {
+  const pin = document.getElementById('new-pin').value;
+  const out = document.getElementById('new-pin-out');
+  out.classList.remove('hidden');
+  if (!/^\d{6}$/.test(pin)) { out.value = 'Il PIN deve essere di 6 cifre.'; return; }
+  const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+  const hash = await pbkdf2Hex(pin, salt, ADMIN_PIN.iter);
+  out.value = "const ADMIN_PIN = { salt: '" + salt + "', hash: '" + hash + "', iter: " + ADMIN_PIN.iter + " };";
+  out.select();
+}
+
 
 // ---- JSONBin ----
 let currentData = { motogp:[], moto2:[], moto3:[], sbk:[], f1:[], _updated:'' };
@@ -1368,11 +1635,117 @@ document.getElementById('overlay').addEventListener('click',function(e){if(e.tar
 // ==========================================
 // MONITORAGGIO TRAFFICO & AUDIENCE (DASHBOARD)
 // ==========================================
-let analyticsRangeDays = 14;
+let analyticsRangeDays = 30;
 let chartDailyTrendInstance = null;
 let chartDeviceInstance = null;
 let chartHourlyInstance = null;
 let isAnalyticsInitialized = false;
+let analyticsTimer = null;
+const ANALYTICS_REFRESH_MS = 60000;      // aggiornamento automatico ogni minuto
+if (typeof Chart !== 'undefined') Chart.defaults.animation = false; // niente animazioni: refresh ogni minuto più leggero
+const COUNTAPI = 'https://countapi.mileshilliard.com/api/v1/get/overrevving_';
+let chartWeekdayInstance = null;
+let analyticsLoads = 0;
+let liveBreakdowns = null;
+let raceCalendar = null;
+// Ripartizioni scritte da js/stats.js (stesse chiavi di snapshot_analytics.py)
+const BREAKDOWNS = {
+  page: ['index', 'category', 'motogp', 'event', 'event_moto2', 'event_moto3', 'test_event', 'other'],
+  src: ['direct', 'google', 'search', 'social', 'etsy', 'other', 'internal'],
+  lang: ['it', 'en', 'es', 'fr', 'de', 'pt', 'nl', 'other'],
+  geo: ['IT', 'ES', 'FR', 'DE', 'GB', 'NL', 'PT', 'CH', 'AT', 'BE', 'US', 'BR', 'AR', 'AU', 'JP', 'ID', 'TH', 'MY', 'EU', 'AM', 'AS', 'AF', 'OT'],
+  br: ['chrome', 'safari', 'edge', 'firefox', 'samsung', 'opera', 'other'],
+  os: ['windows', 'android', 'ios', 'macos', 'linux', 'other']
+};
+const BREAKDOWN_LABELS = {
+  page: { index: 'Home', category: 'Categorie', motogp: 'MotoGP', event: 'Evento MotoGP', event_moto2: 'Evento Moto2', event_moto3: 'Evento Moto3', test_event: 'Test MotoGP', other: 'Altro' },
+  src: { direct: 'Diretto / app', google: 'Google', search: 'Altri motori', social: 'Social', etsy: 'Etsy', other: 'Altri siti', internal: 'Interno' },
+  lang: { it: 'Italiano', en: 'Inglese', es: 'Spagnolo', fr: 'Francese', de: 'Tedesco', pt: 'Portoghese', nl: 'Olandese', other: 'Altre' },
+  geo: { IT: 'Italia', ES: 'Spagna', FR: 'Francia', DE: 'Germania', GB: 'Regno Unito', NL: 'Paesi Bassi', PT: 'Portogallo', CH: 'Svizzera', AT: 'Austria', BE: 'Belgio', US: 'USA', BR: 'Brasile', AR: 'Argentina', AU: 'Australia', JP: 'Giappone', ID: 'Indonesia', TH: 'Thailandia', MY: 'Malesia', EU: 'Altra Europa', AM: 'Altre Americhe', AS: 'Altra Asia', AF: 'Africa', OT: 'Altro' },
+  br: { chrome: 'Chrome', safari: 'Safari', edge: 'Edge', firefox: 'Firefox', samsung: 'Samsung', opera: 'Opera', other: 'Altro' },
+  os: { windows: 'Windows', android: 'Android', ios: 'iOS', macos: 'macOS', linux: 'Linux', other: 'Altro' }
+};
+const DAILY_FIELDS = { visits: 'daily_', unique: 'daily_unique_', new: 'new_', ret: 'ret_', etsy: 'etsy_click_' };
+const BAR_COLORS = { page: '#3b82f6', src: '#10b981', geo: '#f59e0b', lang: '#8b5cf6', br: '#ec4899', os: '#06b6d4' };
+
+// Weekend di gara dal calendario del database (MotoGP, F1, SBK, MXGP): venerdì-domenica
+async function loadRaceCalendar() {
+  if (raceCalendar) return raceCalendar;
+  raceCalendar = {};
+  try {
+    const res = await fetch('exports/csv/calendar_events.csv');
+    if (!res.ok) return raceCalendar;
+    (await res.text()).trim().split('\n').slice(1).forEach(line => {
+      const c = line.split(',');
+      const cat = c[1], name = c[3], date = c[4];
+      if (!['MOTOGP', 'F1', 'SBK', 'MXGP'].includes(cat) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+      const label = (cat === 'MOTOGP' ? 'MotoGP' : cat) + ' ' + name;
+      for (let i = 0; i < 3; i++) {
+        const k = formatItalianDateKey(new Date(Date.parse(date + 'T12:00:00Z') - i * 86400000));
+        (raceCalendar[k] = raceCalendar[k] || []).includes(label) || raceCalendar[k].push(label);
+      }
+    });
+  } catch (e) {}
+  return raceCalendar;
+}
+
+function renderBars(id, group, values) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const entries = Object.entries(values || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  const total = entries.reduce((s, [, v]) => s + v, 0);
+  if (!total) { el.innerHTML = '<div class="bar-empty">Ancora nessun dato: si riempie con le prossime visite.</div>'; return; }
+  const max = entries[0][1];
+  el.innerHTML = entries.slice(0, 8).map(([k, v]) =>
+    '<div class="bar-row"><span>' + (BREAKDOWN_LABELS[group][k] || k) + '</span>' +
+    '<div class="bar-track"><div class="bar-fill" style="width:' + (v / max * 100).toFixed(1) + '%;background:' + BAR_COLORS[group] + '"></div></div>' +
+    '<span class="bar-num">' + Math.round(v / total * 100) + '% · ' + fmtIt(v) + '</span></div>').join('');
+}
+
+function renderNewsTop(news) {
+  const el = document.getElementById('news-top');
+  if (!el) return;
+  const items = Object.values(news || {}).sort((a, b) => b.clicks - a.clicks).slice(0, 10);
+  if (!items.length) { el.innerHTML = '<div class="bar-empty">Ancora nessun clic registrato sulle notizie.</div>'; return; }
+  const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  el.innerHTML = items.map(n => '<li><span><a href="' + esc(n.link) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a>' +
+    '<span class="news-meta">' + esc(n.category) + ' · ' + esc(n.source) + ' · ' + esc(n.date) + '</span></span>' +
+    '<span class="bar-num">' + fmtIt(n.clicks) + '</span></li>').join('');
+}
+
+function renderWeekdayChart(dayKeys, totals) {
+  const canvas = document.getElementById('chart-weekday');
+  if (!canvas) return;
+  const names = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+  const sum = [0, 0, 0, 0, 0, 0, 0], cnt = [0, 0, 0, 0, 0, 0, 0];
+  dayKeys.forEach((k, i) => { const wd = (new Date(k + 'T12:00:00Z').getUTCDay() + 6) % 7; sum[wd] += totals[i]; cnt[wd]++; });
+  const avg = sum.map((s, i) => cnt[i] ? +(s / cnt[i]).toFixed(1) : 0);
+  if (chartWeekdayInstance) chartWeekdayInstance.destroy();
+  chartWeekdayInstance = new Chart(canvas.getContext('2d'), {
+    type: 'bar',
+    data: { labels: names, datasets: [{ label: 'Media visite', data: avg, backgroundColor: avg.map((v, i) => i >= 4 ? 'rgba(225, 6, 0, 0.7)' : 'rgba(59, 130, 246, 0.65)'), borderRadius: 4 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { backgroundColor: '#1b1b22', borderColor: '#3c3c4a', borderWidth: 1, callbacks: { label: c => ' Media: ' + c.parsed.y.toLocaleString('it-IT') + ' visite' } } },
+      scales: { x: { grid: { display: false }, ticks: { color: '#8b8e9e', font: { size: 11 } } }, y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#8b8e9e', font: { size: 10 }, precision: 0 } } }
+    }
+  });
+}
+
+// Plugin Chart.js: fasce grigie sui giorni di weekend di gara
+const raceBandsPlugin = {
+  id: 'raceBands',
+  beforeDatasetsDraw(chart, args, opts) {
+    const flags = opts && opts.flags;
+    if (!flags) return;
+    const { ctx, chartArea, scales: { x } } = chart;
+    const step = x.getPixelForValue(1) - x.getPixelForValue(0);
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    flags.forEach((f, i) => { if (f) ctx.fillRect(x.getPixelForValue(i) - step / 2, chartArea.top, step, chartArea.bottom - chartArea.top); });
+    ctx.restore();
+  }
+};
 
 function toggleAnalyticsMinimize() {
   const bodyEl = document.getElementById('analytics-body');
@@ -1388,21 +1761,11 @@ function toggleAnalyticsMinimize() {
 function switchAnalyticsDays(days) {
   if (analyticsRangeDays === days) return;
   analyticsRangeDays = days;
-  const btn14 = document.getElementById('btn-range-14');
-  const btn30 = document.getElementById('btn-range-30');
-  if (btn14 && btn30) {
-    if (days === 14) {
-      btn14.classList.add('active');
-      btn30.classList.remove('active');
-    } else {
-      btn30.classList.add('active');
-      btn14.classList.remove('active');
-    }
-  }
-  const rangeLbl = document.getElementById('trend-range-label');
-  if (rangeLbl) rangeLbl.textContent = 'Ultimi ' + days + ' giorni';
-  const avgLbl = document.getElementById('kpi-avg-label');
-  if (avgLbl) avgLbl.textContent = 'Media Giornaliera (' + days + 'gg)';
+  document.querySelectorAll('.analytics-tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.days) === days));
+  document.getElementById('trend-range-label').textContent = 'Ultimi ' + days + ' giorni';
+  document.getElementById('kpi-avg-label').textContent = 'Media Giornaliera (' + days + 'gg)';
+  document.getElementById('kpi-period-label').textContent = 'Visite periodo (' + days + 'gg)';
+  document.getElementById('kpi-period-sub').textContent = 'Rispetto ai ' + days + ' giorni precedenti';
   loadAnalyticsData();
 }
 
@@ -1410,144 +1773,173 @@ function refreshAnalyticsData() {
   loadAnalyticsData();
 }
 
-async function safeFetchCount(key, timeoutMs = 4500) {
+// Valore di un contatore CountAPI: numero, 0 se la chiave non esiste, null se l'API non risponde.
+// Nota: l'API restituisce "value" come stringa ("123"), va convertito.
+async function safeFetchCount(key, timeoutMs = 5000) {
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    const res = await fetch('https://countapi.mileshilliard.com/api/v1/get/' + encodeURIComponent(key), {
-      signal: controller.signal
-    });
-    clearTimeout(timer);
-    if (!res.ok) return 0;
+    const res = await fetch(COUNTAPI + encodeURIComponent(key), { signal: AbortSignal.timeout(timeoutMs), cache: 'no-store' });
+    if (res.status === 404) return 0;
+    if (!res.ok) return null;
     const json = await res.json();
-    return (json && typeof json.value === 'number') ? json.value : 0;
+    const v = Number(json && json.value);
+    return Number.isFinite(v) ? v : null;
   } catch (err) {
-    return 0;
+    return null;
   }
+}
+
+// Archivio salvato ogni ora da GitHub Actions (snapshot_analytics.py)
+async function loadAnalyticsArchive() {
+  try {
+    const res = await fetch('data/analytics/site_visits.json?t=' + Date.now());
+    return res.ok ? await res.json() : null;
+  } catch (e) { return null; }
 }
 
 function formatItalianDateKey(date) {
-  try {
-    const parts = new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'Europe/Rome',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit'
-    }).formatToParts(date);
-    const y = parts.find(p => p.type === 'year')?.value;
-    const m = parts.find(p => p.type === 'month')?.value;
-    const d = parts.find(p => p.type === 'day')?.value;
-    return `${y}-${m}-${d}`;
-  } catch (e) {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, '0');
-    const d = String(date.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
-  }
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
 }
+
+function setDelta(id, cur, prev) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!prev) { el.textContent = ''; el.className = 'kpi-delta'; return; }
+  const pct = Math.round((cur - prev) / prev * 100);
+  el.textContent = (pct >= 0 ? '▲ ' : '▼ ') + Math.abs(pct) + '%';
+  el.className = 'kpi-delta ' + (pct >= 0 ? 'up' : 'down');
+}
+
+const fmtIt = n => (n === null || n === undefined) ? '---' : Number(n).toLocaleString('it-IT');
 
 async function loadAnalyticsData() {
   const statusEl = document.getElementById('analytics-status-tag');
+  const badgeEl = document.getElementById('analytics-live-badge');
   if (statusEl) statusEl.textContent = 'Aggiornamento in corso...';
 
-  // 1. Costruisci date per il periodo selezionato (14 o 30 giorni)
-  const now = new Date();
-  const dayKeys = [];
-  const dayLabels = [];
+  const days = analyticsRangeDays;
+  const now = Date.now();
+  // Chiavi giorno per periodo attuale + periodo precedente (per il confronto)
+  const allKeys = [];
+  for (let i = days * 2 - 1; i >= 0; i--) allKeys.push(formatItalianDateKey(new Date(now - i * 86400000)));
+  const dayKeys = allKeys.slice(days);
+  const prevKeys = allKeys.slice(0, days);
+  const dayLabels = dayKeys.map(k => k.slice(8, 10) + '/' + k.slice(5, 7));
 
-  for (let i = analyticsRangeDays - 1; i >= 0; i--) {
-    const d = new Date(now.getTime() - i * 24 * 60 * 60 * 1000);
-    const key = formatItalianDateKey(d);
-    dayKeys.push(key);
-    // Label giorno: DD/MM
-    const p = key.split('-');
-    dayLabels.push(p.length === 3 ? `${p[2]}/${p[1]}` : key);
-  }
+  const [archive, races] = await Promise.all([loadAnalyticsArchive(), loadRaceCalendar()]);
+  const arch = (archive && archive.daily) || {};
+  // Ripartizioni dal vivo al primo caricamento e poi ogni 5 minuti (sono ~60 richieste)
+  const wantBreakdowns = analyticsLoads++ % 5 === 0;
 
-  const todayKey = dayKeys[dayKeys.length - 1];
-
-  // 2. Query parallele CountAPI
-  // Giorni totali e unici
-  const dailyTotalPromises = dayKeys.map(k => safeFetchCount('overrevving_daily_' + k));
-  const dailyUniquePromises = dayKeys.map(k => safeFetchCount('overrevving_daily_unique_' + k));
-
-  // Totali globali & audience
-  const totalUniquePromise = safeFetchCount('overrevving_unique_visitors');
-  const mobileDevPromise = safeFetchCount('overrevving_device_mobile');
-  const deskDevPromise = safeFetchCount('overrevving_device_desktop');
-
-  // Distribuzione oraria 00..23
+  // Dal vivo: oggi, ieri e i giorni del periodo non ancora in archivio
+  const liveDays = dayKeys.filter((k, i) => i >= days - 2 || !arch[k]);
   const hourKeys = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'));
-  const hourPromises = hourKeys.map(h => safeFetchCount('overrevving_hour_' + h));
-
-  // Esecuzione parallela aggregata
-  const [
-    dailyTotals,
-    dailyUniques,
-    totalUniqueAllTime,
-    mobileHits,
-    deskHits,
-    hourlyHits
-  ] = await Promise.all([
-    Promise.all(dailyTotalPromises),
-    Promise.all(dailyUniquePromises),
-    totalUniquePromise,
-    mobileDevPromise,
-    deskDevPromise,
-    Promise.all(hourPromises)
+  const fields = Object.keys(DAILY_FIELDS);
+  const [liveDaily, totalUnique, mobileHits, deskHits, hourlyLive, bdLive] = await Promise.all([
+    Promise.all(liveDays.map(k => Promise.all(fields.map(f => safeFetchCount(DAILY_FIELDS[f] + k))))),
+    safeFetchCount('unique_visitors'),
+    safeFetchCount('device_mobile'),
+    safeFetchCount('device_desktop'),
+    Promise.all(hourKeys.map(h => safeFetchCount('hour_' + h))),
+    wantBreakdowns ? Promise.all(Object.entries(BREAKDOWNS).map(async ([g, keys]) => {
+      const vals = await Promise.all(keys.map(k => safeFetchCount(g + '_' + k)));
+      return [g, Object.fromEntries(keys.map((k, i) => [k, vals[i]]))];
+    })) : null
   ]);
+  if (bdLive && bdLive.some(([, v]) => Object.values(v).some(x => x !== null))) liveBreakdowns = Object.fromEntries(bdLive);
 
-  // 3. Calcolo KPI
-  const todayVisits = dailyTotals[dailyTotals.length - 1] || 0;
-  const todayUnique = dailyUniques[dailyUniques.length - 1] || 0;
+  const live = {};
+  let liveFailures = 0;
+  liveDays.forEach((k, i) => {
+    if (liveDaily[i][0] === null) { liveFailures++; return; }
+    live[k] = Object.fromEntries(fields.map((f, j) => [f, liveDaily[i][j] ?? (arch[k] && arch[k][f]) ?? 0]));
+  });
+  const dayVal = (k, f) => (live[k] ? live[k][f] : arch[k] ? (arch[k][f] || 0) : 0);
+  const dailyTotals = dayKeys.map(k => dayVal(k, 'visits'));
+  const dailyUniques = dayKeys.map(k => dayVal(k, 'unique'));
+  const prevSum = prevKeys.reduce((s, k) => s + dayVal(k, 'visits'), 0);
+  const prevCovered = prevKeys.some(k => arch[k] || live[k]);
+
+  // Se l'API non risponde, usa i totali dell'archivio
+  const apiDown = totalUnique === null && liveFailures === liveDays.length;
+  const t = (archive && archive.totals) || {};
+  const uniqAll = totalUnique ?? t.unique_total ?? null;
+  const mob = mobileHits ?? t.mobile ?? 0;
+  const desk = deskHits ?? t.desktop ?? 0;
+  const hourly = hourKeys.map((h, i) => hourlyLive[i] ?? (archive && archive.hours ? archive.hours[h] || 0 : 0));
+
+  // KPI
+  const todayVisits = dailyTotals[days - 1];
   const sumVisits = dailyTotals.reduce((a, b) => a + b, 0);
-  const avgVisits = (sumVisits / analyticsRangeDays).toFixed(1);
+  document.getElementById('kpi-today-visits').textContent = fmtIt(todayVisits);
+  setDelta('kpi-today-delta', todayVisits, dailyTotals[days - 2]);
+  document.getElementById('kpi-today-sub').textContent = 'Ieri: ' + fmtIt(dailyTotals[days - 2]);
+  document.getElementById('kpi-today-unique').textContent = fmtIt(dailyUniques[days - 1]);
+  document.getElementById('kpi-total-unique').textContent = fmtIt(uniqAll);
+  document.getElementById('kpi-period-visits').textContent = fmtIt(sumVisits);
+  setDelta('kpi-period-delta', sumVisits, prevCovered ? prevSum : 0);
+  document.getElementById('kpi-avg-visits').textContent = (sumVisits / days).toLocaleString('it-IT', { maximumFractionDigits: 1 });
+  const peakIdx = dailyTotals.indexOf(Math.max(...dailyTotals));
+  document.getElementById('kpi-avg-subtext').textContent = sumVisits ? 'Picco: ' + fmtIt(dailyTotals[peakIdx]) + ' il ' + dayLabels[peakIdx] : 'Visite / giorno nel periodo';
 
-  const totalDev = mobileHits + deskHits;
-  let mobPct = 0;
-  let deskPct = 0;
-  if (totalDev > 0) {
-    mobPct = Math.round((mobileHits / totalDev) * 100);
-    deskPct = 100 - mobPct;
-  }
-
-  // Aggiornamento DOM KPI
-  const elTodayVis = document.getElementById('kpi-today-visits');
-  if (elTodayVis) elTodayVis.textContent = todayVisits.toLocaleString('it-IT');
-
-  const elTodayUniq = document.getElementById('kpi-today-unique');
-  if (elTodayUniq) elTodayUniq.textContent = todayUnique.toLocaleString('it-IT');
-
-  const elTotalUniq = document.getElementById('kpi-total-unique');
-  if (elTotalUniq) elTotalUniq.textContent = totalUniqueAllTime.toLocaleString('it-IT');
-
-  const elAvg = document.getElementById('kpi-avg-visits');
-  if (elAvg) elAvg.textContent = avgVisits;
-
+  const totalDev = mob + desk;
   const elDev = document.getElementById('kpi-device-ratio');
   const elDevSub = document.getElementById('kpi-device-subtext');
-  if (elDev) {
-    if (totalDev > 0) {
-      elDev.textContent = `${mobPct}% / ${deskPct}%`;
-      if (elDevSub) elDevSub.textContent = `Mobile: ${mobileHits.toLocaleString('it-IT')} | Desk: ${deskHits.toLocaleString('it-IT')}`;
-    } else {
-      elDev.textContent = `---`;
-      if (elDevSub) elDevSub.textContent = `Nessun dato registrato`;
-    }
+  if (totalDev > 0) {
+    const mobPct = Math.round(mob / totalDev * 100);
+    elDev.textContent = mobPct + '% / ' + (100 - mobPct) + '%';
+    elDevSub.textContent = 'Mobile: ' + fmtIt(mob) + ' | Desktop: ' + fmtIt(desk);
+  } else {
+    elDev.textContent = '---';
+    elDevSub.textContent = 'Nessun dato registrato';
   }
 
-  // 4. Render Grafici Chart.js
-  renderDailyTrendChart(dayLabels, dailyTotals, dailyUniques);
-  renderDeviceChart(mobileHits, deskHits);
-  renderHourlyChart(hourKeys, hourlyHits);
+  // Nuovi / ritorno ed Etsy nel periodo
+  const sumF = (keys, f) => keys.reduce((s, k) => s + dayVal(k, f), 0);
+  const nNew = sumF(dayKeys, 'new'), nRet = sumF(dayKeys, 'ret');
+  document.getElementById('kpi-newret').textContent = (nNew + nRet) ? Math.round(nNew / (nNew + nRet) * 100) + '% / ' + Math.round(nRet / (nNew + nRet) * 100) + '%' : '---';
+  document.getElementById('kpi-newret-sub').textContent = (nNew + nRet) ? 'Nuovi: ' + fmtIt(nNew) + ' | Ritorno: ' + fmtIt(nRet) : 'Dati raccolti da oggi in poi';
+  const etsy = sumF(dayKeys, 'etsy');
+  document.getElementById('kpi-etsy').textContent = fmtIt(etsy);
+  setDelta('kpi-etsy-delta', etsy, prevCovered ? sumF(prevKeys, 'etsy') : 0);
+  const etsyTot = (archive && archive.totals && archive.totals.etsy_total) || 0;
+  document.getElementById('kpi-etsy-sub').textContent = 'Nel periodo' + (sumVisits ? ' · ' + (etsy / sumVisits * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '% delle visite' : '') + (etsyTot ? ' · totale ' + fmtIt(etsyTot) : '');
 
+  // Weekend di gara vs altri giorni
+  const raceFlags = dayKeys.map(k => !!races[k]);
+  const avgOf = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+  const raceAvg = avgOf(dailyTotals.filter((v, i) => raceFlags[i]));
+  const otherAvg = avgOf(dailyTotals.filter((v, i) => !raceFlags[i]));
+  const rc = document.getElementById('race-compare');
+  if (rc) rc.textContent = raceFlags.some(Boolean) && otherAvg
+    ? 'Weekend di gara: ' + raceAvg.toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' visite/giorno contro ' + otherAvg.toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' negli altri giorni (' + (raceAvg >= otherAvg ? '+' : '') + Math.round((raceAvg - otherAvg) / otherAvg * 100) + '%)'
+    : 'Nessun weekend di gara nel periodo selezionato';
+  document.getElementById('weekday-range-label').textContent = 'Media ultimi ' + days + ' giorni';
+  renderWeekdayChart(dayKeys, dailyTotals);
+
+  // Ripartizioni (dal vivo se disponibili, altrimenti archivio)
+  const bd = liveBreakdowns || (archive && archive.breakdowns) || {};
+  Object.keys(BREAKDOWNS).forEach(g => renderBars('bars-' + g, g, bd[g]));
+  renderNewsTop(archive && archive.news);
+  document.getElementById('news-top-label').textContent = archive && archive.updated ? 'Archivio del ' + new Date(archive.updated).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'Archivio non ancora creato';
+
+  renderDailyTrendChart(dayLabels, dailyTotals, dailyUniques, raceFlags, dayKeys.map(k => races[k]));
+  renderDeviceChart(mob, desk);
+  renderHourlyChart(hourKeys, hourly);
+
+  const timeStr = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
   if (statusEl) {
-    const timeStr = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
-    statusEl.textContent = 'Aggiornato alle ' + timeStr;
+    statusEl.classList.toggle('err', apiDown);
+    statusEl.textContent = apiDown
+      ? '⚠ Contatori non raggiungibili: dati archiviati' + (archive && archive.updated ? ' del ' + new Date(archive.updated).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '')
+      : 'Aggiornato alle ' + timeStr + ' · auto ogni 60 s';
+  }
+  if (badgeEl) {
+    badgeEl.classList.toggle('off', apiDown);
+    badgeEl.textContent = apiDown ? 'OFFLINE' : 'LIVE';
   }
 }
 
-function renderDailyTrendChart(labels, totals, uniques) {
+function renderDailyTrendChart(labels, totals, uniques, raceFlags, raceNames) {
   const canvas = document.getElementById('chart-daily-trend');
   if (!canvas || typeof Chart === 'undefined') return;
 
@@ -1566,6 +1958,7 @@ function renderDailyTrendChart(labels, totals, uniques) {
 
   chartDailyTrendInstance = new Chart(ctx, {
     type: 'line',
+    plugins: [raceBandsPlugin],
     data: {
       labels: labels,
       datasets: [
@@ -1605,6 +1998,7 @@ function renderDailyTrendChart(labels, totals, uniques) {
         intersect: false
       },
       plugins: {
+        raceBands: { flags: raceFlags },
         legend: {
           display: true,
           position: 'top',
@@ -1621,7 +2015,10 @@ function renderDailyTrendChart(labels, totals, uniques) {
           bodyColor: '#e0e0e0',
           borderColor: '#3c3c4a',
           borderWidth: 1,
-          padding: 10
+          padding: 10,
+          callbacks: {
+            afterTitle: items => (raceNames && raceNames[items[0].dataIndex]) ? '🏁 ' + raceNames[items[0].dataIndex].join(', ') : ''
+          }
         }
       },
       scales: {
@@ -1808,7 +2205,27 @@ function initAnalyticsDashboard() {
   } catch(e) {}
 
   loadAnalyticsData();
+  // Aggiornamento automatico solo con la scheda visibile (niente richieste inutili)
+  analyticsTimer = setInterval(() => { if (!document.hidden) loadAnalyticsData(); }, ANALYTICS_REFRESH_MS);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadAnalyticsData(); });
 }
+
+(async function initLogin() {
+  let unlocked = false;
+  try { unlocked = sessionStorage.getItem(SESSION_FLAG) === '1'; } catch (e) {}
+  if (unlocked) { unlockAdmin(); return; }
+  const input = document.getElementById('pin-input');
+  input.addEventListener('input', () => {
+    input.value = input.value.replace(/\D/g, '').slice(0, 6);
+    if (input.value.length === 6) checkPin(input.value);
+  });
+  input.focus();
+  if (storedPasskey() && await platformPasskeyAvailable()) {
+    document.getElementById('btn-passkey-login').classList.remove('hidden');
+    document.getElementById('login-hint').textContent = 'Usa Windows Hello oppure il PIN a 6 cifre';
+    loginWithPasskey();
+  }
+})();
 </script>
 </body>
 </html>
