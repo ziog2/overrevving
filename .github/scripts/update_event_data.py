@@ -697,7 +697,7 @@ def update_file_calendar_weather(file_path, cal_name, weather_str, cat_section=N
 # --- MAIN AUTOMATION FUNCTION ---
 
 def main():
-    event_html_path = "event.html"
+    event_html_path = "js/motogp_event_data.js"
     if not os.path.exists(event_html_path):
         print(f"File {event_html_path} non trovato.")
         return
@@ -779,7 +779,7 @@ def main():
 
         # 1. Update STATIC_EVENT_DATA using bounded brace matching
         idx_s_start = html_content.find('const STATIC_EVENT_DATA = {')
-        idx_s_end = html_content.find('function getQueryParams()', idx_s_start) if idx_s_start != -1 else -1
+        idx_s_end = html_content.find('// END_STATIC_EVENT_DATA', idx_s_start) if idx_s_start != -1 else -1
 
         if idx_s_start != -1 and idx_s_end != -1:
             s_slice = html_content[idx_s_start:idx_s_end]
@@ -1003,19 +1003,19 @@ def main():
         # Integrity verification before writing
         if len(html_content) < orig_len * 0.95:
             raise RuntimeError(f"ABORT: html_content shrunk suspiciously from {orig_len} to {len(html_content)}")
-        for req_tag in ("const SESSION_WEATHER_DATA =", "const STATIC_EVENT_DATA =", "const EVENT_LAP_CHARTS_DATA =", "const EVENT_SPR_LAPS_DATA =", "const EVENT_LAPS_DATA =", "function initEventPage()"):
+        for req_tag in ("const SESSION_WEATHER_DATA =", "const STATIC_EVENT_DATA =", "const EVENT_LAP_CHARTS_DATA =", "const EVENT_SPR_LAPS_DATA =", "const EVENT_LAPS_DATA =", "// END_STATIC_EVENT_DATA"):
             if req_tag not in html_content:
                 raise RuntimeError(f"ABORT: Missing required section '{req_tag}' in html_content")
 
         with open(event_html_path, "w", encoding="utf-8") as f:
             f.write(html_content)
-        print("\n✓ event.html aggiornato e validato con successo!")
+        print("\n✓ js/motogp_event_data.js aggiornato e validato con successo!")
     else:
-        print("\nNessun nuovo dato da aggiornare in event.html.")
+        print("\nNessun nuovo dato da aggiornare in js/motogp_event_data.js.")
 
 
 def update_moto2():
-    event_moto2_path = "event_moto2.html"
+    event_moto2_path = "js/moto2_event_data.js"
     if not os.path.exists(event_moto2_path):
         return
 
@@ -1245,20 +1245,20 @@ def update_moto2():
     if updated:
         if len(html_content) < orig_len * 0.95:
             raise RuntimeError(f"ABORT: html_content shrunk suspiciously from {orig_len} to {len(html_content)}")
-        for req_tag in ("const SESSION_WEATHER_DATA =", "const STATIC_EVENT_DATA =", "const EVENT_LAP_CHARTS_DATA =", "const EVENT_LAPS_DATA =", "function initEventPage()"):
+        for req_tag in ("const SESSION_WEATHER_DATA =", "const STATIC_EVENT_DATA =", "const EVENT_LAP_CHARTS_DATA =", "const EVENT_LAPS_DATA =", "// END_STATIC_EVENT_DATA"):
             if req_tag not in html_content:
-                raise RuntimeError(f"ABORT: Missing required section '{req_tag}' in event_moto2.html")
+                raise RuntimeError(f"ABORT: Missing required section '{req_tag}' in js/moto2_event_data.js")
 
         with open(event_moto2_path, "w", encoding="utf-8") as f:
             f.write(html_content)
-        print("\n✓ event_moto2.html aggiornato e validato con successo!")
+        print("\n✓ js/moto2_event_data.js aggiornato e validato con successo!")
     else:
-        print("\nNessun nuovo dato da aggiornare in event_moto2.html.")
+        print("\nNessun nuovo dato da aggiornare in js/moto2_event_data.js.")
 
 
 
 def update_moto3():
-    event_moto3_path = "event_moto3.html"
+    event_moto3_path = "js/moto3_event_data.js"
     if not os.path.exists(event_moto3_path):
         return
 
@@ -1489,15 +1489,15 @@ def update_moto3():
     if updated:
         if len(html_content) < orig_len * 0.95:
             raise RuntimeError(f"ABORT: html_content shrunk suspiciously from {orig_len} to {len(html_content)}")
-        for req_tag in ("const SESSION_WEATHER_DATA =", "const STATIC_EVENT_DATA =", "const EVENT_LAP_CHARTS_DATA =", "const EVENT_LAPS_DATA =", "function initEventPage()"):
+        for req_tag in ("const SESSION_WEATHER_DATA =", "const STATIC_EVENT_DATA =", "const EVENT_LAP_CHARTS_DATA =", "const EVENT_LAPS_DATA =", "// END_STATIC_EVENT_DATA"):
             if req_tag not in html_content:
-                raise RuntimeError(f"ABORT: Missing required section '{req_tag}' in event_moto3.html")
+                raise RuntimeError(f"ABORT: Missing required section '{req_tag}' in js/moto3_event_data.js")
 
         with open(event_moto3_path, "w", encoding="utf-8") as f:
             f.write(html_content)
-        print("\n✓ event_moto3.html aggiornato e validato con successo!")
+        print("\n✓ js/moto3_event_data.js aggiornato e validato con successo!")
     else:
-        print("\nNessun nuovo dato da aggiornare in event_moto3.html.")
+        print("\nNessun nuovo dato da aggiornare in js/moto3_event_data.js.")
 
 
 if __name__ == '__main__':
