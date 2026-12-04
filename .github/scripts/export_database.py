@@ -432,6 +432,8 @@ def main():
         add_csv_sheet(cal_csv_path, "Calendars_2026", "27AE60")
         if os.path.exists(fp1_csv_path):
             add_csv_sheet(fp1_csv_path, "FP1_Stints_Analysis", "E67E22")
+        # Statistiche visite del sito (scritte da snapshot_analytics.py)
+        add_csv_sheet(os.path.join(CSV_DIR, "site_visits_daily.csv"), "Site_Visits_Daily", "3B82F6")
 
         xlsx_out = os.path.join(EXPORTS_DIR, "motorsport_database_2026.xlsx")
         wb.save(xlsx_out)

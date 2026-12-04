@@ -1310,9 +1310,9 @@ async function initVisitorCounters() {
       const res = await fetch(dailyEndpoint);
       if (!res.ok) throw new Error('Daily API response status ' + res.status);
       const data = await res.json();
-      const count = (data && (typeof data.value === 'number' || typeof data.count === 'number'))
-        ? (data.value !== undefined ? data.value : data.count)
-        : null;
+      // CountAPI restituisce value come stringa ("123")
+      const raw = data ? (data.value !== undefined ? data.value : data.count) : undefined;
+      const count = Number.isFinite(Number(raw)) && raw !== undefined && raw !== null ? Number(raw) : null;
 
       if (count !== null) {
         dailyCountEl.textContent = Number(count).toLocaleString();
@@ -1324,8 +1324,8 @@ async function initVisitorCounters() {
       try {
         const fallbackRes = await fetch('https://countapi.mileshilliard.com/api/v1/get/' + dailyKey);
         const fallbackData = await fallbackRes.json();
-        if (fallbackData && typeof fallbackData.value === 'number') {
-          dailyCountEl.textContent = fallbackData.value.toLocaleString();
+        if (fallbackData && Number.isFinite(Number(fallbackData.value))) {
+          dailyCountEl.textContent = Number(fallbackData.value).toLocaleString();
         } else {
           dailyCountEl.textContent = '---';
         }
@@ -1358,9 +1358,9 @@ async function initVisitorCounters() {
       const res = await fetch(uniqueEndpoint);
       if (!res.ok) throw new Error('Unique API response status ' + res.status);
       const data = await res.json();
-      const count = (data && (typeof data.value === 'number' || typeof data.count === 'number'))
-        ? (data.value !== undefined ? data.value : data.count)
-        : null;
+      // CountAPI restituisce value come stringa ("123")
+      const raw = data ? (data.value !== undefined ? data.value : data.count) : undefined;
+      const count = Number.isFinite(Number(raw)) && raw !== undefined && raw !== null ? Number(raw) : null;
 
       if (count !== null) {
         uniqueCountEl.textContent = Number(count).toLocaleString();
@@ -1375,8 +1375,8 @@ async function initVisitorCounters() {
       try {
         const fallbackRes = await fetch('https://countapi.mileshilliard.com/api/v1/get/overrevving_unique_visitors');
         const fallbackData = await fallbackRes.json();
-        if (fallbackData && typeof fallbackData.value === 'number') {
-          uniqueCountEl.textContent = fallbackData.value.toLocaleString();
+        if (fallbackData && Number.isFinite(Number(fallbackData.value))) {
+          uniqueCountEl.textContent = Number(fallbackData.value).toLocaleString();
         } else {
           uniqueCountEl.textContent = '---';
         }
