@@ -1,11 +1,19 @@
 name: Aggiorna classifiche Motorsport ed Eventi
 
 on:
-  schedule:
-    # Esecuzione ogni 30 minuti nei giorni di gara (Venerdì, Sabato, Domenica)
-    # Impostato ai minuti 15 e 45 per evitare la congestione tipica dei runner GitHub ai minuti 00 e 30
-    - cron: '15,45 * * * 5,6,0'
+  # Trigger principale: servizio esterno (es. cron-job.org) che chiama l'API
+  # workflow_dispatch ogni 5 minuti, perché GitHub salta gran parte dei cron.
   workflow_dispatch: {}
+  schedule:
+    # Riserva: ogni 15 minuti nei giorni di gara (Venerdì, Sabato, Domenica)
+    # Minuti sfalsati per evitare la congestione dei runner GitHub ai minuti 00 e 30
+    - cron: '7,22,37,52 * * * 5,6,0'
+
+# Un solo aggiornamento alla volta: le richieste che arrivano mentre uno è
+# in corso restano in coda (al massimo una), senza interrompere quello attivo.
+concurrency:
+  group: update-motorsport
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -13,6 +21,7 @@ permissions:
 jobs:
   update-standings:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -56,6 +65,9 @@ jobs:
             echo "Nessuna modifica da inviare."
           else
             git commit -m "Auto-update motorsport database, standings, CSV and Excel [skip ci]"
-            git pull --rebase origin main
-            git push origin main
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push origin main && exit 0
+              sleep $((i * 5))
+            done
+            exit 1
           fi
