@@ -1,117 +1,139 @@
 {
   "season": 2026,
   "category": "moto2",
-  "lastUpdated": "2026-12-06 00:01:25 · Auto-update",
+  "lastUpdated": "2026-12-06 00:05:55 · Auto-update",
   "calendar": [
     {
       "round": 1,
       "name": "Thailand",
-      "date": "2026-03-01"
+      "date": "2026-03-01",
+      "weather": "RACE1: Dry RACE2: Dry"
     },
     {
       "round": 2,
       "name": "Brazil",
-      "date": "2026-03-22"
+      "date": "2026-03-22",
+      "weather": "RACE: Dry"
     },
     {
       "round": 3,
       "name": "USA",
-      "date": "2026-03-29"
+      "date": "2026-03-29",
+      "weather": "RACE: Dry"
     },
     {
       "round": 4,
       "name": "Spain",
-      "date": "2026-04-26"
+      "date": "2026-04-26",
+      "weather": "RACE: Dry"
     },
     {
       "round": 5,
       "name": "France",
-      "date": "2026-05-10"
+      "date": "2026-05-10",
+      "weather": "RACE: Dry"
     },
     {
       "round": 6,
       "name": "Catalonia",
-      "date": "2026-05-17"
+      "date": "2026-05-17",
+      "weather": "RACE: Dry"
     },
     {
       "round": 7,
       "name": "Italy",
-      "date": "2026-05-31"
+      "date": "2026-05-31",
+      "weather": "RACE: Dry"
     },
     {
       "round": 8,
       "name": "Hungary",
-      "date": "2026-06-07"
+      "date": "2026-06-07",
+      "weather": "RACE: Dry"
     },
     {
       "round": 9,
       "name": "Czechia",
-      "date": "2026-06-21"
+      "date": "2026-06-21",
+      "weather": "RACE: Dry"
     },
     {
       "round": 10,
       "name": "Netherlands",
-      "date": "2026-06-28"
+      "date": "2026-06-28",
+      "weather": "RACE: Dry"
     },
     {
       "round": 11,
       "name": "Germany",
-      "date": "2026-07-12"
+      "date": "2026-07-12",
+      "weather": "RACE: Dry"
     },
     {
       "round": 12,
       "name": "Great Britain",
-      "date": "2026-08-09"
+      "date": "2026-08-09",
+      "weather": "RACE: Dry"
     },
     {
       "round": 13,
       "name": "Aragon",
-      "date": "2026-08-30"
+      "date": "2026-08-30",
+      "weather": "RACE: Dry"
     },
     {
       "round": 14,
       "name": "San Marino",
-      "date": "2026-09-13"
+      "date": "2026-09-13",
+      "weather": "RACE: Dry"
     },
     {
       "round": 15,
       "name": "Austria",
-      "date": "2026-09-20"
+      "date": "2026-09-20",
+      "weather": "RACE: Dry"
     },
     {
       "round": 16,
       "name": "Japan",
-      "date": "2026-10-04"
+      "date": "2026-10-04",
+      "weather": "RACE: Dry"
     },
     {
       "round": 17,
       "name": "Indonesia",
-      "date": "2026-10-11"
+      "date": "2026-10-11",
+      "weather": "RACE: Dry"
     },
     {
       "round": 18,
       "name": "Australia",
-      "date": "2026-10-25"
+      "date": "2026-10-25",
+      "weather": "RACE: Cancelled"
     },
     {
       "round": 19,
       "name": "Malaysia",
-      "date": "2026-11-01"
+      "date": "2026-11-01",
+      "weather": "RACE: Dry"
     },
     {
       "round": 20,
       "name": "Qatar",
-      "date": "2026-11-08"
+      "date": "2026-11-08",
+      "weather": "RACE: Dry"
     },
     {
       "round": 21,
       "name": "Portugal",
-      "date": "2026-11-22"
+      "date": "2026-11-22",
+      "weather": "RACE: Dry"
     },
     {
       "round": 22,
       "name": "Valencia",
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "weather": "RACE: Dry"
     }
   ],
   "riders": [
