@@ -14,6 +14,8 @@ import urllib.parse
 import urllib.error
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+import hashlib
 import html
 
 VALID_CATEGORIES = ("MotoGP", "Moto2", "Moto3", "SBK", "MXGP", "MX2", "F1")
@@ -363,8 +365,9 @@ def extract_image(item_elem, desc_raw):
     return ""
 
 def parse_date(date_str):
+    """Feed date in UTC, or None when missing or unreadable."""
     if not date_str:
-        return datetime.now(timezone.utc)
+        return None
     for fmt in (
         "%a, %d %b %Y %H:%M:%S %z",
         "%a, %d %b %Y %H:%M:%S GMT",
@@ -381,7 +384,7 @@ def parse_date(date_str):
             return dt
         except Exception:
             continue
-    return datetime.now(timezone.utc)
+    return None
 
 def main():
     print("=" * 60)
@@ -395,6 +398,17 @@ def main():
 
     all_items = []
     seen_links = set()
+
+    # Items whose feed gives no usable date keep the date of their first run,
+    # instead of "now" on every run (which made every run look like new data).
+    previous_dates = {}
+    try:
+        with open("data/news.json", "r", encoding="utf-8") as f:
+            for old_item in json.load(f).get("items", []):
+                if old_item.get("link") and old_item.get("pubDateISO"):
+                    previous_dates[old_item["link"]] = old_item["pubDateISO"]
+    except (OSError, ValueError):
+        pass
 
     for feed in FEEDS:
         name = feed["name"]
@@ -436,9 +450,12 @@ def main():
 
                 image = extract_image(it, raw_desc)
                 dt = parse_date(date_str)
+                if dt is None:
+                    prev = previous_dates.get(link)
+                    dt = datetime.fromisoformat(prev) if prev else datetime.now(timezone.utc)
 
                 all_items.append({
-                    "id": f"{hash(link) & 0xffffffff:08x}",
+                    "id": hashlib.md5(link.encode("utf-8")).hexdigest()[:8],
                     "title": title,
                     "link": link,
                     "pubDate": dt.strftime("%Y-%m-%d %H:%M:%S"),
@@ -478,8 +495,21 @@ def main():
             translated_new += 1
         item["summaryLang"] = SUMMARY_LANG
 
+    # "lastUpdated" only moves when the news list really changes, so a run
+    # with nothing new leaves the files untouched (no commit, no redeploy).
+    # Time is Italian local time (CET/CEST), like the standings.
+    last_updated = datetime.now(ZoneInfo("Europe/Rome")).strftime("%Y-%m-%d %H:%M:%S")
+    try:
+        with open("data/news.json", "r", encoding="utf-8") as f:
+            previous = json.load(f)
+        if previous.get("items") == final_list and previous.get("lastUpdated"):
+            last_updated = previous["lastUpdated"]
+            print("= Nessuna notizia nuova: file lasciati invariati.")
+    except (OSError, ValueError):
+        pass
+
     output = {
-        "lastUpdated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "lastUpdated": last_updated,
         "totalItems": len(final_list),
         "items": final_list
     }

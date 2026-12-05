@@ -40,6 +40,10 @@ jobs:
           npm install --quiet pdfjs-dist@3.11.174
           pip install --quiet pypdf==6.21.2 openpyxl
 
+      - name: Controlla se è iniziata una nuova stagione (cambio anno automatico)
+        run: |
+          node .github/scripts/season_rollover.js
+
       - name: Scarica ed estrai classifiche da PDF Dorna e API
         run: |
           node .github/scripts/update_standings.js
@@ -52,6 +56,10 @@ jobs:
         run: |
           python3 .github/scripts/update_motogp_sessions.py
 
+      - name: Dividi i dati evento in un file per GP (pagine evento leggere)
+        run: |
+          node .github/scripts/build_round_files.js
+
       - name: Esporta database multi-anno, CSV e Excel per BI
         run: |
           python3 .github/scripts/export_database.py
@@ -61,8 +69,11 @@ jobs:
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           git add event.html event_moto2.html event_moto3.html category.html motogp.html data/ exports/ js/
-          if git diff --staged --quiet; then
-            echo "Nessuna modifica da inviare."
+          # Commit solo se cambiano dati veri: un run senza novità non deve
+          # creare commit né far ripartire il deploy di GitHub Pages.
+          if git diff --staged --quiet -- . ':(exclude)exports/*.xlsx'; then
+            git reset -q
+            echo "Nessun dato nuovo: niente commit."
           else
             git commit -m "Auto-update motorsport database, standings, CSV and Excel [skip ci]"
             for i in 1 2 3; do

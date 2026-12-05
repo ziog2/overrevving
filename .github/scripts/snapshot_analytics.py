@@ -163,6 +163,17 @@ def main():
         "news": news,
         "daily": daily,
     }
+    # Nothing changed since the last snapshot: leave every file as it is, so
+    # the workflow has nothing to commit and the site is not redeployed.
+    try:
+        with open(JSON_PATH, encoding="utf-8") as f:
+            previous = json.load(f)
+        if {k: v for k, v in previous.items() if k != "updated"} == {k: v for k, v in out.items() if k != "updated"}:
+            print("Statistiche invariate: nessun file modificato.")
+            return 0
+    except (OSError, ValueError):
+        pass
+
     os.makedirs(os.path.dirname(JSON_PATH), exist_ok=True)
     with open(JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))

@@ -12,13 +12,11 @@ import urllib.request
 import urllib.error
 
 sys.path.append(os.path.dirname(__file__))
-from update_event_data import parse_dorna_analysis_pdf
+from update_event_data import parse_dorna_analysis_pdf, SEASON_YEAR
 
-ALL_ROUNDS = [
-    'THA', 'BRA', 'USA', 'SPA', 'FRA', 'CAT', 'ITA', 'HUN', 'CZE', 'NED',
-    'GER', 'GBR', 'ARA', 'RSM', 'AUT', 'JPN', 'INA', 'AUS', 'MAL', 'QAT',
-    'POR', 'VAL'
-]
+import calendar_io
+# GP short codes of the season, in calendar order (data/calendars/<year>.json)
+ALL_ROUNDS = [gp["short"] for gp in calendar_io.load_calendar(SEASON_YEAR).get("motogp_rounds", [])]
 
 MOTOGP_RIDER_NUMBERS = {
     'Francesco Bagnaia': '63',
@@ -145,7 +143,7 @@ def run_extraction():
 
     updated_count = 0
     for rnd in ALL_ROUNDS:
-        url = f"https://resources.motogp.com/files/results/2026/{rnd}/MotoGP/FP1/Analysis.pdf"
+        url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{rnd}/MotoGP/FP1/Analysis.pdf"
         try:
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
             with urllib.request.urlopen(req, timeout=12) as resp:

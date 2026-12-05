@@ -1,6 +1,12 @@
-import json, os, urllib.request, re, zlib
+import json, os, sys, urllib.request, re, zlib
 
-SEASON_2026 = "e88b4e43-2209-47aa-8e83-0e0b1cedde6e"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import calendar_io
+
+# Season in progress (data/season.json, switched automatically by season_rollover.js)
+_SEASON = calendar_io.load_season()
+SEASON_YEAR = int(_SEASON["year"])
+SEASON_UUID = _SEASON["motogp_season_uuid"]
 CAT_MOTOGP = "e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; GitHubActions-EventUpdater/2.0)"}
@@ -655,44 +661,24 @@ def get_track_cond(sess):
     return 'Dry'
 
 def update_file_calendar_weather(file_path, cal_name, weather_str, cat_section=None):
-    if not os.path.exists(file_path):
+    """Write a race weather badge (e.g. 'SPR: Dry RACE: Wet') into the season
+    calendar data/calendars/<year>.json, read by index, category and motogp pages.
+    file_path is kept for compatibility with older calls and ignored."""
+    series = cat_section or "motogp"
+    doc = calendar_io.load_calendar(SEASON_YEAR)
+    events = doc.get("series", {}).get(series, [])
+    ev = next((e for e in events if e.get("name") == cal_name), None)
+    if ev is None:
         return
-    with open(file_path, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    if cat_section:
-        sec_match = re.search(rf"({re.escape(cat_section)}\s*:\s*\[[\s\S]*?\n\s*\])", content)
-        if not sec_match:
-            return
-        sec_start, sec_end = sec_match.start(1), sec_match.end(1)
-        target_slice = content[sec_start:sec_end]
-    else:
-        sec_start, sec_end = 0, len(content)
-        target_slice = content
-
+    current = ev.get("weather") or ""
     # Preserve multi-part race weather (e.g. RACE1: Dry RACE2: Dry)
-    if weather_str.startswith('RACE:') and re.search(rf"name:\s*'{cal_name}'[^\}}]*weather:\s*'RACE1:", target_slice):
+    if weather_str.startswith("RACE:") and current.startswith("RACE1:"):
         return
-
-    # Check if weather is already present with the desired string
-    if re.search(rf"name:\s*'{cal_name}'[^\}}]*weather:\s*'{re.escape(weather_str)}'", target_slice):
+    if current == weather_str:
         return
-
-    # If weather is already present with a partial string (e.g. SPR only), update it
-    if re.search(rf"name:\s*'{cal_name}'[^\}}]*weather:\s*'[^']*'", target_slice):
-        new_slice = re.sub(rf"(name:\s*'{cal_name}'[^\}}]*weather:\s*)'[^']*'", rf"\1'{weather_str}'", target_slice)
-    else:
-        # Append weather
-        new_slice = re.sub(rf"(name:\s*'{cal_name}',\s*date:\s*'[^']+')(?!\s*,\s*weather:)(\s*\}})", rf"\1, weather: '{weather_str}'\2", target_slice)
-
-    if new_slice == target_slice:
-        return
-
-    content = content[:sec_start] + new_slice + content[sec_end:]
-    with open(file_path, "w", encoding="utf-8") as f:
-        f.write(content)
-    sec_info = f" [{cat_section}]" if cat_section else ""
-    print(f"✓ Aggiornato meteo calendario per {cal_name}{sec_info} in {file_path}: {weather_str}")
+    ev["weather"] = weather_str
+    if calendar_io.save_calendar(doc):
+        print(f"✓ Aggiornato meteo calendario per {cal_name} [{series}]: {weather_str}")
 
 # --- MAIN AUTOMATION FUNCTION ---
 
@@ -707,7 +693,7 @@ def main():
 
     orig_len = len(html_content)
 
-    events_url = f"https://api.motogp.pulselive.com/motogp/v1/results/events?seasonUuid={SEASON_2026}&categoryUuid={CAT_MOTOGP}"
+    events_url = f"https://api.motogp.pulselive.com/motogp/v1/results/events?seasonUuid={SEASON_UUID}&categoryUuid={CAT_MOTOGP}"
     try:
         events = http_get(events_url)
     except Exception as e:
@@ -898,12 +884,12 @@ def main():
             spr_chart_present = (f'"{short}":' in html_content[idx_spr_charts:idx_rac_in_charts]) if idx_rac_in_charts != -1 else False
 
             if not spr_chart_present:
-                spr_lap_pdf_url = f"https://resources.motogp.com/files/results/2026/{short}/MotoGP/SPR/LapChart.pdf"
+                spr_lap_pdf_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/MotoGP/SPR/LapChart.pdf"
                 spr_lap_bytes = download_bytes(spr_lap_pdf_url)
                 spr_lap_data = extract_lap_chart_from_pdf(spr_lap_bytes) if spr_lap_bytes else None
                 if not spr_lap_data and spr:
                     # Fallback: compute lap chart positions from Analysis.pdf
-                    spr_ana_url = f"https://resources.motogp.com/files/results/2026/{short}/MotoGP/SPR/Analysis.pdf"
+                    spr_ana_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/MotoGP/SPR/Analysis.pdf"
                     ana_bytes = download_bytes(spr_ana_url)
                     if ana_bytes:
                         win_laps = int(spr[0]['laps']) if (spr and str(spr[0].get('laps', '')).isdigit()) else 15
@@ -924,7 +910,7 @@ def main():
             spr_sec_present = (f'"{short}":' in html_content[idx_spr_sec_start:idx_rac_sec_start]) if (idx_spr_sec_start != -1 and idx_rac_sec_start != -1) else False
 
             if not spr_sec_present:
-                spr_ana_pdf_url = f"https://resources.motogp.com/files/results/2026/{short}/MotoGP/SPR/Analysis.pdf"
+                spr_ana_pdf_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/MotoGP/SPR/Analysis.pdf"
                 spr_ana_bytes = download_bytes(spr_ana_pdf_url)
                 if spr_ana_bytes:
                     print(f"  Estrazione Settori Sprint per {short}...")
@@ -951,7 +937,7 @@ def main():
             if not rac_chart_present:
                 rac_lap_bytes = None
                 for rf in rac_pdf_folders:
-                    rac_lap_pdf_url = f"https://resources.motogp.com/files/results/2026/{short}/MotoGP/{rf}/LapChart.pdf"
+                    rac_lap_pdf_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/MotoGP/{rf}/LapChart.pdf"
                     rac_lap_bytes = download_bytes(rac_lap_pdf_url)
                     if rac_lap_bytes:
                         break
@@ -959,7 +945,7 @@ def main():
                 if not rac_lap_data and rac:
                     # Fallback: compute lap chart positions from Analysis.pdf
                     for rf in rac_pdf_folders:
-                        rac_ana_url = f"https://resources.motogp.com/files/results/2026/{short}/MotoGP/{rf}/Analysis.pdf"
+                        rac_ana_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/MotoGP/{rf}/Analysis.pdf"
                         ana_bytes = download_bytes(rac_ana_url)
                         if ana_bytes:
                             rac_win_laps = int(rac[0]['laps']) if (rac and str(rac[0].get('laps', '')).isdigit()) else 30
@@ -982,7 +968,7 @@ def main():
             if not rac_sec_present:
                 rac_ana_bytes = None
                 for rf in rac_pdf_folders:
-                    rac_ana_pdf_url = f"https://resources.motogp.com/files/results/2026/{short}/MotoGP/{rf}/Analysis.pdf"
+                    rac_ana_pdf_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/MotoGP/{rf}/Analysis.pdf"
                     rac_ana_bytes = download_bytes(rac_ana_pdf_url)
                     if rac_ana_bytes:
                         break
@@ -1024,7 +1010,7 @@ def update_moto2():
 
     orig_len = len(html_content)
     CAT_MOTO2 = "549640b8-fd9c-4245-acfd-60e4bc38b25c"
-    events_url = f"https://api.motogp.pulselive.com/motogp/v1/results/events?seasonUuid={SEASON_2026}&categoryUuid={CAT_MOTO2}"
+    events_url = f"https://api.motogp.pulselive.com/motogp/v1/results/events?seasonUuid={SEASON_UUID}&categoryUuid={CAT_MOTO2}"
     try:
         events = http_get(events_url)
     except Exception as e:
@@ -1217,7 +1203,7 @@ def update_moto2():
             rac_sec_present = (f'"{short}":' in html_content[idx_rac_sec:]) if idx_rac_sec != -1 else False
             if not rac_sec_present:
                 rf = "RAC2" if short == 'THA' else "RAC"
-                ana_url = f"https://resources.motogp.com/files/results/2026/{short}/Moto2/{rf}/Analysis.pdf"
+                ana_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/Moto2/{rf}/Analysis.pdf"
                 b = download_bytes(ana_url)
                 if b:
                     rac_class = existing.get("race", [])
@@ -1267,7 +1253,7 @@ def update_moto3():
 
     orig_len = len(html_content)
     CAT_MOTO3 = "954f7e65-2ef2-4423-b949-4961cc603e45"
-    events_url = f"https://api.motogp.pulselive.com/motogp/v1/results/events?seasonUuid={SEASON_2026}&categoryUuid={CAT_MOTO3}"
+    events_url = f"https://api.motogp.pulselive.com/motogp/v1/results/events?seasonUuid={SEASON_UUID}&categoryUuid={CAT_MOTO3}"
     try:
         events = http_get(events_url)
     except Exception as e:
@@ -1461,7 +1447,7 @@ def update_moto3():
             rac_sec_present = (f'"{short}":' in html_content[idx_rac_sec:]) if idx_rac_sec != -1 else False
             if not rac_sec_present:
                 rf = "RAC2" if short == 'BRA' else "RAC"
-                ana_url = f"https://resources.motogp.com/files/results/2026/{short}/Moto3/{rf}/Analysis.pdf"
+                ana_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/Moto3/{rf}/Analysis.pdf"
                 b = download_bytes(ana_url)
                 if b:
                     rac_class = existing.get("race", [])

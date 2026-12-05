@@ -125,8 +125,10 @@
   }
 
   function getMotoGPRiderStyles(year) {
-    const y = Number(year) || 2026;
-    return MOTOGP_RIDER_STYLES_BY_YEAR[y] || MOTOGP_RIDER_STYLES_BY_YEAR[2026];
+    // Unknown or missing year: use the most recent season that has colours.
+    const years = Object.keys(MOTOGP_RIDER_STYLES_BY_YEAR).map(Number).sort((a, b) => b - a);
+    const y = Number(year) || years[0];
+    return MOTOGP_RIDER_STYLES_BY_YEAR[y] || MOTOGP_RIDER_STYLES_BY_YEAR[years[0]];
   }
 
   function getMotoGPRiderStyle(riderName, year, fallbackIdx) {
