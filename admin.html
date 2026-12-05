@@ -1509,11 +1509,11 @@ async function fetchAllAPI() {
   // MotoGP / Moto2 / Moto3
   for (const [catId, catUuid] of Object.entries(PULSELIVE_CATEGORIES)) {
     try {
-      const url = `https://api.motogp.pulselive.com/motogp/v1/results/standings?seasonUuid=${ADMIN_SEASON.motogp_season_uuid}&categoryUuid=${catUuid}`;
+      const url = `https://api.motogp.pulselive.com/motogp/v2/results/world-standings?season=${ADMIN_SEASON.motogp_season_uuid}&category=${catUuid}&type=rider`;
       const res = await fetch(url);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      const riders = (data.classification || [])
+      const riders = ((data.classification && data.classification.rider) || [])
         .map(c => ({ name: c.rider.full_name, pts: parseFloat(c.points) }))
         .sort((a, b) => b.pts - a.pts);
       if (riders.length === 0) throw new Error('no riders found');
