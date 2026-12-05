@@ -35,6 +35,7 @@ from update_event_data import (
     FULL_NUM_TO_RIDER,
     SHORT_TO_CAL_NAME,
     update_file_calendar_weather,
+    SEASON_YEAR,
     format_class,
     format_cond,
     update_moto2,
@@ -43,11 +44,9 @@ from update_event_data import (
     compute_lap_chart_from_sectors
 )
 
-ALL_ROUNDS = [
-    'THA', 'BRA', 'USA', 'SPA', 'FRA', 'CAT', 'ITA', 'HUN', 'CZE', 'NED',
-    'GER', 'GBR', 'ARA', 'RSM', 'AUT', 'JPN', 'INA', 'AUS', 'MAL', 'QAT',
-    'POR', 'VAL'
-]
+import calendar_io
+# GP short codes of the season, in calendar order (data/calendars/<year>.json)
+ALL_ROUNDS = [gp["short"] for gp in calendar_io.load_calendar(SEASON_YEAR).get("motogp_rounds", [])]
 
 MOTOGP_RIDER_NUMBERS = {
     'Francesco Bagnaia': '63',
@@ -609,7 +608,7 @@ def update_category_session_datasets(category_name, session_name):
         ):
             continue
 
-        url = f"https://resources.motogp.com/files/results/2026/{rnd}/{category_name}/{session_name}/Analysis.pdf"
+        url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{rnd}/{category_name}/{session_name}/Analysis.pdf"
         pdf_bytes = download_url(url)
         if not pdf_bytes:
             continue
@@ -736,7 +735,7 @@ def update_event_html_results():
             if current_res and len(current_res) >= 8 and not is_corrupt and ('°C' in current_w or 'Cancelled' in current_w):
                 continue
             # Check Dorna Classification PDF
-            class_url = f"https://resources.motogp.com/files/results/2026/{rnd}/MotoGP/{sess_code}/Classification.pdf"
+            class_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{rnd}/MotoGP/{sess_code}/Classification.pdf"
             pdf_b = download_url(class_url)
             if pdf_b:
                 results, weather = parse_classification_pdf(pdf_b)

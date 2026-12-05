@@ -50,30 +50,8 @@
     const SEASON_2026 = "e88b4e43-2209-47aa-8e83-0e0b1cedde6e";
     const CAT_CLASS = EVENT_CLASS.apiCategory;
 
-    const GP_ROUNDS = [
-      { round: 'R01', short: 'THA', countryCode: 'th', name: 'PT Grand Prix of Thailand', circuit: 'Chang International Circuit', location: 'Buriram', date: '27 Feb - 01 Mar 2026' },
-      { round: 'R02', short: 'BRA', countryCode: 'br', name: 'Grand Prix of Brazil', circuit: 'Autódromo Internacional de Goiânia', location: 'Goiânia', date: '20 Mar - 22 Mar 2026' },
-      { round: 'R03', short: 'USA', countryCode: 'us', name: 'Grand Prix of The Americas', circuit: 'Circuit of the Americas', location: 'Austin', date: '27 Mar - 29 Mar 2026' },
-      { round: 'R04', short: 'SPA', countryCode: 'es', name: 'Gran Premio de España', circuit: 'Circuito de Jerez', location: 'Jerez de la Frontera', date: '24 Apr - 26 Apr 2026' },
-      { round: 'R05', short: 'FRA', countryCode: 'fr', name: 'Grand Prix de France', circuit: 'Le Mans Bug Circuit', location: 'Le Mans', date: '08 May - 10 May 2026' },
-      { round: 'R06', short: 'CAT', countryCode: 'es', name: 'Gran Premi de Catalunya', circuit: 'Circuit de Barcelona-Catalunya', location: 'Montmeló', date: '15 May - 17 May 2026' },
-      { round: 'R07', short: 'ITA', countryCode: 'it', name: 'Gran Premio d\'Italia', circuit: 'Autodromo Internazionale del Mugello', location: 'Scarperia e San Piero', date: '29 May - 31 May 2026' },
-      { round: 'R08', short: 'HUN', countryCode: 'hu', name: 'Hungarian Grand Prix', circuit: 'Balaton Park Circuit', location: 'Balatonfőkajár', date: '05 Jun - 07 Jun 2026' },
-      { round: 'R09', short: 'CZE', countryCode: 'cz', name: 'Grand Prix of Czechia', circuit: 'Automotodrom Brno', location: 'Brno', date: '19 Jun - 21 Jun 2026' },
-      { round: 'R10', short: 'NED', countryCode: 'nl', name: 'TT Assen', circuit: 'TT Circuit Assen', location: 'Assen', date: '26 Jun - 28 Jun 2026' },
-      { round: 'R11', short: 'GER', countryCode: 'de', name: 'Motorrad Grand Prix Deutschland', circuit: 'Sachsenring', location: 'Hohenstein-Ernstthal', date: '10 Jul - 12 Jul 2026' },
-      { round: 'R12', short: 'GBR', countryCode: 'gb', name: 'British Grand Prix', circuit: 'Silverstone Circuit', location: 'Silverstone', date: '07 Aug - 09 Aug 2026' },
-      { round: 'R13', short: 'ARA', countryCode: 'es', name: 'Gran Premio de Aragón', circuit: 'MotorLand Aragón', location: 'Alcañiz', date: '28 Aug - 30 Aug 2026' },
-      { round: 'R14', short: 'RSM', countryCode: 'sm', name: 'Gran Premio di San Marino', circuit: 'Misano World Circuit Marco Simoncelli', location: 'Misano Adriatico', date: '11 Sep - 13 Sep 2026' },
-      { round: 'R15', short: 'AUT', countryCode: 'at', name: 'Austrian Grand Prix', circuit: 'Red Bull Ring', location: 'Spielberg', date: '18 Sep - 20 Sep 2026' },
-      { round: 'R16', short: 'JPN', countryCode: 'jp', name: 'Grand Prix of Japan', circuit: 'Mobility Resort Motegi', location: 'Motegi', date: '02 Oct - 04 Oct 2026' },
-      { round: 'R17', short: 'INA', countryCode: 'id', name: 'Indonesian Grand Prix', circuit: 'Pertamina Mandalika Circuit', location: 'Lombok', date: '09 Oct - 11 Oct 2026' },
-      { round: 'R18', short: 'AUS', countryCode: 'au', name: 'Australian Grand Prix', circuit: 'Phillip Island Grand Prix Circuit', location: 'Phillip Island', date: '23 Oct - 25 Oct 2026' },
-      { round: 'R19', short: 'MAL', countryCode: 'my', name: 'Malaysian Grand Prix', circuit: 'PETRONAS Sepang International Circuit', location: 'Sepang', date: '30 Oct - 01 Nov 2026' },
-      { round: 'R20', short: 'QAT', countryCode: 'qa', name: 'Qatar Grand Prix', circuit: 'Lusail International Circuit', location: 'Lusail', date: '06 Nov - 08 Nov 2026' },
-      { round: 'R21', short: 'POR', countryCode: 'pt', name: 'Grande Prémio de Portugal', circuit: 'Autódromo Internacional do Algarve', location: 'Portimão', date: '20 Nov - 22 Nov 2026' },
-      { round: 'R22', short: 'VAL', countryCode: 'es', name: 'Gran Premio de la Comunitat Valenciana', circuit: 'Circuit Ricardo Tormo', location: 'Cheste', date: '27 Nov - 29 Nov 2026' }
-    ];
+    // Grand Prix list of the season: data/calendars/<year>.json (motogp_rounds)
+    let GP_ROUNDS = [];
 
     const CIRCUIT_SPECS = {
       THA: { length: '4.55 km', corners: '12 (5 left &middot; 7 right)', straight: '1000 m' },
@@ -2692,20 +2670,35 @@
 
     function getQueryParams() {
       const params = new URLSearchParams(window.location.search);
-      let r = params.get('round') || 'R01';
+      let r = params.get('round') || '';
       if (/^\d+$/.test(r)) {
         r = 'R' + r.padStart(2, '0');
       }
       return {
-        year: params.get('year') || '2026',
+        year: params.get('year') || '',
         round: r.toUpperCase()
       };
     }
 
     async function initEventPage() {
-      const { year, round } = getQueryParams();
+      const params = getQueryParams();
+      const year = params.year || await siteSeasonYear();
+      const seasonCal = await loadSeasonCalendar(year);
+      GP_ROUNDS = (seasonCal && seasonCal.motogp_rounds) || [];
+      if (!GP_ROUNDS.length) {
+        document.body.insertAdjacentHTML('beforeend', '<p style="text-align:center;padding:40px;color:var(--text-sub)">No calendar available for ' + year + '.</p>');
+        return;
+      }
+      let round = params.round;
+      // No round in the link: open the latest GP that already has results.
+      if (!round) {
+        const latest = await latestRoundWithData(EVENT_CLASS.id, year, GP_ROUNDS);
+        round = latest ? latest.round : GP_ROUNDS[0].round;
+      }
       const roundIdx = GP_ROUNDS.findIndex(r => r.round === round);
       const gp = GP_ROUNDS[roundIdx >= 0 ? roundIdx : 0];
+      // Only this GP's data is downloaded (data/rounds/<year>/<class>/<SHORT>.json).
+      await loadEventRoundData(EVENT_CLASS.id, year, gp.short);
       const prevGp = roundIdx > 0 ? GP_ROUNDS[roundIdx - 1] : null;
       const nextGp = roundIdx < GP_ROUNDS.length - 1 ? GP_ROUNDS[roundIdx + 1] : null;
 

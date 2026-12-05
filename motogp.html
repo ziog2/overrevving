@@ -384,6 +384,7 @@
   }
 </style>
 <script src="js/chart.min.js"></script>
+<script src="js/season.js"></script>
 <script src="js/motogp_rider_styles.js"></script>
 </head>
 <body>
@@ -401,7 +402,7 @@
 <div class="hero">
   <div class="hero-band">
     <h1>MotoGP</h1>
-    <div class="hero-sub">2026 Season · Riders, constructors & calendar</div>
+    <div class="hero-sub"><span data-season-year>2026</span> Season · Riders, constructors & calendar</div>
   </div>
   <div class="hero-meta" id="hero-meta"></div>
 </div>
@@ -567,38 +568,11 @@
 <script>
 const catId = 'motogp';
 
-const CALENDAR = [
-  { round: 'R01', name: 'Thailand',      date: '2026-03-01', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R02', name: 'Brazil',        date: '2026-03-22', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R03', name: 'USA',           date: '2026-03-29', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R04', name: 'Spain',         date: '2026-04-26', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R05', name: 'France',        date: '2026-05-10', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R06', name: 'Catalonia',     date: '2026-05-17', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R07', name: 'Italy',         date: '2026-05-31', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R08', name: 'Hungary',       date: '2026-06-07', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R09', name: 'Czechia',       date: '2026-06-21', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R10', name: 'Netherlands',   date: '2026-06-28', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R11', name: 'Germany',       date: '2026-07-12', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R12', name: 'Great Britain', date: '2026-08-09', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R13', name: 'Aragon',        date: '2026-08-30', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R14', name: 'San Marino',    date: '2026-09-13', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R15', name: 'Austria',       date: '2026-09-20', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R16', name: 'Japan',         date: '2026-10-04', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R17', name: 'Indonesia',     date: '2026-10-11', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R18', name: 'Australia',     date: '2026-10-25', weather: 'SPR: Dry RACE: Cancelled' },
-  { round: 'R19', name: 'Malaysia',      date: '2026-11-01', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R20', name: 'Qatar',         date: '2026-11-08', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R21', name: 'Portugal',      date: '2026-11-22', weather: 'SPR: Dry RACE: Dry' },
-  { round: 'R22', name: 'Valencia',      date: '2026-11-29', weather: 'SPR: Dry RACE: Dry' },
-];
+// Season calendar and tests: data/calendars/<year>.json
+let CALENDAR = [];
+let SEASON_YEAR = '';
 
-const TEST_CALENDAR = [
-  { round: 'T01', code: 'MY2', year: 2026, name: 'Sepang Test',    date: '2026-02-03', endDate: '2026-02-05', status: 'FINISHED', weather: 'D1–D3: Dry',      weatherDetails: 'Day 1: Dry (Air 33°C, Track 45–51°C) · Day 2: Dry/Light Rain (Air 32–33°C, Track 36–53°C) · Day 3: Dry (Air 31–32°C, Track 47–53°C)' },
-  { round: 'T02', code: 'TH1', year: 2026, name: 'Buriram Test',   date: '2026-02-21', endDate: '2026-02-22', status: 'FINISHED', weather: 'D1–D2: Dry',      weatherDetails: 'Day 1: Dry/Clear (Air 32–34°C, Track 41–51°C) · Day 2: Dry/Clear (Air 34–35°C, Track 40–52°C)' },
-  { round: 'T03', code: 'ES3', year: 2026, name: 'Jerez Test',     date: '2026-04-27', endDate: '2026-04-27', status: 'FINISHED', weather: 'S1: Dry S2: Dry', weatherDetails: 'S1: Dry/Clear (Air 22°C, Track 26°C, 57%) · S2: Dry/Clear (Air 26°C, Track 36°C, 46%)' },
-  { round: 'T04', code: 'CT1', year: 2026, name: 'Barcelona Test', date: '2026-05-18', endDate: '2026-05-18', status: 'FINISHED', weather: 'S1: Dry',         weatherDetails: 'S1: Dry/Partly-Cloudy (Air 17°C, Track 22°C, 76%)' },
-  { round: 'T05', code: 'VC1', year: 2027, name: 'Valencia Test',  date: '2026-12-01', endDate: '2026-12-01', status: 'FINISHED', weather: 'S1: Dry S2: Dry', weatherDetails: 'S1: Dry/Clear (Air 16°C, Track 20°C, 64%) · S2: Dry/Partly-Cloudy (Air 15°C, Track 16°C, 76%)' },
-];
+let TEST_CALENDAR = [];
 
 const FAV_KEY = 'overrevving_favorites';
 let favorites = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]'));
@@ -637,6 +611,13 @@ function switchStandingsMode(mode) {
 }
 
 async function init() {
+  SEASON_YEAR = await siteSeasonYear();
+  showSeasonYear(SEASON_YEAR);
+  const cal = await loadSeasonCalendar(SEASON_YEAR);
+  if (cal) {
+    CALENDAR = ((cal.series && cal.series.motogp) || []).map(ev => ({ ...ev, round: 'R' + String(ev.round).padStart(2, '0') }));
+    TEST_CALENDAR = cal.motogp_tests || [];
+  }
   renderCalendar();
   renderTestCalendar();
   await loadRidersData();
@@ -774,20 +755,20 @@ function renderCalendar() {
       : (isOngoing ? '<span style="color:#f39c12;margin-right:6px;font-size:11px;" title="Weekend in progress">🏁</span>' : '');
     const weatherBadge = ((isPast || isOngoing) && ev.weather) ? `<span class="cal-weather-badge">${ev.weather}</span>` : '';
     
-    html += `<a href="event.html?year=2026&round=${ev.round}" class="cal-item${isPast ? ' past' : (isOngoing ? ' ongoing' : '')}">
+    html += `<a href="event.html?year=${SEASON_YEAR}&round=${ev.round}" class="cal-item${isPast ? ' past' : (isOngoing ? ' ongoing' : '')}">
       <span class="cal-name">${statusIcon}${ev.name}${weatherBadge}</span>
       <span class="cal-date">${dateStr}</span>
     </a>`;
   });
 
-  const pct = Math.round((completedCount / CALENDAR.length) * 100);
+  const pct = CALENDAR.length ? Math.round((completedCount / CALENDAR.length) * 100) : 0;
   document.getElementById('cal-count').textContent = `${completedCount}/${CALENDAR.length} completed (${pct}%)`;
   el.innerHTML = html;
 }
 
 function formatTestDateRange(startIso, endIso) {
   const s = new Date(startIso + 'T12:00:00');
-  const yrSuffix = s.getFullYear() !== 2026 ? ` '${String(s.getFullYear()).slice(-2)}` : '';
+  const yrSuffix = s.getFullYear() !== Number(SEASON_YEAR) ? ` '${String(s.getFullYear()).slice(-2)}` : '';
   if (!endIso || endIso === startIso) {
     return s.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + yrSuffix;
   }
@@ -827,7 +808,7 @@ function renderTestCalendar() {
       ? `<span class="cal-weather-badge"${weatherTitle}>${ev.weather}</span>`
       : '';
 
-    html += `<a href="test_event.html?year=2026&test=${ev.round}" class="cal-item${isPast ? ' past' : (isOngoing ? ' ongoing' : '')}">
+    html += `<a href="test_event.html?year=${SEASON_YEAR}&test=${ev.round}" class="cal-item${isPast ? ' past' : (isOngoing ? ' ongoing' : '')}">
       <span class="cal-name">${statusIcon}${ev.name}${weatherBadge}</span>
       <span class="cal-date">${dateStr}</span>
     </a>`;
@@ -844,12 +825,12 @@ function downloadCalendarICS(calendarData, catName) {
   const categoryTitle = catName || 'Motorsport';
   const cleanCat = categoryTitle.toLowerCase().replace(/[^a-z0-9]+/g, '_');
   const isTestCal = calendarData.every(ev => Boolean(ev.code));
-  const calLabel = isTestCal ? `${categoryTitle} Calendar` : `${categoryTitle} 2026 Season Calendar`;
+  const calLabel = isTestCal ? `${categoryTitle} Calendar` : `${categoryTitle} ${SEASON_YEAR} Season Calendar`;
 
   let icsLines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Overrevving//Motorsport Calendar 2026//EN',
+    `PRODID:-//Overrevving//Motorsport Calendar ${SEASON_YEAR}//EN`,
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     `X-WR-CALNAME:${calLabel}`
@@ -871,7 +852,7 @@ function downloadCalendarICS(calendarData, catName) {
     const summary = ev.code ? `MotoGP - ${ev.name}` : `${categoryTitle} - GP ${ev.name}`;
     const description = ev.code
       ? `${ev.year || 2027} MotoGP Official Test (${ev.name}). Track test results and analysis on Overrevving!`
-      : `2026 ${categoryTitle} Grand Prix at ${ev.name}. Track live standings and race statistics on Overrevving!`;
+      : `${SEASON_YEAR} ${categoryTitle} Grand Prix at ${ev.name}. Track live standings and race statistics on Overrevving!`;
 
     icsLines.push(
       'BEGIN:VEVENT',
@@ -894,7 +875,7 @@ function downloadCalendarICS(calendarData, catName) {
 
   const link = document.createElement('a');
   link.href = url;
-  link.download = isTestCal ? `${cleanCat}_calendar.ics` : `${cleanCat}_calendar_2026.ics`;
+  link.download = isTestCal ? `${cleanCat}_calendar.ics` : `${cleanCat}_calendar_${SEASON_YEAR}.ics`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -906,7 +887,7 @@ const LINE_COLORS = [
   '#e67e22', '#1abc9c', '#e84393', '#00cec9', '#fdcb6e'
 ];
 
-const RIDER_STYLES = (typeof getMotoGPRiderStyles === 'function') ? getMotoGPRiderStyles(2026) : {};
+const RIDER_STYLES = (typeof getMotoGPRiderStyles === 'function') ? getMotoGPRiderStyles() : {};
 
 const logoImg = new Image();
 logoImg.src = 'logo.png';
@@ -1011,7 +992,7 @@ function downloadChartAsPNG(canvasId, titleName) {
 
     ctx.fillStyle = '#888888';
     ctx.font = '600 18px Inter, system-ui, sans-serif';
-    ctx.fillText('OVERREVVING · MOTORSPORT STANDINGS 2026', chartPaddingX, 102);
+    ctx.fillText(`OVERREVVING · MOTORSPORT STANDINGS ${SEASON_YEAR}`, chartPaddingX, 102);
 
     ctx.drawImage(offscreenCanvas, chartPaddingX, chartPaddingTop);
 

@@ -188,7 +188,10 @@ async function main() {
   const results = {};
 
   // 2. API MotoGP / Moto2 / Moto3 Piloti + Session History
-  const SEASON_2026 = "e88b4e43-2209-47aa-8e83-0e0b1cedde6e";
+  // Season in progress: data/season.json (switched by season_rollover.js)
+  const SEASON = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', '..', 'data', 'season.json'), 'utf8'));
+  const SEASON_YEAR = Number(SEASON.year);
+  const SEASON_UUID = SEASON.motogp_season_uuid;
   const CATEGORY_CONFIG = {
     motogp: { uuid: "e8c110ad-64aa-4e8e-8a86-f2f152f6a942", localPdf: "data/MGP.pdf", pdfCat: "MotoGP", label: "MotoGP" },
     moto2:  { uuid: "549640b8-fd9c-4245-acfd-60e4bc38b25c", localPdf: "data/M2.pdf",  pdfCat: "Moto2",  label: "Moto2" },
@@ -197,7 +200,7 @@ async function main() {
 
   for (const [catId, cfg] of Object.entries(CATEGORY_CONFIG)) {
     try {
-      const eventsUrl = `https://api.motogp.pulselive.com/motogp/v1/results/events?seasonUuid=${SEASON_2026}&categoryUuid=${cfg.uuid}`;
+      const eventsUrl = `https://api.motogp.pulselive.com/motogp/v1/results/events?seasonUuid=${SEASON_UUID}&categoryUuid=${cfg.uuid}`;
       const events = await httpsGet(eventsUrl);
       const todayISO = new Date().toISOString().slice(0, 10);
       const finishedEvents = (Array.isArray(events) ? events : []).filter(ev =>
@@ -207,7 +210,7 @@ async function main() {
       const gpEventsMap = {};
       finishedEvents.forEach(ev => { gpEventsMap[ev.short_name] = ev.id; });
 
-      const standingsUrl = `https://api.motogp.pulselive.com/motogp/v1/results/standings?seasonUuid=${SEASON_2026}&categoryUuid=${cfg.uuid}`;
+      const standingsUrl = `https://api.motogp.pulselive.com/motogp/v1/results/standings?seasonUuid=${SEASON_UUID}&categoryUuid=${cfg.uuid}`;
       const standingsData = await httpsGet(standingsUrl);
       const standings = standingsData.classification || [];
 
@@ -305,7 +308,7 @@ async function main() {
       let pdfBuffer = null;
       if (gpShortNames.length) {
         const latestGp = gpShortNames[gpShortNames.length - 1];
-        const remotePdfUrl = `https://resources.motogp.com/files/results/2026/${latestGp}/${cfg.pdfCat}/RAC/worldstanding.pdf`;
+        const remotePdfUrl = `https://resources.motogp.com/files/results/${SEASON_YEAR}/${latestGp}/${cfg.pdfCat}/RAC/worldstanding.pdf`;
         try {
           pdfBuffer = await httpsGetBuffer(remotePdfUrl);
           console.log(`Scaricato PDF ufficiale Dorna da ${remotePdfUrl}`);
@@ -374,7 +377,7 @@ async function main() {
 
   // 5. F1
   try {
-    const f1Data = await httpsGet('https://api.jolpi.ca/ergast/f1/2026/driverstandings.json');
+    const f1Data = await httpsGet(`https://api.jolpi.ca/ergast/f1/${SEASON_YEAR}/driverstandings.json`);
     const lists = f1Data?.MRData?.StandingsTable?.StandingsLists || [];
     if (lists.length) {
       const standings = lists[0].DriverStandings || [];
@@ -400,13 +403,14 @@ async function main() {
     "moto2", "moto2_constructors", "moto2_teams",
     "moto3", "moto3_constructors", "moto3_teams",
     "sbk", "sbk_constructors", "sbk_teams",
-    "mxgp", "mx2", "sx450", "sx250e", "sx250w", "f1", "_updated"
+    "mxgp", "mx2", "sx450", "sx250e", "sx250w", "f1", "_season", "_updated"
   ];
   const cleanCurrent = {};
   for (const k of keysToKeep) {
     if (current[k] !== undefined) cleanCurrent[k] = current[k];
   }
   Object.assign(cleanCurrent, results);
+  cleanCurrent['_season'] = SEASON_YEAR;
 
   // Local Rome time (handles CET/CEST), format "YYYY-MM-DD HH:MM:SS".
   // The timestamp only moves when the standings really change: an identical

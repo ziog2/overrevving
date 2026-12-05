@@ -40,6 +40,10 @@ jobs:
           npm install --quiet pdfjs-dist@3.11.174
           pip install --quiet pypdf==6.21.2 openpyxl
 
+      - name: Controlla se è iniziata una nuova stagione (cambio anno automatico)
+        run: |
+          node .github/scripts/season_rollover.js
+
       - name: Scarica ed estrai classifiche da PDF Dorna e API
         run: |
           node .github/scripts/update_standings.js
@@ -51,6 +55,10 @@ jobs:
       - name: Estrai stint, gomme e settori MotoGP da PDF Dorna (FP1, PR, FP2)
         run: |
           python3 .github/scripts/update_motogp_sessions.py
+
+      - name: Dividi i dati evento in un file per GP (pagine evento leggere)
+        run: |
+          node .github/scripts/build_round_files.js
 
       - name: Esporta database multi-anno, CSV e Excel per BI
         run: |

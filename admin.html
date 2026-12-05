@@ -329,7 +329,7 @@
 <!-- Login screen -->
 <div class="login-screen" id="login-screen">
   <div class="login-box">
-    <h2>🔒 Admin — Motorsport 2026</h2>
+    <h2>🔒 Admin — Motorsport <span data-season-year>2026</span></h2>
     <div class="login-hint" id="login-hint">Enter the 6-digit PIN</div>
     <input type="password" id="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="6"
            autocomplete="off" aria-label="6-digit PIN" placeholder="••••••">
@@ -348,7 +348,7 @@
   </div>
 </header>
 <main class="page-body">
-<h1 class="page-title">Admin · Standings 2026</h1>
+<h1 class="page-title">Admin · Standings <span data-season-year>2026</span></h1>
 <div class="page-updated" id="last-updated"></div>
 
 <div class="edit-bar">
@@ -591,10 +591,10 @@ pdfjsLib.GlobalWorkerOptions.workerSrc =
 // ---- Config ----
 
 const CATEGORIES = [
-  { id: 'motogp', label: 'MotoGP',      cls: 'motogp', url: 'https://www.motogp.com/en/world-standing/2026/motogp/championship-standings' },
-  { id: 'moto2',  label: 'Moto2',       cls: 'moto2',  url: 'https://www.motogp.com/en/world-standing/2026/moto2/championship-standings' },
-  { id: 'moto3',  label: 'Moto3',       cls: 'moto3',  url: 'https://www.motogp.com/en/world-standing/2026/moto3/championship-standings' },
-  { id: 'sbk',    label: 'SBK',         cls: 'sbk',    url: 'https://www.worldsbk.com/en/standings/riders/2026/SBK' },
+  { id: 'motogp', label: 'MotoGP',      cls: 'motogp', url: 'https://www.motogp.com/en/world-standing/{year}/motogp/championship-standings' },
+  { id: 'moto2',  label: 'Moto2',       cls: 'moto2',  url: 'https://www.motogp.com/en/world-standing/{year}/moto2/championship-standings' },
+  { id: 'moto3',  label: 'Moto3',       cls: 'moto3',  url: 'https://www.motogp.com/en/world-standing/{year}/moto3/championship-standings' },
+  { id: 'sbk',    label: 'SBK',         cls: 'sbk',    url: 'https://www.worldsbk.com/en/standings/riders/{year}/SBK' },
   { id: 'mxgp',   label: 'MXGP',        cls: 'mxgp',   url: 'https://mxgpresults.com/mxgp/standings' },
   { id: 'mx2',    label: 'MX2',         cls: 'mx2',    url: 'https://mxgpresults.com/mx2/standings' },
   { id: 'sx450',  label: 'SX 450',      cls: 'sx450',  url: 'https://mxgpresults.com/sx/standings' },
@@ -603,7 +603,14 @@ const CATEGORIES = [
   { id: 'f1',     label: 'F1',          cls: 'f1',     url: 'https://www.mclaren.com/racing/formula-1/standings/' },
 ];
 
-const PULSELIVE_SEASON_2026 = 'e88b4e43-2209-47aa-8e83-0e0b1cedde6e';
+// Season in progress (data/season.json); these values are only the fallback.
+let ADMIN_SEASON = { year: 2026, motogp_season_uuid: 'e88b4e43-2209-47aa-8e83-0e0b1cedde6e' };
+fetch('data/season.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(s => {
+  if (!s) return;
+  ADMIN_SEASON = s;
+  document.querySelectorAll('[data-season-year]').forEach(el => { el.textContent = s.year; });
+  document.title = document.title.replace(/\b20\d{2}\b/, s.year);
+}).catch(() => {});
 const PULSELIVE_CATEGORIES = {
   motogp: 'e8c110ad-64aa-4e8e-8a86-f2f152f6a942',
   moto2: '549640b8-fd9c-4245-acfd-60e4bc38b25c',
@@ -1502,7 +1509,7 @@ async function fetchAllAPI() {
   // MotoGP / Moto2 / Moto3
   for (const [catId, catUuid] of Object.entries(PULSELIVE_CATEGORIES)) {
     try {
-      const url = `https://api.motogp.pulselive.com/motogp/v1/results/standings?seasonUuid=${PULSELIVE_SEASON_2026}&categoryUuid=${catUuid}`;
+      const url = `https://api.motogp.pulselive.com/motogp/v1/results/standings?seasonUuid=${ADMIN_SEASON.motogp_season_uuid}&categoryUuid=${catUuid}`;
       const res = await fetch(url);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
@@ -1569,8 +1576,8 @@ async function fetchAllAPI() {
   // F1 via Jolpica
   try {
     const endpoints = [
-      'https://api.jolpi.ca/ergast/f1/2026/driverstandings.json',
-      'https://corsproxy.io/?url=https://api.jolpi.ca/ergast/f1/2026/driverstandings.json',
+      `https://api.jolpi.ca/ergast/f1/${ADMIN_SEASON.year}/driverstandings.json`,
+      `https://corsproxy.io/?url=https://api.jolpi.ca/ergast/f1/${ADMIN_SEASON.year}/driverstandings.json`,
     ];
     let data = null;
     for (const url of endpoints) {
@@ -1578,7 +1585,7 @@ async function fetchAllAPI() {
     }
     if (!data) throw new Error('API unreachable');
     const lists = data?.MRData?.StandingsTable?.StandingsLists;
-    if (!lists || lists.length === 0) throw new Error('no 2026 data');
+    if (!lists || lists.length === 0) throw new Error('no ' + ADMIN_SEASON.year + ' data');
     const riders = lists[0].DriverStandings.map(d => ({ name: d.Driver.givenName + ' ' + d.Driver.familyName, pts: parseFloat(d.points) }));
     if (riders.length === 0) throw new Error('no riders found');
     currentData['f1'] = riders;
