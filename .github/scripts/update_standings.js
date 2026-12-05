@@ -210,9 +210,10 @@ async function main() {
       const gpEventsMap = {};
       finishedEvents.forEach(ev => { gpEventsMap[ev.short_name] = ev.id; });
 
-      const standingsUrl = `https://api.motogp.pulselive.com/motogp/v1/results/standings?seasonUuid=${SEASON_UUID}&categoryUuid=${cfg.uuid}`;
+      // v1 /results/standings answers 410 "deprecated" since Dec 2026: v2 world-standings.
+      const standingsUrl = `https://api.motogp.pulselive.com/motogp/v2/results/world-standings?season=${SEASON_UUID}&category=${cfg.uuid}&type=rider`;
       const standingsData = await httpsGet(standingsUrl);
-      const standings = standingsData.classification || [];
+      const standings = (standingsData.classification && standingsData.classification.rider) || [];
 
       const officialPts = {};
       for (const c of standings) {
