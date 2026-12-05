@@ -10,7 +10,8 @@
 
   <title>Event Details · Overrevving</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
 
   <script src="js/chart.min.js"></script>
   <script src="js/motogp_rider_styles.js"></script>
@@ -24,176 +25,7 @@
   <script src="js/motogp_fp2_sectors.js"></script>
 
   <style>
-
-    :root {
-
-      --bg: #18181c;
-
-      --card-bg: #2c2c32;
-
-      --card-border: #3a3a42;
-
-      --accent-red: #c0392b;
-
-      --accent-yellow: #f1c40f;
-
-      --accent-blue: #2980b9;
-
-      --accent-green: #2ecc71;
-
-      --text-main: #e0e0e0;
-
-      --text-sub: #888888;
-
-      --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-
-    }
-
-
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-
-
-    body {
-
-      background-color: var(--bg);
-
-      color: var(--text-main);
-
-      font-family: var(--font-body);
-
-      min-height: 100vh;
-
-      display: flex;
-
-      flex-direction: column;
-
-    }
-
-
-
-    header {
-
-      background: rgba(20, 20, 24, 0.95);
-
-      backdrop-filter: blur(10px);
-
-      border-bottom: 1px solid var(--card-border);
-
-      position: sticky;
-
-      top: 0;
-
-      z-index: 100;
-
-      padding: 12px 24px;
-
-    }
-
-
-
-    .nav-container {
-
-      max-width: 100%;
-
-      margin: 0 auto;
-
-      display: flex;
-
-      justify-content: space-between;
-
-      align-items: center;
-
-    }
-
-
-
-    .header-logo-link {
-
-      display: flex;
-
-      align-items: center;
-
-      justify-content: center;
-
-      text-decoration: none;
-
-    }
-
-
-
-    .header-logo-img {
-
-      height: 64px;
-
-      width: auto;
-
-      max-width: 360px;
-
-      opacity: 0.95;
-
-      transition: opacity 0.2s ease, transform 0.2s ease;
-
-      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
-
-    }
-
-
-
-    .header-logo-img:hover {
-
-      opacity: 1;
-
-      transform: scale(1.03);
-
-    }
-
-
-
-    .back-btn {
-
-      display: inline-flex;
-
-      align-items: center;
-
-      gap: 8px;
-
-      padding: 8px 16px;
-
-      background: var(--card-bg);
-
-      border: 1px solid var(--card-border);
-
-      color: var(--text-main);
-
-      border-radius: 8px;
-
-      text-decoration: none;
-
-      font-size: 14px;
-
-      font-weight: 600;
-
-      transition: all 0.2s ease;
-
-    }
-
-
-
-    .back-btn:hover {
-
-      background: #282832;
-
-      border-color: #4a4a58;
-
-      color: #fff;
-
-    }
-
-
+    body { display: flex; flex-direction: column; }
 
     main { max-width: 3650px;
 
@@ -206,8 +38,6 @@
       flex: 1;
 
     }
-
-
 
     /* Hero Event Card */
 
@@ -231,8 +61,6 @@
 
     }
 
-
-
     .hero-card::before {
 
       content: '';
@@ -249,8 +77,6 @@
 
     }
 
-
-
     .hero-top {
 
       display: flex;
@@ -262,8 +88,6 @@
       margin-bottom: 16px;
 
     }
-
-
 
     .cat-badge {
 
@@ -288,8 +112,6 @@
       margin-right: 8px;
 
     }
-
-
 
     .round-badge {
 
@@ -319,8 +141,6 @@
 
     }
 
-
-
     .event-title {
 
       font-size: 26px;
@@ -334,8 +154,6 @@
       margin-bottom: 8px;
 
     }
-
-
 
     .event-meta {
 
@@ -355,8 +173,6 @@
 
     }
 
-
-
     .meta-item {
 
       display: flex;
@@ -366,8 +182,6 @@
       gap: 6px;
 
     }
-
-
 
     .flag-img {
 
@@ -385,8 +199,6 @@
 
     }
 
-
-
     .event-details-grid {
 
       display: grid;
@@ -403,8 +215,6 @@
 
     }
 
-
-
     .detail-item {
 
       display: flex;
@@ -414,8 +224,6 @@
       gap: 4px;
 
     }
-
-
 
     .detail-label {
 
@@ -431,8 +239,6 @@
 
     }
 
-
-
     .detail-val {
 
       font-size: 14px;
@@ -442,8 +248,6 @@
       color: var(--text-main);
 
     }
-
-
 
     /* Weather Strip */
 
@@ -462,8 +266,6 @@
       gap: 16px;
 
     }
-
-
 
     .weather-chip {
 
@@ -487,11 +289,7 @@
 
     }
 
-
-
     .weather-chip span { color: var(--text-sub); font-weight: 400; }
-
-
 
     /* PDF Bar */
 
@@ -517,8 +315,6 @@
 
     }
 
-
-
     .pdf-title {
 
       font-size: 13px;
@@ -535,8 +331,6 @@
 
     }
 
-
-
     .pdf-links {
 
       display: flex;
@@ -546,8 +340,6 @@
       gap: 10px;
 
     }
-
-
 
     .pdf-btn {
 
@@ -577,8 +369,6 @@
 
     }
 
-
-
     .pdf-btn:hover {
 
       background: rgba(52, 152, 219, 0.15);
@@ -588,8 +378,6 @@
       color: #fff;
 
     }
-
-
 
     /* Three-Column Grid: Starting Grid wide, Sprint & Race matching index.html */
 
@@ -607,8 +395,6 @@
 
     }
 
-
-
     .grid-five-col {
 
       display: grid;
@@ -622,8 +408,6 @@
       margin: 0 auto 32px;
 
     }
-
-
 
     .grid-five-col .col-card {
 
@@ -639,8 +423,6 @@
 
     }
 
-
-
     .col-header {
 
       padding: 10px 12px;
@@ -650,8 +432,6 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 
     }
-
-
 
     .col-header-title {
 
@@ -664,8 +444,6 @@
       text-transform: uppercase;
 
     }
-
-
 
     .col-header-sub {
 
@@ -680,8 +458,6 @@
       letter-spacing: 0.02em;
 
     }
-
-
 
     .fp1-header { background: #8e44ad; color: #fff; }
 
@@ -704,8 +480,6 @@
       color: #aaa;
 
     }
-
-
 
     .grid-header { background: #2980b9; color: #fff; }
 
@@ -757,8 +531,6 @@
 
     }
 
-
-
     .col-card {
 
       background: #2c2c32;
@@ -772,8 +544,6 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 
     }
-
-
 
     .col-header {
 
@@ -801,8 +571,6 @@
 
     }
 
-
-
     .sprint-header { background: #e67e22; color: #fff; }
 
     .wup-header { background: #00b894; color: #fff; }
@@ -810,8 +578,6 @@
     .race-header { background: #c0392b; color: #fff; }
 
     .gp-header { background: #b8860b; color: #fff; }
-
-
 
     .next-round {
 
@@ -827,8 +593,6 @@
 
     }
 
-
-
     /* Standings Tables */
 
     .standings-table {
@@ -840,8 +604,6 @@
       font-size: 13px;
 
     }
-
-
 
     .standings-table thead th {
 
@@ -869,15 +631,11 @@
 
     }
 
-
-
     .standings-table thead th.star-col { width: 28px; text-align: center; }
 
     .standings-table thead th:nth-child(2) { text-align: center; width: 34px; }
 
     .standings-table thead th:last-child { text-align: right; }
-
-
 
     .standings-table tbody tr {
 
@@ -887,15 +645,11 @@
 
     }
 
-
-
     .standings-table tbody tr:nth-child(even) {
 
       background: #28282e;
 
     }
-
-
 
     .standings-table tbody tr:last-child {
 
@@ -903,15 +657,11 @@
 
     }
 
-
-
     .standings-table tbody tr:hover {
 
       background: #333340;
 
     }
-
-
 
     .standings-table tbody tr.favorite {
 
@@ -919,23 +669,17 @@
 
     }
 
-
-
     .standings-table tbody tr.favorite:hover {
 
       background: #332545 !important;
 
     }
 
-
-
     .standings-table tbody tr.favorite td {
 
       background: transparent !important;
 
     }
-
-
 
     .standings-table tbody td {
 
@@ -951,11 +695,7 @@
 
     }
 
-
-
     .star-col { width: 28px; text-align: center !important; }
-
-
 
     .fav-btn {
 
@@ -979,8 +719,6 @@
 
     }
 
-
-
     .fav-btn.active {
 
       opacity: 1;
@@ -989,15 +727,11 @@
 
     }
 
-
-
     .fav-btn:hover {
 
       opacity: 0.8;
 
     }
-
-
 
     .pos-cell {
 
@@ -1013,8 +747,6 @@
 
     }
 
-
-
     .pos-1 { color: #f1c40f; font-weight: 700; }
 
     .pos-2 { color: #bdc3c7; font-weight: 700; }
@@ -1022,8 +754,6 @@
     .pos-3 { color: #e67e22; font-weight: 700; }
 
     .pos-nc { color: #777 !important; font-weight: bold; font-size: 11px; }
-
-
 
     .rider-name {
 
@@ -1034,8 +764,6 @@
       font-size: 13px;
 
     }
-
-
 
     .pts-scored {
 
@@ -1049,8 +777,6 @@
 
     }
 
-
-
     .speed-cell {
 
       font-size: 11px;
@@ -1060,8 +786,6 @@
       font-family: monospace;
 
     }
-
-
 
     /* Bottom Round Navigation */
 
@@ -1078,8 +802,6 @@
       border-top: 1px solid var(--card-border);
 
     }
-
-
 
     .nav-link {
 
@@ -1111,8 +833,6 @@
 
     }
 
-
-
     .nav-link:hover {
 
       background: #282832;
@@ -1123,8 +843,6 @@
 
     }
 
-
-
     .nav-link.disabled {
 
       opacity: 0.4;
@@ -1132,8 +850,6 @@
       pointer-events: none;
 
     }
-
-
 
     /* Inline Social Links */
 
@@ -1163,28 +879,6 @@
 
     }
 
-    .social-icons { display: flex; gap: 10px; justify-content: center; }
-
-    .social-icon {
-
-      width: 36px; height: 36px; border-radius: 8px;
-
-      background: #252530; border: 1px solid var(--card-border);
-
-      display: flex; align-items: center; justify-content: center;
-
-      text-decoration: none; transition: background 0.2s, transform 0.15s;
-
-      color: #ccc;
-
-    }
-
-    .social-icon:hover { background: #3a3a50; transform: translateY(-2px); }
-
-    .social-icon svg { width: 16px; height: 16px; fill: currentColor; }
-
-
-
     @media (max-width: 768px) {
 
       .round-nav-bar {
@@ -1198,8 +892,6 @@
       .nav-spacer { display: none; }
 
     }
-
-
 
     .loading-spinner {
 
@@ -1243,8 +935,6 @@
 
     }
 
-
-
     .win-btn:hover {
 
       background: #33333e;
@@ -1255,8 +945,6 @@
 
     }
 
-
-
     .sector-section.minimized {
 
       padding: 16px 20px;
@@ -1265,15 +953,11 @@
 
     }
 
-
-
     .sector-section.minimized .sector-header {
 
       margin-bottom: 0;
 
     }
-
-
 
     .sector-section.minimized .sector-subtitle,
 
@@ -1429,8 +1113,6 @@
 
     }
 
-
-
     /* FP1 Analysis & Stints Styling */
 
     .wip-overlay {
@@ -1458,8 +1140,6 @@
       pointer-events: none;
 
     }
-
-
 
     .wip-badge {
 
@@ -1493,8 +1173,6 @@
 
     }
 
-
-
     .wip-blur-bg {
 
       filter: blur(5px);
@@ -1506,8 +1184,6 @@
       height: 100%;
 
     }
-
-
 
     #fp1-tooltip, #fp1-heatmap-tooltip, #fp1-deg-tooltip,
     #pr-tooltip, #pr-heatmap-tooltip, #pr-deg-tooltip,
@@ -1586,8 +1262,6 @@
       color: #f0f6fc;
 
     }
-
-
 
     /* Stat strip for Card 3 (Tyre Degradation) */
 
@@ -1671,8 +1345,6 @@
 
     }
 
-
-
     .fp1-toggle-group {
 
       display: inline-flex;
@@ -1731,8 +1403,6 @@
 
     }
 
-
-
     .sector-section {
 
       margin-top: 36px;
@@ -1749,8 +1419,6 @@
 
     }
 
-
-
     .sector-header {
 
       display: flex;
@@ -1762,8 +1430,6 @@
       margin-bottom: 18px;
 
     }
-
-
 
     .sector-title {
 
@@ -1786,8 +1452,6 @@
       gap: 8px;
 
     }
-
-
 
     .fp1-weather-badge,
     .pr-weather-badge,
@@ -1819,8 +1483,6 @@
 
     }
 
-
-
     .sector-subtitle {
 
       font-size: 12px;
@@ -1830,8 +1492,6 @@
       margin-top: 4px;
 
     }
-
-
 
     .sector-grid-2x2 {
 
@@ -1848,8 +1508,6 @@
       gap: 20px;
 
     }
-
-
 
     @media (max-width: 900px) {
 
@@ -1871,8 +1529,6 @@
 
     }
 
-
-
     .sector-card-t1 { grid-area: t1; }
 
     .sector-card-t2 { grid-area: t2; }
@@ -1880,8 +1536,6 @@
     .sector-card-t3 { grid-area: t3; }
 
     .sector-card-t4 { grid-area: t4; }
-
-
 
     .sector-card {
 
@@ -1898,8 +1552,6 @@
       flex-direction: column;
 
     }
-
-
 
     .sector-card-title {
 
@@ -1923,8 +1575,6 @@
 
     }
 
-
-
     .sector-card-badge {
 
       font-size: 10px;
@@ -1937,8 +1587,6 @@
 
     }
 
-
-
     .badge-t1 { background: rgba(142, 68, 173, 0.25); color: #c39bd3; border: 1px solid #8e44ad; }
 
     .badge-t2 { background: rgba(211, 84, 0, 0.25); color: #edbb99; border: 1px solid #d35400; }
@@ -1946,8 +1594,6 @@
     .badge-t3 { background: rgba(41, 128, 185, 0.25); color: #aed6f1; border: 1px solid #2980b9; }
 
     .badge-t4 { background: rgba(22, 160, 133, 0.25); color: #a3e4d7; border: 1px solid #16a085; }
-
-
 
     .sector-canvas-container {
 
@@ -1960,180 +1606,6 @@
     }
 
     /* Sidebar menu (Identical to index.html) */
-
-  .menu-btn {
-
-    position: fixed; top: 16px; right: 16px; z-index: 200;
-
-    width: 42px; height: 42px; border-radius: 8px;
-
-    background: #2c2c32; border: 1px solid #3a3a42;
-
-    cursor: pointer; display: flex; flex-direction: column;
-
-    align-items: center; justify-content: center; gap: 5px;
-
-    transition: background 0.2s;
-
-  }
-
-  .menu-btn:hover { background: #3a3a42; }
-
-  .menu-btn span {
-
-    display: block; width: 20px; height: 2px;
-
-    background: #ccc; border-radius: 2px;
-
-  }
-
-  .sidebar {
-
-    position: fixed; top: 0; right: -280px; width: 260px; height: 100vh;
-
-    background: #2a2a30; border-left: 1px solid #3a3a42;
-
-    z-index: 300; transition: right 0.3s ease;
-
-    display: flex; flex-direction: column;
-
-    padding: 20px 16px; box-shadow: -4px 0 20px rgba(0,0,0,0.4);
-
-    overflow-y: auto;
-
-  }
-
-  .sidebar.open { right: 0; }
-
-  .sidebar-overlay {
-
-    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
-
-    z-index: 299; display: none;
-
-  }
-
-  .sidebar-overlay.open { display: block; }
-
-  .sidebar h3 {
-
-    font-size: 13px; font-weight: 600; color: #888;
-
-    text-transform: uppercase; letter-spacing: 0.08em;
-
-    margin-bottom: 20px; margin-top: 4px;
-
-  }
-
-  .sidebar-close {
-
-    position: absolute; top: 14px; right: 14px;
-
-    background: none; border: none; color: #888;
-
-    font-size: 20px; cursor: pointer; line-height: 1;
-
-  }
-
-  .sidebar-close:hover { color: #ddd; }
-
-  .champ-toggle {
-
-    display: flex; align-items: center; gap: 12px;
-
-    padding: 10px 12px; border-radius: 8px;
-
-    cursor: pointer; margin-bottom: 6px;
-
-    transition: background 0.15s; user-select: none;
-
-  }
-
-  .champ-toggle:hover { background: #333340; }
-
-  .champ-toggle input { display: none; }
-
-  .champ-dot {
-
-    width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0;
-
-  }
-
-  .champ-label { font-size: 14px; color: #ddd; flex: 1; }
-
-  .champ-check {
-
-    width: 18px; height: 18px; border-radius: 4px;
-
-    border: 2px solid #555; display: flex; align-items: center;
-
-    justify-content: center; flex-shrink: 0; transition: all 0.15s;
-
-  }
-
-  .champ-toggle.active .champ-check {
-
-    background: #3d6bbd; border-color: #3d6bbd; color: #fff;
-
-  }
-
-  .champ-check::after { content: ''; display: none; }
-
-  .champ-toggle.active .champ-check::after {
-
-    content: '\2713';
-
-    display: block;
-
-    font-size: 11px;
-
-    font-weight: 700;
-
-    color: #fff;
-
-  }
-
-  .sidebar-actions {
-
-    display: flex; gap: 8px; margin-top: 8px; margin-bottom: 20px;
-
-  }
-
-  .sidebar-btn {
-
-    flex: 1; padding: 7px; border-radius: 7px; border: 1px solid #444;
-
-    background: transparent; color: #888; font-size: 12px;
-
-    cursor: pointer; transition: all 0.15s;
-
-  }
-
-  .sidebar-btn:hover { background: #333340; color: #ddd; }
-
-  .sidebar-social { margin-top: 20px; padding-top: 20px; border-top: 1px solid #3a3a42; }
-
-  .sidebar-social h4 { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
-
-  .social-icons { display: flex; gap: 12px; justify-content: center; }
-
-  .social-icon {
-
-    width: 38px; height: 38px; border-radius: 8px;
-
-    background: #333340; border: 1px solid #3a3a42;
-
-    display: flex; align-items: center; justify-content: center;
-
-    text-decoration: none; transition: background 0.2s, transform 0.15s;
-
-    color: #ccc;
-
-  }
-
-  .social-icon:hover { background: #3a3a50; transform: translateY(-2px); }
-
-  .social-icon svg { width: 18px; height: 18px; fill: currentColor; }
 
   </style>
 
@@ -2217,7 +1689,7 @@
 
 
 
-  <header>
+  <header class="site-header">
 
     <div class="nav-container">
 
@@ -2233,7 +1705,7 @@
 
       </a>
 
-      <div style="width: 140px;" class="nav-spacer"></div>
+      <div class="nav-spacer"></div>
 
     </div>
 

@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Overrevving – shared site stylesheet
+   Loaded by every page BEFORE its own <style>/page CSS, so pages can still
+   override. Holds: font, design tokens, base reset, site header, sidebar menu.
+   ========================================================================== */
+
+/* Inter (variable 400–800), self-hosted: no third-party request.
+   latin-ext is only downloaded when a page shows such characters. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(../fonts/inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(../fonts/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Surfaces */
+  --bg: #18181c;              /* page background (all pages) */
+  --panel-bg: #222226;        /* tables / panels */
+  --panel-head-bg: #2a2a30;   /* panel headers, sidebar */
+  --card-bg: #2c2c32;         /* cards, buttons */
+  --card-border: #3a3a42;     /* default border */
+  --hover-bg: #333340;
+  --header-bg: rgba(20, 20, 24, 0.95);
+
+  /* Text */
+  --text-main: #e0e0e0;
+  --text-strong: #ffffff;
+  --text-sub: #888888;
+  --text-muted: #666666;
+
+  /* Accents (series colours stay per page) */
+  --accent-red: #c0392b;
+  --accent-orange: #d35400;
+  --accent-yellow: #f1c40f;
+  --accent-blue: #2980b9;
+  --accent-green: #2ecc71;
+  --accent-select: #3d6bbd;
+  --gold: #ffd700;
+
+  /* Typography */
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-heading: var(--font-body);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-base: 14px;
+  --fs-lg: 16px;
+  --fs-h2: 18px;
+  --fs-h1: 26px;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Site header (same on every page) ---------- */
+header.site-header,
+body > header {
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--card-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 12px 24px;
+}
+
+.nav-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+}
+.nav-container > :first-child { justify-self: start; }
+.nav-container > :last-child { justify-self: end; }
+
+.header-logo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.header-logo-img {
+  display: block;
+  height: 64px;
+  width: auto;
+  max-width: 360px;
+  opacity: 0.95;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+}
+.header-logo-img:hover { opacity: 1; transform: scale(1.03); }
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-main);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  line-height: 1.25;
+  transition: all 0.2s ease;
+}
+.back-btn:hover { background: #282832; border-color: #4a4a58; color: var(--text-strong); }
+
+/* Right column placeholder: keeps the logo centred (the menu button is fixed on top of it) */
+.nav-spacer { width: 42px; }
+
+/* Page title block under the header (index, admin) */
+.page-title {
+  text-align: center;
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+.page-updated {
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  margin-bottom: 24px;
+}
+
+/* ---------- Sidebar menu (index + event pages) ---------- */
+.menu-btn {
+  position: fixed; top: 23px; right: 24px; z-index: 200;
+  width: 42px; height: 42px; border-radius: var(--radius-sm);
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  cursor: pointer; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 5px;
+  transition: background 0.2s;
+}
+.menu-btn:hover { background: var(--card-border); }
+.menu-btn span {
+  display: block; width: 20px; height: 2px;
+  background: #ccc; border-radius: 2px;
+}
+.sidebar {
+  position: fixed; top: 0; right: -280px; width: 260px; height: 100vh;
+  background: var(--panel-head-bg); border-left: 1px solid var(--card-border);
+  z-index: 300; transition: right 0.3s ease;
+  display: flex; flex-direction: column;
+  padding: 20px 16px; box-shadow: -4px 0 20px rgba(0,0,0,0.4);
+  overflow-y: auto;
+}
+.sidebar.open { right: 0; }
+.sidebar-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  z-index: 299; display: none;
+}
+.sidebar-overlay.open { display: block; }
+.sidebar h3 {
+  font-size: var(--fs-md); font-weight: 600; color: var(--text-sub);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 20px; margin-top: 4px;
+}
+.sidebar-close {
+  position: absolute; top: 14px; right: 14px;
+  background: none; border: none; color: var(--text-sub);
+  font-size: 20px; cursor: pointer; line-height: 1;
+}
+.sidebar-close:hover { color: #ddd; }
+.champ-toggle {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  cursor: pointer; margin-bottom: 6px;
+  transition: background 0.15s; user-select: none;
+}
+.champ-toggle input { display: none; }
+.champ-toggle:hover { background: var(--hover-bg); }
+.champ-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+.champ-label { font-size: var(--fs-base); color: #ddd; flex: 1; }
+.champ-check {
+  width: 18px; height: 18px; border-radius: 4px;
+  border: 2px solid #555; display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0; transition: all 0.15s;
+}
+.champ-toggle.active .champ-check { background: var(--accent-select); border-color: var(--accent-select); color: #fff; }
+.champ-check::after { content: ''; display: none; }
+.champ-toggle.active .champ-check::after {
+  content: '\2713'; display: block; font-size: 11px; font-weight: 700; color: #fff;
+}
+.sidebar-actions { display: flex; gap: 8px; margin-top: 8px; margin-bottom: 20px; }
+.sidebar-btn {
+  flex: 1; padding: 7px; border-radius: 7px; border: 1px solid #444;
+  background: transparent; color: var(--text-sub); font-size: var(--fs-sm);
+  font-family: inherit; cursor: pointer; transition: all 0.15s;
+}
+.sidebar-btn:hover { background: var(--hover-bg); color: #ddd; }
+.sidebar-social { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--card-border); }
+.sidebar-social h4 { font-size: var(--fs-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+.social-icons { display: flex; gap: 12px; justify-content: center; }
+.social-icon {
+  width: 38px; height: 38px; border-radius: var(--radius-sm);
+  background: var(--hover-bg); border: 1px solid var(--card-border);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; transition: background 0.2s, transform 0.15s;
+  color: #ccc;
+}
+.social-icon:hover { background: #3a3a50; transform: translateY(-2px); }
+.social-icon svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  header.site-header,
+  body > header { padding: 10px 12px; }
+  .nav-container { min-height: 42px; gap: 8px; }
+  .header-logo-img { height: 34px; max-width: 42vw; }
+  .back-btn { padding: 6px 10px; font-size: var(--fs-sm); gap: 4px; }
+  .menu-btn { top: 10px; right: 12px; }
+  .page-title { font-size: 20px; }
+}
+@media (max-width: 480px) {
+  .header-logo-img { height: 30px; max-width: 38vw; }
+  .back-btn { font-size: var(--fs-xs); }
+}
