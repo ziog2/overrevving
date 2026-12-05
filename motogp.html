@@ -4,35 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MotoGP · Motorsport Standings 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: #18181c;
-    color: #e0e0e0;
-    min-height: 100vh;
-    padding-bottom: 40px;
-  }
-  .top-bar {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 20px 20px 10px;
-  }
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #aaa;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 500;
-    transition: color 0.15s;
-  }
-  .back-link:hover { color: #fff; }
+    body { padding-bottom: 40px; }
   .hero {
     max-width: 1100px;
-    margin: 10px auto 24px;
+    margin: 24px auto 24px;
     padding: 0 20px;
   }
   .hero-band {
@@ -404,25 +382,21 @@
     letter-spacing: 0.08em;
     font-weight: 700;
   }
-  .social-icons { display: flex; gap: 12px; justify-content: center; }
-  .social-icon {
-    width: 38px; height: 38px; border-radius: 8px;
-    background: #333340; border: 1px solid #3a3a42;
-    display: flex; align-items: center; justify-content: center;
-    text-decoration: none; transition: background 0.2s, transform 0.15s;
-    color: #ccc;
-  }
-  .social-icon:hover { background: #3a3a50; transform: translateY(-2px); }
-  .social-icon svg { width: 18px; height: 18px; fill: currentColor; }
 </style>
 <script src="js/chart.min.js"></script>
 <script src="js/motogp_rider_styles.js"></script>
 </head>
 <body>
 
-<div class="top-bar">
-  <a class="back-link" href="index.html">← All championships</a>
-</div>
+<header class="site-header">
+  <div class="nav-container">
+    <a href="index.html" class="back-btn">← All championships</a>
+    <a href="index.html" class="header-logo-link" title="Overrevving">
+      <img src="logo.png" alt="Overrevving" class="header-logo-img">
+    </a>
+    <div class="nav-spacer"></div>
+  </div>
+</header>
 
 <div class="hero">
   <div class="hero-band">

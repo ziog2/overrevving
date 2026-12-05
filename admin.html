@@ -4,25 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin — Motorsport Standings 2026</title>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: #1e1e22;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-    min-height: 100vh;
-    padding: 24px 16px 40px;
-    color: #f0f0f0;
-  }
-  h1 {
-    text-align: center; font-size: 22px; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    color: #e0e0e0; margin-bottom: 6px;
-  }
-  .subtitle { text-align: center; font-size: 13px; color: #888; margin-bottom: 4px; }
-  .last-updated { text-align: center; font-size: 12px; color: #666; letter-spacing: 0.03em; margin-bottom: 24px; }
-  .logo-banner { text-align: center; margin: 10px 0 6px; }
-  .site-logo { max-width: 420px; width: 70%; height: auto; opacity: 0.92; transition: opacity 0.2s; }
-  .site-logo:hover { opacity: 1; }
+  .page-body { display: block; padding: 24px 16px 40px; }
   .edit-bar { text-align: center; margin-bottom: 16px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
   .edit-btn { background: #3a3a45; color: #ccc; border: 1px solid #555; border-radius: 8px; padding: 8px 20px; font-size: 13px; cursor: pointer; transition: background 0.15s; }
   .edit-btn:hover { background: #4a4a58; }
@@ -114,7 +99,7 @@
   .btn-save { background: #3d6bbd; color: #fff; border: none; border-radius: 8px; padding: 8px 20px; font-size: 13px; font-weight: 600; cursor: pointer; }
   .btn-save:hover { background: #4d7bcd; }
   .error-msg { color: #e04040; font-size: 12px; margin-top: 8px; display: none; }
-  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } body { padding: 16px 40px 40px; } }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } .page-body { padding: 16px 16px 40px; } }
 
   /* Analytics Dashboard */
   .analytics-section {
@@ -353,13 +338,18 @@
   </div>
 </div>
 
-<h1>Motorsport Standings 2026</h1>
-<div class="logo-banner">
-  <a href="https://www.etsy.com/shop/Overrevving" target="_blank" rel="noopener">
-    <img src="logo.png" alt="Overrevving" class="site-logo">
-  </a>
-</div>
-<div class="last-updated" id="last-updated"></div>
+<header class="site-header">
+  <div class="nav-container">
+    <a href="index.html" class="back-btn">← Back to site</a>
+    <a href="index.html" class="header-logo-link" title="Overrevving">
+      <img src="logo.png" alt="Overrevving" class="header-logo-img">
+    </a>
+    <div class="nav-spacer"></div>
+  </div>
+</header>
+<main class="page-body">
+<h1 class="page-title">Admin · Standings 2026</h1>
+<div class="page-updated" id="last-updated"></div>
 
 <div class="edit-bar">
   <button class="edit-btn pdf-main-btn" onclick="fetchSBKFromRepo()">📂 Import SBK PDF</button>
@@ -577,6 +567,7 @@
     </div>
   </div>
 </div>
+</main>
 
 <script src="js/chart.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
