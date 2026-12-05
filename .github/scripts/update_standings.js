@@ -408,9 +408,17 @@ async function main() {
   }
   Object.assign(cleanCurrent, results);
 
-  // Local Rome time (handles CET/CEST), format "YYYY-MM-DD HH:MM:SS"
-  const romeTime = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Rome', hour12: false });
-  cleanCurrent['_updated'] = romeTime + ' · Auto-update';
+  // Local Rome time (handles CET/CEST), format "YYYY-MM-DD HH:MM:SS".
+  // The timestamp only moves when the standings really change: an identical
+  // run keeps the previous one, so nothing is committed or redeployed.
+  const withoutStamp = obj => { const c = { ...obj }; delete c._updated; return JSON.stringify(c); };
+  if (current._updated && withoutStamp(cleanCurrent) === withoutStamp(current)) {
+    cleanCurrent['_updated'] = current._updated;
+    console.log('= Classifiche invariate: timestamp lasciato a ' + current._updated);
+  } else {
+    const romeTime = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Rome', hour12: false });
+    cleanCurrent['_updated'] = romeTime + ' · Auto-update';
+  }
 
   // A. Salvataggio primario su file locale Git
   try {

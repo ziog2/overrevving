@@ -61,8 +61,11 @@ jobs:
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           git add event.html event_moto2.html event_moto3.html category.html motogp.html data/ exports/ js/
-          if git diff --staged --quiet; then
-            echo "Nessuna modifica da inviare."
+          # Commit solo se cambiano dati veri: un run senza novità non deve
+          # creare commit né far ripartire il deploy di GitHub Pages.
+          if git diff --staged --quiet -- . ':(exclude)exports/*.xlsx'; then
+            git reset -q
+            echo "Nessun dato nuovo: niente commit."
           else
             git commit -m "Auto-update motorsport database, standings, CSV and Excel [skip ci]"
             for i in 1 2 3; do

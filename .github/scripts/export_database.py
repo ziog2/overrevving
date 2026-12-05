@@ -438,10 +438,35 @@ def main():
         add_csv_sheet(os.path.join(CSV_DIR, "site_news_clicks.csv"), "Site_News_Clicks", "F59E0B")
 
         xlsx_out = os.path.join(EXPORTS_DIR, "motorsport_database_2026.xlsx")
-        wb.save(xlsx_out)
-        print(f"Generated {xlsx_out} via openpyxl")
+        xlsx_tmp = xlsx_out + ".tmp"
+        wb.save(xlsx_tmp)
+        if same_xlsx_content(xlsx_tmp, xlsx_out):
+            os.remove(xlsx_tmp)
+            print(f"{xlsx_out} unchanged (same data), left as is")
+        else:
+            os.replace(xlsx_tmp, xlsx_out)
+            print(f"Generated {xlsx_out} via openpyxl")
     except ImportError:
         print("openpyxl not installed in Python environment, skipped .xlsx generation (handled locally via PowerShell).")
+
+def same_xlsx_content(new_path, old_path):
+    """True if two .xlsx files hold the same data.
+
+    openpyxl stamps the save time in docProps/core.xml and in the zip entries,
+    so the bytes always differ: compare every part except that one instead.
+    """
+    import zipfile
+    if not os.path.exists(old_path):
+        return False
+    try:
+        with zipfile.ZipFile(new_path) as a, zipfile.ZipFile(old_path) as b:
+            names = sorted(n for n in a.namelist() if n != "docProps/core.xml")
+            if names != sorted(n for n in b.namelist() if n != "docProps/core.xml"):
+                return False
+            return all(a.read(n) == b.read(n) for n in names)
+    except zipfile.BadZipFile:
+        return False
+
 
 if __name__ == "__main__":
     main()
