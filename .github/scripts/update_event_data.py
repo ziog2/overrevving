@@ -831,7 +831,7 @@ def main():
                     new_s_slice = s_slice[:s_start] + new_s_entry + s_slice[s_end:]
                     html_content = html_content[:idx_s_start] + new_s_slice + html_content[idx_s_end:]
                     updated = True
-                    label = "Gara Domenica" if rac else ("Sprint Sabato" if spr else "Qualifiche")
+                    label = "Sunday race" if rac else ("Saturday sprint" if spr else "Qualifying")
                     print(f"✓ Aggiornato blocco {short} in STATIC_EVENT_DATA ({label})!")
 
         # 2. Update SESSION_WEATHER_DATA using bounded brace matching

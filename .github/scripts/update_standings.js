@@ -408,9 +408,9 @@ async function main() {
   }
   Object.assign(cleanCurrent, results);
 
-  const now = new Date();
-  const itDate = new Date(now.getTime() + (2 * 60 * 60 * 1000));
-  cleanCurrent['_updated'] = itDate.toISOString().replace('T', ' ').substring(0, 19) + ' · Auto (Domenica)';
+  // Local Rome time (handles CET/CEST), format "YYYY-MM-DD HH:MM:SS"
+  const romeTime = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Rome', hour12: false });
+  cleanCurrent['_updated'] = romeTime + ' · Auto-update';
 
   // A. Salvataggio primario su file locale Git
   try {
