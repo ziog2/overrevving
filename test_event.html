@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Test Details · Overrevving</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
   <script src="js/chart.min.js"></script>
   <script src="js/motogp_rider_styles.js"></script>
   <script src="js/motogp_tests_data.js"></script>
@@ -13,90 +14,7 @@
   <script src="js/motogp_tests_sectors.js"></script>
   <script src="js/test_analysis.js"></script>
   <style>
-    :root {
-      --bg: #18181c;
-      --card-bg: #2c2c32;
-      --card-border: #3a3a42;
-      --accent-red: #c0392b;
-      --accent-yellow: #f1c40f;
-      --accent-blue: #2980b9;
-      --accent-green: #2ecc71;
-      --text-main: #e0e0e0;
-      --text-sub: #888888;
-      --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      font-family: var(--font-body);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      background: rgba(20, 20, 24, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--card-border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      padding: 12px 24px;
-    }
-
-    .nav-container {
-      max-width: 100%;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .header-logo-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-    }
-
-    .header-logo-img {
-      height: 64px;
-      width: auto;
-      max-width: 360px;
-      opacity: 0.95;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
-    }
-
-    .header-logo-img:hover {
-      opacity: 1;
-      transform: scale(1.03);
-    }
-
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .back-btn:hover {
-      background: #282832;
-      border-color: #4a4a58;
-      color: #fff;
-    }
+    body { display: flex; flex-direction: column; }
 
     main {
       max-width: 3650px;
@@ -538,88 +456,6 @@
     }
 
     /* Sidebar menu (Identical to event.html) */
-    .menu-btn {
-      position: fixed; top: 16px; right: 16px; z-index: 200;
-      width: 42px; height: 42px; border-radius: 8px;
-      background: #2c2c32; border: 1px solid #3a3a42;
-      cursor: pointer; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 5px;
-      transition: background 0.2s;
-    }
-    .menu-btn:hover { background: #3a3a42; }
-    .menu-btn span {
-      display: block; width: 20px; height: 2px;
-      background: #ccc; border-radius: 2px;
-    }
-    .sidebar {
-      position: fixed; top: 0; right: -280px; width: 260px; height: 100vh;
-      background: #2a2a30; border-left: 1px solid #3a3a42;
-      z-index: 300; transition: right 0.3s ease;
-      display: flex; flex-direction: column;
-      padding: 20px 16px; box-shadow: -4px 0 20px rgba(0,0,0,0.4);
-      overflow-y: auto;
-    }
-    .sidebar.open { right: 0; }
-    .sidebar-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
-      z-index: 299; display: none;
-    }
-    .sidebar-overlay.open { display: block; }
-    .sidebar h3 {
-      font-size: 13px; font-weight: 600; color: #888;
-      text-transform: uppercase; letter-spacing: 0.08em;
-      margin-bottom: 20px; margin-top: 4px;
-    }
-    .sidebar-close {
-      position: absolute; top: 14px; right: 14px;
-      background: none; border: none; color: #888;
-      font-size: 20px; cursor: pointer; line-height: 1;
-    }
-    .sidebar-close:hover { color: #ddd; }
-    .champ-toggle {
-      display: flex; align-items: center; gap: 12px;
-      padding: 10px 12px; border-radius: 8px;
-      cursor: pointer; margin-bottom: 6px;
-      transition: background 0.15s; user-select: none;
-    }
-    .champ-toggle:hover { background: #333340; }
-    .champ-dot {
-      width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0;
-    }
-    .champ-label { font-size: 14px; color: #ddd; flex: 1; }
-    .champ-check {
-      width: 18px; height: 18px; border-radius: 4px;
-      border: 2px solid #555; display: flex; align-items: center;
-      justify-content: center; flex-shrink: 0; transition: all 0.15s;
-    }
-    .champ-toggle.active .champ-check {
-      background: #3d6bbd; border-color: #3d6bbd; color: #fff;
-    }
-    .champ-check::after { content: ''; display: none; }
-    .champ-toggle.active .champ-check::after {
-      content: '\2713'; display: block; font-size: 11px; font-weight: 700; color: #fff;
-    }
-    .sidebar-actions {
-      display: flex; gap: 8px; margin-top: 8px; margin-bottom: 20px;
-    }
-    .sidebar-btn {
-      flex: 1; padding: 7px; border-radius: 7px; border: 1px solid #444;
-      background: transparent; color: #888; font-size: 12px;
-      cursor: pointer; transition: all 0.15s;
-    }
-    .sidebar-btn:hover { background: #333340; color: #ddd; }
-    .sidebar-social { margin-top: 20px; padding-top: 20px; border-top: 1px solid #3a3a42; }
-    .sidebar-social h4 { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
-    .social-icons { display: flex; gap: 12px; justify-content: center; }
-    .social-icon {
-      width: 38px; height: 38px; border-radius: 8px;
-      background: #333340; border: 1px solid #3a3a42;
-      display: flex; align-items: center; justify-content: center;
-      text-decoration: none; transition: background 0.2s, transform 0.15s;
-      color: #ccc;
-    }
-    .social-icon:hover { background: #3a3a50; transform: translateY(-2px); }
-    .social-icon svg { width: 18px; height: 18px; fill: currentColor; }
 
     /* Session Analysis & Stints Strategy Sections (Identical to event_moto2.html) */
     .sector-section {
@@ -988,7 +824,7 @@
     </div>
   </div>
 
-  <header>
+  <header class="site-header">
     <div class="nav-container">
       <a href="motogp.html" class="back-btn">
         ← Back to Standings
@@ -996,7 +832,7 @@
       <a href="index.html" class="header-logo-link" title="Overrevving Home">
         <img src="logo.png" alt="Overrevving Logo" class="header-logo-img">
       </a>
-      <div style="width: 140px;" class="nav-spacer"></div>
+      <div class="nav-spacer"></div>
     </div>
   </header>
 
