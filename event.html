@@ -18221,7 +18221,7 @@
 
                   const sign = val > 0 ? '+' : '';
 
-                  const valStr = val === 0 ? '0.000s (Rif. Vincitore)' : (sign + val.toFixed(3) + 's');
+                  const valStr = val === 0 ? '0.000s (Winner ref.)' : (sign + val.toFixed(3) + 's');
 
                   let text = ' Pace delta: ' + valStr;
 
@@ -18957,7 +18957,7 @@
 
                     ' Slowest lap: ' + formatLapTime(r.slowest) + (r.worstLapNum ? (' (Lap ' + r.worstLapNum + ')') : ''),
 
-                    ' Delta escursione: +' + deltaEscursione + 's',
+                    ' Lap time spread: +' + deltaEscursione + 's',
 
                     ' Valid laps: ' + r.laps.length
 

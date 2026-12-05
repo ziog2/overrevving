@@ -1136,14 +1136,14 @@
                 },
                 label: function(context) {
                   const val = context.parsed.y;
-                  if (val === null || isNaN(val)) return ' DNF / Nessun giro completato';
+                  if (val === null || isNaN(val)) return ' DNF / No laps completed';
                   const ds = context.dataset;
                   const rAvg = ds.rawAverages ? ds.rawAverages[context.dataIndex] : null;
                   const sign = val > 0 ? '+' : '';
-                  const valStr = val === 0 ? '0.000s (Rif. Vincitore)' : (sign + val.toFixed(3) + 's');
-                  let text = ' Delta passo: ' + valStr;
+                  const valStr = val === 0 ? '0.000s (Winner ref.)' : (sign + val.toFixed(3) + 's');
+                  let text = ' Pace delta: ' + valStr;
                   if (rAvg !== null) {
-                    text += ' (Passo: ' + formatLapTime(rAvg) + ')';
+                    text += ' (Pace: ' + formatLapTime(rAvg) + ')';
                   }
                   return text;
                 }
@@ -1493,11 +1493,11 @@
                   if (!r) return '';
                   const deltaEscursione = (r.slowest - r.fastest).toFixed(3);
                   return [
-                    ' Giro medio: ' + formatLapTime(r.avg),
-                    ' Miglior giro: ' + formatLapTime(r.fastest) + (r.bestLapNum ? (' (Giro ' + r.bestLapNum + ')') : ''),
-                    ' Peggior giro: ' + formatLapTime(r.slowest) + (r.worstLapNum ? (' (Giro ' + r.worstLapNum + ')') : ''),
-                    ' Delta escursione: +' + deltaEscursione + 's',
-                    ' Giri validi: ' + r.laps.length
+                    ' Average lap: ' + formatLapTime(r.avg),
+                    ' Best lap: ' + formatLapTime(r.fastest) + (r.bestLapNum ? (' (Lap ' + r.bestLapNum + ')') : ''),
+                    ' Slowest lap: ' + formatLapTime(r.slowest) + (r.worstLapNum ? (' (Lap ' + r.worstLapNum + ')') : ''),
+                    ' Lap time spread: +' + deltaEscursione + 's',
+                    ' Valid laps: ' + r.laps.length
                   ];
                 }
               }

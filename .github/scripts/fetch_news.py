@@ -135,9 +135,10 @@ def load_rosters(standings_path="data/standings_latest.json"):
     surname_map = {s: next(iter(cats)) for s, cats in surname_cats.items() if len(cats) == 1}
     return full_map, surname_map
 
-_translation_disabled = False
+SUMMARY_LANG = "en"
 
 def load_summary_cache(news_path="data/news.json"):
+    """Reuse summaries already generated in English (older Italian ones are rebuilt)."""
     cache = {}
     if not os.path.exists(news_path):
         return cache
@@ -147,44 +148,18 @@ def load_summary_cache(news_path="data/news.json"):
         for item in data.get("items", []):
             link = item.get("link")
             summary = item.get("aiSummary")
-            if link and summary:
+            if link and summary and item.get("summaryLang") == SUMMARY_LANG:
                 cache[link] = summary
     except Exception:
         pass
     return cache
 
 def get_ai_summary(title, raw_desc):
-    global _translation_disabled
+    """Short English summary taken from the feed description (the site is in English)."""
     source_text = raw_desc if raw_desc and len(raw_desc) > 30 else title
     clean = clean_text(source_text)
     if len(clean) > 400:
         clean = clean[:397].rsplit(' ', 1)[0] + '...'
-
-    if _translation_disabled:
-        return clean
-
-    # Fast Italian translation attempt via MyMemory API
-    try:
-        encoded = urllib.parse.quote(clean[:450])
-        req = urllib.request.Request(
-            f"https://api.mymemory.translated.net/get?q={encoded}&langpair=en|it",
-            headers=HEADERS
-        )
-        with urllib.request.urlopen(req, timeout=5) as res:
-            data = json.loads(res.read().decode('utf-8'))
-            if data and data.get("responseData") and data["responseData"].get("translatedText"):
-                trans = data["responseData"]["translatedText"].strip()
-                if "MYMEMORY WARNING" in trans:
-                    _translation_disabled = True
-                    return clean
-                if trans and len(trans) > 5:
-                    return trans
-    except urllib.error.HTTPError as e:
-        if e.code == 429:
-            _translation_disabled = True
-    except Exception:
-        pass
-
     return clean
 
 # Pattern per campionati esclusi dal sito (non presenti tra le 7 categorie attive)
@@ -501,6 +476,7 @@ def main():
         else:
             item["aiSummary"] = get_ai_summary(item["title"], raw_desc)
             translated_new += 1
+        item["summaryLang"] = SUMMARY_LANG
 
     output = {
         "lastUpdated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
