@@ -22,36 +22,6 @@
 <link rel="stylesheet" href="css/site.css">
 <style>
     body { padding-bottom: 40px; }
-  .hero {
-    max-width: 1100px;
-    margin: 24px auto 24px;
-    padding: 0 20px;
-  }
-  .hero-band {
-    padding: 24px 28px;
-    border-radius: 16px;
-    background: #c0392b;
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .hero-band h1 {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-  .hero-sub {
-    font-size: 13px;
-    opacity: 0.85;
-  }
-  .hero-meta {
-    margin-top: 10px;
-    font-size: 12px;
-    color: #888;
-    display: flex;
-    gap: 16px;
-  }
   .page-wrapper {
     max-width: 1100px;
     margin: 0 auto;
@@ -399,7 +369,8 @@
 </style>
 <script src="js/chart.min.js"></script>
 <script src="js/season.js"></script>
-<script src="js/results_grid.js" defer></script>
+<script src="js/results_grid.js"></script>
+<script src="js/season_header.js"></script>
 <script src="js/motogp_rider_styles.js"></script>
 </head>
 <body>
@@ -421,6 +392,8 @@
   </div>
   <div class="hero-meta" id="hero-meta"></div>
 </div>
+
+<div class="kpis-wrap"><div class="kpis" id="kpis"></div></div>
 
 <div class="page-wrapper">
   <div class="layout">
@@ -666,10 +639,7 @@ async function loadRidersData() {
       console.warn('Progression chart render warning:', chartErr);
     }
 
-    const ts = record['_updated'];
-    document.getElementById('hero-meta').innerHTML = ts
-      ? `<span>Last updated: <strong>${ts}</strong></span>`
-      : '';
+    renderSeasonHeader({ cat: 'motogp', year: SEASON_YEAR, record: record, calendar: CALENDAR });
   } catch (e) {
     console.error('Error loading standings:', e);
     document.getElementById('riders-table').innerHTML =

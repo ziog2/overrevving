@@ -7,20 +7,7 @@
 
 body { padding-bottom: 40px; --series: var(--accent-red); }
 
-.hero, .page-wrapper { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-.hero { margin: 24px auto; }
-.hero-band {
-  padding: 24px 28px; border-radius: var(--radius-lg);
-  background: var(--series); color: #fff;
-  display: flex; flex-direction: column; gap: 6px; position: relative;
-}
-.hero-band h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
-.hero-sub { font-size: var(--fs-md); opacity: 0.85; }
-.hero-meta {
-  margin-top: 10px; font-size: var(--fs-sm); color: var(--text-sub);
-  display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center;
-}
-.hero-meta b { color: var(--text-main); font-weight: 600; }
+.page-wrapper { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 .hero-nav { position: absolute; top: 20px; right: 20px; display: flex; gap: 6px; }
 .hero-nav a, .hero-nav select {
   background: rgba(0,0,0,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.25);
@@ -165,13 +152,6 @@ body { padding-bottom: 40px; --series: var(--accent-red); }
 .rc-item .t { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .rc-flag { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
 
-/* Key numbers row */
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
-.kpi { background: var(--panel-bg); border: 1px solid #2e2e34; border-radius: var(--radius); padding: 12px 14px; }
-.kpi-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-sub); }
-.kpi-value { font-size: 18px; font-weight: 800; color: var(--text-strong); margin-top: 4px; }
-.kpi-sub { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 2px; }
-
 /* ---------- Footer ---------- */
 .footer-social {
   max-width: 1100px; margin: 40px auto 0; padding: 24px 20px 0; text-align: center;
@@ -183,8 +163,6 @@ body { padding-bottom: 40px; --series: var(--accent-red); }
 
 @media (max-width: 768px) {
   .data-table .fn { display: none; }
-  .hero-band { padding: 18px 18px; }
-  .hero-band h1 { font-size: 22px; }
   .hero-nav { position: static; margin-top: 8px; }
   .data-table td, .data-table th { padding: 7px 6px; }
 }
