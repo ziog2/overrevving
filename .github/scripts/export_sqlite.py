@@ -11,6 +11,7 @@ Every table has a `season` column, so seasons accumulate in the same database
 (data/rounds/<year>/..., data/calendars/<year>.json, data/sbk/results_<year>.json).
 Lap times are stored in seconds (REAL); dates and times in ISO 8601 UTC.
 """
+import csv
 import glob
 import json
 import os
@@ -268,6 +269,32 @@ def main():
                 day = v.get("date") or v.get("day")
                 rows += [(day, k, x) for k, x in v.items() if isinstance(x, (int, float))]
     ins("site_visits_daily", rows)
+
+    # F1: the F1 pipeline (export_f1.py) already writes tidy tables as
+    # exports/csv/f1_*.csv; each one becomes a table with the same name.
+    for path in sorted(glob.glob(os.path.join(BASE, "exports", "csv", "f1_*.csv"))):
+        table = re.sub(r"[^a-z0-9_]", "_", os.path.splitext(os.path.basename(path))[0].lower())
+        with open(path, newline="", encoding="utf-8") as fh:
+            reader = csv.reader(fh)
+            header = next(reader, None)
+            if not header:
+                continue
+            cols = [re.sub(r"[^a-z0-9_]", "_", h.strip().lower()) or f"c{i}" for i, h in enumerate(header)]
+            db.execute(f"DROP TABLE IF EXISTS {table}")
+            col_sql = ", ".join('"' + c + '"' for c in cols)
+            db.execute(f"CREATE TABLE {table} ({col_sql})")
+
+            def conv(v):
+                try:
+                    return int(v)
+                except ValueError:
+                    try:
+                        return float(v)
+                    except ValueError:
+                        return v
+            rows = [[conv(v) for v in r] + [None] * (len(cols) - len(r)) for r in reader if r]
+            db.executemany(f"INSERT INTO {table} VALUES ({','.join('?' * len(cols))})",
+                           [r[:len(cols)] for r in rows])
 
     ins("meta", [("season", str(SEASON)), ("updated", st.get("_updated", ""))])
 
