@@ -70,7 +70,7 @@
       {"round": 18, "name": "Australia", "date": "2026-10-25", "weather": "RACE: Cancelled"},
       {"round": 19, "name": "Malaysia", "date": "2026-11-01", "weather": "RACE: Dry"},
       {"round": 20, "name": "Qatar", "date": "2026-11-08", "weather": "RACE: Dry"},
-      {"round": 21, "name": "Portugal", "date": "2026-11-22", "weather": "RACE: Wet"},
+      {"round": 21, "name": "Portugal", "date": "2026-11-22", "weather": "RACE: Dry"},
       {"round": 22, "name": "Valencia", "date": "2026-11-29", "weather": "RACE: Dry"}
     ],
     "sbk": [
@@ -82,9 +82,9 @@
       {"round": 6, "name": "Aragon", "date": "2026-05-31"},
       {"round": 7, "name": "Misano", "date": "2026-06-14"},
       {"round": 8, "name": "Donington", "date": "2026-07-12"},
-      {"round": 9, "name": "Magny-Cours", "date": "2026-09-27"},
-      {"round": 10, "name": "Cremona", "date": "2026-10-11"},
-      {"round": 11, "name": "Estoril", "date": "2026-10-18"},
+      {"round": 9, "name": "Magny-Cours", "date": "2026-09-06"},
+      {"round": 10, "name": "Cremona", "date": "2026-09-27"},
+      {"round": 11, "name": "Estoril", "date": "2026-10-11"},
       {"round": 12, "name": "Jerez", "date": "2026-10-18"}
     ],
     "mxgp": [
@@ -104,7 +104,9 @@
       {"round": 14, "name": "Flanders", "date": "2026-08-02"},
       {"round": 15, "name": "Sweden", "date": "2026-08-16"},
       {"round": 16, "name": "Netherlands", "date": "2026-08-23"},
-      {"round": 17, "name": "Turkey", "date": "2026-09-06"}
+      {"round": 17, "name": "Turkey", "date": "2026-09-06"},
+      {"round": 18, "name": "China", "date": "2026-09-13"},
+      {"round": 19, "name": "Australia", "date": "2026-09-20"}
     ],
     "mx2": [
       {"round": 1, "name": "Argentina", "date": "2026-03-08"},
@@ -123,7 +125,9 @@
       {"round": 14, "name": "Flanders", "date": "2026-08-02"},
       {"round": 15, "name": "Sweden", "date": "2026-08-16"},
       {"round": 16, "name": "Netherlands", "date": "2026-08-23"},
-      {"round": 17, "name": "Turkey", "date": "2026-09-06"}
+      {"round": 17, "name": "Turkey", "date": "2026-09-06"},
+      {"round": 18, "name": "China", "date": "2026-09-13"},
+      {"round": 19, "name": "Australia", "date": "2026-09-20"}
     ],
     "sx450": [
       {"round": 1, "name": "Anaheim 1", "date": "2027-01-09"},

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#18181c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overrevving">
+<meta property="og:title" content="Overrevving · Race calendar">
+<meta property="og:description" content="Every MotoGP, WorldSBK, F1, MXGP and Supercross session in your time zone, with countdown and calendar files.">
+<meta property="og:image" content="https://overrevving.it/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://overrevving.it/calendar.html">
+<meta name="twitter:card" content="summary_large_image">
+<title>Race Calendar · Overrevving</title>
+<meta name="description" content="Every MotoGP, Moto2, Moto3, WorldSBK, F1, MXGP and Supercross session in your time zone, with countdown and calendar files.">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<style>
+  body { padding-bottom: 40px; }
+  .wrap { max-width: 1000px; margin: 24px auto 0; padding: 0 20px; }
+  .hero-band { padding: 22px 26px; border-radius: var(--radius-lg); background: var(--card-bg); display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
+  .hero-band h1 { font-size: var(--fs-h1); font-weight: 800; letter-spacing: -0.02em; }
+  .hero-sub { font-size: var(--fs-md); color: var(--text-sub); margin-top: 4px; }
+  .next-box { text-align: right; min-width: 220px; }
+  .next-label { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-sub); }
+  .next-name { font-size: var(--fs-base); font-weight: 700; margin: 4px 0; }
+  .next-count { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text-strong); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--card-border); background: var(--panel-bg); color: var(--text-main); font: 600 var(--fs-sm) var(--font-body); cursor: pointer; user-select: none; }
+  .chip .dot { width: 9px; height: 9px; border-radius: 3px; }
+  .chip.off { opacity: 0.4; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: var(--radius-sm); border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-main); font: 600 var(--fs-sm) var(--font-body); cursor: pointer; text-decoration: none; }
+  .btn:hover { background: var(--hover-bg); }
+  .tz { font-size: var(--fs-sm); color: var(--text-sub); margin-left: auto; }
+  .subscribe { display: none; margin: 8px 0 14px; padding: 14px 16px; background: var(--panel-bg); border: 1px solid var(--card-border); border-radius: var(--radius); font-size: var(--fs-md); line-height: 1.6; }
+  .subscribe.open { display: block; }
+  .subscribe a { color: #9cc3ff; }
+  .month { margin: 26px 0 10px; font-size: var(--fs-sm); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-sub); }
+  .ev { background: var(--panel-bg); border: 1px solid var(--card-border); border-left: 4px solid var(--c, #666); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; }
+  .ev.past { opacity: 0.55; }
+  .ev.live { box-shadow: 0 0 0 1px var(--c); }
+  .ev-head { display: grid; grid-template-columns: 110px 1fr auto; gap: 14px; align-items: center; padding: 12px 16px; cursor: pointer; }
+  .ev-date { font-weight: 700; font-size: var(--fs-md); }
+  .ev-date small { display: block; font-weight: 500; color: var(--text-sub); font-size: var(--fs-xs); }
+  .ev-series { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c); }
+  .ev-name { font-weight: 700; font-size: var(--fs-base); color: var(--text-strong); }
+  .ev-place { font-size: var(--fs-sm); color: var(--text-sub); }
+  .ev-actions { display: flex; gap: 6px; align-items: center; }
+  .badge { font-size: var(--fs-xs); font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--card-bg); color: var(--text-sub); white-space: nowrap; }
+  .badge.live { background: var(--c); color: #fff; }
+  .sessions { display: none; border-top: 1px solid var(--card-border); }
+  .ev.open .sessions { display: block; }
+  .sess { display: grid; grid-template-columns: 110px 70px 1fr auto; gap: 14px; padding: 7px 16px; font-size: var(--fs-md); border-bottom: 1px solid rgba(255,255,255,0.03); }
+  .sess:last-child { border-bottom: 0; }
+  .sess.done { color: var(--text-muted); }
+  .sess.race { font-weight: 700; }
+  .sess .t { font-variant-numeric: tabular-nums; }
+  .empty { padding: 40px; text-align: center; color: var(--text-sub); }
+  @media (max-width: 640px) {
+    .ev-head { grid-template-columns: 78px 1fr; }
+    .ev-actions { grid-column: 1 / -1; justify-content: flex-end; }
+    .sess { grid-template-columns: 78px 56px 1fr; }
+    .sess .st { display: none; }
+    .next-box { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-container">
+    <a href="index.html" class="back-btn">← All championships</a>
+    <a href="index.html" class="header-logo-link" title="Overrevving">
+      <img src="logo.png" alt="Overrevving" class="header-logo-img">
+    </a>
+    <div class="nav-spacer"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero-band">
+    <div>
+      <h1>Race calendar</h1>
+      <div class="hero-sub">Every session of every series, in your time zone.</div>
+    </div>
+    <div class="next-box" id="next-box"></div>
+  </div>
+
+  <div class="toolbar" id="chips"></div>
+  <div class="toolbar">
+    <button class="btn" id="btn-subscribe" type="button">📅 Add to my calendar</button>
+    <button class="btn" id="btn-past" type="button">Show past</button>
+    <span class="tz" id="tz"></span>
+  </div>
+  <div class="subscribe" id="subscribe"></div>
+
+  <div id="list"><div class="empty">⏳ Loading…</div></div>
+</div>
+
+<footer class="footer-social">
+  <div class="footer-social-title">Get in touch with ZioG</div>
+  <div class="social-icons">
+    <a class="social-icon" href="https://www.instagram.com/ziog.2/" target="_blank" rel="noopener" title="Instagram" style="color:#e1306c">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <a class="social-icon" href="https://www.youtube.com/@ZioG91" target="_blank" rel="noopener" title="YouTube" style="color:#ff0000">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+    </a>
+    <a class="social-icon" href="https://www.tiktok.com/@ziog91" target="_blank" rel="noopener" title="TikTok" style="color:#ccc">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+    </a>
+    <a class="social-icon" href="https://www.facebook.com/mrandreagalassi/" target="_blank" rel="noopener" title="Facebook" style="color:#1877f2">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script>
+'use strict';
+const COLORS = {
+  motogp: '#c0392b', moto2: '#e67e22', moto3: '#27ae60', sbk: '#2980b9', f1: '#e10600',
+  mxgp: '#ff6b00', mx2: '#f0a500', sx450: '#7d3c98', sx250e: '#00838f', sx250w: '#ad1457'
+};
+const RACE_CODES = new Set(['RAC', 'SPR', 'RC1', 'RC2', 'SPRC']);
+const FILTER_KEY = 'overrevving_calendar_series';
+let SERIES = {};
+let EVENTS = [];
+let showPast = false;
+let hidden = new Set(JSON.parse(localStorage.getItem(FILTER_KEY) || '[]'));
+
+const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+const fmtDay = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const fmtTime = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' });
+const fmtMonth = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function sessionEnd(s) {
+  if (s.end && s.end > s.start) return new Date(s.end);
+  return new Date(new Date(s.start).getTime() + 45 * 60000);
+}
+
+function dayRange(ev) {
+  if (ev.allDay) return fmtDay.format(new Date(ev.start.slice(0, 10) + 'T12:00:00'));
+  const a = new Date(ev.start), b = new Date(ev.end);
+  const da = fmtDay.format(a), db = fmtDay.format(b);
+  return da === db ? da : `${da.split(' ').slice(1).join(' ')} – ${db.split(' ').slice(1).join(' ')}`;
+}
+
+function renderChips() {
+  const ids = Object.keys(SERIES).filter(id => EVENTS.some(e => e.series === id));
+  document.getElementById('chips').innerHTML = ids.map(id =>
+    `<span class="chip${hidden.has(id) ? ' off' : ''}" data-id="${id}"><span class="dot" style="background:${COLORS[id] || '#888'}"></span>${esc(SERIES[id])}</span>`
+  ).join('');
+  document.querySelectorAll('#chips .chip').forEach(ch => ch.onclick = () => {
+    const id = ch.dataset.id;
+    hidden.has(id) ? hidden.delete(id) : hidden.add(id);
+    localStorage.setItem(FILTER_KEY, JSON.stringify([...hidden]));
+    renderChips(); renderList(); renderSubscribe();
+  });
+}
+
+function renderList() {
+  const now = new Date();
+  const list = EVENTS.filter(e => !hidden.has(e.series) && (showPast || new Date(e.end) >= new Date(now - 86400000)));
+  const el = document.getElementById('list');
+  if (!list.length) { el.innerHTML = '<div class="empty">No events for the selected series.</div>'; return; }
+  let html = '', month = '';
+  list.forEach((ev, i) => {
+    const m = fmtMonth.format(new Date(ev.allDay ? ev.start.slice(0, 10) + 'T12:00:00' : ev.start));
+    if (m !== month) { month = m; html += `<div class="month">${esc(m)}</div>`; }
+    const start = new Date(ev.start), end = new Date(ev.end);
+    const live = start <= now && now <= end && !ev.allDay;
+    const past = end < now;
+    const place = [ev.circuit, ev.country].filter(Boolean).join(' · ');
+    const race = (ev.sessions || []).filter(s => RACE_CODES.has(s.code)).pop();
+    const raceTxt = race ? `${fmtDay.format(new Date(race.start))}, ${fmtTime.format(new Date(race.start))}` : '';
+    const sessions = (ev.sessions || []).map(s => {
+      const d = new Date(s.start);
+      const done = sessionEnd(s) < now;
+      return `<div class="sess${done ? ' done' : ''}${RACE_CODES.has(s.code) ? ' race' : ''}">
+        <span>${esc(fmtDay.format(d))}</span><span class="t">${esc(fmtTime.format(d))}</span>
+        <span>${esc(s.name || s.code)}</span><span class="st">${done ? '✓' : ''}</span></div>`;
+    }).join('');
+    html += `<div class="ev${past ? ' past' : ''}${live ? ' live' : ''}" style="--c:${COLORS[ev.series] || '#888'}" data-i="${EVENTS.indexOf(ev)}">
+      <div class="ev-head">
+        <div class="ev-date">${esc(dayRange(ev))}${raceTxt ? `<small>Race ${esc(raceTxt)}</small>` : ''}</div>
+        <div>
+          <div class="ev-series">${esc(SERIES[ev.series] || ev.series)}${ev.kind === 'test' ? ' · Test' : ''}</div>
+          <div class="ev-name">${esc(ev.name)}</div>
+          <div class="ev-place">${esc(place)}</div>
+        </div>
+        <div class="ev-actions">
+          ${live ? '<span class="badge live">LIVE</span>' : (past ? '<span class="badge">Done</span>' : '')}
+          ${ev.url ? `<a class="btn" href="${esc(ev.url)}" onclick="event.stopPropagation()">Results</a>` : ''}
+          <button class="btn" type="button" data-ics="${EVENTS.indexOf(ev)}" title="Download this event (.ics)">＋📅</button>
+        </div>
+      </div>
+      ${sessions ? `<div class="sessions">${sessions}</div>` : ''}
+    </div>`;
+  });
+  el.innerHTML = html;
+  el.querySelectorAll('.ev-head').forEach(h => h.onclick = () => h.parentElement.classList.toggle('open'));
+  el.querySelectorAll('[data-ics]').forEach(b => b.onclick = e => { e.stopPropagation(); downloadIcs(EVENTS[+b.dataset.ics]); });
+  // open the next upcoming event
+  const first = el.querySelector('.ev:not(.past)');
+  if (first) first.classList.add('open');
+}
+
+function renderNext() {
+  const now = new Date();
+  let best = null;
+  EVENTS.filter(e => !hidden.has(e.series)).forEach(ev => {
+    (ev.sessions && ev.sessions.length ? ev.sessions : [{ name: '', start: ev.start, allDay: true }]).forEach(s => {
+      const d = new Date(s.start);
+      if (d > now && (!best || d < best.d)) best = { d, ev, s };
+    });
+  });
+  const box = document.getElementById('next-box');
+  if (!best) { box.innerHTML = ''; return; }
+  const diff = best.d - now;
+  const dd = Math.floor(diff / 86400000), hh = Math.floor(diff / 3600000) % 24, mm = Math.floor(diff / 60000) % 60;
+  box.innerHTML = `<div class="next-label">Next session</div>
+    <div class="next-name" style="color:${COLORS[best.ev.series]}">${esc(SERIES[best.ev.series])} ${esc(best.s.name)} · ${esc(best.ev.name)}</div>
+    <div class="next-count">${dd ? dd + 'd ' : ''}${hh}h ${String(mm).padStart(2, '0')}m</div>`;
+}
+
+function renderSubscribe() {
+  const host = location.host || 'overrevving.it';
+  const sel = Object.keys(SERIES).filter(id => !hidden.has(id) && EVENTS.some(e => e.series === id));
+  const link = id => `webcal://${host}/exports/calendar/${id}.ics`;
+  document.getElementById('subscribe').innerHTML =
+    `Subscribe once and your calendar app (Google, Apple, Outlook) keeps every session updated automatically.<br>
+     <a href="${link('all')}">All series</a> · ${sel.map(id => `<a href="${link(id)}">${esc(SERIES[id])}</a>`).join(' · ')}<br>
+     <span style="color:var(--text-sub)">Google Calendar: “Other calendars → From URL” and paste
+     <code>https://${esc(host)}/exports/calendar/all.ics</code>.</span>`;
+}
+
+// Single event as an .ics file, generated in the browser
+function downloadIcs(ev) {
+  const dt = s => new Date(s).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//overrevving.it//Motorsport calendar//EN'];
+  const label = SERIES[ev.series] || ev.series;
+  const loc = [ev.circuit, ev.country].filter(Boolean).join(', ');
+  const items = ev.sessions && ev.sessions.length ? ev.sessions : [null];
+  items.forEach(s => {
+    lines.push('BEGIN:VEVENT', `UID:${ev.series}-${ev.start.slice(0, 10)}-${ev.short}-${s ? s.code : 'day'}@overrevving.it`, `DTSTAMP:${dt(new Date())}`);
+    if (!s) {
+      const d = ev.start.slice(0, 10).replace(/-/g, '');
+      const n = new Date(ev.start.slice(0, 10) + 'T12:00:00Z'); n.setUTCDate(n.getUTCDate() + 1);
+      lines.push(`DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${n.toISOString().slice(0, 10).replace(/-/g, '')}`, `SUMMARY:${label} · ${ev.name}`);
+    } else {
+      lines.push(`DTSTART:${dt(s.start)}`, `DTEND:${dt(sessionEnd(s))}`, `SUMMARY:${label} ${s.name || s.code} · ${ev.name}`);
+    }
+    if (loc) lines.push(`LOCATION:${loc.replace(/,/g, '\\,')}`);
+    lines.push('END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${ev.series}-${(ev.name || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+async function init() {
+  document.getElementById('tz').textContent = 'Times in ' + tz.replace(/_/g, ' ');
+  try {
+    const res = await fetch('data/schedule.json', { cache: 'no-cache' });
+    const data = await res.json();
+    SERIES = data.series || {};
+    EVENTS = (data.events || []).filter(e => e.start && e.end);
+  } catch (e) {
+    document.getElementById('list').innerHTML = '<div class="empty">⚠ Could not load the calendar.</div>';
+    return;
+  }
+  renderChips(); renderList(); renderNext(); renderSubscribe();
+  setInterval(renderNext, 30000);
+  document.getElementById('btn-subscribe').onclick = () => document.getElementById('subscribe').classList.toggle('open');
+  document.getElementById('btn-past').onclick = e => {
+    showPast = !showPast;
+    e.target.textContent = showPast ? 'Hide past' : 'Show past';
+    renderList();
+  };
+}
+init();
+</script>
+<script src="js/site_tools.js" defer></script>
+<script src="js/stats.js" defer></script>
+</body>
+</html>
