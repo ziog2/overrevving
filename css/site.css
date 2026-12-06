@@ -236,6 +236,80 @@ body > header {
 .social-icon:hover { background: #3a3a50; transform: translateY(-2px); }
 .social-icon svg { width: 18px; height: 18px; fill: currentColor; }
 
+/* ---------- Favourite riders (★ in the standings, saved in localStorage
+   "overrevving_favorites", shared by every page) ---------- */
+tbody tr.favorite { background: #2a1f3a !important; }
+tbody tr.favorite:hover { background: #332545 !important; }
+tbody tr.favorite td { background: transparent !important; }
+.star-col { width: 28px; text-align: center !important; }
+.fav-btn {
+  background: none;
+  border: none;
+  color: #444;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  transition: color 0.15s, transform 0.15s;
+  line-height: 1;
+}
+.fav-btn:hover { color: #ffd700; transform: scale(1.2); }
+.fav-btn.active { color: #ffd700; }
+
+/* ---------- Season commentary card about the favourite riders ---------- */
+.ai-insight-card {
+  background: linear-gradient(135deg, rgba(34, 34, 40, 0.95), rgba(44, 44, 52, 0.95));
+  border-radius: 14px;
+  border: 1px solid rgba(155, 89, 182, 0.35);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  position: relative;
+  overflow: hidden;
+}
+.ai-insight-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, #8e44ad, #3498db, #2ecc71);
+}
+.ai-insight-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(142, 68, 173, 0.18);
+  border: 1px solid rgba(155, 89, 182, 0.4);
+  color: #d6a2e8;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.ai-subtitle {
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.ai-insight-body {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #e0e0e0;
+}
+.ai-insight-body strong {
+  color: #fff;
+}
+.ai-highlight {
+  color: #f1c40f;
+  font-weight: 600;
+}
+
 /* ---------- Season page header: coloured band, meta line, key numbers ----------
    Used by motogp.html, category.html, f1.html, f1_event.html (the band colour
    is set per championship). */
@@ -287,6 +361,8 @@ body > header {
 .rg-legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 10px 14px 12px; font-size: var(--fs-xs); color: var(--text-sub); }
 .rg-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .rg-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.rg-table tr.favorite td.rg-sticky { background: #2a1f3a !important; }
+.rg-star { color: var(--gold); font-size: 10px; margin-right: 4px; }
 .rg-empty { padding: 30px; text-align: center; font-size: var(--fs-md); color: #777; }
 
 /* ---------- Mobile ---------- */

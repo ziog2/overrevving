@@ -32,14 +32,15 @@
     document.getElementById('drivers-count').textContent = rows.length + ' drivers';
     if (!rows.length) { document.getElementById('drivers-table').innerHTML = '<div class="empty">No results yet</div>'; return; }
     var lead = rows[0].pts;
-    var h = '<table class="data-table"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Wins</th><th class="r">Pts</th></tr></thead><tbody>';
+    var h = '<table class="data-table"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Wins</th><th class="r">Pts</th><th class="star-col"></th></tr></thead><tbody>';
     rows.forEach(function (x, i) {
       var d = S.driverById[x.r.id] || { first: '', last: x.r.id, team: '' };
       var team = S.teamById[d.team] || { name: '' };
-      h += '<tr class="pos-' + (i + 1) + '"><td>' + (i + 1) + '</td><td class="name"><span class="team-bar" style="background:' + teamCol(d.team) + '"></span><span>' +
+      var key = F1.favKey(S, x.r.id);
+      h += '<tr class="pos-' + (i + 1) + (F1.isFav(key) ? ' favorite' : '') + '"><td>' + (i + 1) + '</td><td class="name"><span class="team-bar" style="background:' + teamCol(d.team) + '"></span><span>' +
         esc(d.first) + ' <b>' + esc(d.last) + '</b><span class="sub">' + esc(team.name) + '</span></span></td>' +
         '<td class="r muted">' + (MODE === 'spr' ? '' : (x.r.wins || '')) + '</td><td class="r"><b>' + x.pts + '</b>' +
-        (i ? '<span class="gap">−' + +(lead - x.pts).toFixed(1) + '</span>' : '') + '</td></tr>';
+        (i ? '<span class="gap">−' + +(lead - x.pts).toFixed(1) + '</span>' : '') + '</td><td class="star-col">' + F1.favButton(key) + '</td></tr>';
     });
     document.getElementById('drivers-table').innerHTML = h + '</tbody></table>';
   }
@@ -138,7 +139,8 @@
       return '<button class="chip' + (HIDDEN[r.id] ? '' : ' on') + '" data-id="' + esc(r.id) + '"><i style="background:' + teamCol(d.team) + '"></i>' + esc(d.code || r.id) + '</button>';
     }).join('');
     document.getElementById('driver-chips').innerHTML = chips +
-      '<span class="spacer"></span><button class="chip" data-id="__top10">Top 10</button><button class="chip" data-id="__all">All</button>';
+      '<span class="spacer"></span>' + (favDrivers().length ? '<button class="chip" data-id="__fav">★ Favourites</button>' : '') +
+      '<button class="chip" data-id="__top10">Top 10</button><button class="chip" data-id="__all">All</button>';
   }
 
   function renderTeamChart() {
@@ -234,9 +236,9 @@
         var tip = (S.rounds[i] || {}).name + ': ' + row[6] + ', ' + row[7] + ' pts' + (spr ? ' · sprint P' + spr[0] + ', ' + spr[7] + ' pts' : '');
         return [txt, cls, spr && spr[0] === 1 ? 1 : 0, tip];
       });
-      return { name: s.id, label: d.code || s.id, col: teamCol(d.team), pts: s.pts, cells: cells };
+      return { name: d.first ? d.first + ' ' + d.last : s.id, label: d.code || s.id, col: teamCol(d.team), pts: s.pts, cells: cells };
     });
-    renderResultsGrid('results-grid', { rounds: rounds, riders: riders, title: 'Driver' });
+    renderResultsGrid('results-grid', { cat: 'f1', rounds: rounds, riders: riders, title: 'Driver' });
   }
 
   function renderAll() {
@@ -250,6 +252,8 @@
     renderTeamChart();
     renderTeammates();
     renderGained();
+    renderZeroCharts();
+    renderInsight();
     renderGrid();
   }
 
@@ -264,6 +268,7 @@
       var c = e.target.closest('.chip'); if (!c) return;
       var id = c.dataset.id, rows = S.standings.drivers || [];
       if (id === '__all') HIDDEN = {};
+      else if (id === '__fav') defaultSelection();
       else if (id === '__top10') { HIDDEN = {}; rows.slice(10).forEach(function (r) { HIDDEN[r.id] = 1; }); }
       else HIDDEN[id] = !HIDDEN[id];
       renderDriverChart();
@@ -274,14 +279,83 @@
     });
   }
 
+  // Chart lines shown by default: the favourite drivers, or the top 10 when there are none
+  function defaultSelection() {
+    var rows = S.standings.drivers || [];
+    var favs = rows.filter(function (r) { return F1.isFav(F1.favKey(S, r.id)); });
+    HIDDEN = {};
+    rows.forEach(function (r, i) { if (favs.length ? favs.indexOf(r) < 0 : i >= 10) HIDDEN[r.id] = 1; });
+  }
+
+  // ---------------- favourites: zero-point charts and season commentary ----------------
+  function favDrivers() {
+    return (S.standings.drivers || []).filter(function (r) { return F1.isFav(F1.favKey(S, r.id)); });
+  }
+
+  function renderZeroCharts() {
+    var favs = favDrivers(), n = S.standings.rounds || 0;
+    var sprintIdx = S.rounds.slice(0, n).map(function (r, i) { return r.sprint ? i : -1; }).filter(function (i) { return i >= 0; });
+    [['gp', 'chart-zero-gp', null], ['spr', 'chart-zero-spr', sprintIdx]].forEach(function (cfg) {
+      var box = document.getElementById(cfg[1]).closest('.chart-container');
+      if (!favs.length || (cfg[2] && !cfg[2].length)) { box.style.display = 'none'; return; }
+      box.style.display = '';
+      var idx = cfg[2] || S.rounds.slice(0, n).map(function (r, i) { return i; });
+      var labels = idx.map(function (i) { return S.rounds[i].name; });
+      var dash = F1.dashForTeammates(favs, function (r) { return driverTeam(r.id); });
+      F1.chart(cfg[1], {
+        type: 'line',
+        data: { labels: labels, datasets: favs.map(function (r, k) {
+          var d = S.driverById[r.id] || {}, z = 0, col = teamCol(d.team);
+          return { label: d.code || r.id, data: idx.map(function (i) { if (!r[cfg[0]][i]) z++; return z; }),
+            borderColor: col, backgroundColor: col, borderDash: dash[k], borderWidth: 2.5, pointRadius: 3, tension: 0 };
+        }) },
+        options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: 'Zero-point finishes' } } } }
+      });
+    });
+  }
+
+  function renderInsight() {
+    var card = document.getElementById('ai-insight-card'), body = document.getElementById('ai-insight-body');
+    var favs = favDrivers();
+    if (!favs.length) { card.style.display = 'none'; return; }
+    card.style.display = '';
+    var name = function (r) { var d = S.driverById[r.id] || {}; return '<strong>' + esc(d.first + ' ' + d.last) + '</strong>'; };
+    var sum = function (a) { return +a.reduce(function (x, y) { return x + y; }, 0).toFixed(1); };
+    var zeros = function (r) { return r.gp.filter(function (p) { return !p; }).length; };
+    var h;
+    if (favs.length === 1) {
+      var r = favs[0], spr = sum(r.spr);
+      h = 'What a season for ' + name(r) + ': P' + r.pos + ' in the championship with <strong>' + r.pts + ' points</strong>' +
+        (r.wins ? ' and <span class="ai-highlight">' + r.wins + ' Grand Prix win' + (r.wins > 1 ? 's' : '') + '</span>' : '') + '. ';
+      if (spr) h += 'That is <span class="ai-highlight">' + spr + ' points in the Sprints</span> and <span class="ai-highlight">' + sum(r.gp) + ' on Sundays</span>. ';
+      h += 'Reliability check: <strong>' + zeros(r) + ' Grand Prix without points</strong>.';
+    } else {
+      var a = favs[0], b = favs[1];
+      var bestSpr = favs.slice().sort(function (x, y) { return sum(y.spr) - sum(x.spr); })[0];
+      var steady = favs.slice().sort(function (x, y) { return zeros(x) - zeros(y); })[0];
+      h = 'Among your <strong>' + favs.length + ' favourite drivers</strong>, ' + name(a) + ' leads with <strong>' + a.pts + ' points</strong> (P' + a.pos + '), ' +
+        name(b) + ' is <span class="ai-highlight">' + +(a.pts - b.pts).toFixed(1) + ' points behind</span>.<br>';
+      if (sum(bestSpr.spr)) h += 'Best in the Sprints: ' + name(bestSpr) + ' (' + sum(bestSpr.spr) + ' pts). ';
+      h += 'Most consistent: ' + name(steady) + ' with only <strong>' + zeros(steady) + ' Grand Prix without points</strong>.';
+    }
+    body.innerHTML = h;
+  }
+
   function load() {
     return F1.loadSeason(YEAR).then(function (s) {
       var first = !S;
       S = s;
-      if (first) (S.standings.drivers || []).slice(10).forEach(function (r) { HIDDEN[r.id] = 1; });
+      if (first) defaultSelection();
       renderAll();
     });
   }
+
+  document.addEventListener('favoriteschange', function () {
+    if (!S) return;
+    defaultSelection();
+    renderDrivers(); renderDriverChart(); renderZeroCharts(); renderInsight(); renderGrid();
+  });
 
   document.addEventListener('DOMContentLoaded', function () {
     F1.chartDefaults();

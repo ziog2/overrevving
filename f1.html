@@ -88,7 +88,7 @@
       <div class="chart-header">
         <div>
           <h3 class="chart-title">Drivers' points progression</h3>
-          <div class="chart-hint">Click a name to show or hide it. Dashed line = second driver of the team.</div>
+          <div class="chart-hint">★ a driver in the standings to follow them: favourites are shown here by default. Click a name to show or hide it. Dashed line = second driver of the team.</div>
         </div>
         <button class="icon-btn" data-png="chart-drivers" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
       </div>
@@ -119,6 +119,39 @@
         </div>
         <div class="chart-box tall"><canvas id="chart-gained"></canvas></div>
       </div>
+    </div>
+
+    <div class="chart-container" style="display:none;">
+      <div class="chart-header">
+        <div>
+          <h3 class="chart-title">Zero-point finishes (Grand Prix)</h3>
+          <div class="chart-hint">Favourite drivers · Grand Prix finished without points, round by round</div>
+        </div>
+        <button class="icon-btn" data-png="chart-zero-gp" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
+      </div>
+      <div class="chart-box"><canvas id="chart-zero-gp"></canvas></div>
+    </div>
+
+    <div class="chart-container" style="display:none;">
+      <div class="chart-header">
+        <div>
+          <h3 class="chart-title">Zero-point finishes (Sprint)</h3>
+          <div class="chart-hint">Favourite drivers · sprint weekends only</div>
+        </div>
+        <button class="icon-btn" data-png="chart-zero-spr" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
+      </div>
+      <div class="chart-box"><canvas id="chart-zero-spr"></canvas></div>
+    </div>
+
+    <div class="ai-insight-card" id="ai-insight-card" style="display:none;">
+      <div class="ai-insight-header">
+        <div class="ai-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+          <span>SEASON INSIGHT</span>
+        </div>
+        <span class="ai-subtitle">Your favourite drivers</span>
+      </div>
+      <div class="ai-insight-body" id="ai-insight-body"></div>
     </div>
 
     <div class="panel">

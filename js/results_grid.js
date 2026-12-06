@@ -1,7 +1,7 @@
 // Overrevving – "Season at a glance" results grid, shared by the season pages
 // (motogp.html, category.html, f1.html). Data for MotoGP/Moto2/Moto3/SBK:
 // data/grid/<year>/<category>.json (built by .github/scripts/build_results_grid.py).
-// Model: { rounds: [{code, name, href?}], riders: [{name, label?, col?, pts,
+// Model: { cat (favourites key prefix), rounds: [{code, name, href?}], riders: [{name, label?, col?, pts,
 //          cells: [[text, cls, sprintWin, tooltip]]}], note }
 (function () {
   'use strict';
@@ -24,8 +24,11 @@
       h += '<th class="rg-rnd" title="' + esc(r.name) + '">' + (r.href ? '<a href="' + esc(r.href) + '">' + label + '</a>' : label) + '</th>';
     });
     h += '<th class="rg-pts">Pts</th></tr></thead><tbody>';
+    var favs;
+    try { favs = new Set(JSON.parse(localStorage.getItem('overrevving_favorites') || '[]')); } catch (e) { favs = new Set(); }
     model.riders.forEach(function (rd) {
-      h += '<tr><td class="rg-sticky"><span class="rg-bar"' + (rd.col ? ' style="background:' + esc(rd.col) + '"' : '') + '></span>' +
+      var fav = model.cat && favs.has(model.cat + ':' + rd.name);
+      h += '<tr' + (fav ? ' class="favorite"' : '') + '><td class="rg-sticky">' + (fav ? '<span class="rg-star">★</span>' : '') + '<span class="rg-bar"' + (rd.col ? ' style="background:' + esc(rd.col) + '"' : '') + '></span>' +
         esc(rd.label || rd.name) + '</td>';
       rd.cells.forEach(function (c) {
         h += '<td class="cell ' + esc(c[1] || '') + '"' + (c[3] ? ' title="' + esc(c[3]) + '"' : '') + '>' + esc(c[0]) +
@@ -61,6 +64,7 @@
           if (options.colour) rd.col = options.colour(rd.name);
           if (options.label) rd.label = options.label(rd.name);
         });
+        g.cat = cat;
         if (panel) {
           panel.style.display = '';
           var note = panel.querySelector('[data-grid-note]');

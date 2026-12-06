@@ -13,6 +13,14 @@
   function sessData(code) { return R ? (R.sessions || []).filter(function (s) { return s.code === code; })[0] : null; }
   function drv(s, num) { return (s.drivers || {})[num] || { c: '#' + num, n: 'Car ' + num, t: '', col: '888888' }; }
   function col(s, num) { return '#' + drv(s, num).col; }
+  // favourites: same keys as the other pages ("f1:<first> <last>"), by Jolpica driver id or by car code
+  function favId(id) { return F1.isFav(F1.favKey(S, id)); }
+  function favNum(s, num) {
+    var code = drv(s, num).c;
+    var d = (S.drivers || []).filter(function (x) { return x.code === code; })[0];
+    return d ? favId(d.id) : false;
+  }
+  function favCls(on) { return on ? ' favorite' : ''; }
 
   // ------------------------------------------------------------ header --
   function renderHeader() {
@@ -126,7 +134,10 @@
     renderClassification(s, isRace, isQuali);
     if (s) {
       renderSectors(s);
-      if (!CHOSEN[SESSION]) CHOSEN[SESSION] = order(s).slice(0, isRace ? 6 : 5);
+      if (!CHOSEN[SESSION]) {
+        var favs = order(s).filter(function (n) { return favNum(s, n); });
+        CHOSEN[SESSION] = favs.length ? favs : order(s).slice(0, isRace ? 6 : 5);
+      }
       renderLapChart(s, isRace);
       if (isRace) { renderPositions(s); renderGaps(s); renderPits(s); }
       renderStrategy(s, isRace);
@@ -184,7 +195,7 @@
         var timeTxt = !/^\d+$/.test(row[1]) ? '<span class="status-tag">' + esc(row[6]) + '</span>'
           : (row[6] === 'Lapped' || /lap/i.test(row[6])) && down > 0 ? '+' + down + ' Lap' + (down > 1 ? 's' : '')
           : (row[8] || row[6]);
-        h += '<tr class="pos-' + row[0] + '"><td>' + esc(row[1] === 'R' ? 'DNF' : row[1] === 'D' ? 'DSQ' : row[1] === 'W' ? 'DNS' : row[1] === 'N' ? 'NC' : row[1]) + '</td>' +
+        h += '<tr class="pos-' + row[0] + favCls(favId(row[2])) + '"><td>' + esc(row[1] === 'R' ? 'DNF' : row[1] === 'D' ? 'DSQ' : row[1] === 'W' ? 'DNS' : row[1] === 'N' ? 'NC' : row[1]) + '</td>' +
           '<td class="name"><span class="team-bar" style="background:' + F1.teamColour(S, row[3]) + '"></span><span>' + esc(d.first) + ' <b>' + esc(d.last) + '</b><span class="sub">' + esc((S.teamById[row[3]] || {}).name) + '</span></span></td>' +
           '<td class="r">' + (row[4] || 'PL') + (gained && /^\d+$/.test(row[1]) ? '<span class="gap ' + (gained > 0 ? 'pb' : '') + '">' + (gained > 0 ? '+' : '') + gained + '</span>' : '') + '</td>' +
           '<td class="r">' + timeTxt + '</td><td class="r' + (row[9] === 1 ? ' best' : '') + '">' + (bl ? lap(bl[1]) : esc(row[10] || '–')) + '</td><td class="r"><b>' + (row[7] || '') + '</b></td></tr>';
@@ -201,7 +212,7 @@
         var d = drv(s, r.d), times = Array.isArray(r.time) ? r.time : [r.time];
         var bestT = null; times.forEach(function (t) { if (t && (!bestT || t < bestT)) bestT = t; });
         var gap = Array.isArray(r.gap) ? r.gap.filter(function (g) { return g != null; }).pop() : r.gap;
-        h += '<tr class="pos-' + r.p + '"><td>' + (r.p || '–') + '</td><td class="name"><span class="team-bar" style="background:#' + d.col + '"></span><span><b>' + esc(d.c) + '</b> <span class="fn">' + esc(d.n) + '</span><span class="sub">' + esc(d.t) + '</span></span></td>';
+        h += '<tr class="pos-' + r.p + favCls(favNum(s, r.d)) + '"><td>' + (r.p || '–') + '</td><td class="name"><span class="team-bar" style="background:#' + d.col + '"></span><span><b>' + esc(d.c) + '</b> <span class="fn">' + esc(d.n) + '</span><span class="sub">' + esc(d.t) + '</span></span></td>';
         for (var i = 0; i < (hasQ3 ? 3 : 2); i++) {
           var t = times[i];
           h += '<td class="r' + (t && t === bestPer[i] ? ' best' : '') + '">' + (t ? lap(t) : '<span class="muted">–</span>') + '</td>';
@@ -214,7 +225,7 @@
       h = '<table class="data-table"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Best</th><th class="r">Gap</th><th class="r">Tyre</th><th class="r">Laps</th></tr></thead><tbody>';
       s.result.forEach(function (r) {
         var d = drv(s, r.d), bl = bestLapOf(s, r.d), t = typeof r.time === 'number' ? r.time : (bl ? bl[1] : null);
-        h += '<tr class="pos-' + r.p + '"><td>' + (r.p || '–') + '</td><td class="name"><span class="team-bar" style="background:#' + d.col + '"></span><span><b>' + esc(d.c) + '</b> <span class="fn">' + esc(d.n) + '</span><span class="sub">' + esc(d.t) + '</span></span></td>' +
+        h += '<tr class="pos-' + r.p + favCls(favNum(s, r.d)) + '"><td>' + (r.p || '–') + '</td><td class="name"><span class="team-bar" style="background:#' + d.col + '"></span><span><b>' + esc(d.c) + '</b> <span class="fn">' + esc(d.n) + '</span><span class="sub">' + esc(d.t) + '</span></span></td>' +
           '<td class="r' + (t && t === best ? ' best' : '') + '">' + lap(t) + '</td><td class="r muted">' + (t && best && t !== best ? F1.delta(t - best) : '') + '</td>' +
           '<td class="r">' + (bl ? tyreTag(compoundAt(s, r.d, bl[0])) : '') + '</td><td class="r muted">' + (r.laps || '') + '</td></tr>';
       });
@@ -223,7 +234,7 @@
       h = '<table class="data-table"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Q1</th><th class="r">Q2</th><th class="r">Q3</th></tr></thead><tbody>';
       jr.forEach(function (row) {
         var d = S.driverById[row[1]] || { code: row[1], team: row[2] };
-        h += '<tr class="pos-' + row[0] + '"><td>' + row[0] + '</td><td class="name"><span class="team-bar" style="background:' + F1.teamColour(S, row[2]) + '"></span><b>' + esc(d.code) + '</b> ' + esc(d.last || '') + '</td><td class="r">' + esc(row[3] || '–') + '</td><td class="r">' + esc(row[4] || '–') + '</td><td class="r">' + esc(row[5] || '–') + '</td></tr>';
+        h += '<tr class="pos-' + row[0] + favCls(favId(row[1])) + '"><td>' + row[0] + '</td><td class="name"><span class="team-bar" style="background:' + F1.teamColour(S, row[2]) + '"></span><b>' + esc(d.code) + '</b> ' + esc(d.last || '') + '</td><td class="r">' + esc(row[3] || '–') + '</td><td class="r">' + esc(row[4] || '–') + '</td><td class="r">' + esc(row[5] || '–') + '</td></tr>';
       });
       $('class-note').textContent = 'official';
     } else {

@@ -129,6 +129,35 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   };
 
+  // ---------- Favourite drivers ----------
+  // Same store as the other pages (index, MotoGP, categories): localStorage
+  // "overrevving_favorites" with keys "<series>:<full name>", e.g. "f1:Lando Norris".
+  var FAV_KEY = 'overrevving_favorites';
+  function favSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch (e) { return new Set(); }
+  }
+  F1.favKey = function (season, driverId) {
+    var d = season.driverById[driverId];
+    return 'f1:' + (d ? d.first + ' ' + d.last : driverId);
+  };
+  F1.isFav = function (key) { return favSet().has(key); };
+  F1.favCount = function () { var n = 0; favSet().forEach(function (k) { if (k.indexOf('f1:') === 0) n++; }); return n; };
+  F1.toggleFav = function (key) {
+    var s = favSet();
+    if (s.has(key)) s.delete(key); else s.add(key);
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(s))); } catch (e) { /* private mode */ }
+    document.dispatchEvent(new CustomEvent('favoriteschange', { detail: key }));
+  };
+  F1.favButton = function (key) {
+    var on = F1.isFav(key);
+    return '<button class="fav-btn' + (on ? ' active' : '') + '" data-fav="' + F1.esc(key) + '" title="Favourite driver">★</button>';
+  };
+  // Clicks on any ★ of the page
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.fav-btn[data-fav]');
+    if (b) { e.preventDefault(); F1.toggleFav(b.dataset.fav); }
+  });
+
   // ---------- Charts ----------
   F1.charts = {};
   F1.chartDefaults = function () {
@@ -144,7 +173,20 @@
     Chart.defaults.plugins.tooltip.borderWidth = 1;
     Chart.defaults.animation = false;
   };
+  var logo = new Image();
+  logo.src = 'logo.png';
+  var watermark = {
+    id: 'watermarkLogo',
+    beforeDraw: function (chart) {
+      if (!logo.complete || !logo.naturalWidth || !chart.chartArea) return;
+      var ctx = chart.ctx, w = 220, h = logo.naturalHeight / logo.naturalWidth * w;
+      ctx.save(); ctx.globalAlpha = 0.09;
+      ctx.drawImage(logo, chart.chartArea.left + 12, chart.chartArea.top + 10, w, h);
+      ctx.restore();
+    }
+  };
   F1.chart = function (id, config) {
+    config.plugins = (config.plugins || []).concat([watermark]);
     if (F1.charts[id]) F1.charts[id].destroy();
     var el = document.getElementById(id);
     if (!el) return null;
