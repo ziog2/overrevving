@@ -56,6 +56,12 @@ jobs:
         run: |
           node .github/scripts/update_standings.js
 
+      - name: Formula 1 (Jolpica + OpenF1) - calendario, risultati, classifiche, sessioni, giri
+        # Un errore delle API F1 non deve bloccare gli aggiornamenti MotoGP
+        continue-on-error: true
+        run: |
+          python3 .github/scripts/update_f1.py
+
       - name: SBK (API ufficiale WorldSBK), MXGP/MX2 e SX (mxgpresults) - calendari, classifiche, risultati gara
         run: |
           python3 .github/scripts/update_series.py
@@ -79,6 +85,11 @@ jobs:
       - name: Esporta database multi-anno, CSV e Excel per BI
         run: |
           python3 .github/scripts/export_database.py
+
+      - name: Esporta CSV Formula 1 per BI (Grafana)
+        continue-on-error: true
+        run: |
+          python3 .github/scripts/export_f1.py
 
       - name: Commit e push automatico se ci sono aggiornamenti
         id: commit
