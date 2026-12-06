@@ -110,7 +110,7 @@
         '<div class="chip-row" id="lap-chips"></div>', true);
       if (isRace) {
         html += chartBox('chart-pos', 'Positions lap by lap', 'Order at the end of every lap', '', true);
-        html += chartBox('chart-gap', 'Gap to the leader', 'Seconds behind the car in front of the race at the end of each lap (capped at 60 s)', '', true);
+        html += chartBox('chart-gap', 'Gap to the leader', 'Seconds behind the race leader at the end of each lap (capped at 60 s)', '', true);
       }
       html += '<div class="panel"><div class="panel-head"><span>Tyre ' + (isRace ? 'strategy' : 'runs') + '</span><span class="count">laps per stint</span></div>' +
         '<div style="padding:14px" id="strategy"></div></div>';
@@ -307,7 +307,7 @@
         var byLap = {}; (s.laps[n] || []).forEach(function (l) { if (l[9]) byLap[l[0]] = l[9]; });
         var data = [grid[drv(s, n).c] || null].concat(labels.slice(1).map(function (x) { return byLap[x] || null; }));
         return { label: drv(s, n).c, data: data, borderColor: col(s, n), backgroundColor: col(s, n), borderDash: dash[k],
-          borderWidth: 1.6, pointRadius: 0, pointHoverRadius: 3, stepped: false, tension: 0 };
+          borderWidth: 1.6, pointRadius: 0, pointHoverRadius: 3, spanGaps: true, tension: 0 };
       }) },
       options: { maintainAspectRatio: false, interaction: { mode: 'nearest', intersect: false },
         plugins: { legend: { position: 'bottom' } },
