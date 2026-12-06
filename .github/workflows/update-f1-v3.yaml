@@ -3,11 +3,19 @@ name: Aggiorna classifiche Motorsport ed Eventi
 on:
   # Trigger principale: servizio esterno (es. cron-job.org) che chiama l'API
   # workflow_dispatch ogni 5 minuti, perché GitHub salta gran parte dei cron.
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      sqlite:
+        description: 'Ripubblica il database SQLite anche senza dati nuovi'
+        required: false
+        default: 'false'
   schedule:
     # Riserva: ogni 15 minuti nei giorni di gara (Venerdì, Sabato, Domenica)
     # Minuti sfalsati per evitare la congestione dei runner GitHub ai minuti 00 e 30
     - cron: '7,22,37,52 * * * 5,6,0'
+    # Una volta al giorno anche in settimana: calendario, .ics, sitemap e
+    # risultati SBK/MX arrivati in ritardo.
+    - cron: '41 5 * * *'
 
 # Un solo aggiornamento alla volta: le richieste che arrivano mentre uno è
 # in corso restano in coda (al massimo una), senza interrompere quello attivo.
@@ -54,6 +62,14 @@ jobs:
         run: |
           python3 .github/scripts/update_f1.py
 
+      - name: SBK (API ufficiale WorldSBK), MXGP/MX2 e SX (mxgpresults) - calendari, classifiche, risultati gara
+        run: |
+          python3 .github/scripts/update_series.py
+
+      - name: Calendario sessioni (data/schedule.json), file .ics, feed risultati e sitemap
+        run: |
+          python3 .github/scripts/build_schedule.py
+
       - name: Aggiorna dati evento (js/motogp_event_data.js, js/moto2_event_data.js, js/moto3_event_data.js)
         run: |
           python3 .github/scripts/update_event_data.py
@@ -76,10 +92,11 @@ jobs:
           python3 .github/scripts/export_f1.py
 
       - name: Commit e push automatico se ci sono aggiornamenti
+        id: commit
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add event.html event_moto2.html event_moto3.html category.html motogp.html data/ exports/ js/
+          git add event.html event_moto2.html event_moto3.html category.html motogp.html sitemap.xml data/ exports/ js/
           # Commit solo se cambiano dati veri: un run senza novità non deve
           # creare commit né far ripartire il deploy di GitHub Pages.
           if git diff --staged --quiet -- . ':(exclude)exports/*.xlsx'; then
@@ -88,8 +105,26 @@ jobs:
           else
             git commit -m "Auto-update motorsport database, standings, CSV and Excel [skip ci]"
             for i in 1 2 3; do
-              git pull --rebase origin main && git push origin main && exit 0
+              if git pull --rebase origin main && git push origin main; then
+                echo "changed=true" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
               sleep $((i * 5))
             done
             exit 1
           fi
+
+      # Database SQLite unico (tutte le stagioni) per Grafana/BI. Non va nel
+      # repository (sarebbe ~20 MB a ogni commit): viene pubblicato come file
+      # della release "database", sempre allo stesso indirizzo:
+      # https://github.com/<owner>/<repo>/releases/download/database/overrevving.sqlite
+      - name: Pubblica database SQLite (release "database")
+        if: steps.commit.outputs.changed == 'true' || (github.event_name == 'workflow_dispatch' && github.event.inputs.sqlite == 'true')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 .github/scripts/export_sqlite.py
+          gh release view database >/dev/null 2>&1 || \
+            gh release create database --title "overrevving database" --latest=false \
+              --notes "SQLite database with every season, refreshed automatically when data changes. Direct link: https://github.com/${GITHUB_REPOSITORY}/releases/download/database/overrevving.sqlite"
+          gh release upload database exports/overrevving.sqlite --clobber

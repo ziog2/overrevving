@@ -7,6 +7,20 @@
   <meta charset="UTF-8">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Results, lap charts, sectors, stints and weather of every MotoGP session.">
+<meta name="theme-color" content="#18181c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overrevving">
+<meta property="og:title" content="Overrevving · MotoGP Grand Prix analysis">
+<meta property="og:description" content="Results, lap charts, sectors, stints and weather of every MotoGP session.">
+<meta property="og:image" content="https://overrevving.it/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://overrevving.it/event.html">
+<meta name="twitter:card" content="summary_large_image">
 
   <title>Event Details · Overrevving</title>
 
@@ -1952,6 +1966,12 @@
       }
       const roundIdx = GP_ROUNDS.findIndex(r => r.round === round);
       const gp = GP_ROUNDS[roundIdx >= 0 ? roundIdx : 0];
+      // Shareable address: put year and GP in the link if they were not there
+      if (!params.round || !params.year) {
+        const q = new URLSearchParams(location.search);
+        q.set('year', year); q.set('round', gp.round);
+        history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+      }
       // Only this GP's data is downloaded (data/rounds/<year>/motogp/<SHORT>.json).
       await loadEventRoundData('motogp', year, gp.short);
 
@@ -21028,6 +21048,7 @@
 
   </script>
 
+<script src="js/site_tools.js" defer></script>
 <script src="js/stats.js" defer></script>
 </body>
 

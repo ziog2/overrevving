@@ -1,0 +1,20 @@
+{
+  "name": "Overrevving · Motorsport Standings",
+  "short_name": "Overrevving",
+  "description": "MotoGP, Moto2, Moto3, WorldSBK, F1, MXGP and Supercross standings, results, analysis and calendar.",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#18181c",
+  "theme_color": "#18181c",
+  "lang": "en",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Race calendar", "url": "./calendar.html", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "MotoGP", "url": "./motogp.html", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
