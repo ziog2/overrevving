@@ -180,7 +180,10 @@
         var d = S.driverById[row[2]] || { code: row[2], first: '', last: row[2], team: row[3] };
         var n = byCode[d.code], bl = s && n ? bestLapOf(s, n) : null;
         var gained = row[4] ? row[4] - row[0] : null;
-        var timeTxt = /^\d+$/.test(row[1]) ? (row[8] || row[6]) : '<span class="status-tag">' + esc(row[6]) + '</span>';
+        var down = jr[0][5] - row[5];
+        var timeTxt = !/^\d+$/.test(row[1]) ? '<span class="status-tag">' + esc(row[6]) + '</span>'
+          : (row[6] === 'Lapped' || /lap/i.test(row[6])) && down > 0 ? '+' + down + ' Lap' + (down > 1 ? 's' : '')
+          : (row[8] || row[6]);
         h += '<tr class="pos-' + row[0] + '"><td>' + esc(row[1] === 'R' ? 'DNF' : row[1] === 'D' ? 'DSQ' : row[1] === 'W' ? 'DNS' : row[1] === 'N' ? 'NC' : row[1]) + '</td>' +
           '<td class="name"><span class="team-bar" style="background:' + F1.teamColour(S, row[3]) + '"></span><span>' + esc(d.first) + ' <b>' + esc(d.last) + '</b><span class="sub">' + esc((S.teamById[row[3]] || {}).name) + '</span></span></td>' +
           '<td class="r">' + (row[4] || 'PL') + (gained && /^\d+$/.test(row[1]) ? '<span class="gap ' + (gained > 0 ? 'pb' : '') + '">' + (gained > 0 ? '+' : '') + gained + '</span>' : '') + '</td>' +
