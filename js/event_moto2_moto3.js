@@ -2697,6 +2697,12 @@
       }
       const roundIdx = GP_ROUNDS.findIndex(r => r.round === round);
       const gp = GP_ROUNDS[roundIdx >= 0 ? roundIdx : 0];
+      // Shareable address: put year and GP in the link if they were not there
+      if (!params.round || !params.year) {
+        const q = new URLSearchParams(location.search);
+        q.set('year', year); q.set('round', gp.round);
+        history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+      }
       // Only this GP's data is downloaded (data/rounds/<year>/<class>/<SHORT>.json).
       await loadEventRoundData(EVENT_CLASS.id, year, gp.short);
       const prevGp = roundIdx > 0 ? GP_ROUNDS[roundIdx - 1] : null;

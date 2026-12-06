@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+"""
+Single SQLite database with every downloaded and computed data of the site,
+for Grafana (SQLite data source plugin) or any SQL tool.
+
+Output: exports/overrevving.sqlite (not committed: the workflow publishes it as
+the asset of the GitHub release "database", always at the same address:
+https://github.com/ziog2/overrevving/releases/download/database/overrevving.sqlite)
+
+Every table has a `season` column, so seasons accumulate in the same database
+(data/rounds/<year>/..., data/calendars/<year>.json, data/sbk/results_<year>.json).
+Lap times are stored in seconds (REAL); dates and times in ISO 8601 UTC.
+"""
+import glob
+import json
+import os
+import re
+import sqlite3
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import calendar_io  # noqa: E402
+
+BASE = calendar_io.BASE_DIR
+DATA = os.path.join(BASE, "data")
+OUT = os.path.join(BASE, "exports", "overrevving.sqlite")
+SEASON = int(calendar_io.load_season()["year"])
+
+SCHEMA = """
+CREATE TABLE series (id TEXT PRIMARY KEY, label TEXT);
+CREATE TABLE calendar (season INT, series TEXT, round INT, name TEXT, date TEXT, circuit TEXT, country TEXT, weather TEXT);
+CREATE TABLE gp_rounds (season INT, round TEXT, gp TEXT, name TEXT, circuit TEXT, location TEXT, country TEXT, dates TEXT);
+CREATE TABLE tests (season INT, round TEXT, code TEXT, name TEXT, date TEXT, end_date TEXT, weather TEXT);
+CREATE TABLE standings_riders (season INT, series TEXT, position INT, rider TEXT, points REAL, number TEXT, team TEXT,
+  bike TEXT, nationality TEXT, sprint_points REAL, race_points REAL);
+CREATE TABLE standings_constructors (season INT, series TEXT, position INT, name TEXT, points REAL);
+CREATE TABLE standings_teams (season INT, series TEXT, position INT, name TEXT, points REAL);
+CREATE TABLE round_points (season INT, series TEXT, round INT, event TEXT, date TEXT, rider TEXT,
+  sprint_points REAL, race_points REAL, points REAL, cumulative_points REAL);
+CREATE TABLE session_results (season INT, series TEXT, gp TEXT, session TEXT, position INT, rider TEXT,
+  laps INT, time TEXT, status TEXT, points REAL);
+CREATE TABLE session_weather (season INT, series TEXT, gp TEXT, session TEXT, track_condition TEXT, air_c REAL, track_c REAL);
+CREATE TABLE race_laps (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, lap INT, lap_time TEXT, lap_s REAL,
+  s1 REAL, s2 REAL, s3 REAL, s4 REAL, top_speed REAL);
+CREATE TABLE race_positions (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, lap INT, position INT);
+CREATE TABLE practice_stints (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, number TEXT, run INT,
+  front_tyre TEXT, rear_tyre TEXT, laps INT, start_lap INT, end_lap INT, fastest_s REAL);
+CREATE TABLE practice_laps (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, run INT, front_tyre TEXT,
+  rear_tyre TEXT, lap INT, lap_time TEXT, lap_s REAL, s1 REAL, s2 REAL, s3 REAL, s4 REAL, pit INT);
+CREATE TABLE test_laps (season INT, test TEXT, test_code TEXT, session TEXT, rider TEXT, run INT, lap INT,
+  lap_s REAL, s1 REAL, s2 REAL, s3 REAL, s4 REAL, top_speed REAL);
+CREATE TABLE test_stints (season INT, test TEXT, test_code TEXT, session TEXT, rider TEXT, number TEXT, run INT,
+  front_tyre TEXT, rear_tyre TEXT, laps INT, start_lap INT, end_lap INT, fastest_s REAL);
+CREATE TABLE sbk_race_results (season INT, round INT, round_code TEXT, event TEXT, date TEXT, race TEXT, position INT,
+  number INT, rider TEXT, nationality TEXT, team TEXT, laps INT, time_ms INT, status TEXT, best_lap_ms INT,
+  top_speed REAL, points INT, air_c REAL, track_c REAL);
+CREATE TABLE schedule_sessions (series TEXT, event TEXT, kind TEXT, circuit TEXT, country TEXT, session_code TEXT,
+  session TEXT, start_utc TEXT, end_utc TEXT, status TEXT);
+CREATE TABLE news (id TEXT, published_utc TEXT, category TEXT, source TEXT, title TEXT, link TEXT);
+CREATE TABLE site_visits_daily (date TEXT, metric TEXT, value REAL);
+CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT);
+"""
+
+SERIES = {"motogp": "MotoGP", "moto2": "Moto2", "moto3": "Moto3", "sbk": "WorldSBK", "f1": "F1",
+          "mxgp": "MXGP", "mx2": "MX2", "sx450": "SX 450", "sx250e": "SX 250 East", "sx250w": "SX 250 West"}
+CLASSES = ("motogp", "moto2", "moto3")
+
+
+def load(path, default=None):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def lap_seconds(t):
+    """1'29.672 / 01:28.652 / 40:46.900 / 1:02:03.4 -> seconds."""
+    if t is None:
+        return None
+    if isinstance(t, (int, float)):
+        return float(t)
+    s = str(t).strip().replace("'", ":")
+    if not re.match(r"^[\d:.]+$", s):
+        return None
+    sec = 0.0
+    try:
+        for part in s.split(":"):
+            sec = sec * 60 + float(part)
+    except ValueError:
+        return None
+    return sec
+
+
+def weather(w):
+    """'Dry | Air: 16°C | Track: 19°C' -> ('Dry', 16, 19)."""
+    if not isinstance(w, str):
+        return None, None, None
+    cond = w.split("|")[0].strip()
+    air = re.search(r"Air:\s*(-?[\d.]+)", w)
+    trk = re.search(r"Track:\s*(-?[\d.]+)", w)
+    return cond, (float(air.group(1)) if air else None), (float(trk.group(1)) if trk else None)
+
+
+def num(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def main():
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    tmp = OUT + ".tmp"
+    if os.path.exists(tmp):
+        os.remove(tmp)
+    db = sqlite3.connect(tmp)
+    db.executescript(SCHEMA)
+    ins = lambda table, rows: rows and db.executemany(  # noqa: E731
+        f"INSERT INTO {table} VALUES ({','.join('?' * len(rows[0]))})", rows)
+
+    ins("series", sorted(SERIES.items()))
+
+    # Calendars of every season available
+    for path in sorted(glob.glob(os.path.join(DATA, "calendars", "*.json"))):
+        doc = load(path, {})
+        y = doc.get("year")
+        rows = []
+        for sid, evs in (doc.get("series") or {}).items():
+            for e in evs:
+                rows.append((y, sid, num(e.get("round")), e.get("name"), e.get("date"),
+                             e.get("circuit") or e.get("location"), e.get("country"), e.get("weather")))
+        ins("calendar", rows)
+        ins("gp_rounds", [(y, r.get("round"), r.get("short"), r.get("name"), r.get("circuit"), r.get("location"),
+                           r.get("countryCode"), r.get("date")) for r in doc.get("motogp_rounds", [])])
+        ins("tests", [(y, t.get("round"), t.get("code"), t.get("name"), t.get("date"), t.get("endDate"),
+                       t.get("weatherDetails") or t.get("weather")) for t in doc.get("motogp_tests", [])])
+
+    # Standings and points per round (season in progress)
+    st = load(os.path.join(DATA, "standings_latest.json"), {})
+    cal = (calendar_io.load_calendar(SEASON).get("series") or {})
+    for sid in SERIES:
+        riders = st.get(sid) or []
+        ins("standings_riders", [(SEASON, sid, i, r.get("name"), r.get("pts"), str(r["number"]) if r.get("number") is not None else None,
+                                  r.get("team"), r.get("bike"), r.get("nat"), r.get("sprint_pts"), r.get("long_pts"))
+                                 for i, r in enumerate(riders, 1)])
+        ins("standings_constructors", [(SEASON, sid, i, c.get("name"), c.get("pts")) for i, c in enumerate(st.get(sid + "_constructors") or [], 1)])
+        ins("standings_teams", [(SEASON, sid, i, c.get("name"), c.get("pts")) for i, c in enumerate(st.get(sid + "_teams") or [], 1)])
+        rows = []
+        events = cal.get(sid, [])
+        for r in riders:
+            hist = r.get("history") or []
+            spr = r.get("sprint_history") or [None] * len(hist)
+            lng = r.get("long_history") or [None] * len(hist)
+            cum = 0
+            for i, p in enumerate(hist):
+                ev = events[i] if i < len(events) else {}
+                cum += p or 0
+                rows.append((SEASON, sid, i + 1, ev.get("name"), ev.get("date"), r.get("name"),
+                             spr[i] if i < len(spr) else None, lng[i] if i < len(lng) else None, p, cum))
+        ins("round_points", rows)
+
+    # MotoGP / Moto2 / Moto3: one file per GP, every season
+    for path in sorted(glob.glob(os.path.join(DATA, "rounds", "*", "*", "*.json"))):
+        if os.path.basename(path) == "index.json":
+            continue
+        doc = load(path, {})
+        y, cls, gp = doc.get("year"), doc.get("cls"), doc.get("short")
+        g = doc.get("globals") or {}
+        if not (y and cls and gp):
+            continue
+        res = (g.get("STATIC_EVENT_DATA") or {}).get(gp) or {}
+        rows = []
+        for sess, lst in res.items():
+            if isinstance(lst, list):
+                for r in lst:
+                    rows.append((y, cls, gp, sess, num(r.get("pos")), r.get("rider"), num(r.get("laps")),
+                                 r.get("time"), r.get("status"), r.get("pts")))
+        ins("session_results", rows)
+        w = (g.get("SESSION_WEATHER_DATA") or {}).get(gp) or {}
+        ins("session_weather", [(y, cls, gp, s) + weather(v) for s, v in w.items()])
+        for key, sess in (("EVENT_LAPS_DATA", "race"), ("EVENT_SPR_LAPS_DATA", "sprint")):
+            rows = []
+            for rider, laps in ((g.get(key) or {}).get(gp) or {}).items():
+                for lp in laps:
+                    rows.append((y, cls, gp, sess, rider, num(lp.get("lap")), lp.get("time"), lap_seconds(lp.get("time")),
+                                 lp.get("t1"), lp.get("t2"), lp.get("t3"), lp.get("t4"), lp.get("speed")))
+            ins("race_laps", rows)
+        charts = g.get("EVENT_LAP_CHARTS_DATA") or {}
+        for key, sess in (("RAC", "race"), ("SPR", "sprint")):
+            ch = (charts.get(key) or {}).get(gp) or {}
+            ins("race_positions", [(y, cls, gp, sess, rider, i + 1, p)
+                                   for rider, pos in (ch.get("riders") or {}).items() for i, p in enumerate(pos)])
+        for sess in ("FP1", "PR", "FP2"):
+            stints = (g.get(f"EVENT_{sess}_STINTS_DATA") or {}).get(gp) or {}
+            rows = []
+            for rider, d in stints.items():
+                for i, run in enumerate(d.get("runs") or [], 1):
+                    rows.append((y, cls, gp, sess.lower(), rider, d.get("number"), i, run.get("front"), run.get("rear"),
+                                 run.get("lapsCount"), run.get("startLap"), run.get("endLap"), run.get("fastestSec") or None))
+            ins("practice_stints", rows)
+            secs = (g.get(f"EVENT_{sess}_SECTORS_DATA") or {}).get(gp) or {}
+            rows = []
+            for rider, d in secs.items():
+                for run in d.get("runs") or []:
+                    for lp in run.get("laps") or []:
+                        rows.append((y, cls, gp, sess.lower(), rider, run.get("run"), run.get("front"), run.get("rear"),
+                                     num(lp.get("lap")), lp.get("time"), lp.get("sec"), lp.get("t1"), lp.get("t2"),
+                                     lp.get("t3"), lp.get("t4"), 1 if lp.get("pit") else 0))
+            ins("practice_laps", rows)
+
+    # MotoGP tests
+    for path in sorted(glob.glob(os.path.join(DATA, "motogp_tests_sectors_*.json"))):
+        y = num(re.search(r"(\d{4})", os.path.basename(path)).group(1))
+        meta = load(os.path.join(DATA, f"motogp_tests_{y}.json"), {})
+        for test, sessions in (load(path, {}) or {}).items():
+            code = (meta.get(test) or {}).get("code")
+            rows = []
+            for sess, riders in sessions.items():
+                for rider, d in riders.items():
+                    for run in d.get("runs") or []:
+                        for lp in run.get("laps") or []:
+                            rows.append((y, test, code, sess, rider, run.get("run"), num(lp.get("l")), lp.get("sec"),
+                                         lp.get("t1"), lp.get("t2"), lp.get("t3"), lp.get("t4"), lp.get("spd")))
+            ins("test_laps", rows)
+        stints = load(os.path.join(DATA, f"motogp_tests_stints_{y}.json"), {}) or {}
+        for test, sessions in stints.items():
+            code = (meta.get(test) or {}).get("code")
+            rows = []
+            for sess, riders in sessions.items():
+                for rider, d in riders.items():
+                    for i, run in enumerate(d.get("runs") or [], 1):
+                        rows.append((y, test, code, sess, rider, d.get("number"), i, run.get("front"), run.get("rear"),
+                                     run.get("lapsCount"), run.get("startLap"), run.get("endLap"), run.get("fastestSec") or None))
+            ins("test_stints", rows)
+
+    # WorldSBK race results
+    for path in sorted(glob.glob(os.path.join(DATA, "sbk", "results_*.json"))):
+        doc = load(path, {})
+        y = doc.get("season")
+        rows = []
+        for code, rd in (doc.get("rounds") or {}).items():
+            for race, rr in (rd.get("races") or {}).items():
+                for r in rr.get("rows") or []:
+                    rows.append((y, rd.get("round"), code, rd.get("name"), rd.get("date"), race, r.get("pos"), r.get("number"),
+                                 r.get("rider"), r.get("nat"), r.get("team"), r.get("laps"), r.get("time_ms"), r.get("status"),
+                                 r.get("best_lap_ms"), r.get("top_speed"), r.get("pts"), rr.get("air"), rr.get("track")))
+        ins("sbk_race_results", rows)
+
+    # Schedule (session times), news, site visits
+    sch = load(os.path.join(DATA, "schedule.json"), {}) or {}
+    ins("schedule_sessions", [(e["series"], e.get("name"), e.get("kind"), e.get("circuit"), e.get("country"),
+                               s.get("code"), s.get("name"), s.get("start"), s.get("end"), s.get("status"))
+                              for e in sch.get("events", []) for s in (e.get("sessions") or [])])
+    news = (load(os.path.join(DATA, "news.json"), {}) or {}).get("items", [])
+    ins("news", [(n.get("id"), n.get("pubDateISO"), n.get("category"), n.get("source"), n.get("title"), n.get("link")) for n in news])
+    visits = (load(os.path.join(DATA, "analytics", "site_visits.json"), {}) or {}).get("daily")
+    rows = []
+    if isinstance(visits, dict):
+        for day, v in visits.items():
+            if isinstance(v, dict):
+                rows += [(day, k, x) for k, x in v.items() if isinstance(x, (int, float))]
+            elif isinstance(v, (int, float)):
+                rows.append((day, "visits", v))
+    elif isinstance(visits, list):
+        for v in visits:
+            if isinstance(v, dict):
+                day = v.get("date") or v.get("day")
+                rows += [(day, k, x) for k, x in v.items() if isinstance(x, (int, float))]
+    ins("site_visits_daily", rows)
+
+    ins("meta", [("season", str(SEASON)), ("updated", st.get("_updated", ""))])
+
+    # Indexes for Grafana queries
+    for sql in ("CREATE INDEX i_rp ON round_points(season, series, rider)",
+                "CREATE INDEX i_sr ON session_results(season, series, gp, session)",
+                "CREATE INDEX i_rl ON race_laps(season, series, gp, session, rider)",
+                "CREATE INDEX i_pl ON practice_laps(season, series, gp, session, rider)",
+                "CREATE INDEX i_sbk ON sbk_race_results(season, round, race)"):
+        db.execute(sql)
+    db.commit()
+    db.execute("VACUUM")
+    counts = {t: db.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+              for (t,) in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    db.close()
+    os.replace(tmp, OUT)
+    print(f"✓ {os.path.relpath(OUT, BASE)} ({os.path.getsize(OUT) // 1024} KB)")
+    for t, c in counts.items():
+        print(f"   {t}: {c}")
+
+
+if __name__ == "__main__":
+    main()

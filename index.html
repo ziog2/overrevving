@@ -3,6 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Live standings of MotoGP, Moto2, Moto3, WorldSBK, F1, MXGP, MX2 and Supercross, with news, calendar and race analysis.">
+<meta name="theme-color" content="#18181c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overrevving">
+<meta property="og:title" content="Overrevving · Motorsport standings">
+<meta property="og:description" content="Live standings of MotoGP, Moto2, Moto3, WorldSBK, F1, MXGP, MX2 and Supercross, with news, calendar and race analysis.">
+<meta property="og:image" content="https://overrevving.it/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://overrevving.it/index.html">
+<meta name="twitter:card" content="summary_large_image">
 <title>Motorsport Standings 2026</title>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
@@ -377,6 +391,7 @@
 <main class="page-body">
 <h1 class="page-title">Motorsport Standings <span data-season-year>2026</span></h1>
 <div class="page-updated" id="last-updated">Loading...</div>
+<div class="page-links"><a href="calendar.html" class="page-link">📅 Race calendar · every session in your time zone</a></div>
 <!-- Menu button -->
 <button class="menu-btn" onclick="toggleSidebar()" title="Select championships">
   <span></span><span></span><span></span>
@@ -508,7 +523,9 @@ async function loadAndRender() {
   }
 }
 
+let LAST_STANDINGS = {};
 function renderAll(all) {
+  LAST_STANDINGS = all || {};
   const grid = document.getElementById('standings-grid');
   grid.innerHTML = '';
   CATEGORIES.forEach(cat => {
@@ -739,6 +756,12 @@ function loadCountdown() {
     const el = document.getElementById('countdown-' + catId);
     if (!el) return;
     if (!next) { el.textContent = `🏁 Season concluded (${pct}%)`; return; }
+    // Supercross: standings of the finished season while the calendar is already the next one
+    const sxSeason = LAST_STANDINGS.sx_season;
+    if (catId.startsWith('sx') && sxSeason && completedCount === 0 && Number(next.date.slice(0, 4)) > sxSeason) {
+      startCategoryCountdown(el, new Date(next.date + 'T00:00:00'), next.name, ` · final ${sxSeason} standings`);
+      return;
+    }
     startCategoryCountdown(el, new Date(next.date + 'T00:00:00'), next.name, pctBadge);
   });
 }
@@ -1132,6 +1155,7 @@ async function initVisitorCounters() {
 
 initVisitorCounters();
 </script>
+<script src="js/site_tools.js" defer></script>
 <script src="js/stats.js" defer></script>
 </body>
 </html>

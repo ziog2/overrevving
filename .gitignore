@@ -17,3 +17,7 @@ scratch/
 # Local-only private documentation
 wiki.html
 local_docs/
+
+# SQLite database: published as a GitHub Release asset, not committed
+exports/*.sqlite
+exports/*.sqlite.tmp
