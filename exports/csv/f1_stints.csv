@@ -1,4 +1,1305 @@
 Season,Round,Event,Session,Session_Start,Driver_Number,Driver_Code,Driver_Name,Team,Stint,Lap_Start,Lap_End,Laps,Compound,Tyre_Age_At_Start
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,1,NOR,Lando Norris,McLaren,1,1,11,11,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,1,NOR,Lando Norris,McLaren,2,12,15,4,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,1,NOR,Lando Norris,McLaren,3,16,24,9,Medium,4
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,1,NOR,Lando Norris,McLaren,4,25,27,3,Hard,11
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,11,11,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,2,12,16,5,Hard,11
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,3,17,26,10,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,7,7,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,2,8,18,11,Hard,7
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,3,19,28,10,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,4,29,31,3,Medium,9
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,11,11,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,12,14,3,Hard,11
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,10,GAS,Pierre Gasly,Alpine,1,1,19,19,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,10,GAS,Pierre Gasly,Alpine,2,20,29,10,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,10,GAS,Pierre Gasly,Alpine,3,30,32,3,Medium,9
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,11,PER,Sergio Perez,Cadillac,1,1,6,6,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,11,PER,Sergio Perez,Cadillac,2,7,13,7,Medium,6
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,11,PER,Sergio Perez,Cadillac,3,14,18,5,Medium,13
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,11,PER,Sergio Perez,Cadillac,4,19,25,7,Soft,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,11,PER,Sergio Perez,Cadillac,5,26,28,3,Soft,6
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,13,13,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,12,ANT,Kimi Antonelli,Mercedes,2,14,21,8,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,12,ANT,Kimi Antonelli,Mercedes,3,22,28,7,Medium,8
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,12,ANT,Kimi Antonelli,Mercedes,4,29,31,3,Hard,13
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,4,4,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,14,ALO,Fernando Alonso,Aston Martin,2,5,12,8,Hard,4
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,14,ALO,Fernando Alonso,Aston Martin,3,13,21,9,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,4,4,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,2,5,19,15,Hard,4
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,3,20,28,9,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,4,29,31,3,Medium,8
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,18,STR,Lance Stroll,Aston Martin,1,1,1,1,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,18,STR,Lance Stroll,Aston Martin,2,2,13,12,Medium,1
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,18,STR,Lance Stroll,Aston Martin,3,14,16,3,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,23,ALB,Alexander Albon,Williams,1,1,21,21,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,23,ALB,Alexander Albon,Williams,2,22,30,9,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,23,ALB,Alexander Albon,Williams,3,31,33,3,Medium,8
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,14,14,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,27,HUL,Nico Hulkenberg,Audi,2,15,24,10,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,27,HUL,Nico Hulkenberg,Audi,3,25,27,3,Medium,9
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,11,11,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,30,LAW,Liam Lawson,Racing Bulls,2,12,18,7,Hard,11
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,30,LAW,Liam Lawson,Racing Bulls,3,19,21,3,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,30,LAW,Liam Lawson,Racing Bulls,4,22,28,7,Medium,3
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,30,LAW,Liam Lawson,Racing Bulls,5,29,31,3,Medium,9
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,19,19,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,20,28,9,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,29,31,3,Medium,8
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,18,18,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,19,22,4,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,23,31,9,Medium,4
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,4,32,34,3,Medium,12
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,43,COL,Franco Colapinto,Alpine,1,1,21,21,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,43,COL,Franco Colapinto,Alpine,2,22,29,8,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,43,COL,Franco Colapinto,Alpine,3,30,32,3,Medium,7
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,12,12,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,44,HAM,Lewis Hamilton,Ferrari,2,13,17,5,Hard,12
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,44,HAM,Lewis Hamilton,Ferrari,3,18,25,8,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,44,HAM,Lewis Hamilton,Ferrari,4,26,28,3,Medium,7
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,55,SAI,Carlos Sainz,Williams,1,1,7,7,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,55,SAI,Carlos Sainz,Williams,2,8,19,12,Hard,7
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,55,SAI,Carlos Sainz,Williams,3,20,28,9,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,55,SAI,Carlos Sainz,Williams,4,29,31,3,Medium,8
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,63,RUS,George Russell,Mercedes,1,1,9,9,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,63,RUS,George Russell,Mercedes,2,10,18,9,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,63,RUS,George Russell,Mercedes,3,19,26,8,Medium,9
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,63,RUS,George Russell,Mercedes,4,27,29,3,Medium,16
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,15,15,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,77,BOT,Valtteri Bottas,Cadillac,2,16,24,9,Soft,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,77,BOT,Valtteri Bottas,Cadillac,3,25,27,3,Soft,8
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,81,PIA,Oscar Piastri,McLaren,1,1,5,5,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,81,PIA,Oscar Piastri,McLaren,2,6,13,8,Hard,5
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,81,PIA,Oscar Piastri,McLaren,3,14,14,1,Hard,13
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,81,PIA,Oscar Piastri,McLaren,4,15,18,4,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,81,PIA,Oscar Piastri,McLaren,5,19,26,8,Medium,4
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,81,PIA,Oscar Piastri,McLaren,6,27,29,3,Hard,14
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,18,18,Hard,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,19,19,1,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,20,28,9,Medium,0
+2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,4,29,31,3,Medium,8
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,1,NOR,Lando Norris,McLaren,1,1,6,6,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,1,NOR,Lando Norris,McLaren,2,7,8,2,Medium,6
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,10,10,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,2,11,20,10,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,3,21,30,10,Soft,10
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,4,31,31,1,Medium,10
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,5,32,35,4,Medium,11
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,9,9,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,2,10,11,2,Medium,9
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,3,12,27,16,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,4,28,30,3,Medium,11
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,5,31,35,5,Medium,14
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,3,3,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,4,11,8,Medium,3
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,3,12,19,8,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,4,20,20,1,Medium,11
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,5,21,24,4,Medium,12
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,10,GAS,Pierre Gasly,Alpine,1,1,9,9,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,10,GAS,Pierre Gasly,Alpine,2,10,25,16,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,10,GAS,Pierre Gasly,Alpine,3,26,32,7,Medium,9
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,10,GAS,Pierre Gasly,Alpine,4,33,37,5,Medium,16
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,11,PER,Sergio Perez,Cadillac,1,1,14,14,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,11,PER,Sergio Perez,Cadillac,2,15,23,9,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,11,PER,Sergio Perez,Cadillac,3,24,24,1,Medium,14
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,11,PER,Sergio Perez,Cadillac,4,25,31,7,Soft,9
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,7,7,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,8,10,3,Medium,7
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,11,26,16,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,4,27,30,4,Soft,16
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,5,31,35,5,Soft,20
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,8,8,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,2,9,15,7,Soft,8
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,3,16,23,8,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,4,24,26,3,Soft,8
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,5,27,30,4,Soft,15
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,16,16,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,2,17,30,14,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,3,31,31,1,Medium,16
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,4,32,36,5,Medium,17
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,18,STR,Lance Stroll,Aston Martin,1,1,15,15,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,18,STR,Lance Stroll,Aston Martin,2,16,27,12,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,23,ALB,Alexander Albon,Williams,1,1,17,17,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,23,ALB,Alexander Albon,Williams,2,18,29,12,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,23,ALB,Alexander Albon,Williams,3,30,34,5,Medium,17
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,23,ALB,Alexander Albon,Williams,4,35,39,5,Soft,12
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,10,10,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,2,11,20,10,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,3,21,30,10,Medium,10
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,4,31,34,4,Medium,20
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,15,15,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,30,LAW,Liam Lawson,Racing Bulls,2,16,28,13,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,30,LAW,Liam Lawson,Racing Bulls,3,29,31,3,Medium,15
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,30,LAW,Liam Lawson,Racing Bulls,4,32,36,5,Medium,18
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,15,15,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,16,26,11,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,27,30,4,Medium,15
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,4,31,35,5,Medium,19
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,14,14,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,15,29,15,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,30,32,3,Soft,15
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,4,33,37,5,Soft,18
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,43,COL,Franco Colapinto,Alpine,1,1,10,10,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,43,COL,Franco Colapinto,Alpine,2,11,20,10,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,43,COL,Franco Colapinto,Alpine,3,21,26,6,Medium,10
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,43,COL,Franco Colapinto,Alpine,4,27,31,5,Medium,16
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,19,19,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,2,20,26,7,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,27,30,4,Soft,7
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,4,31,31,1,Medium,19
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,5,32,36,5,Medium,20
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,55,SAI,Carlos Sainz,Williams,1,1,9,9,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,55,SAI,Carlos Sainz,Williams,2,10,14,5,Medium,9
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,55,SAI,Carlos Sainz,Williams,3,15,26,12,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,55,SAI,Carlos Sainz,Williams,4,27,30,4,Soft,12
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,55,SAI,Carlos Sainz,Williams,5,31,34,4,Soft,16
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,63,RUS,George Russell,Mercedes,1,1,11,11,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,63,RUS,George Russell,Mercedes,2,12,25,14,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,63,RUS,George Russell,Mercedes,3,26,31,6,Soft,14
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,63,RUS,George Russell,Mercedes,4,32,35,4,Medium,20
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,9,9,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,77,BOT,Valtteri Bottas,Cadillac,2,10,20,11,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,77,BOT,Valtteri Bottas,Cadillac,3,21,28,8,Soft,11
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,81,PIA,Oscar Piastri,McLaren,1,1,8,8,Medium,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,81,PIA,Oscar Piastri,McLaren,2,9,11,3,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,81,PIA,Oscar Piastri,McLaren,3,12,19,8,Soft,3
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,81,PIA,Oscar Piastri,McLaren,4,20,27,8,Soft,11
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,81,PIA,Oscar Piastri,McLaren,5,28,31,4,Medium,8
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,14,14,Medium,1
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,15,25,11,Soft,0
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,26,32,7,Soft,11
+2026,6,Monaco,Practice 2,2026-06-05T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,4,33,37,5,Medium,15
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,1,NOR,Lando Norris,McLaren,1,1,8,8,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,1,NOR,Lando Norris,McLaren,2,9,16,8,Soft,8
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,1,NOR,Lando Norris,McLaren,3,17,20,4,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,1,NOR,Lando Norris,McLaren,4,21,24,4,Soft,4
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,5,5,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,3,VER,Max Verstappen,Red Bull Racing,2,6,14,9,Soft,5
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,3,VER,Max Verstappen,Red Bull Racing,3,15,18,4,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,3,VER,Max Verstappen,Red Bull Racing,4,19,23,5,Soft,4
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,7,7,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,5,BOR,Gabriel Bortoleto,Audi,2,8,17,10,Soft,7
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,5,BOR,Gabriel Bortoleto,Audi,3,18,22,5,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,5,BOR,Gabriel Bortoleto,Audi,4,23,27,5,Soft,5
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,5,5,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,6,15,10,Soft,5
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,3,16,19,4,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,4,20,20,1,Soft,4
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,5,21,25,5,Soft,5
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,10,GAS,Pierre Gasly,Alpine,1,1,15,15,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,10,GAS,Pierre Gasly,Alpine,2,16,17,2,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,10,GAS,Pierre Gasly,Alpine,3,18,22,5,Soft,2
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,11,PER,Sergio Perez,Cadillac,1,1,3,3,Soft,10
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,11,PER,Sergio Perez,Cadillac,2,4,7,4,Soft,13
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,11,PER,Sergio Perez,Cadillac,3,8,14,7,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,11,PER,Sergio Perez,Cadillac,4,15,19,5,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,6,6,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,12,ANT,Kimi Antonelli,Mercedes,2,7,12,6,Soft,6
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,12,ANT,Kimi Antonelli,Mercedes,3,13,19,7,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,12,ANT,Kimi Antonelli,Mercedes,4,20,22,3,Soft,7
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,11,11,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,2,12,19,8,Soft,11
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,3,20,21,2,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,4,22,26,5,Soft,2
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,17,17,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,2,18,21,4,Soft,17
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,3,22,27,6,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,4,28,32,5,Soft,6
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,18,STR,Lance Stroll,Aston Martin,1,1,8,8,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,18,STR,Lance Stroll,Aston Martin,2,9,13,5,Soft,8
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,18,STR,Lance Stroll,Aston Martin,3,14,19,6,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,18,STR,Lance Stroll,Aston Martin,4,20,22,3,Soft,6
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,23,ALB,Alexander Albon,Williams,1,1,16,16,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,23,ALB,Alexander Albon,Williams,2,17,19,3,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,23,ALB,Alexander Albon,Williams,3,20,24,5,Soft,3
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,11,11,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,27,HUL,Nico Hulkenberg,Audi,2,12,17,6,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,27,HUL,Nico Hulkenberg,Audi,3,18,22,5,Soft,6
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,6,6,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,2,7,9,3,Soft,6
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,3,10,19,10,Soft,9
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,4,20,22,3,Soft,19
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,5,23,23,1,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,6,24,27,4,Soft,1
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,13,13,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,14,19,6,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,20,24,5,Soft,6
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,4,4,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,5,12,8,Soft,4
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,13,18,6,Soft,12
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,4,19,19,1,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,5,20,24,5,Soft,1
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,43,COL,Franco Colapinto,Alpine,1,1,16,16,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,43,COL,Franco Colapinto,Alpine,2,17,21,5,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,17,17,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,44,HAM,Lewis Hamilton,Ferrari,2,18,21,4,Soft,17
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,44,HAM,Lewis Hamilton,Ferrari,3,22,26,5,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,44,HAM,Lewis Hamilton,Ferrari,4,27,30,4,Soft,5
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,55,SAI,Carlos Sainz,Williams,1,1,17,17,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,55,SAI,Carlos Sainz,Williams,2,18,21,4,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,55,SAI,Carlos Sainz,Williams,3,22,26,5,Soft,4
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,63,RUS,George Russell,Mercedes,1,1,10,10,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,63,RUS,George Russell,Mercedes,2,11,13,3,Soft,10
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,63,RUS,George Russell,Mercedes,3,14,19,6,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,63,RUS,George Russell,Mercedes,4,20,23,4,Soft,6
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,4,4,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,77,BOT,Valtteri Bottas,Cadillac,2,5,12,8,Soft,4
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,77,BOT,Valtteri Bottas,Cadillac,3,13,17,5,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,81,PIA,Oscar Piastri,McLaren,1,1,10,10,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,81,PIA,Oscar Piastri,McLaren,2,11,15,5,Soft,10
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,81,PIA,Oscar Piastri,McLaren,3,16,16,1,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,81,PIA,Oscar Piastri,McLaren,4,17,20,4,Soft,1
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,12,12,Soft,0
+2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,13,18,6,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,5,5,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,2,6,10,5,Medium,5
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,3,11,13,3,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,4,14,16,3,Soft,3
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,5,17,22,6,Medium,10
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,6,23,29,7,Soft,6
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,2,2,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,2,3,5,3,Medium,2
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,3,6,8,3,Medium,5
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,4,9,11,3,Medium,8
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,5,12,13,2,Medium,11
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,6,14,16,3,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,7,17,19,3,Soft,3
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,8,20,28,9,Soft,6
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,10,GAS,Pierre Gasly,Alpine,1,1,2,2,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,10,GAS,Pierre Gasly,Alpine,2,3,11,9,Medium,2
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,10,GAS,Pierre Gasly,Alpine,3,12,15,4,Medium,11
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,10,GAS,Pierre Gasly,Alpine,4,16,18,3,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,10,GAS,Pierre Gasly,Alpine,5,19,20,2,Soft,3
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,10,GAS,Pierre Gasly,Alpine,6,21,23,3,Medium,15
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,7,7,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,14,ALO,Fernando Alonso,Aston Martin,2,8,12,5,Medium,7
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,14,ALO,Fernando Alonso,Aston Martin,3,13,15,3,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,14,ALO,Fernando Alonso,Aston Martin,4,16,18,3,Soft,3
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,14,ALO,Fernando Alonso,Aston Martin,5,19,23,5,Soft,6
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,6,6,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,2,7,8,2,Medium,6
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,3,9,11,3,Medium,8
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,4,12,14,3,Medium,11
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,5,15,17,3,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,6,18,20,3,Soft,3
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,7,21,29,9,Medium,14
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,18,STR,Lance Stroll,Aston Martin,1,1,5,5,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,18,STR,Lance Stroll,Aston Martin,2,6,8,3,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,18,STR,Lance Stroll,Aston Martin,3,9,12,4,Medium,8
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,18,STR,Lance Stroll,Aston Martin,4,13,18,6,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,18,STR,Lance Stroll,Aston Martin,5,19,21,3,Soft,6
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,25,HER,Colton Herta,Cadillac,1,1,11,11,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,25,HER,Colton Herta,Cadillac,2,12,14,3,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,25,HER,Colton Herta,Cadillac,3,15,17,3,Soft,3
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,25,HER,Colton Herta,Cadillac,4,18,27,10,Soft,6
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,4,4,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,30,LAW,Liam Lawson,Racing Bulls,2,5,7,3,Medium,4
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,30,LAW,Liam Lawson,Racing Bulls,3,8,9,2,Medium,7
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,30,LAW,Liam Lawson,Racing Bulls,4,10,14,5,Medium,9
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,30,LAW,Liam Lawson,Racing Bulls,5,15,18,4,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,30,LAW,Liam Lawson,Racing Bulls,6,19,19,1,Medium,14
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,30,LAW,Liam Lawson,Racing Bulls,7,20,24,5,Soft,4
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,6,6,Hard,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,7,12,6,Hard,6
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,13,15,3,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,4,16,20,5,Hard,12
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,5,21,27,7,Hard,17
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,36,IWA,Ayumu IWASA,Red Bull Racing,1,1,3,3,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,36,IWA,Ayumu IWASA,Red Bull Racing,2,4,5,2,Medium,3
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,36,IWA,Ayumu IWASA,Red Bull Racing,3,6,14,9,Medium,5
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,36,IWA,Ayumu IWASA,Red Bull Racing,4,15,21,7,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,38,BEG,Dino Beganovic,Ferrari,1,1,9,9,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,38,BEG,Dino Beganovic,Ferrari,2,10,18,9,Medium,9
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,38,BEG,Dino Beganovic,Ferrari,3,19,30,12,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,5,5,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,6,8,3,Medium,5
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,9,11,3,Medium,8
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,4,12,14,3,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,5,15,17,3,Soft,3
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,6,18,25,8,Soft,6
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,7,26,29,4,Medium,11
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,43,COL,Franco Colapinto,Alpine,1,1,2,2,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,43,COL,Franco Colapinto,Alpine,2,3,8,6,Medium,2
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,43,COL,Franco Colapinto,Alpine,3,9,11,3,Medium,8
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,43,COL,Franco Colapinto,Alpine,4,12,14,3,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,43,COL,Franco Colapinto,Alpine,5,15,23,9,Soft,3
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,43,COL,Franco Colapinto,Alpine,6,24,28,5,Medium,11
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,55,SAI,Carlos Sainz,Williams,1,1,1,1,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,55,SAI,Carlos Sainz,Williams,2,2,9,8,Medium,1
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,55,SAI,Carlos Sainz,Williams,3,10,12,3,Medium,9
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,55,SAI,Carlos Sainz,Williams,4,13,16,4,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,55,SAI,Carlos Sainz,Williams,5,17,27,11,Soft,4
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,63,RUS,George Russell,Mercedes,1,1,9,9,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,63,RUS,George Russell,Mercedes,2,10,12,3,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,63,RUS,George Russell,Mercedes,3,13,24,12,Soft,3
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,63,RUS,George Russell,Mercedes,4,25,27,3,Medium,9
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,67,FOR,Leonardo Fornaroli,McLaren,1,1,1,1,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,67,FOR,Leonardo Fornaroli,McLaren,2,2,2,1,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,67,FOR,Leonardo Fornaroli,McLaren,3,3,3,1,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,67,FOR,Leonardo Fornaroli,McLaren,4,4,4,1,Medium,3
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,67,FOR,Leonardo Fornaroli,McLaren,5,5,5,1,Medium,4
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,67,FOR,Leonardo Fornaroli,McLaren,6,6,6,1,Medium,5
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,67,FOR,Leonardo Fornaroli,McLaren,7,7,12,6,Medium,6
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,67,FOR,Leonardo Fornaroli,McLaren,8,13,22,10,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,72,VES,Frederik Vesti,Mercedes,1,1,1,1,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,72,VES,Frederik Vesti,Mercedes,2,2,6,5,Medium,1
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,72,VES,Frederik Vesti,Mercedes,3,7,15,9,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,72,VES,Frederik Vesti,Mercedes,4,16,25,10,Soft,9
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,72,VES,Frederik Vesti,Mercedes,5,26,28,3,Soft,19
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,1,1,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,77,BOT,Valtteri Bottas,Cadillac,2,2,4,3,Medium,1
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,77,BOT,Valtteri Bottas,Cadillac,3,5,10,6,Medium,4
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,77,BOT,Valtteri Bottas,Cadillac,4,11,23,13,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,81,PIA,Oscar Piastri,McLaren,1,1,8,8,Medium,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,81,PIA,Oscar Piastri,McLaren,2,9,14,6,Medium,8
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,81,PIA,Oscar Piastri,McLaren,3,15,17,3,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,81,PIA,Oscar Piastri,McLaren,4,18,20,3,Soft,3
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,81,PIA,Oscar Piastri,McLaren,5,21,25,5,Soft,6
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,81,PIA,Oscar Piastri,McLaren,6,26,29,4,Medium,14
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,2,2,Hard,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,3,8,6,Hard,2
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,9,11,3,Hard,8
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,4,12,14,3,Hard,11
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,5,15,17,3,Hard,14
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,6,18,25,8,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,97,ARO,Paul ARON,Audi,1,1,2,2,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,97,ARO,Paul ARON,Audi,2,3,11,9,Soft,2
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,97,ARO,Paul ARON,Audi,3,12,17,6,Soft,0
+2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,97,ARO,Paul ARON,Audi,4,18,24,7,Soft,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,1,NOR,Lando Norris,McLaren,1,1,3,3,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,1,NOR,Lando Norris,McLaren,2,4,12,9,Medium,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,1,NOR,Lando Norris,McLaren,3,13,15,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,1,NOR,Lando Norris,McLaren,4,16,26,11,Soft,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,1,NOR,Lando Norris,McLaren,5,27,30,4,Medium,12
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,3,3,Hard,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,2,4,6,3,Hard,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,3,7,9,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,4,10,21,12,Hard,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,5,22,33,12,Soft,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,3,3,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,2,4,6,3,Medium,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,3,7,9,3,Medium,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,4,10,12,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,5,13,14,2,Soft,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,6,15,24,10,Medium,9
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,7,25,27,3,Soft,5
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,6,6,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,7,8,2,Medium,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,3,9,14,6,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,4,15,23,9,Medium,8
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,5,24,30,7,Soft,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,10,GAS,Pierre Gasly,Alpine,1,1,3,3,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,10,GAS,Pierre Gasly,Alpine,2,4,6,3,Medium,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,10,GAS,Pierre Gasly,Alpine,3,7,9,3,Medium,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,10,GAS,Pierre Gasly,Alpine,4,10,11,2,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,10,GAS,Pierre Gasly,Alpine,5,12,14,3,Soft,2
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,10,GAS,Pierre Gasly,Alpine,6,15,29,15,Medium,9
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,11,PER,Sergio Perez,Cadillac,1,1,6,6,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,11,PER,Sergio Perez,Cadillac,2,7,9,3,Medium,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,11,PER,Sergio Perez,Cadillac,3,10,10,1,Medium,9
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,11,PER,Sergio Perez,Cadillac,4,11,16,6,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,11,PER,Sergio Perez,Cadillac,5,17,28,12,Medium,10
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,11,PER,Sergio Perez,Cadillac,6,29,34,6,Soft,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,3,3,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,4,5,2,Medium,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,6,7,2,Medium,5
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,4,8,10,3,Medium,7
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,5,11,13,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,6,14,25,12,Soft,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,7,26,31,6,Medium,10
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,7,7,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,2,8,10,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,3,11,12,2,Soft,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,4,13,17,5,Soft,5
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,5,18,21,4,Medium,7
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,3,3,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,2,4,6,3,Medium,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,3,7,9,3,Medium,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,4,10,12,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,5,13,14,2,Soft,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,6,15,23,9,Medium,9
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,7,24,25,2,Soft,5
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,8,26,29,4,Soft,7
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,18,STR,Lance Stroll,Aston Martin,1,1,6,6,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,18,STR,Lance Stroll,Aston Martin,2,7,9,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,18,STR,Lance Stroll,Aston Martin,3,10,11,2,Soft,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,18,STR,Lance Stroll,Aston Martin,4,12,16,5,Medium,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,18,STR,Lance Stroll,Aston Martin,5,17,20,4,Medium,11
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,23,ALB,Alexander Albon,Williams,1,1,9,9,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,23,ALB,Alexander Albon,Williams,2,10,14,5,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,23,ALB,Alexander Albon,Williams,3,15,18,4,Medium,9
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,23,ALB,Alexander Albon,Williams,4,19,29,11,Soft,5
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,6,6,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,2,7,9,3,Medium,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,3,10,12,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,4,13,15,3,Soft,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,5,16,26,11,Medium,9
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,6,27,31,5,Soft,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,3,3,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,30,LAW,Liam Lawson,Racing Bulls,2,4,4,1,Medium,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,30,LAW,Liam Lawson,Racing Bulls,3,5,8,4,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,3,3,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,4,7,4,Medium,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,8,10,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,4,11,12,2,Soft,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,5,13,29,17,Medium,7
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,3,3,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,4,4,1,Medium,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,5,7,3,Medium,4
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,4,8,10,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,5,11,29,19,Medium,7
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,43,COL,Franco Colapinto,Alpine,1,1,3,3,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,43,COL,Franco Colapinto,Alpine,2,4,6,3,Medium,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,43,COL,Franco Colapinto,Alpine,3,7,9,3,Medium,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,43,COL,Franco Colapinto,Alpine,4,10,12,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,43,COL,Franco Colapinto,Alpine,5,13,15,3,Soft,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,43,COL,Franco Colapinto,Alpine,6,16,30,15,Medium,9
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,6,6,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,2,7,11,5,Medium,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,12,14,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,4,15,18,4,Soft,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,5,19,28,10,Medium,11
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,55,SAI,Carlos Sainz,Williams,1,1,3,3,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,55,SAI,Carlos Sainz,Williams,2,4,6,3,Medium,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,55,SAI,Carlos Sainz,Williams,3,7,9,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,55,SAI,Carlos Sainz,Williams,4,10,15,6,Medium,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,55,SAI,Carlos Sainz,Williams,5,16,25,10,Medium,12
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,55,SAI,Carlos Sainz,Williams,6,26,29,4,Soft,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,63,RUS,George Russell,Mercedes,1,1,4,4,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,63,RUS,George Russell,Mercedes,2,5,7,3,Medium,4
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,63,RUS,George Russell,Mercedes,3,8,10,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,63,RUS,George Russell,Mercedes,4,11,21,11,Medium,7
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,63,RUS,George Russell,Mercedes,5,22,28,7,Soft,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,3,3,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,77,BOT,Valtteri Bottas,Cadillac,2,4,6,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,81,PIA,Oscar Piastri,McLaren,1,1,3,3,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,81,PIA,Oscar Piastri,McLaren,2,4,6,3,Medium,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,81,PIA,Oscar Piastri,McLaren,3,7,9,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,81,PIA,Oscar Piastri,McLaren,4,10,11,2,Medium,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,81,PIA,Oscar Piastri,McLaren,5,12,20,9,Medium,8
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,81,PIA,Oscar Piastri,McLaren,6,21,24,4,Soft,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,3,3,Medium,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,4,6,3,Medium,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,7,10,4,Medium,6
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,4,11,13,3,Soft,0
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,5,14,25,12,Soft,3
+2026,7,Barcelona,Practice 2,2026-06-12T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,6,26,31,6,Medium,10
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,1,NOR,Lando Norris,McLaren,1,1,3,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,1,NOR,Lando Norris,McLaren,2,4,9,6,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,1,NOR,Lando Norris,McLaren,3,10,12,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,1,NOR,Lando Norris,McLaren,4,13,15,3,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,3,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,3,VER,Max Verstappen,Red Bull Racing,2,4,6,3,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,3,VER,Max Verstappen,Red Bull Racing,3,7,9,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,3,VER,Max Verstappen,Red Bull Racing,4,10,12,3,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,3,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,5,BOR,Gabriel Bortoleto,Audi,2,4,6,3,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,5,BOR,Gabriel Bortoleto,Audi,3,7,9,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,5,BOR,Gabriel Bortoleto,Audi,4,10,10,1,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,5,BOR,Gabriel Bortoleto,Audi,5,11,13,3,Soft,4
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,3,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,4,6,3,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,3,7,8,2,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,4,9,10,2,Soft,2
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,5,11,15,5,Soft,4
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,10,GAS,Pierre Gasly,Alpine,1,1,3,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,10,GAS,Pierre Gasly,Alpine,2,4,5,2,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,10,GAS,Pierre Gasly,Alpine,3,6,8,3,Soft,5
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,10,GAS,Pierre Gasly,Alpine,4,9,10,2,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,10,GAS,Pierre Gasly,Alpine,5,11,15,5,Soft,2
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,11,PER,Sergio Perez,Cadillac,1,1,3,3,Medium,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,11,PER,Sergio Perez,Cadillac,2,4,7,4,Medium,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,11,PER,Sergio Perez,Cadillac,3,8,9,2,Medium,7
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,11,PER,Sergio Perez,Cadillac,4,10,12,3,Medium,9
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,11,PER,Sergio Perez,Cadillac,5,13,18,6,Medium,12
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,11,PER,Sergio Perez,Cadillac,6,19,21,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,3,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,12,ANT,Kimi Antonelli,Mercedes,2,4,6,3,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,12,ANT,Kimi Antonelli,Mercedes,3,7,9,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,12,ANT,Kimi Antonelli,Mercedes,4,10,12,3,Soft,6
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,4,4,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,2,5,6,2,Soft,4
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,3,7,8,2,Soft,6
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,4,9,11,3,Soft,8
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,5,12,14,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,6,15,18,4,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,3,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,2,4,6,3,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,3,7,10,4,Soft,6
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,4,11,13,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,5,14,17,4,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,18,STR,Lance Stroll,Aston Martin,1,1,6,6,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,18,STR,Lance Stroll,Aston Martin,2,7,7,1,Soft,6
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,18,STR,Lance Stroll,Aston Martin,3,8,10,3,Soft,7
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,18,STR,Lance Stroll,Aston Martin,4,11,13,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,18,STR,Lance Stroll,Aston Martin,5,14,17,4,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,23,ALB,Alexander Albon,Williams,1,1,3,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,23,ALB,Alexander Albon,Williams,2,4,5,2,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,23,ALB,Alexander Albon,Williams,3,6,8,3,Soft,5
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,23,ALB,Alexander Albon,Williams,4,9,10,2,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,23,ALB,Alexander Albon,Williams,5,11,15,5,Soft,2
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,3,3,Medium,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,27,HUL,Nico Hulkenberg,Audi,2,4,6,3,Medium,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,27,HUL,Nico Hulkenberg,Audi,3,7,13,7,Medium,6
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,27,HUL,Nico Hulkenberg,Audi,4,14,16,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,27,HUL,Nico Hulkenberg,Audi,5,17,19,3,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,27,HUL,Nico Hulkenberg,Audi,6,20,22,3,Soft,6
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,4,4,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,2,5,7,3,Soft,4
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,3,8,8,1,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,4,9,10,2,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,5,11,12,2,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,6,13,15,3,Soft,5
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,3,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,4,6,3,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,7,7,1,Soft,6
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,4,8,8,1,Soft,7
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,5,9,12,4,Soft,1
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,6,13,15,3,Soft,4
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,3,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,4,5,2,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,6,8,3,Soft,5
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,4,9,11,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,5,12,16,5,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,43,COL,Franco Colapinto,Alpine,1,1,3,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,43,COL,Franco Colapinto,Alpine,2,4,4,1,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,43,COL,Franco Colapinto,Alpine,3,5,7,3,Soft,4
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,43,COL,Franco Colapinto,Alpine,4,8,10,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,43,COL,Franco Colapinto,Alpine,5,11,14,4,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,4,4,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,44,HAM,Lewis Hamilton,Ferrari,2,5,7,3,Soft,4
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,44,HAM,Lewis Hamilton,Ferrari,3,8,10,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,44,HAM,Lewis Hamilton,Ferrari,4,11,16,6,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,55,SAI,Carlos Sainz,Williams,1,1,4,4,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,55,SAI,Carlos Sainz,Williams,2,5,7,3,Soft,4
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,55,SAI,Carlos Sainz,Williams,3,8,14,7,Soft,7
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,55,SAI,Carlos Sainz,Williams,4,15,19,5,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,63,RUS,George Russell,Mercedes,1,1,3,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,63,RUS,George Russell,Mercedes,2,4,5,2,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,63,RUS,George Russell,Mercedes,3,6,8,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,63,RUS,George Russell,Mercedes,4,9,11,3,Soft,5
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,3,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,77,BOT,Valtteri Bottas,Cadillac,2,4,6,3,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,77,BOT,Valtteri Bottas,Cadillac,3,7,14,8,Soft,6
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,81,PIA,Oscar Piastri,McLaren,1,1,3,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,81,PIA,Oscar Piastri,McLaren,2,4,6,3,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,81,PIA,Oscar Piastri,McLaren,3,7,9,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,81,PIA,Oscar Piastri,McLaren,4,10,12,3,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,3,3,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,4,6,3,Soft,3
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,7,10,4,Soft,0
+2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,4,11,13,3,Soft,4
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,1,NOR,Lando Norris,McLaren,1,1,13,13,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,1,NOR,Lando Norris,McLaren,2,14,35,22,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,1,NOR,Lando Norris,McLaren,3,36,66,31,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,12,12,Soft,3
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,3,VER,Max Verstappen,Red Bull Racing,2,13,29,17,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,3,VER,Max Verstappen,Red Bull Racing,3,30,40,11,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,3,VER,Max Verstappen,Red Bull Racing,4,41,66,26,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,15,15,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,2,16,33,18,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,3,34,53,20,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,4,54,64,11,Soft,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,15,15,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,16,32,17,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,3,33,58,26,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,4,59,65,7,Soft,3
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,10,GAS,Pierre Gasly,Alpine,1,1,14,14,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,10,GAS,Pierre Gasly,Alpine,2,15,40,26,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,10,GAS,Pierre Gasly,Alpine,3,41,65,25,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,11,PER,Sergio Perez,Cadillac,1,1,12,12,Soft,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,11,PER,Sergio Perez,Cadillac,2,13,31,19,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,11,PER,Sergio Perez,Cadillac,3,32,39,8,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,11,PER,Sergio Perez,Cadillac,4,40,63,24,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,14,14,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,15,37,23,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,38,61,24,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,21,21,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,2,22,37,16,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,16,16,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,2,17,39,23,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,3,40,62,23,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,18,STR,Lance Stroll,Aston Martin,1,1,5,5,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,23,ALB,Alexander Albon,Williams,1,1,13,13,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,23,ALB,Alexander Albon,Williams,2,14,29,16,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,23,ALB,Alexander Albon,Williams,3,30,34,5,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,23,ALB,Alexander Albon,Williams,4,35,50,16,Soft,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,23,ALB,Alexander Albon,Williams,5,51,55,5,Soft,3
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,13,13,Soft,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,27,HUL,Nico Hulkenberg,Audi,2,14,29,16,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,11,11,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,2,12,35,24,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,3,36,65,30,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,13,13,Soft,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,14,34,21,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,35,58,24,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,4,59,64,6,Soft,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,22,22,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,23,37,15,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,38,65,28,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,43,COL,Franco Colapinto,Alpine,1,1,12,12,Soft,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,43,COL,Franco Colapinto,Alpine,2,13,34,22,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,43,COL,Franco Colapinto,Alpine,3,35,65,31,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,11,11,Soft,2
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,2,12,27,16,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,28,41,14,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,4,42,66,25,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,55,SAI,Carlos Sainz,Williams,1,1,14,14,Soft,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,55,SAI,Carlos Sainz,Williams,2,15,30,16,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,55,SAI,Carlos Sainz,Williams,3,31,55,25,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,55,SAI,Carlos Sainz,Williams,4,56,64,9,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,63,RUS,George Russell,Mercedes,1,1,12,12,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,63,RUS,George Russell,Mercedes,2,13,36,24,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,63,RUS,George Russell,Mercedes,3,37,66,30,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,14,14,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,77,BOT,Valtteri Bottas,Cadillac,2,15,15,1,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,81,PIA,Oscar Piastri,McLaren,1,1,14,14,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,81,PIA,Oscar Piastri,McLaren,2,15,36,22,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,81,PIA,Oscar Piastri,McLaren,3,37,66,30,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,18,18,Medium,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,19,28,10,Hard,0
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,29,60,32,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,1,NOR,Lando Norris,McLaren,1,1,5,5,Medium,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,1,NOR,Lando Norris,McLaren,2,6,9,4,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,3,3,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,2,4,10,7,Soft,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,3,11,13,3,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,4,14,17,4,Soft,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,3,3,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,4,5,2,Soft,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,3,6,11,6,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,10,GAS,Pierre Gasly,Alpine,1,1,3,3,Hard,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,10,GAS,Pierre Gasly,Alpine,2,4,10,7,Hard,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,10,GAS,Pierre Gasly,Alpine,3,11,13,3,Hard,10
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,10,GAS,Pierre Gasly,Alpine,4,14,18,5,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,10,GAS,Pierre Gasly,Alpine,5,19,28,10,Hard,13
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,11,PER,Sergio Perez,Cadillac,1,1,6,6,Hard,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,11,PER,Sergio Perez,Cadillac,2,7,10,4,Hard,6
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,11,PER,Sergio Perez,Cadillac,3,11,12,2,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,11,PER,Sergio Perez,Cadillac,4,13,14,2,Soft,2
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,5,5,Medium,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,12,ANT,Kimi Antonelli,Mercedes,2,6,9,4,Medium,5
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,12,ANT,Kimi Antonelli,Mercedes,3,10,12,3,Medium,9
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,12,ANT,Kimi Antonelli,Mercedes,4,13,15,3,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,12,ANT,Kimi Antonelli,Mercedes,5,16,29,14,Medium,12
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,8,8,Hard,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,14,ALO,Fernando Alonso,Aston Martin,2,9,15,7,Hard,8
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,14,ALO,Fernando Alonso,Aston Martin,3,16,18,3,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,14,ALO,Fernando Alonso,Aston Martin,4,19,21,3,Soft,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,23,ALB,Alexander Albon,Williams,1,1,5,5,Hard,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,23,ALB,Alexander Albon,Williams,2,6,16,11,Hard,5
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,23,ALB,Alexander Albon,Williams,3,17,22,6,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,23,ALB,Alexander Albon,Williams,4,23,31,9,Soft,6
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,7,7,Medium,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,27,HUL,Nico Hulkenberg,Audi,2,8,13,6,Medium,7
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,27,HUL,Nico Hulkenberg,Audi,3,14,16,3,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,27,HUL,Nico Hulkenberg,Audi,4,17,19,3,Soft,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,27,HUL,Nico Hulkenberg,Audi,5,20,30,11,Medium,13
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,34,CRA,Jak Crawford,Aston Martin,1,1,3,3,Hard,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,34,CRA,Jak Crawford,Aston Martin,2,4,10,7,Hard,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,34,CRA,Jak Crawford,Aston Martin,3,11,17,7,Hard,10
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,34,CRA,Jak Crawford,Aston Martin,4,18,21,4,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,34,CRA,Jak Crawford,Aston Martin,5,22,22,1,Soft,4
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,38,BEG,Dino Beganovic,Ferrari,1,1,3,3,Medium,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,38,BEG,Dino Beganovic,Ferrari,2,4,14,11,Medium,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,38,BEG,Dino Beganovic,Ferrari,3,15,26,12,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,7,7,Hard,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,8,13,6,Hard,7
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,14,16,3,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,4,17,18,2,Soft,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,43,COL,Franco Colapinto,Alpine,1,1,3,3,Medium,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,43,COL,Franco Colapinto,Alpine,2,4,9,6,Medium,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,43,COL,Franco Colapinto,Alpine,3,10,12,3,Medium,9
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,43,COL,Franco Colapinto,Alpine,4,13,15,3,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,43,COL,Franco Colapinto,Alpine,5,16,18,3,Soft,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,43,COL,Franco Colapinto,Alpine,6,19,19,1,Soft,6
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,43,COL,Franco Colapinto,Alpine,7,20,27,8,Medium,12
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,4,4,Medium,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,44,HAM,Lewis Hamilton,Ferrari,2,5,14,10,Medium,4
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,44,HAM,Lewis Hamilton,Ferrari,3,15,20,6,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,44,HAM,Lewis Hamilton,Ferrari,4,21,25,5,Medium,14
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,46,BRO,Luke Browning,Williams,1,1,1,1,Hard,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,46,BRO,Luke Browning,Williams,2,2,3,2,Hard,1
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,46,BRO,Luke Browning,Williams,3,4,14,11,Hard,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,46,BRO,Luke Browning,Williams,4,15,18,4,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,46,BRO,Luke Browning,Williams,5,19,20,2,Soft,4
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,46,BRO,Luke Browning,Williams,6,21,29,9,Hard,14
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,50,HIR,Ryo Hirakawa,Haas F1 Team,1,1,3,3,Medium,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,50,HIR,Ryo Hirakawa,Haas F1 Team,2,4,6,3,Medium,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,50,HIR,Ryo Hirakawa,Haas F1 Team,3,7,11,5,Medium,6
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,50,HIR,Ryo Hirakawa,Haas F1 Team,4,12,17,6,Medium,11
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,50,HIR,Ryo Hirakawa,Haas F1 Team,5,18,20,3,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,50,HIR,Ryo Hirakawa,Haas F1 Team,6,21,23,3,Soft,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,63,RUS,George Russell,Mercedes,1,1,3,3,Medium,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,63,RUS,George Russell,Mercedes,2,4,12,9,Medium,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,63,RUS,George Russell,Mercedes,3,13,18,6,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,63,RUS,George Russell,Mercedes,4,19,30,12,Medium,12
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,7,7,Hard,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,77,BOT,Valtteri Bottas,Cadillac,2,8,12,5,Hard,7
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,77,BOT,Valtteri Bottas,Cadillac,3,13,15,3,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,77,BOT,Valtteri Bottas,Cadillac,4,16,21,6,Soft,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,81,PIA,Oscar Piastri,McLaren,1,1,1,1,Medium,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,81,PIA,Oscar Piastri,McLaren,2,2,2,1,Medium,1
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,81,PIA,Oscar Piastri,McLaren,3,3,7,5,Medium,2
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,81,PIA,Oscar Piastri,McLaren,4,8,13,6,Medium,7
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,81,PIA,Oscar Piastri,McLaren,5,14,19,6,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,81,PIA,Oscar Piastri,McLaren,6,20,26,7,Medium,13
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,5,5,Medium,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,6,8,3,Medium,5
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,9,15,7,Medium,8
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,4,16,18,3,Soft,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,5,19,26,8,Medium,15
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,90,IWA,Ayumu Iwasa,Racing Bulls,1,1,3,3,Hard,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,90,IWA,Ayumu Iwasa,Racing Bulls,2,4,5,2,Hard,3
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,90,IWA,Ayumu Iwasa,Racing Bulls,3,6,7,2,Hard,5
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,90,IWA,Ayumu Iwasa,Racing Bulls,4,8,13,6,Soft,2
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,90,IWA,Ayumu Iwasa,Racing Bulls,5,14,19,6,Hard,7
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,97,ARO,Paul Aron,Audi,1,1,2,2,Medium,0
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,97,ARO,Paul Aron,Audi,2,3,10,8,Medium,2
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,97,ARO,Paul Aron,Audi,3,11,16,6,Medium,10
+2026,8,Austria,Practice 1,2026-06-26T11:30:00Z,97,ARO,Paul Aron,Audi,4,17,20,4,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,1,NOR,Lando Norris,McLaren,1,1,6,6,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,1,NOR,Lando Norris,McLaren,2,7,7,1,Medium,6
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,1,NOR,Lando Norris,McLaren,3,8,11,4,Medium,7
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,1,NOR,Lando Norris,McLaren,4,12,14,3,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,1,NOR,Lando Norris,McLaren,5,15,17,3,Soft,3
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,1,NOR,Lando Norris,McLaren,6,18,28,11,Medium,11
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,1,NOR,Lando Norris,McLaren,7,29,32,4,Soft,6
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,5,5,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,2,6,8,3,Medium,5
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,3,9,12,4,Medium,8
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,4,13,15,3,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,5,16,29,14,Medium,12
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,5,5,Hard,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,2,6,15,10,Hard,5
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,3,16,18,3,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,4,19,30,12,Hard,15
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,3,3,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,4,5,2,Medium,3
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,3,6,12,7,Medium,5
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,4,13,18,6,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,5,19,28,10,Medium,12
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,10,GAS,Pierre Gasly,Alpine,1,1,6,6,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,10,GAS,Pierre Gasly,Alpine,2,7,11,5,Medium,6
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,10,GAS,Pierre Gasly,Alpine,3,12,14,3,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,10,GAS,Pierre Gasly,Alpine,4,15,16,2,Soft,3
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,10,GAS,Pierre Gasly,Alpine,5,17,33,17,Medium,11
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,11,PER,Sergio Perez,Cadillac,1,1,2,2,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,3,3,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,4,4,1,Medium,3
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,5,10,6,Medium,4
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,4,11,13,3,Medium,10
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,5,14,16,3,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,6,17,19,3,Soft,3
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,7,20,28,9,Medium,13
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,8,29,32,4,Soft,6
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,5,5,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,2,6,11,6,Medium,5
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,3,12,14,3,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,4,15,16,2,Soft,3
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,5,17,27,11,Soft,5
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,10,10,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,2,11,15,5,Medium,10
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,3,16,18,3,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,4,19,22,4,Soft,3
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,5,23,35,13,Medium,15
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,18,STR,Lance Stroll,Aston Martin,1,1,5,5,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,18,STR,Lance Stroll,Aston Martin,2,6,12,7,Medium,5
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,18,STR,Lance Stroll,Aston Martin,3,13,15,3,Medium,12
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,18,STR,Lance Stroll,Aston Martin,4,16,18,3,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,18,STR,Lance Stroll,Aston Martin,5,19,21,3,Soft,3
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,18,STR,Lance Stroll,Aston Martin,6,22,32,11,Soft,6
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,23,ALB,Alexander Albon,Williams,1,1,1,1,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,23,ALB,Alexander Albon,Williams,2,2,5,4,Medium,1
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,23,ALB,Alexander Albon,Williams,3,6,11,6,Medium,5
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,23,ALB,Alexander Albon,Williams,4,12,14,3,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,23,ALB,Alexander Albon,Williams,5,15,17,3,Soft,3
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,23,ALB,Alexander Albon,Williams,6,18,18,1,Soft,6
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,23,ALB,Alexander Albon,Williams,7,19,34,16,Medium,11
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,7,7,Hard,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,2,8,10,3,Hard,7
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,3,11,13,3,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,4,14,16,3,Soft,3
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,5,17,26,10,Hard,10
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,6,27,32,6,Soft,6
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,6,6,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,30,LAW,Liam Lawson,Racing Bulls,2,7,12,6,Medium,6
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,30,LAW,Liam Lawson,Racing Bulls,3,13,18,6,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,30,LAW,Liam Lawson,Racing Bulls,4,19,34,16,Medium,12
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,13,13,Hard,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,14,16,3,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,17,19,3,Soft,3
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,4,20,33,14,Hard,13
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,6,6,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,7,12,6,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,13,29,17,Medium,6
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,43,COL,Franco Colapinto,Alpine,1,1,6,6,Hard,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,43,COL,Franco Colapinto,Alpine,2,7,10,4,Hard,6
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,43,COL,Franco Colapinto,Alpine,3,11,13,3,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,43,COL,Franco Colapinto,Alpine,4,14,16,3,Soft,3
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,43,COL,Franco Colapinto,Alpine,5,17,30,14,Hard,10
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,4,4,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,2,5,13,9,Medium,4
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,14,19,6,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,4,20,28,9,Medium,13
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,5,29,33,5,Soft,6
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,55,SAI,Carlos Sainz,Williams,1,1,5,5,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,55,SAI,Carlos Sainz,Williams,2,6,6,1,Medium,5
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,55,SAI,Carlos Sainz,Williams,3,7,11,5,Medium,6
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,55,SAI,Carlos Sainz,Williams,4,12,15,4,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,55,SAI,Carlos Sainz,Williams,5,16,18,3,Soft,4
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,55,SAI,Carlos Sainz,Williams,6,19,30,12,Medium,11
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,63,RUS,George Russell,Mercedes,1,1,7,7,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,63,RUS,George Russell,Mercedes,2,8,14,7,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,63,RUS,George Russell,Mercedes,3,15,21,7,Medium,7
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,63,RUS,George Russell,Mercedes,4,22,25,4,Soft,7
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,5,5,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,77,BOT,Valtteri Bottas,Cadillac,2,6,6,1,Medium,5
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,81,PIA,Oscar Piastri,McLaren,1,1,7,7,Medium,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,81,PIA,Oscar Piastri,McLaren,2,8,10,3,Medium,7
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,81,PIA,Oscar Piastri,McLaren,3,11,13,3,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,81,PIA,Oscar Piastri,McLaren,4,14,16,3,Soft,3
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,81,PIA,Oscar Piastri,McLaren,5,17,28,12,Medium,10
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,81,PIA,Oscar Piastri,McLaren,6,29,32,4,Soft,6
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,3,3,Hard,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,4,11,8,Hard,3
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,12,14,3,Soft,0
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,4,15,17,3,Soft,3
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,5,18,27,10,Soft,6
+2026,8,Austria,Practice 2,2026-06-26T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,6,28,33,6,Hard,11
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,1,NOR,Lando Norris,McLaren,1,1,3,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,1,NOR,Lando Norris,McLaren,2,4,7,4,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,1,NOR,Lando Norris,McLaren,3,8,10,3,Soft,7
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,1,NOR,Lando Norris,McLaren,4,11,13,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,1,NOR,Lando Norris,McLaren,5,14,16,3,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,1,NOR,Lando Norris,McLaren,6,17,17,1,Soft,10
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,1,NOR,Lando Norris,McLaren,7,18,20,3,Soft,11
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,3,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,3,VER,Max Verstappen,Red Bull Racing,2,4,6,3,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,3,VER,Max Verstappen,Red Bull Racing,3,7,9,3,Soft,6
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,3,VER,Max Verstappen,Red Bull Racing,4,10,12,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,3,VER,Max Verstappen,Red Bull Racing,5,13,16,4,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,3,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,5,BOR,Gabriel Bortoleto,Audi,2,4,6,3,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,5,BOR,Gabriel Bortoleto,Audi,3,7,9,3,Soft,6
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,5,BOR,Gabriel Bortoleto,Audi,4,10,14,5,Soft,9
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,5,BOR,Gabriel Bortoleto,Audi,5,15,17,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,5,BOR,Gabriel Bortoleto,Audi,6,18,22,5,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,6,6,Hard,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,7,15,9,Hard,6
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,3,16,18,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,4,19,27,9,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,10,GAS,Pierre Gasly,Alpine,1,1,3,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,10,GAS,Pierre Gasly,Alpine,2,4,6,3,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,10,GAS,Pierre Gasly,Alpine,3,7,9,3,Soft,6
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,10,GAS,Pierre Gasly,Alpine,4,10,12,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,10,GAS,Pierre Gasly,Alpine,5,13,16,4,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,11,PER,Sergio Perez,Cadillac,1,1,7,7,Medium,1
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,11,PER,Sergio Perez,Cadillac,2,8,10,3,Medium,8
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,11,PER,Sergio Perez,Cadillac,3,11,21,11,Medium,11
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,11,PER,Sergio Perez,Cadillac,4,22,29,8,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,3,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,12,ANT,Kimi Antonelli,Mercedes,2,4,6,3,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,12,ANT,Kimi Antonelli,Mercedes,3,7,9,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,12,ANT,Kimi Antonelli,Mercedes,4,10,12,3,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,12,ANT,Kimi Antonelli,Mercedes,5,13,14,2,Soft,6
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,12,ANT,Kimi Antonelli,Mercedes,6,15,17,3,Soft,8
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,8,8,Medium,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,2,9,10,2,Medium,8
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,3,11,13,3,Medium,10
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,4,14,16,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,5,17,21,5,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,3,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,2,4,7,4,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,3,8,10,3,Soft,7
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,4,11,12,2,Soft,10
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,5,13,14,2,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,6,15,16,2,Soft,2
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,7,17,19,3,Soft,4
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,16,LEC,Charles Leclerc,Ferrari,8,20,24,5,Soft,7
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,18,STR,Lance Stroll,Aston Martin,1,1,7,7,Medium,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,18,STR,Lance Stroll,Aston Martin,2,8,11,4,Medium,7
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,18,STR,Lance Stroll,Aston Martin,3,12,14,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,18,STR,Lance Stroll,Aston Martin,4,15,19,5,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,23,ALB,Alexander Albon,Williams,1,1,3,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,23,ALB,Alexander Albon,Williams,2,4,6,3,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,23,ALB,Alexander Albon,Williams,3,7,15,9,Soft,6
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,23,ALB,Alexander Albon,Williams,4,16,16,1,Soft,15
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,23,ALB,Alexander Albon,Williams,5,17,19,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,23,ALB,Alexander Albon,Williams,6,20,22,3,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,23,ALB,Alexander Albon,Williams,7,23,25,3,Soft,6
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,3,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,27,HUL,Nico Hulkenberg,Audi,2,4,6,3,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,27,HUL,Nico Hulkenberg,Audi,3,7,13,7,Soft,6
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,27,HUL,Nico Hulkenberg,Audi,4,14,16,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,27,HUL,Nico Hulkenberg,Audi,5,17,19,3,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,27,HUL,Nico Hulkenberg,Audi,6,20,22,3,Soft,6
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,3,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,2,4,11,8,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,3,12,14,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,4,15,17,3,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,30,LAW,Liam Lawson,Racing Bulls,5,18,21,4,Soft,11
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,3,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,4,6,3,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,7,9,3,Soft,6
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,4,10,15,6,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,6,6,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,7,14,8,Soft,6
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,15,17,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,4,18,20,3,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,5,21,24,4,Soft,6
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,43,COL,Franco Colapinto,Alpine,1,1,3,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,43,COL,Franco Colapinto,Alpine,2,4,4,1,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,43,COL,Franco Colapinto,Alpine,3,5,7,3,Soft,4
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,43,COL,Franco Colapinto,Alpine,4,8,10,3,Soft,7
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,43,COL,Franco Colapinto,Alpine,5,11,13,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,43,COL,Franco Colapinto,Alpine,6,14,18,5,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,7,7,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,44,HAM,Lewis Hamilton,Ferrari,2,8,10,3,Soft,7
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,44,HAM,Lewis Hamilton,Ferrari,3,11,17,7,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,44,HAM,Lewis Hamilton,Ferrari,4,18,22,5,Soft,7
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,55,SAI,Carlos Sainz,Williams,1,1,3,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,55,SAI,Carlos Sainz,Williams,2,4,6,3,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,55,SAI,Carlos Sainz,Williams,3,7,9,3,Soft,6
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,55,SAI,Carlos Sainz,Williams,4,10,19,10,Soft,9
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,55,SAI,Carlos Sainz,Williams,5,20,22,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,55,SAI,Carlos Sainz,Williams,6,23,27,5,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,63,RUS,George Russell,Mercedes,1,1,9,9,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,63,RUS,George Russell,Mercedes,2,10,12,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,63,RUS,George Russell,Mercedes,3,13,16,4,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,63,RUS,George Russell,Mercedes,4,17,19,3,Soft,9
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,3,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,77,BOT,Valtteri Bottas,Cadillac,2,4,8,5,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,77,BOT,Valtteri Bottas,Cadillac,3,9,17,9,Soft,8
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,77,BOT,Valtteri Bottas,Cadillac,4,18,24,7,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,81,PIA,Oscar Piastri,McLaren,1,1,3,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,81,PIA,Oscar Piastri,McLaren,2,4,6,3,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,81,PIA,Oscar Piastri,McLaren,3,7,8,2,Soft,6
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,81,PIA,Oscar Piastri,McLaren,4,9,11,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,81,PIA,Oscar Piastri,McLaren,5,12,14,3,Soft,3
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,81,PIA,Oscar Piastri,McLaren,6,15,17,3,Soft,8
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,4,4,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,5,7,3,Soft,4
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,8,11,4,Soft,7
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,4,12,14,3,Soft,0
+2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,5,15,19,5,Soft,3
+2026,8,Austria,Race,2026-06-28T13:00:00Z,1,NOR,Lando Norris,McLaren,1,1,21,21,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,1,NOR,Lando Norris,McLaren,2,22,47,26,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,1,NOR,Lando Norris,McLaren,3,48,71,24,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,18,18,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,3,VER,Max Verstappen,Red Bull Racing,2,19,49,31,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,3,VER,Max Verstappen,Red Bull Racing,3,50,71,22,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,17,17,Soft,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,2,18,44,27,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,3,45,70,26,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,18,18,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,19,40,22,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,3,41,71,31,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,10,GAS,Pierre Gasly,Alpine,1,1,13,13,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,10,GAS,Pierre Gasly,Alpine,2,14,38,25,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,10,GAS,Pierre Gasly,Alpine,3,39,51,13,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,10,GAS,Pierre Gasly,Alpine,4,52,70,19,Soft,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,11,PER,Sergio Perez,Cadillac,1,1,4,4,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,24,24,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,25,51,27,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,52,71,20,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,24,24,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,2,25,49,25,Soft,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,3,50,68,19,Soft,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,13,13,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,2,14,37,24,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,3,38,59,22,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,4,60,71,12,Soft,3
+2026,8,Austria,Race,2026-06-28T13:00:00Z,18,STR,Lance Stroll,Aston Martin,1,1,24,24,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,18,STR,Lance Stroll,Aston Martin,2,25,45,21,Soft,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,23,ALB,Alexander Albon,Williams,1,1,18,18,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,23,ALB,Alexander Albon,Williams,2,19,37,19,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,23,ALB,Alexander Albon,Williams,3,38,69,32,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,21,21,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,27,HUL,Nico Hulkenberg,Audi,2,22,45,24,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,27,HUL,Nico Hulkenberg,Audi,3,46,70,25,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,19,19,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,2,20,45,26,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,3,46,70,25,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,18,18,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,19,33,15,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,34,69,36,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,18,18,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,19,46,28,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,47,70,24,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,43,COL,Franco Colapinto,Alpine,1,1,20,20,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,43,COL,Franco Colapinto,Alpine,2,21,46,26,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,43,COL,Franco Colapinto,Alpine,3,47,70,24,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,12,12,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,2,13,25,13,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,26,42,17,Soft,2
+2026,8,Austria,Race,2026-06-28T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,4,43,71,29,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,55,SAI,Carlos Sainz,Williams,1,1,14,14,Soft,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,55,SAI,Carlos Sainz,Williams,2,15,23,9,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,63,RUS,George Russell,Mercedes,1,1,19,19,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,63,RUS,George Russell,Mercedes,2,20,43,24,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,63,RUS,George Russell,Mercedes,3,44,71,28,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,2,2,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,81,PIA,Oscar Piastri,McLaren,1,1,19,19,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,81,PIA,Oscar Piastri,McLaren,2,20,42,23,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,81,PIA,Oscar Piastri,McLaren,3,43,71,29,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,24,24,Medium,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,25,45,21,Hard,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,46,70,25,Medium,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,1,NOR,Lando Norris,McLaren,1,1,9,9,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,1,NOR,Lando Norris,McLaren,2,10,18,9,Hard,9
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,1,NOR,Lando Norris,McLaren,3,19,21,3,Soft,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,1,NOR,Lando Norris,McLaren,4,22,27,6,Soft,3
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,8,8,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,2,9,19,11,Hard,8
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,3,20,27,8,Soft,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,11,11,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,2,12,13,2,Hard,11
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,3,14,20,7,Hard,13
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,4,21,23,3,Medium,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,5,BOR,Gabriel Bortoleto,Audi,5,24,28,5,Medium,3
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,7,7,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,8,18,11,Hard,7
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,3,19,28,10,Soft,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,10,GAS,Pierre Gasly,Alpine,1,1,1,1,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,10,GAS,Pierre Gasly,Alpine,2,2,11,10,Hard,1
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,10,GAS,Pierre Gasly,Alpine,3,12,13,2,Hard,11
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,10,GAS,Pierre Gasly,Alpine,4,14,17,4,Hard,13
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,10,GAS,Pierre Gasly,Alpine,5,18,21,4,Medium,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,10,GAS,Pierre Gasly,Alpine,6,22,25,4,Hard,17
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,11,PER,Sergio Perez,Cadillac,1,1,15,15,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,11,PER,Sergio Perez,Cadillac,2,16,18,3,Soft,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,11,PER,Sergio Perez,Cadillac,3,19,23,5,Medium,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,12,12,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,12,ANT,Kimi Antonelli,Mercedes,2,13,22,10,Hard,12
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,12,ANT,Kimi Antonelli,Mercedes,3,23,25,3,Soft,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,12,ANT,Kimi Antonelli,Mercedes,4,26,29,4,Soft,3
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,10,10,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,14,ALO,Fernando Alonso,Aston Martin,2,11,13,3,Soft,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,14,ALO,Fernando Alonso,Aston Martin,3,14,16,3,Soft,3
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,14,ALO,Fernando Alonso,Aston Martin,4,17,25,9,Medium,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,12,12,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,2,13,15,3,Hard,12
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,3,16,21,6,Hard,15
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,4,22,31,10,Soft,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,18,STR,Lance Stroll,Aston Martin,1,1,6,6,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,18,STR,Lance Stroll,Aston Martin,2,7,11,5,Hard,6
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,18,STR,Lance Stroll,Aston Martin,3,12,17,6,Soft,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,18,STR,Lance Stroll,Aston Martin,4,18,26,9,Medium,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,23,ALB,Alexander Albon,Williams,1,1,5,5,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,23,ALB,Alexander Albon,Williams,2,6,11,6,Hard,5
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,23,ALB,Alexander Albon,Williams,3,12,21,10,Hard,11
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,23,ALB,Alexander Albon,Williams,4,22,24,3,Soft,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,23,ALB,Alexander Albon,Williams,5,25,30,6,Soft,3
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,10,10,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,27,HUL,Nico Hulkenberg,Audi,2,11,19,9,Hard,10
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,27,HUL,Nico Hulkenberg,Audi,3,20,20,1,Hard,19
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,27,HUL,Nico Hulkenberg,Audi,4,21,29,9,Medium,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,8,8,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,30,LAW,Liam Lawson,Racing Bulls,2,9,16,8,Hard,8
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,30,LAW,Liam Lawson,Racing Bulls,3,17,22,6,Medium,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,30,LAW,Liam Lawson,Racing Bulls,4,23,28,6,Medium,6
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,7,7,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,8,10,3,Hard,7
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,11,18,8,Hard,10
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,4,19,27,9,Soft,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,11,11,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,12,19,8,Hard,11
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,20,25,6,Medium,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,4,26,32,7,Medium,6
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,43,COL,Franco Colapinto,Alpine,1,1,8,8,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,43,COL,Franco Colapinto,Alpine,2,9,9,1,Hard,8
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,43,COL,Franco Colapinto,Alpine,3,10,18,9,Hard,9
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,43,COL,Franco Colapinto,Alpine,4,19,24,6,Medium,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,43,COL,Franco Colapinto,Alpine,5,25,28,4,Hard,18
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,13,13,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,44,HAM,Lewis Hamilton,Ferrari,2,14,16,3,Hard,13
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,44,HAM,Lewis Hamilton,Ferrari,3,17,23,7,Hard,16
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,44,HAM,Lewis Hamilton,Ferrari,4,24,32,9,Soft,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,55,SAI,Carlos Sainz,Williams,1,1,5,5,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,55,SAI,Carlos Sainz,Williams,2,6,13,8,Hard,5
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,55,SAI,Carlos Sainz,Williams,3,14,23,10,Hard,13
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,55,SAI,Carlos Sainz,Williams,4,24,26,3,Soft,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,55,SAI,Carlos Sainz,Williams,5,27,29,3,Soft,3
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,55,SAI,Carlos Sainz,Williams,6,30,33,4,Hard,23
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,63,RUS,George Russell,Mercedes,1,1,7,7,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,63,RUS,George Russell,Mercedes,2,8,10,3,Hard,7
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,63,RUS,George Russell,Mercedes,3,11,21,11,Hard,10
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,63,RUS,George Russell,Mercedes,4,22,27,6,Soft,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,63,RUS,George Russell,Mercedes,5,28,31,4,Hard,21
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,14,14,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,77,BOT,Valtteri Bottas,Cadillac,2,15,17,3,Soft,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,77,BOT,Valtteri Bottas,Cadillac,3,18,22,5,Medium,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,81,PIA,Oscar Piastri,McLaren,1,1,8,8,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,81,PIA,Oscar Piastri,McLaren,2,9,14,6,Hard,8
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,81,PIA,Oscar Piastri,McLaren,3,15,20,6,Soft,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,81,PIA,Oscar Piastri,McLaren,4,21,25,5,Soft,6
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,9,9,Hard,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,10,18,9,Hard,9
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,19,21,3,Soft,0
+2026,9,Great Britain,Practice 1,2026-07-03T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,4,22,27,6,Soft,3
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,1,NOR,Lando Norris,McLaren,1,1,3,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,1,NOR,Lando Norris,McLaren,2,4,6,3,Medium,3
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,1,NOR,Lando Norris,McLaren,3,7,9,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,1,NOR,Lando Norris,McLaren,4,10,12,3,Medium,3
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,1,NOR,Lando Norris,McLaren,5,13,15,3,Soft,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,6,6,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,3,VER,Max Verstappen,Red Bull Racing,2,7,9,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,3,VER,Max Verstappen,Red Bull Racing,3,10,12,3,Soft,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,3,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,5,BOR,Gabriel Bortoleto,Audi,2,4,6,3,Medium,3
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,5,BOR,Gabriel Bortoleto,Audi,3,7,9,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,5,BOR,Gabriel Bortoleto,Audi,4,10,12,3,Medium,3
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,5,5,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,6,11,6,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,3,12,14,3,Soft,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,10,GAS,Pierre Gasly,Alpine,1,1,6,6,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,10,GAS,Pierre Gasly,Alpine,2,7,9,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,11,PER,Sergio Perez,Cadillac,1,1,3,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,11,PER,Sergio Perez,Cadillac,2,4,6,3,Medium,3
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,3,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,12,ANT,Kimi Antonelli,Mercedes,2,4,6,3,Medium,3
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,12,ANT,Kimi Antonelli,Mercedes,3,7,9,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,12,ANT,Kimi Antonelli,Mercedes,4,10,12,3,Medium,3
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,12,ANT,Kimi Antonelli,Mercedes,5,13,15,3,Soft,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,5,5,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,5,5,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,16,LEC,Charles Leclerc,Ferrari,2,6,11,6,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,16,LEC,Charles Leclerc,Ferrari,3,12,14,3,Soft,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,18,STR,Lance Stroll,Aston Martin,1,1,5,5,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,23,ALB,Alexander Albon,Williams,1,1,7,7,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,23,ALB,Alexander Albon,Williams,2,8,10,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,23,ALB,Alexander Albon,Williams,3,11,13,3,Medium,3
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,3,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,27,HUL,Nico Hulkenberg,Audi,2,4,6,3,Medium,3
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,27,HUL,Nico Hulkenberg,Audi,3,7,9,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,27,HUL,Nico Hulkenberg,Audi,4,10,12,3,Medium,3
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,6,6,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,30,LAW,Liam Lawson,Racing Bulls,2,7,9,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,30,LAW,Liam Lawson,Racing Bulls,3,10,12,3,Soft,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,3,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,4,6,3,Medium,3
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,6,6,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,7,9,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,10,12,3,Soft,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,43,COL,Franco Colapinto,Alpine,1,1,6,6,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,43,COL,Franco Colapinto,Alpine,2,7,9,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,6,6,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,44,HAM,Lewis Hamilton,Ferrari,2,7,11,5,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,44,HAM,Lewis Hamilton,Ferrari,3,12,14,3,Soft,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,55,SAI,Carlos Sainz,Williams,1,1,7,7,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,55,SAI,Carlos Sainz,Williams,2,8,10,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,55,SAI,Carlos Sainz,Williams,3,11,12,2,Medium,3
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,63,RUS,George Russell,Mercedes,1,1,3,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,63,RUS,George Russell,Mercedes,2,4,6,3,Medium,3
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,63,RUS,George Russell,Mercedes,3,7,12,6,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,63,RUS,George Russell,Mercedes,4,13,15,3,Soft,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,3,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,77,BOT,Valtteri Bottas,Cadillac,2,4,6,3,Medium,3
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,81,PIA,Oscar Piastri,McLaren,1,1,3,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,81,PIA,Oscar Piastri,McLaren,2,4,9,6,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,81,PIA,Oscar Piastri,McLaren,3,10,12,3,Soft,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,3,3,Medium,0
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,4,6,3,Medium,3
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,1,NOR,Lando Norris,McLaren,1,1,17,17,Medium,0
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,17,17,Medium,3
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,17,17,Medium,6
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,17,17,Medium,5
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,10,GAS,Pierre Gasly,Alpine,1,1,17,17,Medium,3
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,11,PER,Sergio Perez,Cadillac,1,1,2,2,Medium,0
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,11,PER,Sergio Perez,Cadillac,2,3,16,14,Medium,2
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,17,17,Medium,0
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,17,17,Soft,0
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,17,17,Medium,0
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,18,STR,Lance Stroll,Aston Martin,1,1,14,14,Soft,0
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,18,STR,Lance Stroll,Aston Martin,2,15,16,2,Medium,5
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,23,ALB,Alexander Albon,Williams,1,1,17,17,Medium,0
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,17,17,Medium,6
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,17,17,Medium,3
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,17,17,Medium,0
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,17,17,Medium,3
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,43,COL,Franco Colapinto,Alpine,1,1,17,17,Medium,3
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,17,17,Medium,0
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,55,SAI,Carlos Sainz,Williams,1,1,17,17,Medium,0
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,63,RUS,George Russell,Mercedes,1,1,17,17,Medium,0
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,17,17,Soft,0
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,81,PIA,Oscar Piastri,McLaren,1,1,17,17,Medium,0
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,17,17,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,1,NOR,Lando Norris,McLaren,1,1,28,28,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,1,NOR,Lando Norris,McLaren,2,29,38,10,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,1,NOR,Lando Norris,McLaren,3,39,48,10,Medium,6
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,1,NOR,Lando Norris,McLaren,4,49,52,4,Soft,3
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,17,17,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,2,18,38,21,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,3,39,46,8,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,26,26,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,2,27,47,21,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,3,48,52,5,Soft,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,19,19,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,20,38,19,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,3,39,47,9,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,4,48,52,5,Soft,3
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,10,GAS,Pierre Gasly,Alpine,1,1,23,23,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,10,GAS,Pierre Gasly,Alpine,2,24,48,25,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,10,GAS,Pierre Gasly,Alpine,3,49,52,4,Soft,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,11,PER,Sergio Perez,Cadillac,1,1,21,21,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,11,PER,Sergio Perez,Cadillac,2,22,46,25,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,11,PER,Sergio Perez,Cadillac,3,47,52,6,Soft,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,35,35,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,36,41,6,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,42,43,2,Medium,6
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,4,44,52,9,Medium,8
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,20,20,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,2,21,46,26,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,3,47,51,5,Soft,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,25,25,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,2,26,48,23,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,3,49,52,4,Soft,3
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,18,STR,Lance Stroll,Aston Martin,1,1,18,18,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,18,STR,Lance Stroll,Aston Martin,2,19,46,28,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,18,STR,Lance Stroll,Aston Martin,3,47,51,5,Soft,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,23,ALB,Alexander Albon,Williams,1,1,1,1,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,23,ALB,Alexander Albon,Williams,2,2,14,13,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,23,ALB,Alexander Albon,Williams,3,15,23,9,Medium,7
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,23,ALB,Alexander Albon,Williams,4,24,35,12,Soft,2
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,23,ALB,Alexander Albon,Williams,5,36,40,5,Soft,3
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,23,ALB,Alexander Albon,Williams,6,41,43,3,Soft,3
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,17,17,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,2,18,34,17,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,3,35,36,2,Soft,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,28,28,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,30,LAW,Liam Lawson,Racing Bulls,2,29,47,19,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,30,LAW,Liam Lawson,Racing Bulls,3,48,52,5,Soft,3
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,21,21,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,22,47,26,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,48,52,5,Soft,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,27,27,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,28,47,20,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,48,52,5,Soft,3
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,43,COL,Franco Colapinto,Alpine,1,1,22,22,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,43,COL,Franco Colapinto,Alpine,2,23,47,25,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,43,COL,Franco Colapinto,Alpine,3,48,52,5,Soft,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,23,23,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,2,24,48,25,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,49,52,4,Soft,3
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,55,SAI,Carlos Sainz,Williams,1,1,20,20,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,55,SAI,Carlos Sainz,Williams,2,21,48,28,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,55,SAI,Carlos Sainz,Williams,3,49,52,4,Soft,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,63,RUS,George Russell,Mercedes,1,1,23,23,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,63,RUS,George Russell,Mercedes,2,24,34,11,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,63,RUS,George Russell,Mercedes,3,35,52,18,Medium,6
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,29,29,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,77,BOT,Valtteri Bottas,Cadillac,2,30,46,17,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,77,BOT,Valtteri Bottas,Cadillac,3,47,52,6,Soft,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,81,PIA,Oscar Piastri,McLaren,1,1,2,2,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,81,PIA,Oscar Piastri,McLaren,2,3,36,34,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,81,PIA,Oscar Piastri,McLaren,3,37,47,11,Medium,3
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,81,PIA,Oscar Piastri,McLaren,4,48,52,5,Soft,3
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,29,29,Medium,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,30,47,18,Hard,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,48,52,5,Soft,3
 2026,10,Belgium,Practice 1,2026-07-17T11:30:00Z,1,NOR,Lando Norris,McLaren,1,1,1,1,Medium,0
 2026,10,Belgium,Practice 1,2026-07-17T11:30:00Z,1,NOR,Lando Norris,McLaren,2,2,2,1,Soft,0
 2026,10,Belgium,Practice 1,2026-07-17T11:30:00Z,1,NOR,Lando Norris,McLaren,3,3,8,6,Soft,0
@@ -262,6 +1563,147 @@ Season,Round,Event,Session,Session_Start,Driver_Number,Driver_Code,Driver_Name,T
 2026,10,Belgium,Practice 3,2026-07-18T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,4,6,3,Soft,3
 2026,10,Belgium,Practice 3,2026-07-18T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,7,15,9,Soft,6
 2026,10,Belgium,Practice 3,2026-07-18T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,4,16,23,8,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,1,NOR,Lando Norris,McLaren,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,1,NOR,Lando Norris,McLaren,2,4,6,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,1,NOR,Lando Norris,McLaren,3,7,9,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,1,NOR,Lando Norris,McLaren,4,10,11,2,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,2,4,6,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,3,7,9,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,4,10,12,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,2,4,6,3,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,3,7,9,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,4,10,12,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,5,13,15,3,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,6,16,18,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,4,6,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,3,7,9,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,4,10,11,2,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,5,12,13,2,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,10,GAS,Pierre Gasly,Alpine,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,10,GAS,Pierre Gasly,Alpine,2,4,6,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,10,GAS,Pierre Gasly,Alpine,3,7,9,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,10,GAS,Pierre Gasly,Alpine,4,10,12,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,11,PER,Sergio Perez,Cadillac,1,1,5,5,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,11,PER,Sergio Perez,Cadillac,2,6,8,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,4,6,3,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,7,9,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,4,10,12,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,5,13,15,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,2,4,6,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,2,4,6,3,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,3,7,9,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,4,10,12,3,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,5,13,15,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,6,16,18,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,18,STR,Lance Stroll,Aston Martin,1,1,2,2,Soft,4
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,18,STR,Lance Stroll,Aston Martin,2,3,5,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,18,STR,Lance Stroll,Aston Martin,3,6,8,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,23,ALB,Alexander Albon,Williams,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,23,ALB,Alexander Albon,Williams,2,4,6,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,2,4,6,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,3,7,9,3,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,4,10,12,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,30,LAW,Liam Lawson,Racing Bulls,2,4,6,3,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,30,LAW,Liam Lawson,Racing Bulls,3,7,9,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,30,LAW,Liam Lawson,Racing Bulls,4,10,12,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,4,6,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,4,6,3,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,7,9,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,4,10,12,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,5,13,15,3,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,6,16,18,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,43,COL,Franco Colapinto,Alpine,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,43,COL,Franco Colapinto,Alpine,2,4,6,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,43,COL,Franco Colapinto,Alpine,3,7,9,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,43,COL,Franco Colapinto,Alpine,4,10,12,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,2,4,6,3,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,7,9,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,4,10,12,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,5,13,15,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,55,SAI,Carlos Sainz,Williams,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,55,SAI,Carlos Sainz,Williams,2,4,6,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,55,SAI,Carlos Sainz,Williams,3,7,9,3,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,55,SAI,Carlos Sainz,Williams,4,10,12,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,63,RUS,George Russell,Mercedes,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,63,RUS,George Russell,Mercedes,2,4,6,3,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,63,RUS,George Russell,Mercedes,3,7,9,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,63,RUS,George Russell,Mercedes,4,10,12,3,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,63,RUS,George Russell,Mercedes,5,13,15,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,63,RUS,George Russell,Mercedes,6,16,18,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,5,5,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,77,BOT,Valtteri Bottas,Cadillac,2,6,8,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,81,PIA,Oscar Piastri,McLaren,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,81,PIA,Oscar Piastri,McLaren,2,4,6,3,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,81,PIA,Oscar Piastri,McLaren,3,7,9,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,81,PIA,Oscar Piastri,McLaren,4,10,11,2,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,81,PIA,Oscar Piastri,McLaren,5,12,14,3,Soft,2
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,81,PIA,Oscar Piastri,McLaren,6,15,17,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,3,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,4,6,3,Soft,0
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,7,9,3,Soft,3
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,4,10,12,3,Soft,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,1,NOR,Lando Norris,McLaren,1,1,30,30,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,1,NOR,Lando Norris,McLaren,2,31,44,14,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,17,17,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,3,VER,Max Verstappen,Red Bull Racing,2,18,44,27,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,20,20,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,2,21,44,24,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,1,1,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,2,2,1,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,3,3,20,18,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,4,21,44,24,Hard,1
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,10,GAS,Pierre Gasly,Alpine,1,1,14,14,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,10,GAS,Pierre Gasly,Alpine,2,15,44,30,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,11,PER,Sergio Perez,Cadillac,1,1,1,1,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,11,PER,Sergio Perez,Cadillac,2,2,12,11,Soft,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,11,PER,Sergio Perez,Cadillac,3,13,13,1,Hard,1
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,18,18,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,19,44,26,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,45,45,1,Soft,3
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,19,19,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,2,20,31,12,Soft,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,3,32,42,11,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,20,20,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,2,21,44,24,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,18,STR,Lance Stroll,Aston Martin,1,1,17,17,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,18,STR,Lance Stroll,Aston Martin,2,18,25,8,Soft,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,23,ALB,Alexander Albon,Williams,1,1,18,18,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,23,ALB,Alexander Albon,Williams,2,19,44,26,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,20,20,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,27,HUL,Nico Hulkenberg,Audi,2,21,44,24,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,15,15,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,2,16,44,29,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,1,1,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,2,16,15,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,17,44,28,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,16,16,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,17,44,28,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,43,COL,Franco Colapinto,Alpine,1,1,15,15,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,43,COL,Franco Colapinto,Alpine,2,16,44,29,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,20,20,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,2,21,44,24,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,55,SAI,Carlos Sainz,Williams,1,1,14,14,Soft,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,55,SAI,Carlos Sainz,Williams,2,15,44,30,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,63,RUS,George Russell,Mercedes,1,1,1,1,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,1,1,Soft,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,77,BOT,Valtteri Bottas,Cadillac,2,2,32,31,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,77,BOT,Valtteri Bottas,Cadillac,3,33,43,11,Soft,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,81,PIA,Oscar Piastri,McLaren,1,1,20,20,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,81,PIA,Oscar Piastri,McLaren,2,21,44,24,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,1,1,Medium,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,2,20,19,Hard,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,21,44,24,Hard,0
 2026,11,Hungary,Practice 1,2026-07-24T11:30:00Z,1,NOR,Lando Norris,McLaren,1,1,9,9,Medium,0
 2026,11,Hungary,Practice 1,2026-07-24T11:30:00Z,1,NOR,Lando Norris,McLaren,2,10,11,2,Soft,0
 2026,11,Hungary,Practice 1,2026-07-24T11:30:00Z,1,NOR,Lando Norris,McLaren,3,12,14,3,Soft,2
@@ -550,6 +1992,104 @@ Season,Round,Event,Session,Session_Start,Driver_Number,Driver_Code,Driver_Name,T
 2026,11,Hungary,Practice 3,2026-07-25T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,6,6,Soft,0
 2026,11,Hungary,Practice 3,2026-07-25T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,7,9,3,Soft,0
 2026,11,Hungary,Practice 3,2026-07-25T10:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,10,14,5,Soft,3
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,1,NOR,Lando Norris,McLaren,1,1,4,4,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,1,NOR,Lando Norris,McLaren,2,5,7,3,Soft,4
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,1,NOR,Lando Norris,McLaren,3,8,10,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,1,NOR,Lando Norris,McLaren,4,11,13,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,1,NOR,Lando Norris,McLaren,5,14,16,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,3,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,2,4,6,3,Soft,3
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,3,7,9,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,4,10,12,3,Soft,3
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,5,13,15,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,6,16,18,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,3,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,2,4,6,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,3,7,8,2,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,4,9,11,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,1,1,3,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,4,5,2,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,3,6,8,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,4,9,11,3,Soft,3
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,5,12,14,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,10,GAS,Pierre Gasly,Alpine,1,1,3,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,10,GAS,Pierre Gasly,Alpine,2,4,6,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,10,GAS,Pierre Gasly,Alpine,3,7,9,3,Soft,3
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,10,GAS,Pierre Gasly,Alpine,4,10,12,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,11,PER,Sergio Perez,Cadillac,1,1,3,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,11,PER,Sergio Perez,Cadillac,2,4,6,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,11,PER,Sergio Perez,Cadillac,3,7,9,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,4,4,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,5,7,3,Soft,4
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,8,11,4,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,4,12,14,3,Soft,4
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,5,15,17,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,6,18,20,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,3,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,2,4,6,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,3,7,9,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,4,10,12,3,Soft,3
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,5,13,15,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,5,5,Medium,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,2,6,8,3,Medium,5
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,3,9,11,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,4,12,14,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,5,15,17,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,6,18,20,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,18,STR,Lance Stroll,Aston Martin,1,1,3,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,18,STR,Lance Stroll,Aston Martin,2,4,6,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,18,STR,Lance Stroll,Aston Martin,3,7,8,2,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,23,ALB,Alexander Albon,Williams,1,1,3,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,23,ALB,Alexander Albon,Williams,2,4,6,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,23,ALB,Alexander Albon,Williams,3,7,9,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,3,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,2,4,6,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,3,7,9,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,4,10,12,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,5,13,15,3,Soft,3
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,6,16,18,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,30,LAW,Liam Lawson,Racing Bulls,1,1,3,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,30,LAW,Liam Lawson,Racing Bulls,2,4,6,3,Soft,3
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,30,LAW,Liam Lawson,Racing Bulls,3,7,9,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,30,LAW,Liam Lawson,Racing Bulls,4,10,12,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,3,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,4,6,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,7,9,3,Soft,3
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,4,10,12,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,3,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,4,6,3,Soft,3
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,7,9,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,4,10,12,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,5,13,15,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,6,16,18,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,43,COL,Franco Colapinto,Alpine,1,1,3,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,43,COL,Franco Colapinto,Alpine,2,4,6,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,43,COL,Franco Colapinto,Alpine,3,7,9,3,Soft,3
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,43,COL,Franco Colapinto,Alpine,4,10,12,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,3,3,Medium,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,2,4,6,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,7,9,3,Soft,3
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,4,10,12,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,5,13,15,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,55,SAI,Carlos Sainz,Williams,1,1,3,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,55,SAI,Carlos Sainz,Williams,2,4,6,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,55,SAI,Carlos Sainz,Williams,3,7,9,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,63,RUS,George Russell,Mercedes,1,1,4,4,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,63,RUS,George Russell,Mercedes,2,5,7,3,Soft,4
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,63,RUS,George Russell,Mercedes,3,8,11,4,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,63,RUS,George Russell,Mercedes,4,12,14,3,Soft,4
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,63,RUS,George Russell,Mercedes,5,15,17,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,63,RUS,George Russell,Mercedes,6,18,20,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,4,4,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,77,BOT,Valtteri Bottas,Cadillac,2,5,7,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,77,BOT,Valtteri Bottas,Cadillac,3,8,10,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,81,PIA,Oscar Piastri,McLaren,1,1,4,4,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,81,PIA,Oscar Piastri,McLaren,2,5,7,3,Soft,4
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,81,PIA,Oscar Piastri,McLaren,3,8,10,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,81,PIA,Oscar Piastri,McLaren,4,11,13,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,81,PIA,Oscar Piastri,McLaren,5,14,15,2,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,3,3,Soft,0
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,4,6,3,Soft,0
 2026,11,Hungary,Race,2026-07-26T13:00:00Z,1,NOR,Lando Norris,McLaren,1,1,17,17,Medium,0
 2026,11,Hungary,Race,2026-07-26T13:00:00Z,1,NOR,Lando Norris,McLaren,2,18,39,22,Hard,0
 2026,11,Hungary,Race,2026-07-26T13:00:00Z,1,NOR,Lando Norris,McLaren,3,40,56,17,Hard,0
@@ -795,6 +2335,115 @@ Season,Round,Event,Session,Session_Start,Driver_Number,Driver_Code,Driver_Name,T
 2026,12,Netherlands,Sprint,2026-08-22T10:00:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,23,23,Medium,0
 2026,12,Netherlands,Sprint,2026-08-22T10:00:00Z,81,PIA,Oscar Piastri,McLaren,1,1,24,24,Medium,4
 2026,12,Netherlands,Sprint,2026-08-22T10:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,24,24,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,1,NOR,Lando Norris,McLaren,1,1,4,4,Soft,4
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,1,NOR,Lando Norris,McLaren,2,5,8,4,Soft,8
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,1,NOR,Lando Norris,McLaren,3,9,12,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,1,NOR,Lando Norris,McLaren,4,13,15,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,1,NOR,Lando Norris,McLaren,5,16,18,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,1,NOR,Lando Norris,McLaren,6,19,21,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,7,7,Soft,3
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,2,8,11,4,Soft,3
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,3,12,15,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,4,16,19,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,5,20,22,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,3,3,Soft,2
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,2,4,7,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,3,8,10,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,4,11,13,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,5,14,16,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,6,17,19,3,Soft,3
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,7,20,22,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,10,GAS,Pierre Gasly,Alpine,1,1,2,2,Soft,5
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,10,GAS,Pierre Gasly,Alpine,2,3,5,3,Soft,3
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,10,GAS,Pierre Gasly,Alpine,3,6,8,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,10,GAS,Pierre Gasly,Alpine,4,9,11,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,10,GAS,Pierre Gasly,Alpine,5,12,14,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,11,PER,Sergio Perez,Cadillac,1,1,4,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,11,PER,Sergio Perez,Cadillac,2,5,7,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,11,PER,Sergio Perez,Cadillac,3,8,10,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,4,4,Soft,4
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,5,7,3,Soft,8
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,8,10,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,4,11,14,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,5,15,18,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,6,19,21,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,4,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,2,5,7,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,3,8,10,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,7,7,Soft,10
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,2,8,11,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,3,12,15,4,Soft,4
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,4,16,19,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,5,20,23,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,18,STR,Lance Stroll,Aston Martin,1,1,4,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,18,STR,Lance Stroll,Aston Martin,2,5,7,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,18,STR,Lance Stroll,Aston Martin,3,8,10,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,1,1,3,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,2,4,6,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,3,7,9,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,4,10,12,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,5,13,15,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,23,ALB,Alexander Albon,Williams,1,1,4,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,23,ALB,Alexander Albon,Williams,2,5,7,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,23,ALB,Alexander Albon,Williams,3,8,10,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,23,ALB,Alexander Albon,Williams,4,11,13,3,Soft,3
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,23,ALB,Alexander Albon,Williams,5,14,16,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,3,3,Medium,8
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,2,4,7,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,3,8,10,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,4,11,13,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,5,14,16,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,6,17,19,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,1,1,6,6,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,2,7,10,4,Soft,6
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,3,11,14,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,4,15,18,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,5,19,22,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,6,23,25,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,3,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,4,7,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,8,11,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,4,12,14,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,5,15,17,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,3,3,Soft,3
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,4,6,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,7,9,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,4,10,12,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,5,13,15,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,6,16,19,4,Soft,3
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,7,20,22,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,43,COL,Franco Colapinto,Alpine,1,1,2,2,Soft,8
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,43,COL,Franco Colapinto,Alpine,2,3,5,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,43,COL,Franco Colapinto,Alpine,3,6,8,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,43,COL,Franco Colapinto,Alpine,4,9,11,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,43,COL,Franco Colapinto,Alpine,5,12,13,2,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,6,6,Soft,4
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,2,7,10,4,Soft,8
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,11,14,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,4,15,17,3,Soft,4
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,5,18,21,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,6,22,25,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,55,SAI,Carlos Sainz,Williams,1,1,4,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,55,SAI,Carlos Sainz,Williams,2,5,7,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,55,SAI,Carlos Sainz,Williams,3,8,10,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,63,RUS,George Russell,Mercedes,1,1,4,4,Soft,4
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,63,RUS,George Russell,Mercedes,2,5,7,3,Soft,8
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,63,RUS,George Russell,Mercedes,3,8,10,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,63,RUS,George Russell,Mercedes,4,11,13,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,63,RUS,George Russell,Mercedes,5,14,17,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,63,RUS,George Russell,Mercedes,6,18,20,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,4,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,77,BOT,Valtteri Bottas,Cadillac,2,5,7,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,77,BOT,Valtteri Bottas,Cadillac,3,8,10,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,81,PIA,Oscar Piastri,McLaren,1,1,4,4,Soft,4
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,81,PIA,Oscar Piastri,McLaren,2,5,8,4,Soft,8
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,81,PIA,Oscar Piastri,McLaren,3,9,12,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,81,PIA,Oscar Piastri,McLaren,4,13,15,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,81,PIA,Oscar Piastri,McLaren,5,16,18,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,81,PIA,Oscar Piastri,McLaren,6,19,21,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,3,3,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,4,7,4,Soft,0
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,8,11,4,Soft,0
 2026,12,Netherlands,Race,2026-08-23T13:00:00Z,1,NOR,Lando Norris,McLaren,1,1,2,2,Medium,0
 2026,12,Netherlands,Race,2026-08-23T13:00:00Z,1,NOR,Lando Norris,McLaren,2,3,21,19,Soft,3
 2026,12,Netherlands,Race,2026-08-23T13:00:00Z,1,NOR,Lando Norris,McLaren,3,22,47,26,Hard,0
@@ -1428,6 +3077,96 @@ Season,Round,Event,Session,Session_Start,Driver_Number,Driver_Code,Driver_Name,T
 2026,14,Madrid,Practice 1,2026-09-11T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,5,14,17,4,Soft,0
 2026,14,Madrid,Practice 1,2026-09-11T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,6,18,20,3,Soft,4
 2026,14,Madrid,Practice 1,2026-09-11T11:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,7,21,24,4,Soft,7
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,1,NOR,Lando Norris,McLaren,1,1,2,2,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,8,8,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,2,9,11,3,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,3,12,22,11,Soft,3
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,1,1,3,3,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,2,4,5,2,Medium,3
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,3,6,11,6,Medium,5
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,4,12,14,3,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,5,15,21,7,Medium,11
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,6,22,25,4,Soft,3
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,10,GAS,Pierre Gasly,Alpine,1,1,7,7,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,10,GAS,Pierre Gasly,Alpine,2,8,10,3,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,10,GAS,Pierre Gasly,Alpine,3,11,21,11,Medium,7
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,11,PER,Sergio Perez,Cadillac,1,1,8,8,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,11,PER,Sergio Perez,Cadillac,2,9,11,3,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,11,PER,Sergio Perez,Cadillac,3,12,13,2,Soft,3
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,11,PER,Sergio Perez,Cadillac,4,14,24,11,Medium,8
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,1,4,4,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,5,6,2,Medium,4
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,7,9,3,Medium,6
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,4,10,12,3,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,5,13,14,2,Soft,3
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,6,15,24,10,Medium,9
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1,5,5,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,2,6,6,1,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,3,7,16,10,Soft,1
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,1,9,9,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,2,10,12,3,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,3,13,15,3,Soft,3
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,4,16,26,11,Soft,6
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,18,STR,Lance Stroll,Aston Martin,1,1,9,9,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,18,STR,Lance Stroll,Aston Martin,2,10,14,5,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,18,STR,Lance Stroll,Aston Martin,3,15,20,6,Soft,5
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,1,1,8,8,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,2,9,11,3,Medium,8
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,3,12,13,2,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,4,14,15,2,Soft,2
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,5,16,26,11,Soft,4
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,23,ALB,Alexander Albon,Williams,1,1,5,5,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,23,ALB,Alexander Albon,Williams,2,6,10,5,Medium,5
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,23,ALB,Alexander Albon,Williams,3,11,14,4,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,23,ALB,Alexander Albon,Williams,4,15,22,8,Medium,10
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,1,1,9,9,Hard,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,2,10,12,3,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,3,13,16,4,Soft,3
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,4,17,22,6,Soft,7
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,1,1,5,5,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,2,6,8,3,Medium,5
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,3,9,11,3,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,4,12,14,3,Soft,3
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,5,15,17,3,Medium,8
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,6,18,21,4,Medium,11
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,1,9,9,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,10,12,3,Medium,9
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,13,15,3,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,4,16,26,11,Soft,3
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,1,5,5,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,6,10,5,Medium,5
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,11,13,3,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,4,14,15,2,Soft,3
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,43,COL,Franco Colapinto,Alpine,1,1,7,7,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,43,COL,Franco Colapinto,Alpine,2,8,10,3,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,43,COL,Franco Colapinto,Alpine,3,11,11,1,Soft,3
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,43,COL,Franco Colapinto,Alpine,4,12,22,11,Medium,7
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,1,1,5,5,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,2,6,8,3,Medium,5
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,9,13,5,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,4,14,23,10,Medium,8
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,55,SAI,Carlos Sainz,Williams,1,1,3,3,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,55,SAI,Carlos Sainz,Williams,2,4,10,7,Medium,3
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,55,SAI,Carlos Sainz,Williams,3,11,15,5,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,55,SAI,Carlos Sainz,Williams,4,16,21,6,Medium,10
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,55,SAI,Carlos Sainz,Williams,5,22,25,4,Soft,5
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,63,RUS,George Russell,Mercedes,1,1,3,3,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,63,RUS,George Russell,Mercedes,2,4,10,7,Medium,3
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,63,RUS,George Russell,Mercedes,3,11,12,2,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,63,RUS,George Russell,Mercedes,4,13,15,3,Soft,2
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,63,RUS,George Russell,Mercedes,5,16,25,10,Medium,10
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,77,BOT,Valtteri Bottas,Cadillac,1,1,5,5,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,77,BOT,Valtteri Bottas,Cadillac,2,6,9,4,Medium,5
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,77,BOT,Valtteri Bottas,Cadillac,3,10,13,4,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,77,BOT,Valtteri Bottas,Cadillac,4,14,24,11,Soft,4
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,81,PIA,Oscar Piastri,McLaren,1,1,8,8,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,81,PIA,Oscar Piastri,McLaren,2,9,14,6,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,81,PIA,Oscar Piastri,McLaren,3,15,24,10,Medium,8
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,1,6,6,Medium,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,7,9,3,Medium,6
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,10,12,3,Medium,9
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,4,13,15,3,Soft,0
+2026,14,Madrid,Practice 2,2026-09-11T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,5,16,26,11,Medium,12
 2026,14,Madrid,Practice 3,2026-09-12T10:30:00Z,1,NOR,Lando Norris,McLaren,1,1,6,6,Soft,0
 2026,14,Madrid,Practice 3,2026-09-12T10:30:00Z,1,NOR,Lando Norris,McLaren,2,7,13,7,Soft,0
 2026,14,Madrid,Practice 3,2026-09-12T10:30:00Z,3,VER,Max Verstappen,Red Bull Racing,1,1,2,2,Soft,0
