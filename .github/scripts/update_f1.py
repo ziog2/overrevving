@@ -40,7 +40,7 @@ FINAL_AFTER = timedelta(hours=3)     # a session is re-read until 3 h after its 
 GIVE_UP_AFTER = timedelta(days=3)    # ...or 3 days if OpenF1 still has no laps for it
 FULL_REFRESH = timedelta(hours=12)   # Jolpica classifications re-read at least this often
 
-FORMAT = 2  # bump when the stored session format changes: every session is read again
+FORMAT = 3  # bump when the stored session format changes: every session is read again
 START = time.time()
 NOW = datetime.now(timezone.utc)
 _last_call = {}
@@ -455,14 +455,20 @@ def add_positions(laps):
     are appended (the caller then drops start)."""
     done = {}  # lap -> [(finish time, driver)]
     for drv, rows in laps.items():
+        by_lap = {row[0]: row for row in rows}
+        last = max(by_lap) if by_lap else 0
         prev_end = None
-        for i, row in enumerate(rows):
-            start = parse_iso(row[9]) or prev_end
-            nxt = parse_iso(rows[i + 1][9]) if i + 1 < len(rows) and rows[i + 1][0] == row[0] + 1 else None
-            end = nxt or (start + timedelta(seconds=row[1]) if start and row[1] else None)
+        for n in range(1, last + 1):
+            row = by_lap.get(n)
+            nxt = by_lap.get(n + 1)
+            # end of lap n = start of lap n+1 (also fills laps missing in OpenF1)
+            end = parse_iso(nxt[9]) if nxt and nxt[9] else None
+            if not end and row:
+                start = parse_iso(row[9]) or prev_end
+                end = start + timedelta(seconds=row[1]) if start and row[1] else None
             prev_end = end
             if end:
-                done.setdefault(row[0], []).append((end, drv))
+                done.setdefault(n, []).append((end, drv))
     rank = {}
     for lap, items in done.items():
         items.sort()
