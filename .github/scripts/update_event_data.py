@@ -1000,8 +1000,101 @@ def main():
         print("\nNessun nuovo dato da aggiornare in js/motogp_event_data.js.")
 
 
-def update_moto2():
-    event_moto2_path = "js/moto2_event_data.js"
+def race_pdf_folder(rac_sess):
+    """Folder of the race PDFs on resources.motogp.com: RAC, or RAC2 for a restart."""
+    num = (rac_sess or {}).get('number')
+    try:
+        return f"RAC{int(num)}" if num and int(num) > 1 else "RAC"
+    except (TypeError, ValueError):
+        return "RAC"
+
+
+def race_looks_partial(race):
+    """True when a stored race classification is the interrupted first part
+    (official points are given only for the restart: the winner has 0)."""
+    if not race:
+        return False
+    first = race[0]
+    try:
+        return float(first.get('pts') or 0) == 0
+    except (TypeError, ValueError):
+        return True
+
+
+def drop_non_participants(rows):
+    """Remove rows of riders who did not run in the session (no position, no laps)."""
+    out = []
+    for r in rows or []:
+        laps = r.get('laps')
+        if r.get('pos') is None and laps in (0, '0', '-', None):
+            continue
+        out.append(r)
+    return out
+
+
+def has_duplicates(rows):
+    names = [r.get('rider') for r in (rows or []) if isinstance(r, dict)]
+    return len(names) != len(set(names))
+
+
+def drop_round_entry(text, block_marker, short):
+    """Remove '"<short>": {...}' from the object that follows block_marker
+    (e.g. 'const EVENT_LAPS_DATA' or '"RAC":'), so it is extracted again."""
+    idx = text.find(block_marker)
+    if idx == -1:
+        return text
+    m = re.search(r'\{', text[idx + len(block_marker):])
+    if not m:
+        return text
+    obj_start = idx + len(block_marker) + m.start()
+    # end of that object (balanced braces)
+    obj_end = None
+    depth = 0
+    in_str = esc = False
+    for i in range(obj_start, len(text)):
+        ch = text[i]
+        if esc:
+            esc = False
+            continue
+        if ch == '\\':
+            esc = in_str
+            continue
+        if ch == '"':
+            in_str = not in_str
+            continue
+        if not in_str:
+            if ch == '{':
+                depth += 1
+            elif ch == '}':
+                depth -= 1
+                if depth == 0:
+                    obj_end = i + 1
+                    break
+    if obj_end is None:
+        return text
+    body = text[obj_start:obj_end]
+    s0, e0, _ = find_matching_object(body, short)
+    if s0 is None:
+        return text
+    e = e0
+    while e < len(body) and body[e] in ' \t\r\n':
+        e += 1
+    if e < len(body) and body[e] == ',':
+        e += 1
+    else:
+        # last entry: remove the comma before it instead
+        b = s0
+        while b > 0 and body[b - 1] in ' \t\r\n':
+            b -= 1
+        if b > 0 and body[b - 1] == ',':
+            s0 = b - 1
+    body = body[:s0] + body[e:]
+    return text[:obj_start] + body + text[obj_end:]
+
+
+def update_light_class(cls, label, cat_uuid, default_laps):
+    """Moto2 / Moto3 event data (js/<cls>_event_data.js)."""
+    event_moto2_path = f"js/{cls}_event_data.js"
     if not os.path.exists(event_moto2_path):
         return
 
@@ -1009,12 +1102,12 @@ def update_moto2():
         html_content = f.read()
 
     orig_len = len(html_content)
-    CAT_MOTO2 = "549640b8-fd9c-4245-acfd-60e4bc38b25c"
+    CAT_MOTO2 = cat_uuid
     events_url = f"https://api.motogp.pulselive.com/motogp/v1/results/events?seasonUuid={SEASON_UUID}&categoryUuid={CAT_MOTO2}"
     try:
         events = http_get(events_url)
     except Exception as e:
-        print(f"Errore caricamento lista eventi Moto2: {e}")
+        print(f"Errore caricamento lista eventi {label}: {e}")
         return
 
     relevant_events = [
@@ -1040,8 +1133,11 @@ def update_moto2():
         pr_sess = next((s for s in sessions if s.get('type') == 'PR' and s.get('status') == 'FINISHED'), None)
         q_sess  = sorted([s for s in sessions if s.get('type') == 'Q' and s.get('status') == 'FINISHED'], key=lambda s: s.get('date', ''))
         rac_sessions = [s for s in sessions if str(s.get('type', '')).startswith('RAC')]
-        rac_sess = next((s for s in rac_sessions if s.get('status') == 'FINISHED'), None)
+        # A red-flagged race restarted from scratch has two sessions (RAC, RAC2):
+        # the result that counts is always the last finished one.
+        rac_sess = next((s for s in reversed(rac_sessions) if s.get('status') == 'FINISHED'), None)
         raw_rac_sess = rac_sessions[-1] if rac_sessions else None
+        rac_folder = race_pdf_folder(rac_sess)
 
         q1_sess = q_sess[0] if len(q_sess) >= 1 else None
         q2_sess = q_sess[1] if len(q_sess) >= 2 else None
@@ -1080,6 +1176,18 @@ def update_moto2():
             has_q2  = bool(existing.get("q2") and len(existing["q2"]) > 0)
             has_race = bool(existing.get("race") and len(existing["race"]) > 0)
 
+            # Self-repair: stored race taken from the first part of a restarted
+            # race (winner with 0 points), or a grid/Q2 with duplicated riders.
+            if has_race and rac_sess and rac_folder != "RAC" and race_looks_partial(existing.get("race")):
+                print(f"  ! {short}: gara salvata = parte 1 interrotta, ricarico {rac_folder}")
+                has_race = False
+                html_content = drop_round_entry(html_content, 'const EVENT_LAPS_DATA', short)
+                html_content = drop_round_entry(html_content, '"RAC":', short)
+            if has_q2 and (has_duplicates(existing.get("grid")) or has_duplicates(existing.get("q2")) or len(existing.get("q2") or []) > 20):
+                print(f"  ! {short}: griglia/Q2 con piloti duplicati, ricarico Q1/Q2")
+                has_q1 = has_q2 = False
+                existing["grid"] = []
+
             needs_update = False
             fp1 = existing.get("fp1", [])
             pr  = existing.get("pr", [])
@@ -1113,7 +1221,8 @@ def update_moto2():
                     needs_update = True
 
             if q2_sess and (not has_q2 or not existing):
-                new_q2 = fmt_class_m2(q2_sess['id'])
+                # Q2 lists also the riders who did not take part (no position, 0 laps)
+                new_q2 = drop_non_participants(fmt_class_m2(q2_sess['id']))
                 if new_q2:
                     q2 = new_q2
                     needs_update = True
@@ -1125,15 +1234,15 @@ def update_moto2():
                     needs_update = True
 
             grid = existing.get("grid", [])
-            if q2 and (not grid or len(grid) == 0):
-                promoted = set(r['rider'] for r in q1[:4])
+            if q2 and (not grid or len(grid) == 0 or has_duplicates(grid)):
                 p = 1
                 new_grid = []
-                for r in q2:
+                for r in drop_non_participants(q2):
                     new_grid.append({"pos": p, "rider": r['rider'], "laps": r['laps'], "time": r['time'], "status": "INSTND", "pts": None})
                     p += 1
+                in_grid = set(r['rider'] for r in new_grid)
                 for r in q1:
-                    if r['rider'] not in promoted:
+                    if r['rider'] not in in_grid:
                         new_grid.append({"pos": p, "rider": r['rider'], "laps": r['laps'], "time": r['time'], "status": "INSTND", "pts": None})
                         p += 1
                 grid = new_grid
@@ -1155,7 +1264,7 @@ def update_moto2():
                 html_content = html_content[:idx_s_start] + new_s_slice + html_content[idx_s_end:]
                 existing = static_obj
                 updated = True
-                print(f"✓ Aggiornato blocco {short} in STATIC_EVENT_DATA Moto2!")
+                print(f"✓ Aggiornato blocco {short} in STATIC_EVENT_DATA {label}!")
 
         # Weather update
         idx_w_start = html_content.find('const SESSION_WEATHER_DATA = {')
@@ -1189,25 +1298,25 @@ def update_moto2():
                         new_w_slice = w_slice[:pos_in] + f'\n  "{short}": {merged_w_json},' + w_slice[pos_in:]
                     html_content = html_content[:idx_w_start] + new_w_slice + html_content[idx_w_end:]
                     updated = True
-                    print(f"✓ Aggiornato meteo {short} in SESSION_WEATHER_DATA Moto2!")
+                    print(f"✓ Aggiornato meteo {short} in SESSION_WEATHER_DATA {label}!")
 
         cal_name = SHORT_TO_CAL_NAME.get(short)
         if cal_name:
             rac_cond = get_track_cond(rac_sess) if rac_sess else (get_track_cond(raw_rac_sess) if (raw_rac_sess and raw_rac_sess.get('status') == 'CANCELLED') else None)
             if rac_cond:
-                update_file_calendar_weather("category.html", cal_name, f"RACE: {rac_cond}", cat_section="moto2")
+                update_file_calendar_weather("category.html", cal_name, f"RACE: {rac_cond}", cat_section=cls)
 
         # Lap charts & sectors from Analysis.pdf
         if rac_sess:
             idx_rac_sec = html_content.find('const EVENT_LAPS_DATA =')
             rac_sec_present = (f'"{short}":' in html_content[idx_rac_sec:]) if idx_rac_sec != -1 else False
             if not rac_sec_present:
-                rf = "RAC2" if short == 'THA' else "RAC"
-                ana_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/Moto2/{rf}/Analysis.pdf"
+                rf = rac_folder
+                ana_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/{label}/{rf}/Analysis.pdf"
                 b = download_bytes(ana_url)
                 if b:
                     rac_class = existing.get("race", [])
-                    win_laps = int(rac_class[0]['laps']) if (rac_class and str(rac_class[0].get('laps', '')).isdigit()) else 25
+                    win_laps = int(rac_class[0]['laps']) if (rac_class and str(rac_class[0].get('laps', '')).isdigit()) else default_laps
                     sec_data = extract_sectors_from_pdf(b, max_laps=win_laps)
                     if sec_data:
                         sec_json = json.dumps(sec_data, separators=(',', ':'))
@@ -1216,7 +1325,7 @@ def update_moto2():
                             pos = m_sec.end()
                             html_content = html_content[:pos] + f'\n    "{short}": ' + sec_json + ',' + html_content[pos:]
                             updated = True
-                            print(f"  ✓ Inseriti Settori Moto2 {short} ({len(sec_data)} piloti)!")
+                            print(f"  ✓ Inseriti Settori {label} {short} ({len(sec_data)} piloti)!")
 
                         lap_chart = compute_lap_chart_from_sectors(sec_data, win_laps)
                         if lap_chart and lap_chart.get('riders'):
@@ -1226,264 +1335,28 @@ def update_moto2():
                                 pos = m_lc.end()
                                 html_content = html_content[:pos] + f'\n        "{short}": ' + lap_json + ',' + html_content[pos:]
                                 updated = True
-                                print(f"  ✓ Inserito LapChart Moto2 {short}!")
+                                print(f"  ✓ Inserito LapChart {label} {short}!")
 
     if updated:
         if len(html_content) < orig_len * 0.95:
             raise RuntimeError(f"ABORT: html_content shrunk suspiciously from {orig_len} to {len(html_content)}")
         for req_tag in ("const SESSION_WEATHER_DATA =", "const STATIC_EVENT_DATA =", "const EVENT_LAP_CHARTS_DATA =", "const EVENT_LAPS_DATA =", "// END_STATIC_EVENT_DATA"):
             if req_tag not in html_content:
-                raise RuntimeError(f"ABORT: Missing required section '{req_tag}' in js/moto2_event_data.js")
+                raise RuntimeError(f"ABORT: Missing required section '{req_tag}' in js/{cls}_event_data.js")
 
         with open(event_moto2_path, "w", encoding="utf-8") as f:
             f.write(html_content)
-        print("\n✓ js/moto2_event_data.js aggiornato e validato con successo!")
+        print(f"\n✓ js/{cls}_event_data.js aggiornato e validato con successo!")
     else:
-        print("\nNessun nuovo dato da aggiornare in js/moto2_event_data.js.")
+        print(f"\nNessun nuovo dato da aggiornare in js/{cls}_event_data.js.")
 
+
+def update_moto2():
+    update_light_class("moto2", "Moto2", "549640b8-fd9c-4245-acfd-60e4bc38b25c", 25)
 
 
 def update_moto3():
-    event_moto3_path = "js/moto3_event_data.js"
-    if not os.path.exists(event_moto3_path):
-        return
-
-    with open(event_moto3_path, "r", encoding="utf-8") as f:
-        html_content = f.read()
-
-    orig_len = len(html_content)
-    CAT_MOTO3 = "954f7e65-2ef2-4423-b949-4961cc603e45"
-    events_url = f"https://api.motogp.pulselive.com/motogp/v1/results/events?seasonUuid={SEASON_UUID}&categoryUuid={CAT_MOTO3}"
-    try:
-        events = http_get(events_url)
-    except Exception as e:
-        print(f"Errore caricamento lista eventi Moto3: {e}")
-        return
-
-    relevant_events = [
-        ev for ev in events
-        if isinstance(ev, dict)
-        and ev.get('status') in ('FINISHED', 'CURRENT', 'ONGOING', 'RUNNING', 'LIVE', 'IN_PROGRESS')
-        and not str(ev.get('short_name', '')).endswith(('1', '2', '3'))
-    ]
-
-    updated = False
-    for ev in relevant_events:
-        short = ev.get('short_name')
-        ev_id = ev.get('id')
-        if not short or not ev_id: continue
-
-        sessions_url = f"https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid={ev_id}&categoryUuid={CAT_MOTO3}"
-        try:
-            sessions = http_get(sessions_url)
-        except Exception as e:
-            continue
-
-        fp_sess = [s for s in sessions if s.get('type') == 'FP' and s.get('status') == 'FINISHED']
-        pr_sess = next((s for s in sessions if s.get('type') == 'PR' and s.get('status') == 'FINISHED'), None)
-        q_sess  = sorted([s for s in sessions if s.get('type') == 'Q' and s.get('status') == 'FINISHED'], key=lambda s: s.get('date', ''))
-        rac_sessions = [s for s in sessions if str(s.get('type', '')).startswith('RAC')]
-        rac_sess = next((s for s in reversed(rac_sessions) if s.get('status') == 'FINISHED'), None)
-        raw_rac_sess = rac_sessions[-1] if rac_sessions else None
-
-        q1_sess = q_sess[0] if len(q_sess) >= 1 else None
-        q2_sess = q_sess[1] if len(q_sess) >= 2 else None
-
-        idx_s_start = html_content.find('const STATIC_EVENT_DATA = {')
-        idx_s_end = html_content.find('const EVENT_LAP_CHARTS_DATA =', idx_s_start) if idx_s_start != -1 else -1
-
-        existing = {}
-        if idx_s_start != -1 and idx_s_end != -1:
-            s_slice = html_content[idx_s_start:idx_s_end]
-            s_start, s_end, s_parsed = find_matching_object(s_slice, short)
-            existing = s_parsed if isinstance(s_parsed, dict) else {}
-            def fmt_class_m3(sid):
-                if not sid: return []
-                u = f"https://api.motogp.pulselive.com/motogp/v1/results/session/{sid}/classification?categoryUuid={CAT_MOTO3}"
-                try:
-                    d = http_get(u)
-                    res = []
-                    for idx, c in enumerate(d.get('classification', []), 1):
-                        res.append({
-                            "pos": c.get('position', idx),
-                            "rider": clean_name(c.get('rider', {}).get('full_name') if c.get('rider') else 'Rider'),
-                            "laps": c.get('total_laps') if c.get('total_laps') is not None else (c.get('laps') if c.get('laps') is not None else "-"),
-                            "time": c.get('time') if c.get('time') else (c.get('best_lap', {}).get('time') if c.get('best_lap') else "-"),
-                            "status": c.get('status', 'INSTND'),
-                            "pts": c.get('points', None)
-                        })
-                    return res
-                except Exception:
-                    return []
-
-            has_fp1 = bool(existing.get("fp1") and len(existing["fp1"]) > 0)
-            has_pr  = bool(existing.get("pr") and len(existing["pr"]) > 0)
-            has_fp2 = bool(existing.get("fp2") and len(existing["fp2"]) > 0)
-            has_q1  = bool(existing.get("q1") and len(existing["q1"]) > 0)
-            has_q2  = bool(existing.get("q2") and len(existing["q2"]) > 0)
-            has_race = bool(existing.get("race") and len(existing["race"]) > 0)
-
-            needs_update = False
-            fp1 = existing.get("fp1", [])
-            pr  = existing.get("pr", [])
-            fp2 = existing.get("fp2", [])
-            q1  = existing.get("q1", [])
-            q2  = existing.get("q2", [])
-            rac = existing.get("race", [])
-
-            if len(fp_sess) >= 1 and (not has_fp1 or not existing):
-                new_fp1 = fmt_class_m3(fp_sess[0]['id'])
-                if new_fp1:
-                    fp1 = new_fp1
-                    needs_update = True
-
-            if pr_sess and (not has_pr or not existing):
-                new_pr = fmt_class_m3(pr_sess['id'])
-                if new_pr:
-                    pr = new_pr
-                    needs_update = True
-
-            if len(fp_sess) >= 2 and (not has_fp2 or not existing):
-                new_fp2 = fmt_class_m3(fp_sess[1]['id'])
-                if new_fp2:
-                    fp2 = new_fp2
-                    needs_update = True
-
-            if q1_sess and (not has_q1 or not existing):
-                new_q1 = fmt_class_m3(q1_sess['id'])
-                if new_q1:
-                    q1 = new_q1
-                    needs_update = True
-
-            if q2_sess and (not has_q2 or not existing):
-                new_q2 = fmt_class_m3(q2_sess['id'])
-                if new_q2:
-                    q2 = new_q2
-                    needs_update = True
-
-            if rac_sess and (not has_race or not existing):
-                new_rac = fmt_class_m3(rac_sess['id'])
-                if new_rac:
-                    rac = new_rac
-                    needs_update = True
-
-            grid = existing.get("grid", [])
-            if q2 and (not grid or len(grid) == 0):
-                promoted = set(r['rider'] for r in q1[:4])
-                p = 1
-                new_grid = []
-                for r in q2:
-                    new_grid.append({"pos": p, "rider": r['rider'], "laps": r['laps'], "time": r['time'], "status": "INSTND", "pts": None})
-                    p += 1
-                for r in q1:
-                    if r['rider'] not in promoted:
-                        new_grid.append({"pos": p, "rider": r['rider'], "laps": r['laps'], "time": r['time'], "status": "INSTND", "pts": None})
-                        p += 1
-                grid = new_grid
-                needs_update = True
-
-            if needs_update or (not existing and (fp1 or pr or fp2 or q1 or q2 or rac)):
-                static_obj = {
-                    "fp1": fp1, "pr": pr, "fp2": fp2, "q1": q1, "q2": q2,
-                    "grid": grid, "race": rac
-                }
-                static_json = json.dumps(static_obj, separators=(',', ':'))
-                if s_start is not None and s_end is not None:
-                    new_s_entry = f'"{short}": {static_json}'
-                    new_s_slice = s_slice[:s_start] + new_s_entry + s_slice[s_end:]
-                else:
-                    m_insert = re.search(r'const STATIC_EVENT_DATA\s*=\s*\{', s_slice)
-                    pos_in = m_insert.end()
-                    new_s_slice = s_slice[:pos_in] + f'\n  "{short}": {static_json},' + s_slice[pos_in:]
-                html_content = html_content[:idx_s_start] + new_s_slice + html_content[idx_s_end:]
-                existing = static_obj
-                updated = True
-                print(f"✓ Inseriti risultati {short} in STATIC_EVENT_DATA Moto3!")
-
-        # Weather
-        idx_w_start = html_content.find('const SESSION_WEATHER_DATA = {')
-        idx_w_end = html_content.find('const STATIC_EVENT_DATA =', idx_w_start) if idx_w_start != -1 else -1
-
-        if idx_w_start != -1 and idx_w_end != -1:
-            w_slice = html_content[idx_w_start:idx_w_end]
-            w_start, w_end, w_parsed = find_matching_object(w_slice, short)
-            weather_obj = {
-                "grid": format_cond(rac_sess or q2_sess),
-                "race": format_cond(rac_sess or raw_rac_sess),
-                "fp1": format_cond(fp_sess[0] if len(fp_sess) >= 1 else None),
-                "fp2": format_cond(fp_sess[1] if len(fp_sess) >= 2 else None),
-                "pr": format_cond(pr_sess),
-                "q2": format_cond(q2_sess),
-                "q1": format_cond(q1_sess)
-            }
-            has_w = any(isinstance(v, str) and ('°C' in v or 'Wet' in v or v == 'Cancelled') for v in weather_obj.values())
-            if has_w:
-                merged_w = dict(w_parsed) if isinstance(w_parsed, dict) else weather_obj
-                for k, v in weather_obj.items():
-                    if '°C' in v or 'Wet' in v or v == 'Cancelled':
-                        merged_w[k] = v
-                if merged_w != w_parsed:
-                    merged_w_json = json.dumps(merged_w, separators=(',', ':'))
-                    if w_start is not None and w_end is not None:
-                        new_w_entry = f'"{short}": {merged_w_json}'
-                        new_w_slice = w_slice[:w_start] + new_w_entry + w_slice[w_end:]
-                    else:
-                        m_insert = re.search(r'const SESSION_WEATHER_DATA\s*=\s*\{', w_slice)
-                        pos_in = m_insert.end()
-                        new_w_slice = w_slice[:pos_in] + f'\n  "{short}": {merged_w_json},' + w_slice[pos_in:]
-                    html_content = html_content[:idx_w_start] + new_w_slice + html_content[idx_w_end:]
-                    updated = True
-                    print(f"✓ Aggiornato meteo {short} in SESSION_WEATHER_DATA Moto3!")
-
-        cal_name = SHORT_TO_CAL_NAME.get(short)
-        if cal_name:
-            rac_cond = get_track_cond(rac_sess) if rac_sess else (get_track_cond(raw_rac_sess) if (raw_rac_sess and raw_rac_sess.get('status') == 'CANCELLED') else None)
-            if rac_cond:
-                update_file_calendar_weather("category.html", cal_name, f"RACE: {rac_cond}", cat_section="moto3")
-
-        # Lap charts & sectors from Analysis.pdf
-        if rac_sess:
-            idx_rac_sec = html_content.find('const EVENT_LAPS_DATA =')
-            rac_sec_present = (f'"{short}":' in html_content[idx_rac_sec:]) if idx_rac_sec != -1 else False
-            if not rac_sec_present:
-                rf = "RAC2" if short == 'BRA' else "RAC"
-                ana_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/Moto3/{rf}/Analysis.pdf"
-                b = download_bytes(ana_url)
-                if b:
-                    rac_class = existing.get("race", [])
-                    win_laps = int(rac_class[0]['laps']) if (rac_class and str(rac_class[0].get('laps', '')).isdigit()) else 19
-                    sec_data = extract_sectors_from_pdf(b, max_laps=win_laps)
-                    if sec_data:
-                        sec_json = json.dumps(sec_data, separators=(',', ':'))
-                        m_sec = re.search(r'const EVENT_LAPS_DATA\s*=\s*\{', html_content)
-                        if m_sec:
-                            pos = m_sec.end()
-                            html_content = html_content[:pos] + f'\n    "{short}": ' + sec_json + ',' + html_content[pos:]
-                            updated = True
-                            print(f"  ✓ Inseriti Settori Moto3 {short} ({len(sec_data)} piloti)!")
-
-                        lap_chart = compute_lap_chart_from_sectors(sec_data, win_laps)
-                        if lap_chart and lap_chart.get('riders'):
-                            lap_json = json.dumps(lap_chart, separators=(',', ':'))
-                            m_lc = re.search(r'"RAC":\s*\{', html_content)
-                            if m_lc:
-                                pos = m_lc.end()
-                                html_content = html_content[:pos] + f'\n        "{short}": ' + lap_json + ',' + html_content[pos:]
-                                updated = True
-                                print(f"  ✓ Inserito LapChart Moto3 {short}!")
-
-    if updated:
-        if len(html_content) < orig_len * 0.95:
-            raise RuntimeError(f"ABORT: html_content shrunk suspiciously from {orig_len} to {len(html_content)}")
-        for req_tag in ("const SESSION_WEATHER_DATA =", "const STATIC_EVENT_DATA =", "const EVENT_LAP_CHARTS_DATA =", "const EVENT_LAPS_DATA =", "// END_STATIC_EVENT_DATA"):
-            if req_tag not in html_content:
-                raise RuntimeError(f"ABORT: Missing required section '{req_tag}' in js/moto3_event_data.js")
-
-        with open(event_moto3_path, "w", encoding="utf-8") as f:
-            f.write(html_content)
-        print("\n✓ js/moto3_event_data.js aggiornato e validato con successo!")
-    else:
-        print("\nNessun nuovo dato da aggiornare in js/moto3_event_data.js.")
+    update_light_class("moto3", "Moto3", "954f7e65-2ef2-4423-b949-4961cc603e45", 19)
 
 
 if __name__ == '__main__':
