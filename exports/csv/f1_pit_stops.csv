@@ -1,0 +1,465 @@
+Season,Round,Event,Session,Session_Start,Driver_Number,Driver_Code,Driver_Name,Team,Lap,Pit_Lane_s,Stationary_s
+2026,13,Italy,Race,2026-09-06T13:00:00Z,63,RUS,George Russell,Mercedes,3,1846.2,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,10,GAS,Pierre Gasly,Alpine,3,1844.6,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,3,VER,Max Verstappen,Red Bull Racing,3,1844.1,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,3,VER,Max Verstappen,Red Bull Racing,28,24.9,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,43,COL,Franco Colapinto,Alpine,3,1844.9,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,81,PIA,Oscar Piastri,McLaren,3,1840.4,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,1,NOR,Lando Norris,McLaren,3,1840.7,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,1842.6,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,1845.2,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,1843.4,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,1842.6,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,27,27.2,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,3,1842.7,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,1842.6,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,28,25.0,2.7
+2026,13,Italy,Race,2026-09-06T13:00:00Z,27,HUL,Nico Hulkenberg,Audi,3,1844.1,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,27,HUL,Nico Hulkenberg,Audi,27,24.2,2.4
+2026,13,Italy,Race,2026-09-06T13:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,3,1840.0,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,3,1841.5,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,12,31.2,9.0
+2026,13,Italy,Race,2026-09-06T13:00:00Z,55,SAI,Carlos Sainz,Williams,3,1842.7,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,55,SAI,Carlos Sainz,Williams,27,24.6,2.6
+2026,13,Italy,Race,2026-09-06T13:00:00Z,11,PER,Sergio Perez,Cadillac,3,1842.5,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,11,PER,Sergio Perez,Cadillac,27,28.5,6.2
+2026,13,Italy,Race,2026-09-06T13:00:00Z,23,ALB,Alexander Albon,Williams,3,1842.5,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,23,ALB,Alexander Albon,Williams,46,26.4,4.4
+2026,13,Italy,Race,2026-09-06T13:00:00Z,77,BOT,Valtteri Bottas,Cadillac,3,1841.8,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,77,BOT,Valtteri Bottas,Cadillac,27,35.3,6.9
+2026,13,Italy,Race,2026-09-06T13:00:00Z,18,STR,Lance Stroll,Aston Martin,3,1842.0,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,3,1839.4,
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,14,31.8,3.0
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,3,VER,Max Verstappen,Red Bull Racing,14,31.1,2.4
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,63,RUS,George Russell,Mercedes,14,30.7,2.3
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,63,RUS,George Russell,Mercedes,28,30.6,2.2
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,43,COL,Franco Colapinto,Alpine,14,31.7,2.8
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,14,31.8,3.0
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,27,HUL,Nico Hulkenberg,Audi,14,31.0,2.4
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,14,32.2,2.6
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,23,ALB,Alexander Albon,Williams,14,31.2,3.7
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,11,PER,Sergio Perez,Cadillac,14,32.2,3.0
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,14,43.8,14.7
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,37,32.0,3.0
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,1,NOR,Lando Norris,McLaren,15,35.1,
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,55,SAI,Carlos Sainz,Williams,23,46.4,17.9
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,55,SAI,Carlos Sainz,Williams,31,31.4,
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,77,BOT,Valtteri Bottas,Cadillac,29,31.7,2.9
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,77,BOT,Valtteri Bottas,Cadillac,43,31.7,2.8
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,33,33.3,4.5
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,43,31.4,2.7
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,36,31.4,2.7
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,81,PIA,Oscar Piastri,McLaren,42,31.4,
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,44,30.9,
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,47,30.8,2.5
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,48,31.3,2.7
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,10,GAS,Pierre Gasly,Alpine,55,31.5,2.8
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,55,SAI,Carlos Sainz,Williams,20,20.7,2.5
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,55,SAI,Carlos Sainz,Williams,30,21.4,3.2
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,55,SAI,Carlos Sainz,Williams,36,15.9,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,77,BOT,Valtteri Bottas,Cadillac,26,23.0,4.6
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,77,BOT,Valtteri Bottas,Cadillac,36,15.0,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,10,GAS,Pierre Gasly,Alpine,30,20.7,2.6
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,12,ANT,Kimi Antonelli,Mercedes,30,20.8,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,12,ANT,Kimi Antonelli,Mercedes,36,16.3,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,1,NOR,Lando Norris,McLaren,30,20.8,3.5
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,43,COL,Franco Colapinto,Alpine,30,20.7,2.4
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,30,21.3,3.5
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,36,16.3,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,30,21.4,3.3
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,36,16.1,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,30,22.2,3.8
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,36,16.0,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,5,BOR,Gabriel Bortoleto,Audi,30,20.4,2.4
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,5,BOR,Gabriel Bortoleto,Audi,36,15.2,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,11,PER,Sergio Perez,Cadillac,30,22.3,3.4
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,11,PER,Sergio Perez,Cadillac,36,15.3,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,63,RUS,George Russell,Mercedes,31,20.7,2.3
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,63,RUS,George Russell,Mercedes,36,15.1,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,81,PIA,Oscar Piastri,McLaren,31,20.5,2.5
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,81,PIA,Oscar Piastri,McLaren,36,15.1,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,3,VER,Max Verstappen,Red Bull Racing,31,20.8,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,3,VER,Max Verstappen,Red Bull Racing,36,15.2,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,31,21.9,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,36,15.2,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,16,LEC,Charles Leclerc,Ferrari,31,22.0,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,16,LEC,Charles Leclerc,Ferrari,36,15.5,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,44,HAM,Lewis Hamilton,Ferrari,31,22.1,3.8
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,44,HAM,Lewis Hamilton,Ferrari,36,16.5,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,30,LAW,Liam Lawson,Racing Bulls,31,21.7,3.7
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,30,LAW,Liam Lawson,Racing Bulls,36,23.7,5.7
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,27,HUL,Nico Hulkenberg,Audi,32,20.1,2.5
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,27,HUL,Nico Hulkenberg,Audi,36,15.3,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,11,PER,Sergio Perez,Cadillac,1,38.0,5.3
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,11,PER,Sergio Perez,Cadillac,2,41.7,12.3
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,11,PER,Sergio Perez,Cadillac,9,29.9,3.8
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,11,PER,Sergio Perez,Cadillac,18,28.9,3.1
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,11,PER,Sergio Perez,Cadillac,21,29.2,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,11,PER,Sergio Perez,Cadillac,39,31.3,5.6
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,11,PER,Sergio Perez,Cadillac,44,28.9,3.2
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,81,PIA,Oscar Piastri,McLaren,2,81.4,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,81,PIA,Oscar Piastri,McLaren,9,29.2,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,81,PIA,Oscar Piastri,McLaren,33,28.3,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,81,PIA,Oscar Piastri,McLaren,45,27.4,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,5,BOR,Gabriel Bortoleto,Audi,2,73.9,2.5
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,5,BOR,Gabriel Bortoleto,Audi,9,27.9,2.2
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,5,BOR,Gabriel Bortoleto,Audi,15,36.8,11.4
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,5,BOR,Gabriel Bortoleto,Audi,34,51.8,26.0
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,5,BOR,Gabriel Bortoleto,Audi,44,27.7,2.3
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,18,STR,Lance Stroll,Aston Martin,2,60.4,2.4
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,18,STR,Lance Stroll,Aston Martin,9,28.0,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,18,STR,Lance Stroll,Aston Martin,28,28.3,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,18,STR,Lance Stroll,Aston Martin,43,27.4,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,27,HUL,Nico Hulkenberg,Audi,2,61.2,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,27,HUL,Nico Hulkenberg,Audi,8,27.6,2.4
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,27,HUL,Nico Hulkenberg,Audi,32,28.4,3.3
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,27,HUL,Nico Hulkenberg,Audi,45,28.3,3.1
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,16,LEC,Charles Leclerc,Ferrari,3,38.0,12.1
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,16,LEC,Charles Leclerc,Ferrari,9,28.7,3.0
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,16,LEC,Charles Leclerc,Ferrari,28,28.0,2.3
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,16,LEC,Charles Leclerc,Ferrari,43,28.2,2.7
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,12,ANT,Kimi Antonelli,Mercedes,9,27.7,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,12,ANT,Kimi Antonelli,Mercedes,33,27.6,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,12,ANT,Kimi Antonelli,Mercedes,44,27.2,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,3,VER,Max Verstappen,Red Bull Racing,9,27.6,2.2
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,3,VER,Max Verstappen,Red Bull Racing,33,27.8,2.4
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,3,VER,Max Verstappen,Red Bull Racing,43,27.6,2.2
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,63,RUS,George Russell,Mercedes,9,28.8,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,63,RUS,George Russell,Mercedes,32,27.6,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,63,RUS,George Russell,Mercedes,44,27.7,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,9,28.1,2.8
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,31,28.5,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,44,27.3,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,30,LAW,Liam Lawson,Racing Bulls,9,28.6,2.7
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,30,LAW,Liam Lawson,Racing Bulls,30,28.0,2.6
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,30,LAW,Liam Lawson,Racing Bulls,45,29.6,4.0
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,9,28.7,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,29,29.0,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,41,28.4,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,9,28.6,2.8
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,28,29.3,3.5
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,43,28.1,2.5
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,55,SAI,Carlos Sainz,Williams,9,32.1,6.3
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,55,SAI,Carlos Sainz,Williams,26,28.2,3.0
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,55,SAI,Carlos Sainz,Williams,42,39.7,12.7
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,23,ALB,Alexander Albon,Williams,9,32.5,5.1
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,23,ALB,Alexander Albon,Williams,16,27.6,2.2
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,23,ALB,Alexander Albon,Williams,29,27.9,2.7
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,1,NOR,Lando Norris,McLaren,9,30.8,5.3
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,1,NOR,Lando Norris,McLaren,34,28.2,2.8
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,1,NOR,Lando Norris,McLaren,45,27.9,2.6
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,14,ALO,Fernando Alonso,Aston Martin,9,28.3,2.7
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,14,ALO,Fernando Alonso,Aston Martin,31,27.6,3.0
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,14,ALO,Fernando Alonso,Aston Martin,45,27.8,2.4
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,10,GAS,Pierre Gasly,Alpine,9,28.2,2.5
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,10,GAS,Pierre Gasly,Alpine,25,27.8,2.5
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,10,GAS,Pierre Gasly,Alpine,37,27.9,2.6
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,10,GAS,Pierre Gasly,Alpine,45,28.3,2.7
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,43,COL,Franco Colapinto,Alpine,9,28.0,2.2
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,43,COL,Franco Colapinto,Alpine,31,27.6,2.1
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,43,COL,Franco Colapinto,Alpine,42,28.2,2.7
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,10,28.6,3.6
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,24,29.0,3.8
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,38,28.0,4.0
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,44,HAM,Lewis Hamilton,Ferrari,31,27.8,2.3
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,44,HAM,Lewis Hamilton,Ferrari,43,28.1,2.5
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,3,VER,Max Verstappen,Red Bull Racing,2,18.5,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,3,VER,Max Verstappen,Red Bull Racing,3,19.2,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,3,VER,Max Verstappen,Red Bull Racing,4,22.9,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,44,HAM,Lewis Hamilton,Ferrari,2,18.4,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,19.3,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,44,HAM,Lewis Hamilton,Ferrari,4,23.3,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,16,LEC,Charles Leclerc,Ferrari,2,18.4,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,16,LEC,Charles Leclerc,Ferrari,3,19.4,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,16,LEC,Charles Leclerc,Ferrari,4,24.7,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,81,PIA,Oscar Piastri,McLaren,2,18.3,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,81,PIA,Oscar Piastri,McLaren,3,19.4,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,81,PIA,Oscar Piastri,McLaren,4,23.7,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,1,NOR,Lando Norris,McLaren,2,18.4,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,1,NOR,Lando Norris,McLaren,3,20.0,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,1,NOR,Lando Norris,McLaren,4,24.3,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,18.5,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,19.8,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,12,ANT,Kimi Antonelli,Mercedes,4,25.5,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,30,LAW,Liam Lawson,Racing Bulls,2,18.6,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,30,LAW,Liam Lawson,Racing Bulls,3,20.2,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,30,LAW,Liam Lawson,Racing Bulls,4,25.5,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,10,GAS,Pierre Gasly,Alpine,2,19.1,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,10,GAS,Pierre Gasly,Alpine,3,20.1,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,10,GAS,Pierre Gasly,Alpine,4,25.9,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,19.2,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,19.9,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,4,27.0,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,2,18.7,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,27,HUL,Nico Hulkenberg,Audi,2,18.4,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,27,HUL,Nico Hulkenberg,Audi,3,18.4,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,27,HUL,Nico Hulkenberg,Audi,4,29.4,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,43,COL,Franco Colapinto,Alpine,2,18.9,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,18.3,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,18.3,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,4,32.3,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,2,18.4,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,3,18.3,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,4,31.2,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,14,ALO,Fernando Alonso,Aston Martin,2,18.2,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,14,ALO,Fernando Alonso,Aston Martin,3,18.2,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,14,ALO,Fernando Alonso,Aston Martin,4,32.1,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,5,BOR,Gabriel Bortoleto,Audi,2,18.4,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,5,BOR,Gabriel Bortoleto,Audi,3,18.4,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,5,BOR,Gabriel Bortoleto,Audi,4,33.1,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,23,ALB,Alexander Albon,Williams,2,18.3,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,23,ALB,Alexander Albon,Williams,3,18.3,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,23,ALB,Alexander Albon,Williams,4,34.7,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,23,ALB,Alexander Albon,Williams,6,45.9,24.5
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,77,BOT,Valtteri Bottas,Cadillac,2,18.4,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,77,BOT,Valtteri Bottas,Cadillac,3,18.4,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,77,BOT,Valtteri Bottas,Cadillac,4,35.4,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,55,SAI,Carlos Sainz,Williams,2,19.5,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,55,SAI,Carlos Sainz,Williams,3,19.5,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,55,SAI,Carlos Sainz,Williams,4,35.5,5.4
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,44,HAM,Lewis Hamilton,Ferrari,18,24.0,2.5
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,11,PER,Sergio Perez,Cadillac,21,25.3,3.5
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,11,PER,Sergio Perez,Cadillac,38,24.9,3.2
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,23,ALB,Alexander Albon,Williams,22,24.1,2.9
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,23,ALB,Alexander Albon,Williams,37,25.9,4.7
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,12,ANT,Kimi Antonelli,Mercedes,23,24.1,2.5
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,12,ANT,Kimi Antonelli,Mercedes,39,23.6,2.3
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,16,LEC,Charles Leclerc,Ferrari,24,24.6,3.1
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,16,LEC,Charles Leclerc,Ferrari,39,24.1,2.6
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,26,24.4,2.5
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,18,STR,Lance Stroll,Aston Martin,26,23.6,2.1
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,28,24.9,3.0
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,77,BOT,Valtteri Bottas,Cadillac,28,29.3,7.4
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,10,GAS,Pierre Gasly,Alpine,29,24.6,3.3
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,27,HUL,Nico Hulkenberg,Audi,30,24.4,4.3
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,30,LAW,Liam Lawson,Racing Bulls,31,24.7,2.8
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,55,SAI,Carlos Sainz,Williams,31,24.2,2.6
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,3,VER,Max Verstappen,Red Bull Racing,32,23.7,2.2
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,1,NOR,Lando Norris,McLaren,32,23.9,2.7
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,81,PIA,Oscar Piastri,McLaren,33,25.7,4.2
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,81,PIA,Oscar Piastri,McLaren,41,24.1,2.7
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,33,24.9,3.6
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,33,24.5,3.1
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,14,ALO,Fernando Alonso,Aston Martin,35,24.3,2.6
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,63,RUS,George Russell,Mercedes,39,23.6,2.6
+2026,18,United States,Race,2026-10-25T20:00:00Z,3,VER,Max Verstappen,Red Bull Racing,13,24.0,2.7
+2026,18,United States,Race,2026-10-25T20:00:00Z,3,VER,Max Verstappen,Red Bull Racing,31,25.4,3.9
+2026,18,United States,Race,2026-10-25T20:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,13,24.2,2.8
+2026,18,United States,Race,2026-10-25T20:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,22,34.7,13.5
+2026,18,United States,Race,2026-10-25T20:00:00Z,44,HAM,Lewis Hamilton,Ferrari,14,24.1,2.7
+2026,18,United States,Race,2026-10-25T20:00:00Z,44,HAM,Lewis Hamilton,Ferrari,38,24.0,
+2026,18,United States,Race,2026-10-25T20:00:00Z,16,LEC,Charles Leclerc,Ferrari,15,24.1,2.4
+2026,18,United States,Race,2026-10-25T20:00:00Z,16,LEC,Charles Leclerc,Ferrari,39,24.2,2.2
+2026,18,United States,Race,2026-10-25T20:00:00Z,81,PIA,Oscar Piastri,McLaren,15,23.4,2.1
+2026,18,United States,Race,2026-10-25T20:00:00Z,18,STR,Lance Stroll,Aston Martin,15,24.3,2.9
+2026,18,United States,Race,2026-10-25T20:00:00Z,18,STR,Lance Stroll,Aston Martin,41,23.8,2.7
+2026,18,United States,Race,2026-10-25T20:00:00Z,1,NOR,Lando Norris,McLaren,16,25.8,4.4
+2026,18,United States,Race,2026-10-25T20:00:00Z,23,ALB,Alexander Albon,Williams,16,24.4,2.8
+2026,18,United States,Race,2026-10-25T20:00:00Z,23,ALB,Alexander Albon,Williams,31,23.7,2.5
+2026,18,United States,Race,2026-10-25T20:00:00Z,55,SAI,Carlos Sainz,Williams,17,33.7,12.5
+2026,18,United States,Race,2026-10-25T20:00:00Z,55,SAI,Carlos Sainz,Williams,38,24.4,2.8
+2026,18,United States,Race,2026-10-25T20:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,18,23.8,2.3
+2026,18,United States,Race,2026-10-25T20:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,40,24.5,3.0
+2026,18,United States,Race,2026-10-25T20:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,21,24.9,2.9
+2026,18,United States,Race,2026-10-25T20:00:00Z,63,RUS,George Russell,Mercedes,22,29.8,8.4
+2026,18,United States,Race,2026-10-25T20:00:00Z,11,PER,Sergio Perez,Cadillac,23,25.2,3.4
+2026,18,United States,Race,2026-10-25T20:00:00Z,12,ANT,Kimi Antonelli,Mercedes,24,23.6,2.6
+2026,18,United States,Race,2026-10-25T20:00:00Z,10,GAS,Pierre Gasly,Alpine,24,27.0,5.6
+2026,18,United States,Race,2026-10-25T20:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,25,24.1,2.4
+2026,18,United States,Race,2026-10-25T20:00:00Z,30,LAW,Liam Lawson,Racing Bulls,25,24.2,2.6
+2026,18,United States,Race,2026-10-25T20:00:00Z,5,BOR,Gabriel Bortoleto,Audi,26,24.1,2.7
+2026,18,United States,Race,2026-10-25T20:00:00Z,5,BOR,Gabriel Bortoleto,Audi,50,24.0,2.6
+2026,18,United States,Race,2026-10-25T20:00:00Z,14,ALO,Fernando Alonso,Aston Martin,28,24.2,2.9
+2026,18,United States,Race,2026-10-25T20:00:00Z,14,ALO,Fernando Alonso,Aston Martin,42,40.4,17.5
+2026,18,United States,Race,2026-10-25T20:00:00Z,27,HUL,Nico Hulkenberg,Audi,29,23.9,2.8
+2026,18,United States,Race,2026-10-25T20:00:00Z,77,BOT,Valtteri Bottas,Cadillac,29,24.2,2.7
+2026,18,United States,Race,2026-10-25T20:00:00Z,43,COL,Franco Colapinto,Alpine,30,25.4,3.3
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,10,GAS,Pierre Gasly,Alpine,1,,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,10,GAS,Pierre Gasly,Alpine,17,23.0,2.6
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,10,GAS,Pierre Gasly,Alpine,44,22.8,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,10,GAS,Pierre Gasly,Alpine,45,2256.2,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,77,BOT,Valtteri Bottas,Cadillac,1,,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,77,BOT,Valtteri Bottas,Cadillac,30,26.7,6.2
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,11,PER,Sergio Perez,Cadillac,1,,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,11,PER,Sergio Perez,Cadillac,59,29.8,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,11,PER,Sergio Perez,Cadillac,30,28.9,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,11,PER,Sergio Perez,Cadillac,43,24.1,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,11,PER,Sergio Perez,Cadillac,44,2172.9,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,11,PER,Sergio Perez,Cadillac,45,57.0,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,18,STR,Lance Stroll,Aston Martin,1,,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,18,STR,Lance Stroll,Aston Martin,3,27.2,9.9
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,30,LAW,Liam Lawson,Racing Bulls,1,,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,30,LAW,Liam Lawson,Racing Bulls,11,22.9,2.5
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,30,LAW,Liam Lawson,Racing Bulls,42,22.6,2.3
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,30,LAW,Liam Lawson,Racing Bulls,44,2191.6,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,30,LAW,Liam Lawson,Racing Bulls,45,60.5,25.9
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,1,NOR,Lando Norris,McLaren,1,,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,1,NOR,Lando Norris,McLaren,39,24.7,6.0
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,1,NOR,Lando Norris,McLaren,45,2312.4,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,14,ALO,Fernando Alonso,Aston Martin,1,,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,14,ALO,Fernando Alonso,Aston Martin,3,24.0,5.3
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,12,ANT,Kimi Antonelli,Mercedes,43,23.7,4.3
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,12,ANT,Kimi Antonelli,Mercedes,45,2315.3,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,1,,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,35,22.8,2.6
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,45,2284.6,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,50,HIR,Ryo Hirakawa,Haas F1 Team,59,22.9,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,50,HIR,Ryo Hirakawa,Haas F1 Team,35,22.9,2.9
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,50,HIR,Ryo Hirakawa,Haas F1 Team,43,23.8,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,50,HIR,Ryo Hirakawa,Haas F1 Team,44,2178.9,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,50,HIR,Ryo Hirakawa,Haas F1 Team,45,57.3,15.9
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,27,HUL,Nico Hulkenberg,Audi,59,34.5,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,27,HUL,Nico Hulkenberg,Audi,31,21.9,2.7
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,27,HUL,Nico Hulkenberg,Audi,45,2272.9,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,7,23.9,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,41,22.6,5.0
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,45,2265.6,12.0
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,23,ALB,Alexander Albon,Williams,18,22.0,2.2
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,23,ALB,Alexander Albon,Williams,41,25.4,5.7
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,23,ALB,Alexander Albon,Williams,44,2181.8,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,23,ALB,Alexander Albon,Williams,45,54.8,15.7
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,81,PIA,Oscar Piastri,McLaren,26,22.7,5.2
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,81,PIA,Oscar Piastri,McLaren,44,24.6,4.4
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,81,PIA,Oscar Piastri,McLaren,45,2272.0,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,3,VER,Max Verstappen,Red Bull Racing,27,22.5,2.3
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,3,VER,Max Verstappen,Red Bull Racing,45,2314.9,32.4
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,16,LEC,Charles Leclerc,Ferrari,27,28.7,8.7
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,16,LEC,Charles Leclerc,Ferrari,45,2315.8,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,44,HAM,Lewis Hamilton,Ferrari,28,22.7,2.5
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,44,HAM,Lewis Hamilton,Ferrari,44,23.8,3.6
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,44,HAM,Lewis Hamilton,Ferrari,45,2309.6,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,63,RUS,George Russell,Mercedes,33,33.9,13.8
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,63,RUS,George Russell,Mercedes,44,22.3,2.4
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,63,RUS,George Russell,Mercedes,45,2295.3,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,43,COL,Franco Colapinto,Alpine,34,23.3,3.0
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,43,COL,Franco Colapinto,Alpine,45,2274.5,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,55,SAI,Carlos Sainz,Williams,36,22.6,2.7
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,55,SAI,Carlos Sainz,Williams,44,2192.4,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,55,SAI,Carlos Sainz,Williams,45,58.6,18.5
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,5,BOR,Gabriel Bortoleto,Audi,38,22.5,2.9
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,5,BOR,Gabriel Bortoleto,Audi,45,2270.0,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,40,22.6,2.9
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,45,2268.4,
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,44,HAM,Lewis Hamilton,Ferrari,14,24.4,2.5
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,44,HAM,Lewis Hamilton,Ferrari,38,24.6,2.7
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,44,HAM,Lewis Hamilton,Ferrari,62,25.5,3.0
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,55,SAI,Carlos Sainz,Williams,14,25.1,3.6
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,55,SAI,Carlos Sainz,Williams,45,23.8,3.1
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,55,SAI,Carlos Sainz,Williams,61,24.5,3.4
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,23,ALB,Alexander Albon,Williams,15,24.4,2.5
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,23,ALB,Alexander Albon,Williams,42,30.7,9.2
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,23,ALB,Alexander Albon,Williams,60,24.3,2.6
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,51,CAM,Rafael Câmara,Haas F1 Team,15,25.0,3.0
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,51,CAM,Rafael Câmara,Haas F1 Team,49,24.4,3.2
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,51,CAM,Rafael Câmara,Haas F1 Team,59,25.3,3.4
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,11,PER,Sergio Perez,Cadillac,15,32.2,9.8
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,11,PER,Sergio Perez,Cadillac,59,25.9,3.6
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,1,NOR,Lando Norris,McLaren,16,24.0,5.5
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,1,NOR,Lando Norris,McLaren,49,24.0,5.7
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,1,NOR,Lando Norris,McLaren,62,24.9,6.9
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,63,RUS,George Russell,Mercedes,16,25.0,3.4
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,63,RUS,George Russell,Mercedes,61,24.1,2.7
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,16,24.1,
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,50,23.8,5.1
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,62,23.9,
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,30,LAW,Liam Lawson,Racing Bulls,16,23.7,2.2
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,30,LAW,Liam Lawson,Racing Bulls,48,23.8,2.4
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,30,LAW,Liam Lawson,Racing Bulls,61,24.7,3.0
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,81,PIA,Oscar Piastri,McLaren,16,25.6,3.7
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,81,PIA,Oscar Piastri,McLaren,51,23.9,2.2
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,81,PIA,Oscar Piastri,McLaren,62,24.7,6.8
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,27,HUL,Nico Hulkenberg,Audi,16,24.7,2.8
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,27,HUL,Nico Hulkenberg,Audi,44,24.7,3.9
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,27,HUL,Nico Hulkenberg,Audi,61,35.3,14.4
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,16,23.9,2.7
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,45,24.8,3.3
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,61,24.6,2.4
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,16,LEC,Charles Leclerc,Ferrari,16,24.8,3.1
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,16,LEC,Charles Leclerc,Ferrari,61,24.9,2.8
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,18,STR,Lance Stroll,Aston Martin,16,24.1,2.7
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,16,39.8,19.2
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,48,27.6,6.7
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,60,25.4,5.1
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,5,BOR,Gabriel Bortoleto,Audi,16,24.4,3.5
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,5,BOR,Gabriel Bortoleto,Audi,32,23.4,2.1
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,5,BOR,Gabriel Bortoleto,Audi,60,24.2,3.7
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,12,ANT,Kimi Antonelli,Mercedes,17,24.5,2.4
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,12,ANT,Kimi Antonelli,Mercedes,53,23.6,2.7
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,12,ANT,Kimi Antonelli,Mercedes,62,24.8,2.9
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,3,VER,Max Verstappen,Red Bull Racing,17,23.7,
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,3,VER,Max Verstappen,Red Bull Racing,45,23.3,2.4
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,3,VER,Max Verstappen,Red Bull Racing,62,23.9,2.8
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,14,ALO,Fernando Alonso,Aston Martin,17,24.0,
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,14,ALO,Fernando Alonso,Aston Martin,46,24.4,13.1
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,14,ALO,Fernando Alonso,Aston Martin,60,23.9,13.0
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,10,GAS,Pierre Gasly,Alpine,17,24.7,2.8
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,10,GAS,Pierre Gasly,Alpine,37,24.2,2.8
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,10,GAS,Pierre Gasly,Alpine,61,31.1,11.7
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,43,COL,Franco Colapinto,Alpine,17,25.7,3.0
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,43,COL,Franco Colapinto,Alpine,53,23.7,
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,43,COL,Franco Colapinto,Alpine,61,26.6,5.7
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,51,CAM,Rafael Camara,Haas F1 Team,18,27.8,8.3
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,51,CAM,Rafael Camara,Haas F1 Team,21,22.6,3.6
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,30,LAW,Liam Lawson,Racing Bulls,17,21.7,2.3
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,3,VER,Max Verstappen,Red Bull Racing,19,21.2,2.4
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,63,RUS,George Russell,Mercedes,19,22.1,3.1
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,19,23.3,3.4
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,26,33.1,13.4
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,10,GAS,Pierre Gasly,Alpine,19,22.6,3.6
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,19,24.4,4.9
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,12,ANT,Kimi Antonelli,Mercedes,19,26.3,4.0
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,1,NOR,Lando Norris,McLaren,19,24.8,6.3
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,16,LEC,Charles Leclerc,Ferrari,19,22.2,3.0
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,5,BOR,Gabriel Bortoleto,Audi,19,21.8,2.3
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,43,COL,Franco Colapinto,Alpine,19,23.3,3.1
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,55,SAI,Carlos Sainz,Williams,19,22.2,3.0
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,81,PIA,Oscar Piastri,McLaren,19,27.5,4.5
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,27,HUL,Nico Hulkenberg,Audi,19,21.9,3.1
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,19,22.9,4.0
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,14,ALO,Fernando Alonso,Aston Martin,19,21.5,2.2
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,77,BOT,Valtteri Bottas,Cadillac,19,22.1,2.9
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,77,BOT,Valtteri Bottas,Cadillac,20,21.8,2.9
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,44,HAM,Lewis Hamilton,Ferrari,20,32.5,13.6
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,18,STR,Lance Stroll,Aston Martin,20,22.3,4.3
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,18,STR,Lance Stroll,Aston Martin,8,38.5,12.8
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,18,STR,Lance Stroll,Aston Martin,24,79.0,51.6
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,5,BOR,Gabriel Bortoleto,Audi,9,27.8,2.1
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,5,BOR,Gabriel Bortoleto,Audi,30,30.8,5.0
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,77,BOT,Valtteri Bottas,Cadillac,9,30.4,4.5
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,77,BOT,Valtteri Bottas,Cadillac,30,28.7,3.0
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,27,HUL,Nico Hulkenberg,Audi,10,27.9,2.3
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,27,HUL,Nico Hulkenberg,Audi,37,28.0,2.9
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,51,CAM,Rafael Camara,Haas F1 Team,10,30.0,3.8
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,51,CAM,Rafael Camara,Haas F1 Team,37,31.1,5.4
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,63,RUS,George Russell,Mercedes,11,29.0,3.1
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,63,RUS,George Russell,Mercedes,34,35.9,10.3
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,12,ANT,Kimi Antonelli,Mercedes,11,34.2,4.2
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,12,ANT,Kimi Antonelli,Mercedes,35,27.9,2.3
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,81,PIA,Oscar Piastri,McLaren,11,28.3,2.5
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,81,PIA,Oscar Piastri,McLaren,33,28.1,2.4
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,3,VER,Max Verstappen,Red Bull Racing,11,28.6,2.7
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,3,VER,Max Verstappen,Red Bull Racing,31,28.3,2.5
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,1,NOR,Lando Norris,McLaren,11,28.3,2.9
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,1,NOR,Lando Norris,McLaren,38,27.9,2.3
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,11,40.6,15.0
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,31,31.2,5.5
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,55,SAI,Carlos Sainz,Williams,11,28.5,2.8
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,55,SAI,Carlos Sainz,Williams,31,28.6,2.6
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,13,28.6,3.1
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,31,28.7,3.1
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,10,GAS,Pierre Gasly,Alpine,14,28.9,
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,10,GAS,Pierre Gasly,Alpine,41,29.4,3.5
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,16,LEC,Charles Leclerc,Ferrari,15,38.1,12.3
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,16,LEC,Charles Leclerc,Ferrari,30,28.5,3.0
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,44,HAM,Lewis Hamilton,Ferrari,16,28.3,2.3
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,44,HAM,Lewis Hamilton,Ferrari,37,28.3,2.5
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,30,LAW,Liam Lawson,Racing Bulls,16,28.2,2.2
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,30,LAW,Liam Lawson,Racing Bulls,31,28.6,3.0
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,23,ALB,Alexander Albon,Williams,16,28.0,
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,23,ALB,Alexander Albon,Williams,33,39.7,13.8
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,14,ALO,Fernando Alonso,Aston Martin,18,28.5,2.8
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,11,PER,Sergio Perez,Cadillac,21,29.5,3.2
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,11,PER,Sergio Perez,Cadillac,45,30.9,4.7
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,43,COL,Franco Colapinto,Alpine,27,34.5,8.5
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,43,COL,Franco Colapinto,Alpine,46,28.6,2.6
