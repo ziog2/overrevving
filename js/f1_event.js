@@ -198,7 +198,7 @@
         var d = drv(s, r.d), times = Array.isArray(r.time) ? r.time : [r.time];
         var bestT = null; times.forEach(function (t) { if (t && (!bestT || t < bestT)) bestT = t; });
         var gap = Array.isArray(r.gap) ? r.gap.filter(function (g) { return g != null; }).pop() : r.gap;
-        h += '<tr class="pos-' + r.p + '"><td>' + (r.p || '–') + '</td><td class="name"><span class="team-bar" style="background:#' + d.col + '"></span><span><b>' + esc(d.c) + '</b> ' + esc(d.n) + '<span class="sub">' + esc(d.t) + '</span></span></td>';
+        h += '<tr class="pos-' + r.p + '"><td>' + (r.p || '–') + '</td><td class="name"><span class="team-bar" style="background:#' + d.col + '"></span><span><b>' + esc(d.c) + '</b> <span class="fn">' + esc(d.n) + '</span><span class="sub">' + esc(d.t) + '</span></span></td>';
         for (var i = 0; i < (hasQ3 ? 3 : 2); i++) {
           var t = times[i];
           h += '<td class="r' + (t && t === bestPer[i] ? ' best' : '') + '">' + (t ? lap(t) : '<span class="muted">–</span>') + '</td>';
@@ -211,7 +211,7 @@
       h = '<table class="data-table"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Best</th><th class="r">Gap</th><th class="r">Tyre</th><th class="r">Laps</th></tr></thead><tbody>';
       s.result.forEach(function (r) {
         var d = drv(s, r.d), bl = bestLapOf(s, r.d), t = typeof r.time === 'number' ? r.time : (bl ? bl[1] : null);
-        h += '<tr class="pos-' + r.p + '"><td>' + (r.p || '–') + '</td><td class="name"><span class="team-bar" style="background:#' + d.col + '"></span><span><b>' + esc(d.c) + '</b> ' + esc(d.n) + '<span class="sub">' + esc(d.t) + '</span></span></td>' +
+        h += '<tr class="pos-' + r.p + '"><td>' + (r.p || '–') + '</td><td class="name"><span class="team-bar" style="background:#' + d.col + '"></span><span><b>' + esc(d.c) + '</b> <span class="fn">' + esc(d.n) + '</span><span class="sub">' + esc(d.t) + '</span></span></td>' +
           '<td class="r' + (t && t === best ? ' best' : '') + '">' + lap(t) + '</td><td class="r muted">' + (t && best && t !== best ? F1.delta(t - best) : '') + '</td>' +
           '<td class="r">' + (bl ? tyreTag(compoundAt(s, r.d, bl[0])) : '') + '</td><td class="r muted">' + (r.laps || '') + '</td></tr>';
       });

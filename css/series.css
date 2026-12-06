@@ -192,6 +192,7 @@ body { padding-bottom: 40px; --series: var(--accent-red); }
 .footer-sources a { color: var(--text-sub); }
 
 @media (max-width: 768px) {
+  .data-table .fn { display: none; }
   .hero-band { padding: 18px 18px; }
   .hero-band h1 { font-size: 22px; }
   .hero-nav { position: static; margin-top: 8px; }
