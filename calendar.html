@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="css/site.css">
 <style>
   body { padding-bottom: 40px; }
-  .wrap { max-width: 1000px; margin: 24px auto 0; padding: 0 20px; }
+  .wrap { max-width: 1120px; margin: 24px auto 0; padding: 0 20px; }
   .hero-band { padding: 22px 26px; border-radius: var(--radius-lg); background: var(--card-bg); display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
   .hero-band h1 { font-size: var(--fs-h1); font-weight: 800; letter-spacing: -0.02em; }
   .hero-sub { font-size: var(--fs-md); color: var(--text-sub); margin-top: 4px; }
@@ -40,33 +40,60 @@
   .subscribe { display: none; margin: 8px 0 14px; padding: 14px 16px; background: var(--panel-bg); border: 1px solid var(--card-border); border-radius: var(--radius); font-size: var(--fs-md); line-height: 1.6; }
   .subscribe.open { display: block; }
   .subscribe a { color: #9cc3ff; }
-  .month { margin: 26px 0 10px; font-size: var(--fs-sm); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-sub); }
-  .ev { background: var(--panel-bg); border: 1px solid var(--card-border); border-left: 4px solid var(--c, #666); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; }
-  .ev.past { opacity: 0.55; }
-  .ev.live { box-shadow: 0 0 0 1px var(--c); }
-  .ev-head { display: grid; grid-template-columns: 110px 1fr auto; gap: 14px; align-items: center; padding: 12px 16px; cursor: pointer; }
-  .ev-date { font-weight: 700; font-size: var(--fs-md); }
-  .ev-date small { display: block; font-weight: 500; color: var(--text-sub); font-size: var(--fs-xs); }
+  .month { margin: 26px 0 0; background: var(--panel-bg); border: 1px solid var(--card-border); border-radius: var(--radius-lg); overflow: hidden; }
+  .month-title { padding: 12px 16px; font-size: var(--fs-base); font-weight: 800; color: var(--text-strong); border-bottom: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: baseline; }
+  .month-title small { font-size: var(--fs-xs); font-weight: 600; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.06em; }
+  .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .dow { padding: 8px 8px 6px; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-sub); border-bottom: 1px solid var(--card-border); }
+  .dow.we { color: var(--text-main); }
+  .day { min-height: 96px; padding: 6px; border-right: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04); display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .day:nth-child(7n) { border-right: 0; }
+  .day.out { background: rgba(0,0,0,0.18); }
+  .day.out .num { opacity: 0.35; }
+  .day.we:not(.out) { background: rgba(255,255,255,0.015); }
+  .day.past .pill { opacity: 0.5; }
+  .day.has { cursor: pointer; }
+  .day.has:hover { background: var(--hover-bg); }
+  .num { font-size: var(--fs-sm); font-weight: 700; color: var(--text-sub); font-variant-numeric: tabular-nums; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
+  .day.today .num { background: var(--accent-red); color: #fff; }
+  .pill { display: block; padding: 2px 6px; border-radius: 4px; border-left: 3px solid var(--c); background: color-mix(in srgb, var(--c) 18%, transparent); font-size: var(--fs-xs); line-height: 1.35; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pill b { color: var(--text-strong); }
+  .pill.race { background: color-mix(in srgb, var(--c) 34%, transparent); font-weight: 700; }
+  .pill.live { box-shadow: 0 0 0 1px var(--c); }
+  .dots { display: none; }
+  .empty { padding: 40px; text-align: center; color: var(--text-sub); }
+  /* Day details */
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
+  .modal.open { display: flex; }
+  .sheet { width: 100%; max-width: 560px; max-height: 86vh; overflow: auto; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-lg); padding: 18px; }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .sheet-head h2 { font-size: 18px; font-weight: 800; color: var(--text-strong); }
+  .close { background: none; border: 0; color: var(--text-sub); font-size: 22px; cursor: pointer; line-height: 1; }
+  .ev { border-left: 4px solid var(--c); background: var(--panel-bg); border-radius: var(--radius); padding: 12px 14px; margin-top: 10px; }
   .ev-series { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c); }
   .ev-name { font-weight: 700; font-size: var(--fs-base); color: var(--text-strong); }
   .ev-place { font-size: var(--fs-sm); color: var(--text-sub); }
-  .ev-actions { display: flex; gap: 6px; align-items: center; }
-  .badge { font-size: var(--fs-xs); font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--card-bg); color: var(--text-sub); white-space: nowrap; }
-  .badge.live { background: var(--c); color: #fff; }
-  .sessions { display: none; border-top: 1px solid var(--card-border); }
-  .ev.open .sessions { display: block; }
-  .sess { display: grid; grid-template-columns: 110px 70px 1fr auto; gap: 14px; padding: 7px 16px; font-size: var(--fs-md); border-bottom: 1px solid rgba(255,255,255,0.03); }
+  .ev-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .badge { font-size: var(--fs-xs); font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--c); color: #fff; margin-left: 6px; vertical-align: 2px; }
+  .sess { display: grid; grid-template-columns: 92px 52px 1fr auto; gap: 10px; padding: 5px 0; font-size: var(--fs-md); border-bottom: 1px solid rgba(255,255,255,0.04); }
   .sess:last-child { border-bottom: 0; }
+  .sess.other { color: var(--text-muted); }
   .sess.done { color: var(--text-muted); }
   .sess.race { font-weight: 700; }
   .sess .t { font-variant-numeric: tabular-nums; }
-  .empty { padding: 40px; text-align: center; color: var(--text-sub); }
-  @media (max-width: 640px) {
-    .ev-head { grid-template-columns: 78px 1fr; }
-    .ev-actions { grid-column: 1 / -1; justify-content: flex-end; }
-    .sess { grid-template-columns: 78px 56px 1fr; }
-    .sess .st { display: none; }
+  .sessions { margin-top: 8px; }
+  @media (max-width: 700px) {
+    .wrap { padding: 0 10px; }
+    .day { min-height: 54px; padding: 4px 2px; align-items: center; }
+    .dow { padding: 6px 0; text-align: center; font-size: 10px; }
+    .pill { display: none; }
+    .dots { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; align-items: center; }
+    .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+    .dots i.race { width: 10px; height: 10px; border-radius: 3px; }
+    .num { width: 22px; height: 22px; }
     .next-box { text-align: left; }
+    .sess { grid-template-columns: 84px 48px 1fr; }
+    .sess .st { display: none; }
   }
 </style>
 </head>
@@ -86,7 +113,7 @@
   <div class="hero-band">
     <div>
       <h1>Race calendar</h1>
-      <div class="hero-sub">Every session of every series, in your time zone.</div>
+      <div class="hero-sub">Every session of every series, in your time zone. Tap a day for session times. 🏁 = race day.</div>
     </div>
     <div class="next-box" id="next-box"></div>
   </div>
@@ -100,6 +127,13 @@
   <div class="subscribe" id="subscribe"></div>
 
   <div id="list"><div class="empty">⏳ Loading…</div></div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="sheet-title"></h2><button class="close" type="button" id="close" aria-label="Close">×</button></div>
+    <div id="sheet-body"></div>
+  </div>
 </div>
 
 <footer class="footer-social">
@@ -144,13 +178,6 @@ function sessionEnd(s) {
   return new Date(new Date(s.start).getTime() + 45 * 60000);
 }
 
-function dayRange(ev) {
-  if (ev.allDay) return fmtDay.format(new Date(ev.start.slice(0, 10) + 'T12:00:00'));
-  const a = new Date(ev.start), b = new Date(ev.end);
-  const da = fmtDay.format(a), db = fmtDay.format(b);
-  return da === db ? da : `${da.split(' ').slice(1).join(' ')} – ${db.split(' ').slice(1).join(' ')}`;
-}
-
 function renderChips() {
   const ids = Object.keys(SERIES).filter(id => EVENTS.some(e => e.series === id));
   document.getElementById('chips').innerHTML = ids.map(id =>
@@ -164,52 +191,124 @@ function renderChips() {
   });
 }
 
+// Local calendar day (YYYY-MM-DD) of a date, in the visitor's time zone
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const fmtLong = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+// Short label for a pill: "Thailand" from "PT Grand Prix of Thailand"
+function shortName(ev) {
+  const n = ev.name || ev.short || '';
+  let m = n.match(/Grand Prix of (?:the )?(.+)$/i);
+  if (m) return m[1];
+  m = n.match(/^(.+?) Grand Prix/i);
+  if (m) return m[1];
+  return n.replace(/\b(MotoGP|Moto2|Moto3|Official|Test|Round)\b/gi, '').replace(/\s+/g, ' ').trim() || n;
+}
+
+// Days on which an event shows up: the days of its sessions, or its date range
+function eventDays(ev) {
+  const days = new Map();   // ymd -> { race: bool }
+  if (ev.sessions && ev.sessions.length && !ev.allDay) {
+    ev.sessions.forEach(s => {
+      const k = ymd(new Date(s.start));
+      const d = days.get(k) || { race: false };
+      if (RACE_CODES.has(s.code)) d.race = true;
+      days.set(k, d);
+    });
+  } else {
+    const a = new Date((ev.allDay ? ev.start.slice(0, 10) : ymd(new Date(ev.start))) + 'T12:00:00');
+    const b = new Date((ev.allDay ? ev.end.slice(0, 10) : ymd(new Date(ev.end))) + 'T12:00:00');
+    for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) days.set(ymd(d), { race: ev.kind !== 'test' });
+  }
+  return days;
+}
+
+let BY_DAY = new Map();
+
 function renderList() {
   const now = new Date();
+  const todayKey = ymd(now);
   const list = EVENTS.filter(e => !hidden.has(e.series) && (showPast || new Date(e.end) >= new Date(now - 86400000)));
   const el = document.getElementById('list');
   if (!list.length) { el.innerHTML = '<div class="empty">No events for the selected series.</div>'; return; }
-  let html = '', month = '';
-  list.forEach((ev, i) => {
-    const m = fmtMonth.format(new Date(ev.allDay ? ev.start.slice(0, 10) + 'T12:00:00' : ev.start));
-    if (m !== month) { month = m; html += `<div class="month">${esc(m)}</div>`; }
-    const start = new Date(ev.start), end = new Date(ev.end);
-    const live = start <= now && now <= end && !ev.allDay;
-    const past = end < now;
+
+  BY_DAY = new Map();
+  list.forEach(ev => {
+    eventDays(ev).forEach((info, k) => {
+      if (!BY_DAY.has(k)) BY_DAY.set(k, []);
+      BY_DAY.get(k).push({ ev, race: info.race });
+    });
+  });
+  const keys = [...BY_DAY.keys()].sort();
+  let first = new Date(keys[0] + 'T12:00:00');
+  if (!showPast && first < now) first = new Date(now);
+  const last = new Date(keys[keys.length - 1] + 'T12:00:00');
+
+  let html = '';
+  for (let m = new Date(first.getFullYear(), first.getMonth(), 1); m <= last; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
+    let count = 0;
+    const startPad = (m.getDay() + 6) % 7;                 // Monday = 0
+    const gridStart = new Date(m.getFullYear(), m.getMonth(), 1 - startPad);
+    const daysInMonth = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+    const cells = Math.ceil((startPad + daysInMonth) / 7) * 7;
+    let cellsHtml = DOW.map((d, i) => `<div class="dow${i > 4 ? ' we' : ''}">${d}</div>`).join('');
+    for (let i = 0; i < cells; i++) {
+      const d = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+      const k = ymd(d);
+      const out = d.getMonth() !== m.getMonth();
+      const items = out ? [] : (BY_DAY.get(k) || []);
+      if (items.some(x => x.race)) count++;
+      const cls = ['day', out && 'out', i % 7 > 4 && 'we', k === todayKey && 'today', k < todayKey && 'past', items.length && 'has'].filter(Boolean).join(' ');
+      const pills = items.map(({ ev, race }) => {
+        const live = new Date(ev.start) <= now && now <= new Date(ev.end) && !ev.allDay;
+        return `<span class="pill${race ? ' race' : ''}${live ? ' live' : ''}" style="--c:${COLORS[ev.series] || '#888'}" title="${esc(SERIES[ev.series] || ev.series)} · ${esc(ev.name)}"><b>${esc(SERIES[ev.series] || ev.series)}</b> ${race ? '🏁 ' : ''}${esc(shortName(ev))}${ev.kind === 'test' ? ' (test)' : ''}</span>`;
+      }).join('');
+      const dots = items.map(({ ev, race }) => `<i class="${race ? 'race' : ''}" style="--c:${COLORS[ev.series] || '#888'}"></i>`).join('');
+      cellsHtml += `<div class="${cls}"${items.length ? ` data-day="${k}" role="button" tabindex="0"` : ''}><span class="num">${d.getDate()}</span>${pills}${dots ? `<span class="dots">${dots}</span>` : ''}</div>`;
+    }
+    html += `<section class="month"><div class="month-title">${esc(fmtMonth.format(m))}<small>${count ? count + ' race day' + (count > 1 ? 's' : '') : 'No races'}</small></div><div class="grid">${cellsHtml}</div></section>`;
+  }
+  el.innerHTML = html;
+  el.querySelectorAll('[data-day]').forEach(c => {
+    c.onclick = () => openDay(c.dataset.day);
+    c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDay(c.dataset.day); } };
+  });
+}
+
+function openDay(k) {
+  const now = new Date();
+  const items = BY_DAY.get(k) || [];
+  document.getElementById('sheet-title').textContent = fmtLong.format(new Date(k + 'T12:00:00'));
+  document.getElementById('sheet-body').innerHTML = items.map(({ ev }) => {
+    const live = new Date(ev.start) <= now && now <= new Date(ev.end) && !ev.allDay;
     const place = [ev.circuit, ev.country].filter(Boolean).join(' · ');
-    const race = (ev.sessions || []).filter(s => RACE_CODES.has(s.code)).pop();
-    const raceTxt = race ? `${fmtDay.format(new Date(race.start))}, ${fmtTime.format(new Date(race.start))}` : '';
     const sessions = (ev.sessions || []).map(s => {
       const d = new Date(s.start);
       const done = sessionEnd(s) < now;
-      return `<div class="sess${done ? ' done' : ''}${RACE_CODES.has(s.code) ? ' race' : ''}">
+      const other = ymd(d) !== k;
+      return `<div class="sess${done ? ' done' : ''}${other ? ' other' : ''}${RACE_CODES.has(s.code) ? ' race' : ''}">
         <span>${esc(fmtDay.format(d))}</span><span class="t">${esc(fmtTime.format(d))}</span>
         <span>${esc(s.name || s.code)}</span><span class="st">${done ? '✓' : ''}</span></div>`;
     }).join('');
-    html += `<div class="ev${past ? ' past' : ''}${live ? ' live' : ''}" style="--c:${COLORS[ev.series] || '#888'}" data-i="${EVENTS.indexOf(ev)}">
-      <div class="ev-head">
-        <div class="ev-date">${esc(dayRange(ev))}${raceTxt ? `<small>Race ${esc(raceTxt)}</small>` : ''}</div>
-        <div>
-          <div class="ev-series">${esc(SERIES[ev.series] || ev.series)}${ev.kind === 'test' ? ' · Test' : ''}</div>
-          <div class="ev-name">${esc(ev.name)}</div>
-          <div class="ev-place">${esc(place)}</div>
-        </div>
-        <div class="ev-actions">
-          ${live ? '<span class="badge live">LIVE</span>' : (past ? '<span class="badge">Done</span>' : '')}
-          ${ev.url ? `<a class="btn" href="${esc(ev.url)}" onclick="event.stopPropagation()">Results</a>` : ''}
-          <button class="btn" type="button" data-ics="${EVENTS.indexOf(ev)}" title="Download this event (.ics)">＋📅</button>
-        </div>
+    const i = EVENTS.indexOf(ev);
+    return `<div class="ev" style="--c:${COLORS[ev.series] || '#888'}">
+      <div class="ev-series">${esc(SERIES[ev.series] || ev.series)}${ev.kind === 'test' ? ' · Test' : ''}${live ? '<span class="badge">LIVE</span>' : ''}</div>
+      <div class="ev-name">${esc(ev.name)}</div>
+      ${place ? `<div class="ev-place">${esc(place)}</div>` : ''}
+      ${sessions ? `<div class="sessions">${sessions}</div>` : '<div class="ev-place" style="margin-top:6px">Session times not published yet.</div>'}
+      <div class="ev-actions">
+        ${ev.url ? `<a class="btn" href="${esc(ev.url)}">Results</a>` : ''}
+        <button class="btn" type="button" data-ics="${i}">＋📅 Add to calendar</button>
       </div>
-      ${sessions ? `<div class="sessions">${sessions}</div>` : ''}
     </div>`;
-  });
-  el.innerHTML = html;
-  el.querySelectorAll('.ev-head').forEach(h => h.onclick = () => h.parentElement.classList.toggle('open'));
-  el.querySelectorAll('[data-ics]').forEach(b => b.onclick = e => { e.stopPropagation(); downloadIcs(EVENTS[+b.dataset.ics]); });
-  // open the next upcoming event
-  const first = el.querySelector('.ev:not(.past)');
-  if (first) first.classList.add('open');
+  }).join('');
+  document.querySelectorAll('#sheet-body [data-ics]').forEach(b => b.onclick = () => downloadIcs(EVENTS[+b.dataset.ics]));
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('close').focus();
 }
+
+function closeDay() { document.getElementById('modal').classList.remove('open'); }
 
 function renderNext() {
   const now = new Date();
@@ -280,6 +379,9 @@ async function init() {
   }
   renderChips(); renderList(); renderNext(); renderSubscribe();
   setInterval(renderNext, 30000);
+  document.getElementById('close').onclick = closeDay;
+  document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') closeDay(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDay(); });
   document.getElementById('btn-subscribe').onclick = () => document.getElementById('subscribe').classList.toggle('open');
   document.getElementById('btn-past').onclick = e => {
     showPast = !showPast;
