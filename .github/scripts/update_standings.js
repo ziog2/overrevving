@@ -375,22 +375,8 @@ async function main() {
     }
   }
 
-  // 5. F1
-  try {
-    const f1Data = await httpsGet(`https://api.jolpi.ca/ergast/f1/${SEASON_YEAR}/driverstandings.json`);
-    const lists = f1Data?.MRData?.StandingsTable?.StandingsLists || [];
-    if (lists.length) {
-      const standings = lists[0].DriverStandings || [];
-      const f1Riders = standings.map(d => ({
-        name: d.Driver.givenName + ' ' + d.Driver.familyName,
-        pts: parseFloat(d.points)
-      }));
-      results['f1'] = f1Riders;
-      console.log(`✓ F1: ${f1Riders.length} piloti importati`);
-    }
-  } catch (err) {
-    console.warn('Errore F1:', err.message);
-  }
+  // 5. F1: drivers' and constructors' standings with per-round history are
+  //    written by .github/scripts/update_f1.py (Jolpica + OpenF1).
 
   if (Object.keys(results).length === 0) {
     console.log('Nessun dato recuperato, esco.');
@@ -403,7 +389,7 @@ async function main() {
     "moto2", "moto2_constructors", "moto2_teams",
     "moto3", "moto3_constructors", "moto3_teams",
     "sbk", "sbk_constructors", "sbk_teams",
-    "mxgp", "mx2", "sx450", "sx250e", "sx250w", "f1", "_season", "_updated"
+    "mxgp", "mx2", "sx450", "sx250e", "sx250w", "f1", "f1_constructors", "_season", "_updated"
   ];
   const cleanCurrent = {};
   for (const k of keysToKeep) {

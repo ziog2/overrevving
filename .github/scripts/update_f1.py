@@ -40,6 +40,7 @@ FINAL_AFTER = timedelta(hours=3)     # a session is re-read until 3 h after its 
 GIVE_UP_AFTER = timedelta(days=3)    # ...or 3 days if OpenF1 still has no laps for it
 FULL_REFRESH = timedelta(hours=12)   # Jolpica classifications re-read at least this often
 
+FORMAT = 2  # bump when the stored session format changes: every session is read again
 START = time.time()
 NOW = datetime.now(timezone.utc)
 _last_call = {}
@@ -454,13 +455,12 @@ def add_positions(laps):
     are appended (the caller then drops start)."""
     done = {}  # lap -> [(finish time, driver)]
     for drv, rows in laps.items():
+        prev_end = None
         for i, row in enumerate(rows):
-            start = parse_iso(row[9])
-            end = None
-            if start and row[1]:
-                end = start + timedelta(seconds=row[1])
-            elif i + 1 < len(rows) and rows[i + 1][9]:
-                end = parse_iso(rows[i + 1][9])
+            start = parse_iso(row[9]) or prev_end
+            nxt = parse_iso(rows[i + 1][9]) if i + 1 < len(rows) and rows[i + 1][0] == row[0] + 1 else None
+            end = nxt or (start + timedelta(seconds=row[1]) if start and row[1] else None)
+            prev_end = end
             if end:
                 done.setdefault(row[0], []).append((end, drv))
     rank = {}
@@ -477,8 +477,12 @@ def add_positions(laps):
 def weather_summary(rows, start):
     if not rows:
         return {}
+    def val(r, k):  # OpenF1 sometimes reports 0.0 for a missing temperature
+        v = r.get(k)
+        return None if v is None or (k.endswith("temperature") and v <= 0) else v
+
     def rng(k):
-        vals = [r[k] for r in rows if r.get(k) is not None]
+        vals = [val(r, k) for r in rows if val(r, k) is not None]
         return [round(min(vals), 1), round(max(vals), 1)] if vals else None
     series = []
     step = max(1, len(rows) // 60)
@@ -486,7 +490,7 @@ def weather_summary(rows, start):
         t = parse_iso(r.get("date"))
         series.append([
             int((t - start).total_seconds() // 60) if (t and start) else None,
-            r.get("air_temperature"), r.get("track_temperature"), 1 if r.get("rainfall") else 0,
+            val(r, "air_temperature"), val(r, "track_temperature"), 1 if r.get("rainfall") else 0,
         ])
     return {
         "air": rng("air_temperature"), "track": rng("track_temperature"),
@@ -533,7 +537,7 @@ def update_sessions(year, rounds):
             if not start or start > NOW:
                 continue
             old = stored.get(s["session_key"])
-            if old and old.get("final"):
+            if old and old.get("final") and old.get("v") == FORMAT:
                 continue
             if time.time() - START > TIME_BUDGET:
                 pending += 1
@@ -548,6 +552,7 @@ def update_sessions(year, rounds):
             new["final"] = bool(end and (
                 (NOW - end > FINAL_AFTER and has_laps and new["result"]) or NOW - end > GIVE_UP_AFTER))
             new["fetched"] = iso(NOW)
+            new["v"] = FORMAT
             if not old or strip_volatile(old) != strip_volatile(new):
                 changed = True
             stored[s["session_key"]] = new

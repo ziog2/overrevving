@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""
+Overrevving - Formula 1 export for BI / Grafana (all seasons on disk).
+
+Reads  data/f1/<year>_season.json and data/rounds/<year>/f1/<NN>.json
+Writes (only when the content changes):
+  exports/csv/f1_results.csv             race, sprint and qualifying classifications (official)
+  exports/csv/f1_points_progression.csv  points per round and cumulative, drivers and constructors
+  exports/csv/f1_sessions.csv            every session: classification, best lap, laps, top speed
+  exports/csv/f1_laps.csv                every lap: time, sectors, speed traps, tyre, position, gap
+  exports/csv/f1_stints.csv              tyre stints
+  exports/csv/f1_pit_stops.csv           pit stops (race and sprint)
+  exports/csv/f1_weather.csv             weather samples per session
+Times are in seconds; Datetime columns are ISO 8601 UTC (Grafana time field).
+"""
+
+import csv
+import glob
+import io
+import json
+import os
+from datetime import datetime, timedelta
+
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+CSV_DIR = os.path.join(BASE_DIR, "exports", "csv")
+COMPOUNDS = {"SOFT": "Soft", "MEDIUM": "Medium", "HARD": "Hard", "INTERMEDIATE": "Intermediate", "WET": "Wet"}
+SESSION_NAMES = {"FP1": "Practice 1", "FP2": "Practice 2", "FP3": "Practice 3", "SQ": "Sprint Qualifying",
+                 "S": "Sprint", "Q": "Qualifying", "R": "Race"}
+
+
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def write_csv(name, header, rows):
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(header)
+    w.writerows(rows)
+    text = buf.getvalue()
+    path = os.path.join(CSV_DIR, name)
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            if f.read() == text:
+                print(f"= {name} unchanged")
+                return
+    os.makedirs(CSV_DIR, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+    print(f"✓ {name}: {len(rows)} rows")
+
+
+def lap_seconds(t):
+    if not t:
+        return ""
+    try:
+        v = 0.0
+        for p in str(t).split(":"):
+            v = v * 60 + float(p)
+        return round(v, 3)
+    except ValueError:
+        return ""
+
+
+def blank(v):
+    return "" if v is None else v
+
+
+def main():
+    seasons = []
+    for path in sorted(glob.glob(os.path.join(BASE_DIR, "data", "f1", "*_season.json"))):
+        try:
+            seasons.append(read(path))
+        except (OSError, ValueError) as e:
+            print("skip", path, e)
+
+    results, progression, sessions, laps, stints, pits, weather = [], [], [], [], [], [], []
+    for S in seasons:
+        year = S["season"]
+        drivers = {d["id"]: d for d in S.get("drivers", [])}
+        teams = {t["id"]: t for t in S.get("teams", [])}
+        rounds = {r["round"]: r for r in S.get("rounds", [])}
+
+        def dname(i):
+            d = drivers.get(i, {})
+            return f'{d.get("first", "")} {d.get("last", i)}'.strip()
+
+        # --- official classifications
+        for k in sorted(S.get("results", {}), key=int):
+            r = rounds.get(int(k), {})
+            entry = S["results"][k]
+            for code in ("S", "R"):
+                for row in entry.get(code, []):
+                    pos, ptxt, did, tid, grid, nlaps, status, pts, ttxt, flr, flt = row
+                    results.append([year, k, r.get("name", ""), r.get("sessions", {}).get(code, r.get("date", "")),
+                                    SESSION_NAMES[code], pos, ptxt, drivers.get(did, {}).get("code", ""), dname(did),
+                                    teams.get(tid, {}).get("name", tid), grid, nlaps, status, pts, ttxt,
+                                    blank(flr), lap_seconds(flt), "", "", ""])
+            for row in entry.get("Q", []):
+                pos, did, tid, q1, q2, q3 = row
+                results.append([year, k, r.get("name", ""), r.get("sessions", {}).get("Q", r.get("date", "")),
+                                "Qualifying", pos, pos, drivers.get(did, {}).get("code", ""), dname(did),
+                                teams.get(tid, {}).get("name", tid), "", "", "", "", "", "", "",
+                                lap_seconds(q1), lap_seconds(q2), lap_seconds(q3)])
+
+        # --- points progression (cumulative, position after each round)
+        st = S.get("standings", {})
+        n = st.get("rounds", 0)
+        for kind, rows, key in (("Driver", st.get("drivers", []), "hist"), ("Constructor", st.get("teams", []), "hist")):
+            cum = {x["id"]: 0 for x in rows}
+            for i in range(n):
+                for x in rows:
+                    cum[x["id"]] += x[key][i] if i < len(x[key]) else 0
+                order = sorted(rows, key=lambda x: -cum[x["id"]])
+                rank = {x["id"]: p for p, x in enumerate(order, start=1)}
+                r = rounds.get(i + 1, {})
+                for x in rows:
+                    if kind == "Driver":
+                        name, code = dname(x["id"]), drivers.get(x["id"], {}).get("code", "")
+                        team = teams.get(drivers.get(x["id"], {}).get("team"), {}).get("name", "")
+                        spr, gp = x["spr"][i], x["gp"][i]
+                    else:
+                        name, code, team, spr, gp = teams.get(x["id"], {}).get("name", x["id"]), "", "", "", ""
+                    progression.append([year, i + 1, r.get("name", ""), r.get("sessions", {}).get("R", r.get("date", "")),
+                                        kind, name, code, team, x[key][i], spr, gp, round(cum[x["id"]], 1), rank[x["id"]]])
+
+        # --- OpenF1 sessions
+        for path in sorted(glob.glob(os.path.join(BASE_DIR, "data", "rounds", str(year), "f1", "*.json"))):
+            R = read(path)
+            for s in R.get("sessions", []):
+                base = [year, R["round"], R["name"], s.get("name", ""), s.get("start", "")]
+                drv = s.get("drivers", {})
+                start = datetime.fromisoformat(s["start"].replace("Z", "+00:00")) if s.get("start") else None
+
+                def info(num):
+                    d = drv.get(str(num), {})
+                    return [num, d.get("c", ""), d.get("n", ""), d.get("t", "")]
+
+                def compound(num, lap_no):
+                    for x in s.get("stints", {}).get(str(num), []):
+                        if (x[1] or 0) <= lap_no <= (x[2] or 999):
+                            return COMPOUNDS.get(x[3], x[3].title()), x[0], x[4]
+                    return "", "", ""
+
+                for res in s.get("result", []):
+                    num = str(res["d"])
+                    ls = [l for l in s.get("laps", {}).get(num, []) if l[1]]
+                    best = min(ls, key=lambda l: l[1]) if ls else None
+                    t = res.get("time")
+                    q = t if isinstance(t, list) else []
+                    top = max([l[5] for l in s.get("laps", {}).get(num, []) if l[5]] or [""])
+                    sessions.append(base + info(num) + [
+                        blank(res.get("p")), blank(res.get("laps")), "" if isinstance(t, list) else blank(t),
+                        best[1] if best else "", best[0] if best else "", top, res.get("st", ""),
+                        blank(q[0] if len(q) > 0 else None), blank(q[1] if len(q) > 1 else None), blank(q[2] if len(q) > 2 else None)])
+
+                for num, rows in s.get("laps", {}).items():
+                    for l in rows:
+                        comp, stint, age0 = compound(num, l[0])
+                        age = (age0 + l[0] - next((x[1] for x in s.get("stints", {}).get(num, []) if x[0] == stint), l[0])) \
+                            if stint != "" and age0 is not None else ""
+                        laps.append(base + info(num) + [l[0], blank(l[1]), blank(l[2]), blank(l[3]), blank(l[4]),
+                                    blank(l[5]), blank(l[6]), blank(l[7]), l[8], comp, stint, age,
+                                    blank(l[9] if len(l) > 9 else None), blank(l[10] if len(l) > 10 else None)])
+                for num, rows in s.get("stints", {}).items():
+                    for x in rows:
+                        stints.append(base + info(num) + [x[0], blank(x[1]), blank(x[2]),
+                                      (x[2] - x[1] + 1) if x[1] and x[2] else "", COMPOUNDS.get(x[3], x[3].title()), blank(x[4])])
+                for num, rows in s.get("pits", {}).items():
+                    for p in rows:
+                        pits.append(base + info(num) + [blank(p[0]), blank(p[1]), blank(p[2])])
+                for w in (s.get("weather") or {}).get("series", []):
+                    ts = (start + timedelta(minutes=w[0])).strftime("%Y-%m-%dT%H:%M:%SZ") if start and w[0] is not None else ""
+                    weather.append(base + [ts, blank(w[0]), blank(w[1]), blank(w[2]), w[3]])
+
+    write_csv("f1_results.csv", ["Season", "Round", "Event", "Datetime", "Session", "Position", "Position_Text",
+                                 "Driver_Code", "Driver_Name", "Team", "Grid", "Laps", "Status", "Points", "Time",
+                                 "Fastest_Lap_Rank", "Fastest_Lap_s", "Q1_s", "Q2_s", "Q3_s"], results)
+    write_csv("f1_points_progression.csv", ["Season", "Round", "Event", "Datetime", "Type", "Name", "Driver_Code", "Team",
+                                            "Points_Earned", "Sprint_Points", "Race_Points", "Cumulative_Points",
+                                            "Position_After_Round"], progression)
+    head = ["Season", "Round", "Event", "Session", "Session_Start", "Driver_Number", "Driver_Code", "Driver_Name", "Team"]
+    write_csv("f1_sessions.csv", head + ["Position", "Laps", "Duration_s", "Best_Lap_s", "Best_Lap_Number",
+                                         "Top_Speed_kmh", "Status", "Q1_s", "Q2_s", "Q3_s"], sessions)
+    write_csv("f1_laps.csv", head + ["Lap", "Lap_Time_s", "S1_s", "S2_s", "S3_s", "Speed_Trap_kmh", "I1_kmh", "I2_kmh",
+                                     "Pit_Out_Lap", "Compound", "Stint", "Tyre_Age_Laps", "Position", "Gap_To_Leader_s"], laps)
+    write_csv("f1_stints.csv", head + ["Stint", "Lap_Start", "Lap_End", "Laps", "Compound", "Tyre_Age_At_Start"], stints)
+    write_csv("f1_pit_stops.csv", head + ["Lap", "Pit_Lane_s", "Stationary_s"], pits)
+    write_csv("f1_weather.csv", ["Season", "Round", "Event", "Session", "Session_Start", "Datetime", "Minute",
+                                 "Air_Temp_C", "Track_Temp_C", "Rain"], weather)
+
+
+if __name__ == "__main__":
+    main()
