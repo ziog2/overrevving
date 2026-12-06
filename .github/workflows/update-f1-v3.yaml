@@ -82,6 +82,11 @@ jobs:
         run: |
           node .github/scripts/build_round_files.js
 
+      - name: Tabella "Season at a glance" (data/grid/<anno>/<categoria>.json)
+        continue-on-error: true
+        run: |
+          python3 .github/scripts/build_results_grid.py
+
       - name: Esporta database multi-anno, CSV e Excel per BI
         run: |
           python3 .github/scripts/export_database.py

@@ -159,16 +159,6 @@ body { padding-bottom: 40px; --series: var(--accent-red); }
 .legend span { display: inline-flex; align-items: center; gap: 5px; }
 .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
-/* Results heat-map (season at a glance) */
-.grid-table td.cell { text-align: center; font-weight: 600; font-size: var(--fs-xs); padding: 6px 4px; min-width: 30px; }
-.cell.p1 { background: rgba(255, 215, 0, 0.30); color: #fff; }
-.cell.p2 { background: rgba(189, 195, 199, 0.28); color: #fff; }
-.cell.p3 { background: rgba(230, 126, 34, 0.30); color: #fff; }
-.cell.pts { background: rgba(46, 204, 113, 0.14); color: #bfe9cf; }
-.cell.out { background: rgba(231, 76, 60, 0.14); color: #ff8a7a; }
-.grid-table th.rnd { text-align: center; padding: 8px 4px; }
-.grid-table td.sticky, .grid-table th.sticky { position: sticky; left: 0; background: var(--panel-bg); z-index: 1; }
-
 /* Race-control messages */
 .rc-list { max-height: 360px; overflow-y: auto; font-size: var(--fs-sm); }
 .rc-item { display: grid; grid-template-columns: 62px 44px 1fr; gap: 8px; padding: 7px 14px; border-bottom: 1px solid #28282e; color: #ccc; }
