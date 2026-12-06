@@ -1,7 +1,7 @@
 // Overrevving – F1 season page (f1.html)
 (function () {
   'use strict';
-  var S = null, YEAR = null, MODE = 'hist', HIDDEN = {};
+  var S = null, YEAR = null, MODE = 'hist';
   var esc = F1.esc;
 
   function teamCol(id) { return F1.teamColour(S, id); }
@@ -118,29 +118,31 @@
     return S.rounds.slice(0, n).map(function (r) { return r.name; });
   }
 
-  function renderDriverChart() {
-    var rows = S.standings.drivers || [];
-    var dash = F1.dashForTeammates(rows, function (r) { return driverTeam(r.id); });
-    var datasets = rows.map(function (r, i) {
-      var d = S.driverById[r.id] || {};
-      var col = teamCol(d.team);
-      return { label: d.code || r.id, data: cumulative(r[MODE]), borderColor: col, backgroundColor: col,
-        borderDash: dash[i], borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0.15, hidden: !!HIDDEN[r.id] };
+  // Points progression of the favourite drivers, split like MotoGP: overall, Sprint, Grand Prix
+  function renderPointsCharts() {
+    var favs = favDrivers(), n = S.standings.rounds || 0;
+    document.getElementById('fav-charts-hint').style.display = favs.length ? 'none' : '';
+    var all = S.rounds.slice(0, n).map(function (r, i) { return i; });
+    var sprintIdx = all.filter(function (i) { return S.rounds[i].sprint; });
+    var dash = F1.dashForTeammates(favs, function (r) { return driverTeam(r.id); });
+    [['hist', 'chart-pts-total', all], ['spr', 'chart-pts-spr', sprintIdx], ['gp', 'chart-pts-gp', all]].forEach(function (cfg) {
+      var box = document.getElementById(cfg[1]).closest('.chart-container');
+      if (!favs.length || !cfg[2].length) { box.style.display = 'none'; return; }
+      box.style.display = '';
+      F1.chart(cfg[1], {
+        type: 'line',
+        data: { labels: cfg[2].map(function (i) { return S.rounds[i].name; }), datasets: favs.map(function (r, k) {
+          var d = S.driverById[r.id] || {}, col = teamCol(d.team), sum = 0;
+          return { label: d.first ? d.first + ' ' + d.last : r.id,
+            data: cfg[2].map(function (i) { sum += r[cfg[0]][i] || 0; return +sum.toFixed(1); }),
+            borderColor: col, backgroundColor: col, borderDash: dash[k], borderWidth: 3,
+            pointRadius: 4, pointHoverRadius: 6, tension: 0, fill: false };
+        }) },
+        options: { maintainAspectRatio: false, interaction: { mode: 'nearest', intersect: false },
+          plugins: { legend: { position: 'top' }, tooltip: { itemSort: function (a, b) { return b.parsed.y - a.parsed.y; } } },
+          scales: { y: { beginAtZero: true, title: { display: true, text: 'Points' } } } }
+      });
     });
-    F1.chart('chart-drivers', {
-      type: 'line', data: { labels: roundLabels(), datasets: datasets },
-      options: { maintainAspectRatio: false, interaction: { mode: 'nearest', intersect: false },
-        plugins: { legend: { display: false },
-          tooltip: { itemSort: function (a, b) { return b.parsed.y - a.parsed.y; } } },
-        scales: { y: { beginAtZero: true, title: { display: true, text: 'Points' } } } }
-    });
-    var chips = rows.map(function (r) {
-      var d = S.driverById[r.id] || {};
-      return '<button class="chip' + (HIDDEN[r.id] ? '' : ' on') + '" data-id="' + esc(r.id) + '"><i style="background:' + teamCol(d.team) + '"></i>' + esc(d.code || r.id) + '</button>';
-    }).join('');
-    document.getElementById('driver-chips').innerHTML = chips +
-      '<span class="spacer"></span>' + (favDrivers().length ? '<button class="chip" data-id="__fav">★ Favourites</button>' : '') +
-      '<button class="chip" data-id="__top10">Top 10</button><button class="chip" data-id="__all">All</button>';
   }
 
   function renderTeamChart() {
@@ -248,7 +250,7 @@
     renderTeams();
     renderDrivers();
     renderCalendar(status);
-    renderDriverChart();
+    renderPointsCharts();
     renderTeamChart();
     renderTeammates();
     renderGained();
@@ -262,29 +264,12 @@
       var b = e.target.closest('.toggle-btn'); if (!b) return;
       MODE = b.dataset.mode;
       this.querySelectorAll('.toggle-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
-      renderDrivers(); renderDriverChart();
-    });
-    document.getElementById('driver-chips').addEventListener('click', function (e) {
-      var c = e.target.closest('.chip'); if (!c) return;
-      var id = c.dataset.id, rows = S.standings.drivers || [];
-      if (id === '__all') HIDDEN = {};
-      else if (id === '__fav') defaultSelection();
-      else if (id === '__top10') { HIDDEN = {}; rows.slice(10).forEach(function (r) { HIDDEN[r.id] = 1; }); }
-      else HIDDEN[id] = !HIDDEN[id];
-      renderDriverChart();
+      renderDrivers();
     });
     document.getElementById('ics-btn').addEventListener('click', function () { if (S) F1.downloadICS(S); });
     document.querySelectorAll('[data-png]').forEach(function (b) {
       b.addEventListener('click', function () { F1.downloadChart(b.dataset.png, b.closest('.chart-container').querySelector('.chart-title').textContent); });
     });
-  }
-
-  // Chart lines shown by default: the favourite drivers, or the top 10 when there are none
-  function defaultSelection() {
-    var rows = S.standings.drivers || [];
-    var favs = rows.filter(function (r) { return F1.isFav(F1.favKey(S, r.id)); });
-    HIDDEN = {};
-    rows.forEach(function (r, i) { if (favs.length ? favs.indexOf(r) < 0 : i >= 10) HIDDEN[r.id] = 1; });
   }
 
   // ---------------- favourites: zero-point charts and season commentary ----------------
@@ -306,10 +291,10 @@
         type: 'line',
         data: { labels: labels, datasets: favs.map(function (r, k) {
           var d = S.driverById[r.id] || {}, z = 0, col = teamCol(d.team);
-          return { label: d.code || r.id, data: idx.map(function (i) { if (!r[cfg[0]][i]) z++; return z; }),
-            borderColor: col, backgroundColor: col, borderDash: dash[k], borderWidth: 2.5, pointRadius: 3, tension: 0 };
+          return { label: d.first ? d.first + ' ' + d.last : r.id, data: idx.map(function (i) { if (!r[cfg[0]][i]) z++; return z; }),
+            borderColor: col, backgroundColor: col, borderDash: dash[k], borderWidth: 3, pointRadius: 4, pointHoverRadius: 6, tension: 0 };
         }) },
-        options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } },
+        options: { maintainAspectRatio: false, plugins: { legend: { position: 'top' } },
           scales: { y: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: 'Zero-point finishes' } } } }
       });
     });
@@ -344,17 +329,14 @@
 
   function load() {
     return F1.loadSeason(YEAR).then(function (s) {
-      var first = !S;
       S = s;
-      if (first) defaultSelection();
       renderAll();
     });
   }
 
   document.addEventListener('favoriteschange', function () {
     if (!S) return;
-    defaultSelection();
-    renderDrivers(); renderDriverChart(); renderZeroCharts(); renderInsight(); renderGrid();
+    renderDrivers(); renderPointsCharts(); renderZeroCharts(); renderInsight(); renderGrid();
   });
 
   document.addEventListener('DOMContentLoaded', function () {

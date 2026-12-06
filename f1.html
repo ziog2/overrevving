@@ -84,16 +84,44 @@
   </div>
 
   <div class="charts-section">
-    <div class="chart-container">
+    <div class="chart-container" id="fav-charts-hint" style="display:none;">
+      <div class="chart-header"><div>
+        <h3 class="chart-title">Drivers' points progression</h3>
+        <div class="chart-hint">★ a driver in the drivers' standings to see their overall, Sprint and Grand Prix points progression here.</div>
+      </div></div>
+    </div>
+
+    <div class="chart-container" style="display:none;">
       <div class="chart-header">
         <div>
-          <h3 class="chart-title">Drivers' points progression</h3>
-          <div class="chart-hint">★ a driver in the standings to follow them: favourites are shown here by default. Click a name to show or hide it. Dashed line = second driver of the team.</div>
+          <h3 class="chart-title">Overall points progression</h3>
+          <div class="chart-hint">Favourite drivers · Grand Prix + Sprint. Dashed line = second driver of the team.</div>
         </div>
-        <button class="icon-btn" data-png="chart-drivers" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
+        <button class="icon-btn" data-png="chart-pts-total" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
       </div>
-      <div class="chip-row" id="driver-chips"></div>
-      <div class="chart-box tall"><canvas id="chart-drivers"></canvas></div>
+      <div class="chart-box tall"><canvas id="chart-pts-total"></canvas></div>
+    </div>
+
+    <div class="chart-container" style="display:none;">
+      <div class="chart-header">
+        <div>
+          <h3 class="chart-title">Sprint points progression</h3>
+          <div class="chart-hint">Favourite drivers · sprint weekends only</div>
+        </div>
+        <button class="icon-btn" data-png="chart-pts-spr" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
+      </div>
+      <div class="chart-box tall"><canvas id="chart-pts-spr"></canvas></div>
+    </div>
+
+    <div class="chart-container" style="display:none;">
+      <div class="chart-header">
+        <div>
+          <h3 class="chart-title">Grand Prix points progression</h3>
+          <div class="chart-hint">Favourite drivers · Sunday races only</div>
+        </div>
+        <button class="icon-btn" data-png="chart-pts-gp" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
+      </div>
+      <div class="chart-box tall"><canvas id="chart-pts-gp"></canvas></div>
     </div>
 
     <div class="chart-container">
@@ -124,23 +152,23 @@
     <div class="chart-container" style="display:none;">
       <div class="chart-header">
         <div>
-          <h3 class="chart-title">Zero-point finishes (Grand Prix)</h3>
-          <div class="chart-hint">Favourite drivers · Grand Prix finished without points, round by round</div>
-        </div>
-        <button class="icon-btn" data-png="chart-zero-gp" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
-      </div>
-      <div class="chart-box"><canvas id="chart-zero-gp"></canvas></div>
-    </div>
-
-    <div class="chart-container" style="display:none;">
-      <div class="chart-header">
-        <div>
           <h3 class="chart-title">Zero-point finishes (Sprint)</h3>
           <div class="chart-hint">Favourite drivers · sprint weekends only</div>
         </div>
         <button class="icon-btn" data-png="chart-zero-spr" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
       </div>
       <div class="chart-box"><canvas id="chart-zero-spr"></canvas></div>
+    </div>
+
+    <div class="chart-container" style="display:none;">
+      <div class="chart-header">
+        <div>
+          <h3 class="chart-title">Zero-point finishes (Grand Prix)</h3>
+          <div class="chart-hint">Favourite drivers · Grand Prix finished without points, round by round</div>
+        </div>
+        <button class="icon-btn" data-png="chart-zero-gp" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
+      </div>
+      <div class="chart-box"><canvas id="chart-zero-gp"></canvas></div>
     </div>
 
     <div class="ai-insight-card" id="ai-insight-card" style="display:none;">
