@@ -36,15 +36,26 @@
     el.innerHTML = h + '</tbody></table></div>' + LEGEND;
   };
 
+  // data/grid/<year>/<cat>.json, fetched once per page (also used by js/season_header.js)
+  var gridCache = {};
+  window.getResultsGridData = function (cat, year) {
+    var key = year + '/' + cat;
+    if (!gridCache[key]) {
+      gridCache[key] = fetch('data/grid/' + key + '.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    }
+    return gridCache[key];
+  };
+
   // Loads data/grid/<year>/<cat>.json and renders it; options.href(round) builds the column link,
   // options.colour(name) the rider colour, options.label(name) the shown name.
   window.loadResultsGrid = function (el, cat, year, options) {
     options = options || {};
     var box = typeof el === 'string' ? document.getElementById(el) : el;
     var panel = box && box.closest('[data-results-grid]');
-    return fetch('data/grid/' + year + '/' + cat + '.json', { cache: 'no-cache' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (g) {
+    return window.getResultsGridData(cat, year)
+      .then(function (src) {
+        var g = JSON.parse(JSON.stringify(src));
         g.rounds.forEach(function (r) { if (options.href) r.href = options.href(r); });
         g.riders.forEach(function (rd) {
           if (options.colour) rd.col = options.colour(rd.name);

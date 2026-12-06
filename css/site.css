@@ -236,6 +236,30 @@ body > header {
 .social-icon:hover { background: #3a3a50; transform: translateY(-2px); }
 .social-icon svg { width: 18px; height: 18px; fill: currentColor; }
 
+/* ---------- Season page header: coloured band, meta line, key numbers ----------
+   Used by motogp.html, category.html, f1.html, f1_event.html (the band colour
+   is set per championship). */
+.hero { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
+.hero-band {
+  padding: 24px 28px; border-radius: var(--radius-lg);
+  background: var(--series, var(--accent-red)); color: #fff;
+  display: flex; flex-direction: column; gap: 6px; position: relative;
+}
+.hero-band h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+.hero-sub { font-size: var(--fs-md); opacity: 0.85; }
+.hero-meta {
+  margin-top: 10px; font-size: var(--fs-sm); color: var(--text-sub);
+  display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center;
+}
+.hero-meta b, .hero-meta strong { color: var(--text-main); font-weight: 600; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.kpis:empty { display: none; }
+.kpis-wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.kpi { background: var(--panel-bg); border: 1px solid #2e2e34; border-radius: var(--radius); padding: 12px 14px; min-width: 0; }
+.kpi-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-sub); }
+.kpi-value { font-size: 18px; font-weight: 800; color: var(--text-strong); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi-sub { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 2px; }
+
 /* ---------- "Season at a glance" results grid (js/results_grid.js) ---------- */
 .rg-wrap { overflow-x: auto; }
 .rg-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
@@ -274,6 +298,9 @@ body > header {
   .back-btn { padding: 6px 10px; font-size: var(--fs-sm); gap: 4px; }
   .menu-btn { top: 10px; right: 12px; }
   .page-title { font-size: 20px; }
+  .hero-band { padding: 18px; }
+  .hero-band h1 { font-size: 22px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
 @media (max-width: 480px) {
   .header-logo-img { height: 30px; max-width: 38vw; }
