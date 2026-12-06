@@ -2,8 +2,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,1,Australia,2026-03-08T04:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,18,0,18,18,2
 2026,1,Australia,2026-03-08T04:00:00Z,Driver,Max Verstappen,VER,Red Bull,8,0,8,8,6
 2026,1,Australia,2026-03-08T04:00:00Z,Driver,George Russell,RUS,Mercedes,25,0,25,25,1
-2026,1,Australia,2026-03-08T04:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,12,0,12,12,4
 2026,1,Australia,2026-03-08T04:00:00Z,Driver,Lando Norris,NOR,McLaren,10,0,10,10,5
+2026,1,Australia,2026-03-08T04:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,12,0,12,12,4
 2026,1,Australia,2026-03-08T04:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,15,0,15,15,3
 2026,1,Australia,2026-03-08T04:00:00Z,Driver,Oscar Piastri,PIA,McLaren,0,0,0,0,11
 2026,1,Australia,2026-03-08T04:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,0,0,0,0,12
@@ -27,8 +27,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,2,China,2026-03-15T07:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,29,4,25,47,2
 2026,2,China,2026-03-15T07:00:00Z,Driver,Max Verstappen,VER,Red Bull,0,0,0,8,8
 2026,2,China,2026-03-15T07:00:00Z,Driver,George Russell,RUS,Mercedes,26,8,18,51,1
-2026,2,China,2026-03-15T07:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,21,6,15,33,4
 2026,2,China,2026-03-15T07:00:00Z,Driver,Lando Norris,NOR,McLaren,5,5,0,15,6
+2026,2,China,2026-03-15T07:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,21,6,15,33,4
 2026,2,China,2026-03-15T07:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,19,7,12,34,3
 2026,2,China,2026-03-15T07:00:00Z,Driver,Oscar Piastri,PIA,McLaren,3,3,0,3,12
 2026,2,China,2026-03-15T07:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,4,0,4,4,10
@@ -52,8 +52,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,3,Japan,2026-03-29T05:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,25,0,25,72,1
 2026,3,Japan,2026-03-29T05:00:00Z,Driver,Max Verstappen,VER,Red Bull,4,0,4,12,9
 2026,3,Japan,2026-03-29T05:00:00Z,Driver,George Russell,RUS,Mercedes,12,0,12,63,2
-2026,3,Japan,2026-03-29T05:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,8,0,8,41,4
 2026,3,Japan,2026-03-29T05:00:00Z,Driver,Lando Norris,NOR,McLaren,10,0,10,25,5
+2026,3,Japan,2026-03-29T05:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,8,0,8,41,4
 2026,3,Japan,2026-03-29T05:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,15,0,15,49,3
 2026,3,Japan,2026-03-29T05:00:00Z,Driver,Oscar Piastri,PIA,McLaren,18,0,18,21,6
 2026,3,Japan,2026-03-29T05:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,0,0,0,4,11
@@ -77,8 +77,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,4,Miami,2026-05-03T20:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,28,3,25,100,1
 2026,4,Miami,2026-05-03T20:00:00Z,Driver,Max Verstappen,VER,Red Bull,14,4,10,26,7
 2026,4,Miami,2026-05-03T20:00:00Z,Driver,George Russell,RUS,Mercedes,17,5,12,80,2
-2026,4,Miami,2026-05-03T20:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,10,2,8,51,4
-2026,4,Miami,2026-05-03T20:00:00Z,Driver,Lando Norris,NOR,McLaren,26,8,18,51,5
+2026,4,Miami,2026-05-03T20:00:00Z,Driver,Lando Norris,NOR,McLaren,26,8,18,51,4
+2026,4,Miami,2026-05-03T20:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,10,2,8,51,5
 2026,4,Miami,2026-05-03T20:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,10,6,4,59,3
 2026,4,Miami,2026-05-03T20:00:00Z,Driver,Oscar Piastri,PIA,McLaren,22,7,15,43,6
 2026,4,Miami,2026-05-03T20:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,0,0,0,4,12
@@ -102,8 +102,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,5,Canada,2026-05-24T20:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,31,6,25,131,1
 2026,5,Canada,2026-05-24T20:00:00Z,Driver,Max Verstappen,VER,Red Bull,17,2,15,43,7
 2026,5,Canada,2026-05-24T20:00:00Z,Driver,George Russell,RUS,Mercedes,8,8,0,88,2
-2026,5,Canada,2026-05-24T20:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,21,3,18,72,4
 2026,5,Canada,2026-05-24T20:00:00Z,Driver,Lando Norris,NOR,McLaren,7,7,0,58,5
+2026,5,Canada,2026-05-24T20:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,21,3,18,72,4
 2026,5,Canada,2026-05-24T20:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,16,4,12,75,3
 2026,5,Canada,2026-05-24T20:00:00Z,Driver,Oscar Piastri,PIA,McLaren,5,5,0,48,6
 2026,5,Canada,2026-05-24T20:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,10,0,10,14,12
@@ -127,8 +127,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,6,Monaco,2026-06-07T13:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,25,0,25,156,1
 2026,6,Monaco,2026-06-07T13:00:00Z,Driver,Max Verstappen,VER,Red Bull,0,0,0,43,7
 2026,6,Monaco,2026-06-07T13:00:00Z,Driver,George Russell,RUS,Mercedes,0,0,0,88,3
-2026,6,Monaco,2026-06-07T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,18,0,18,90,2
 2026,6,Monaco,2026-06-07T13:00:00Z,Driver,Lando Norris,NOR,McLaren,0,0,0,58,6
+2026,6,Monaco,2026-06-07T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,18,0,18,90,2
 2026,6,Monaco,2026-06-07T13:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,0,0,0,75,4
 2026,6,Monaco,2026-06-07T13:00:00Z,Driver,Oscar Piastri,PIA,McLaren,12,0,12,60,5
 2026,6,Monaco,2026-06-07T13:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,15,0,15,29,8
@@ -152,8 +152,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,7,Barcelona,2026-06-14T13:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,0,0,0,156,1
 2026,7,Barcelona,2026-06-14T13:00:00Z,Driver,Max Verstappen,VER,Red Bull,12,0,12,55,7
 2026,7,Barcelona,2026-06-14T13:00:00Z,Driver,George Russell,RUS,Mercedes,18,0,18,106,3
-2026,7,Barcelona,2026-06-14T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,25,0,25,115,2
 2026,7,Barcelona,2026-06-14T13:00:00Z,Driver,Lando Norris,NOR,McLaren,15,0,15,73,5
+2026,7,Barcelona,2026-06-14T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,25,0,25,115,2
 2026,7,Barcelona,2026-06-14T13:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,0,0,0,75,4
 2026,7,Barcelona,2026-06-14T13:00:00Z,Driver,Oscar Piastri,PIA,McLaren,10,0,10,70,6
 2026,7,Barcelona,2026-06-14T13:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,8,0,8,37,8
@@ -177,8 +177,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,8,Austria,2026-06-28T13:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,15,0,15,171,1
 2026,8,Austria,2026-06-28T13:00:00Z,Driver,Max Verstappen,VER,Red Bull,18,0,18,73,7
 2026,8,Austria,2026-06-28T13:00:00Z,Driver,George Russell,RUS,Mercedes,25,0,25,131,2
-2026,8,Austria,2026-06-28T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,10,0,10,125,3
 2026,8,Austria,2026-06-28T13:00:00Z,Driver,Lando Norris,NOR,McLaren,6,0,6,79,5
+2026,8,Austria,2026-06-28T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,10,0,10,125,3
 2026,8,Austria,2026-06-28T13:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,4,0,4,79,6
 2026,8,Austria,2026-06-28T13:00:00Z,Driver,Oscar Piastri,PIA,McLaren,12,0,12,82,4
 2026,8,Austria,2026-06-28T13:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,8,0,8,45,8
@@ -202,8 +202,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,9,Great Britain,2026-07-05T14:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,8,8,0,179,1
 2026,9,Great Britain,2026-07-05T14:00:00Z,Driver,Max Verstappen,VER,Red Bull,3,3,0,76,7
 2026,9,Great Britain,2026-07-05T14:00:00Z,Driver,George Russell,RUS,Mercedes,23,5,18,154,2
-2026,9,Great Britain,2026-07-05T14:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,22,7,15,147,3
 2026,9,Great Britain,2026-07-05T14:00:00Z,Driver,Lando Norris,NOR,McLaren,18,6,12,97,5
+2026,9,Great Britain,2026-07-05T14:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,22,7,15,147,3
 2026,9,Great Britain,2026-07-05T14:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,29,4,25,108,4
 2026,9,Great Britain,2026-07-05T14:00:00Z,Driver,Oscar Piastri,PIA,McLaren,2,2,0,84,6
 2026,9,Great Britain,2026-07-05T14:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,10,0,10,55,8
@@ -227,8 +227,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,10,Belgium,2026-07-19T13:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,25,0,25,204,1
 2026,10,Belgium,2026-07-19T13:00:00Z,Driver,Max Verstappen,VER,Red Bull,15,0,15,91,7
 2026,10,Belgium,2026-07-19T13:00:00Z,Driver,George Russell,RUS,Mercedes,0,0,0,154,3
-2026,10,Belgium,2026-07-19T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,12,0,12,159,2
 2026,10,Belgium,2026-07-19T13:00:00Z,Driver,Lando Norris,NOR,McLaren,6,0,6,103,5
+2026,10,Belgium,2026-07-19T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,12,0,12,159,2
 2026,10,Belgium,2026-07-19T13:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,18,0,18,126,4
 2026,10,Belgium,2026-07-19T13:00:00Z,Driver,Oscar Piastri,PIA,McLaren,10,0,10,94,6
 2026,10,Belgium,2026-07-19T13:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,8,0,8,63,8
@@ -252,8 +252,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,11,Hungary,2026-07-26T13:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,15,0,15,219,1
 2026,11,Hungary,2026-07-26T13:00:00Z,Driver,Max Verstappen,VER,Red Bull,18,0,18,109,6
 2026,11,Hungary,2026-07-26T13:00:00Z,Driver,George Russell,RUS,Mercedes,6,0,6,160,3
-2026,11,Hungary,2026-07-26T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,10,0,10,169,2
 2026,11,Hungary,2026-07-26T13:00:00Z,Driver,Lando Norris,NOR,McLaren,25,0,25,128,5
+2026,11,Hungary,2026-07-26T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,10,0,10,169,2
 2026,11,Hungary,2026-07-26T13:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,12,0,12,138,4
 2026,11,Hungary,2026-07-26T13:00:00Z,Driver,Oscar Piastri,PIA,McLaren,0,0,0,94,7
 2026,11,Hungary,2026-07-26T13:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,8,0,8,71,8
@@ -277,8 +277,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,12,Netherlands,2026-08-23T13:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,23,5,18,242,1
 2026,12,Netherlands,2026-08-23T13:00:00Z,Driver,Max Verstappen,VER,Red Bull,3,3,0,112,6
 2026,12,Netherlands,2026-08-23T13:00:00Z,Driver,George Russell,RUS,Mercedes,23,8,15,183,2
-2026,12,Netherlands,2026-08-23T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,14,2,12,183,3
 2026,12,Netherlands,2026-08-23T13:00:00Z,Driver,Lando Norris,NOR,McLaren,31,6,25,159,4
+2026,12,Netherlands,2026-08-23T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,14,2,12,183,3
 2026,12,Netherlands,2026-08-23T13:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,17,7,10,155,5
 2026,12,Netherlands,2026-08-23T13:00:00Z,Driver,Oscar Piastri,PIA,McLaren,12,4,8,106,7
 2026,12,Netherlands,2026-08-23T13:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,0,0,0,71,8
@@ -302,8 +302,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,13,Italy,2026-09-06T13:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,25,0,25,267,1
 2026,13,Italy,2026-09-06T13:00:00Z,Driver,Max Verstappen,VER,Red Bull,15,0,15,127,6
 2026,13,Italy,2026-09-06T13:00:00Z,Driver,George Russell,RUS,Mercedes,18,0,18,201,2
-2026,13,Italy,2026-09-06T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,8,0,8,191,3
 2026,13,Italy,2026-09-06T13:00:00Z,Driver,Lando Norris,NOR,McLaren,12,0,12,171,4
+2026,13,Italy,2026-09-06T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,8,0,8,191,3
 2026,13,Italy,2026-09-06T13:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,0,0,0,155,5
 2026,13,Italy,2026-09-06T13:00:00Z,Driver,Oscar Piastri,PIA,McLaren,10,0,10,116,7
 2026,13,Italy,2026-09-06T13:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,0,0,0,71,8
@@ -327,8 +327,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,14,Madrid,2026-09-13T13:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,25,0,25,292,1
 2026,14,Madrid,2026-09-13T13:00:00Z,Driver,Max Verstappen,VER,Red Bull,18,0,18,145,6
 2026,14,Madrid,2026-09-13T13:00:00Z,Driver,George Russell,RUS,Mercedes,10,0,10,211,2
-2026,14,Madrid,2026-09-13T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,0,0,0,191,3
 2026,14,Madrid,2026-09-13T13:00:00Z,Driver,Lando Norris,NOR,McLaren,15,0,15,186,4
+2026,14,Madrid,2026-09-13T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,0,0,0,191,3
 2026,14,Madrid,2026-09-13T13:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,12,0,12,167,5
 2026,14,Madrid,2026-09-13T13:00:00Z,Driver,Oscar Piastri,PIA,McLaren,4,0,4,120,7
 2026,14,Madrid,2026-09-13T13:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,0,0,0,71,8
@@ -352,8 +352,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,15,Azerbaijan,2026-09-26T11:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,10,0,10,302,1
 2026,15,Azerbaijan,2026-09-26T11:00:00Z,Driver,Max Verstappen,VER,Red Bull,18,0,18,163,6
 2026,15,Azerbaijan,2026-09-26T11:00:00Z,Driver,George Russell,RUS,Mercedes,25,0,25,236,2
-2026,15,Azerbaijan,2026-09-26T11:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,8,0,8,199,3
 2026,15,Azerbaijan,2026-09-26T11:00:00Z,Driver,Lando Norris,NOR,McLaren,0,0,0,186,4
+2026,15,Azerbaijan,2026-09-26T11:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,8,0,8,199,3
 2026,15,Azerbaijan,2026-09-26T11:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,12,0,12,179,5
 2026,15,Azerbaijan,2026-09-26T11:00:00Z,Driver,Oscar Piastri,PIA,McLaren,0,0,0,120,7
 2026,15,Azerbaijan,2026-09-26T11:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,15,0,15,86,8
@@ -377,8 +377,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,16,Malaysia,2026-10-04T07:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,18,0,18,320,1
 2026,16,Malaysia,2026-10-04T07:00:00Z,Driver,Max Verstappen,VER,Red Bull,25,0,25,188,5
 2026,16,Malaysia,2026-10-04T07:00:00Z,Driver,George Russell,RUS,Mercedes,0,0,0,236,2
-2026,16,Malaysia,2026-10-04T07:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,15,0,15,214,3
 2026,16,Malaysia,2026-10-04T07:00:00Z,Driver,Lando Norris,NOR,McLaren,2,0,2,188,6
+2026,16,Malaysia,2026-10-04T07:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,15,0,15,214,3
 2026,16,Malaysia,2026-10-04T07:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,12,0,12,191,4
 2026,16,Malaysia,2026-10-04T07:00:00Z,Driver,Oscar Piastri,PIA,McLaren,8,0,8,128,7
 2026,16,Malaysia,2026-10-04T07:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,10,0,10,96,8
@@ -402,8 +402,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,17,Singapore,2026-10-11T12:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,20,5,15,340,1
 2026,17,Singapore,2026-10-11T12:00:00Z,Driver,Max Verstappen,VER,Red Bull,33,8,25,221,4
 2026,17,Singapore,2026-10-11T12:00:00Z,Driver,George Russell,RUS,Mercedes,2,0,2,238,2
-2026,17,Singapore,2026-10-11T12:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,15,7,8,229,3
 2026,17,Singapore,2026-10-11T12:00:00Z,Driver,Lando Norris,NOR,McLaren,13,1,12,201,6
+2026,17,Singapore,2026-10-11T12:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,15,7,8,229,3
 2026,17,Singapore,2026-10-11T12:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,24,6,18,215,5
 2026,17,Singapore,2026-10-11T12:00:00Z,Driver,Oscar Piastri,PIA,McLaren,10,0,10,138,7
 2026,17,Singapore,2026-10-11T12:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,1,0,1,97,8
@@ -427,8 +427,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,18,United States,2026-10-25T20:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,25,0,25,365,1
 2026,18,United States,2026-10-25T20:00:00Z,Driver,Max Verstappen,VER,Red Bull,15,0,15,236,4
 2026,18,United States,2026-10-25T20:00:00Z,Driver,George Russell,RUS,Mercedes,4,0,4,242,2
-2026,18,United States,2026-10-25T20:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,12,0,12,241,3
 2026,18,United States,2026-10-25T20:00:00Z,Driver,Lando Norris,NOR,McLaren,10,0,10,211,6
+2026,18,United States,2026-10-25T20:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,12,0,12,241,3
 2026,18,United States,2026-10-25T20:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,18,0,18,233,5
 2026,18,United States,2026-10-25T20:00:00Z,Driver,Oscar Piastri,PIA,McLaren,6,0,6,144,7
 2026,18,United States,2026-10-25T20:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,8,0,8,105,8
@@ -452,8 +452,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,19,Mexico,2026-11-01T20:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,15,0,15,380,1
 2026,19,Mexico,2026-11-01T20:00:00Z,Driver,Max Verstappen,VER,Red Bull,25,0,25,261,2
 2026,19,Mexico,2026-11-01T20:00:00Z,Driver,George Russell,RUS,Mercedes,8,0,8,250,4
-2026,19,Mexico,2026-11-01T20:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,18,0,18,259,3
 2026,19,Mexico,2026-11-01T20:00:00Z,Driver,Lando Norris,NOR,McLaren,10,0,10,221,6
+2026,19,Mexico,2026-11-01T20:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,18,0,18,259,3
 2026,19,Mexico,2026-11-01T20:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,12,0,12,245,5
 2026,19,Mexico,2026-11-01T20:00:00Z,Driver,Oscar Piastri,PIA,McLaren,0,0,0,144,7
 2026,19,Mexico,2026-11-01T20:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,2,0,2,107,8
@@ -477,8 +477,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,20,Brazil,2026-11-08T17:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,10,0,10,390,1
 2026,20,Brazil,2026-11-08T17:00:00Z,Driver,Max Verstappen,VER,Red Bull,18,0,18,279,2
 2026,20,Brazil,2026-11-08T17:00:00Z,Driver,George Russell,RUS,Mercedes,12,0,12,262,3
-2026,20,Brazil,2026-11-08T17:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,2,0,2,261,4
 2026,20,Brazil,2026-11-08T17:00:00Z,Driver,Lando Norris,NOR,McLaren,25,0,25,246,6
+2026,20,Brazil,2026-11-08T17:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,2,0,2,261,4
 2026,20,Brazil,2026-11-08T17:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,4,0,4,249,5
 2026,20,Brazil,2026-11-08T17:00:00Z,Driver,Oscar Piastri,PIA,McLaren,8,0,8,152,7
 2026,20,Brazil,2026-11-08T17:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,15,0,15,122,8
@@ -502,8 +502,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,21,Las Vegas,2026-11-22T04:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,12,0,12,402,1
 2026,21,Las Vegas,2026-11-22T04:00:00Z,Driver,Max Verstappen,VER,Red Bull,25,0,25,304,2
 2026,21,Las Vegas,2026-11-22T04:00:00Z,Driver,George Russell,RUS,Mercedes,2,0,2,264,4
-2026,21,Las Vegas,2026-11-22T04:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,6,0,6,267,3
 2026,21,Las Vegas,2026-11-22T04:00:00Z,Driver,Lando Norris,NOR,McLaren,18,0,18,264,5
+2026,21,Las Vegas,2026-11-22T04:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,6,0,6,267,3
 2026,21,Las Vegas,2026-11-22T04:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,1,0,1,250,6
 2026,21,Las Vegas,2026-11-22T04:00:00Z,Driver,Oscar Piastri,PIA,McLaren,15,0,15,167,7
 2026,21,Las Vegas,2026-11-22T04:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,0,0,0,122,8
@@ -527,8 +527,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,22,Qatar,2026-11-29T16:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,25,0,25,427,1
 2026,22,Qatar,2026-11-29T16:00:00Z,Driver,Max Verstappen,VER,Red Bull,12,0,12,316,2
 2026,22,Qatar,2026-11-29T16:00:00Z,Driver,George Russell,RUS,Mercedes,18,0,18,282,3
-2026,22,Qatar,2026-11-29T16:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,8,0,8,275,4
 2026,22,Qatar,2026-11-29T16:00:00Z,Driver,Lando Norris,NOR,McLaren,10,0,10,274,5
+2026,22,Qatar,2026-11-29T16:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,8,0,8,275,4
 2026,22,Qatar,2026-11-29T16:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,6,0,6,256,6
 2026,22,Qatar,2026-11-29T16:00:00Z,Driver,Oscar Piastri,PIA,McLaren,15,0,15,182,7
 2026,22,Qatar,2026-11-29T16:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,4,0,4,126,8
@@ -549,10 +549,35 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,22,Qatar,2026-11-29T16:00:00Z,Driver,Valtteri Bottas,BOT,Cadillac F1 Team,0,0,0,0,23
 2026,22,Qatar,2026-11-29T16:00:00Z,Driver,Sergio Pérez,PER,Cadillac F1 Team,0,0,0,0,24
 2026,22,Qatar,2026-11-29T16:00:00Z,Driver,Rafael Camara,CAM,Haas F1 Team,0,0,0,0,25
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Andrea Kimi Antonelli,ANT,Mercedes,15,0,15,442,1
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Max Verstappen,VER,Red Bull,25,0,25,341,2
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,George Russell,RUS,Mercedes,10,0,10,292,3
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Lando Norris,NOR,McLaren,12,0,12,286,4
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Lewis Hamilton,HAM,Ferrari,8,0,8,283,5
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Charles Leclerc,LEC,Ferrari,6,0,6,262,6
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Oscar Piastri,PIA,McLaren,18,0,18,200,7
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Isack Hadjar,HAD,Red Bull,4,0,4,130,8
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Liam Lawson,LAW,RB F1 Team,0,0,0,91,9
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Pierre Gasly,GAS,Alpine F1 Team,2,0,2,54,10
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Arvid Lindblad,LIN,RB F1 Team,0,0,0,38,11
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Franco Colapinto,COL,Alpine F1 Team,0,0,0,35,12
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Oliver Bearman,BEA,Haas F1 Team,1,0,1,24,13
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Gabriel Bortoleto,BOR,Audi,0,0,0,15,14
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Nico Hülkenberg,HUL,Audi,0,0,0,14,15
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Carlos Sainz,SAI,Williams,0,0,0,11,16
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Esteban Ocon,OCO,Haas F1 Team,0,0,0,7,17
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Fernando Alonso,ALO,Aston Martin,0,0,0,7,18
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Alexander Albon,ALB,Williams,0,0,0,5,19
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Yuki Tsunoda,TSU,RB F1 Team,0,0,0,1,20
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Ryo Hirakawa,HIR,Haas F1 Team,0,0,0,1,21
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Lance Stroll,STR,Aston Martin,0,0,0,0,22
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Valtteri Bottas,BOT,Cadillac F1 Team,0,0,0,0,23
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Sergio Pérez,PER,Cadillac F1 Team,0,0,0,0,24
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Driver,Rafael Camara,CAM,Haas F1 Team,0,0,0,0,25
 2026,1,Australia,2026-03-08T04:00:00Z,Constructor,Mercedes,,,43,,,43,1
 2026,1,Australia,2026-03-08T04:00:00Z,Constructor,Ferrari,,,27,,,27,2
-2026,1,Australia,2026-03-08T04:00:00Z,Constructor,Red Bull,,,8,,,8,4
 2026,1,Australia,2026-03-08T04:00:00Z,Constructor,McLaren,,,10,,,10,3
+2026,1,Australia,2026-03-08T04:00:00Z,Constructor,Red Bull,,,8,,,8,4
 2026,1,Australia,2026-03-08T04:00:00Z,Constructor,RB F1 Team,,,4,,,4,6
 2026,1,Australia,2026-03-08T04:00:00Z,Constructor,Alpine F1 Team,,,1,,,1,8
 2026,1,Australia,2026-03-08T04:00:00Z,Constructor,Haas F1 Team,,,6,,,6,5
@@ -562,8 +587,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,1,Australia,2026-03-08T04:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,2,China,2026-03-15T07:00:00Z,Constructor,Mercedes,,,55,,,98,1
 2026,2,China,2026-03-15T07:00:00Z,Constructor,Ferrari,,,40,,,67,2
-2026,2,China,2026-03-15T07:00:00Z,Constructor,Red Bull,,,4,,,12,5
 2026,2,China,2026-03-15T07:00:00Z,Constructor,McLaren,,,8,,,18,3
+2026,2,China,2026-03-15T07:00:00Z,Constructor,Red Bull,,,4,,,12,5
 2026,2,China,2026-03-15T07:00:00Z,Constructor,RB F1 Team,,,8,,,12,6
 2026,2,China,2026-03-15T07:00:00Z,Constructor,Alpine F1 Team,,,9,,,10,7
 2026,2,China,2026-03-15T07:00:00Z,Constructor,Haas F1 Team,,,11,,,17,4
@@ -573,8 +598,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,2,China,2026-03-15T07:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,3,Japan,2026-03-29T05:00:00Z,Constructor,Mercedes,,,37,,,135,1
 2026,3,Japan,2026-03-29T05:00:00Z,Constructor,Ferrari,,,23,,,90,2
-2026,3,Japan,2026-03-29T05:00:00Z,Constructor,Red Bull,,,4,,,16,5
 2026,3,Japan,2026-03-29T05:00:00Z,Constructor,McLaren,,,28,,,46,3
+2026,3,Japan,2026-03-29T05:00:00Z,Constructor,Red Bull,,,4,,,16,5
 2026,3,Japan,2026-03-29T05:00:00Z,Constructor,RB F1 Team,,,2,,,14,7
 2026,3,Japan,2026-03-29T05:00:00Z,Constructor,Alpine F1 Team,,,6,,,16,6
 2026,3,Japan,2026-03-29T05:00:00Z,Constructor,Haas F1 Team,,,1,,,18,4
@@ -584,8 +609,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,3,Japan,2026-03-29T05:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,4,Miami,2026-05-03T20:00:00Z,Constructor,Mercedes,,,45,,,180,1
 2026,4,Miami,2026-05-03T20:00:00Z,Constructor,Ferrari,,,20,,,110,2
-2026,4,Miami,2026-05-03T20:00:00Z,Constructor,Red Bull,,,14,,,30,4
 2026,4,Miami,2026-05-03T20:00:00Z,Constructor,McLaren,,,48,,,94,3
+2026,4,Miami,2026-05-03T20:00:00Z,Constructor,Red Bull,,,14,,,30,4
 2026,4,Miami,2026-05-03T20:00:00Z,Constructor,RB F1 Team,,,0,,,14,7
 2026,4,Miami,2026-05-03T20:00:00Z,Constructor,Alpine F1 Team,,,7,,,23,5
 2026,4,Miami,2026-05-03T20:00:00Z,Constructor,Haas F1 Team,,,0,,,18,6
@@ -595,8 +620,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,4,Miami,2026-05-03T20:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,5,Canada,2026-05-24T20:00:00Z,Constructor,Mercedes,,,39,,,219,1
 2026,5,Canada,2026-05-24T20:00:00Z,Constructor,Ferrari,,,37,,,147,2
-2026,5,Canada,2026-05-24T20:00:00Z,Constructor,Red Bull,,,27,,,57,4
 2026,5,Canada,2026-05-24T20:00:00Z,Constructor,McLaren,,,12,,,106,3
+2026,5,Canada,2026-05-24T20:00:00Z,Constructor,Red Bull,,,27,,,57,4
 2026,5,Canada,2026-05-24T20:00:00Z,Constructor,RB F1 Team,,,7,,,21,6
 2026,5,Canada,2026-05-24T20:00:00Z,Constructor,Alpine F1 Team,,,12,,,35,5
 2026,5,Canada,2026-05-24T20:00:00Z,Constructor,Haas F1 Team,,,1,,,19,7
@@ -606,8 +631,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,5,Canada,2026-05-24T20:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,6,Monaco,2026-06-07T13:00:00Z,Constructor,Mercedes,,,25,,,244,1
 2026,6,Monaco,2026-06-07T13:00:00Z,Constructor,Ferrari,,,18,,,165,2
-2026,6,Monaco,2026-06-07T13:00:00Z,Constructor,Red Bull,,,15,,,72,4
 2026,6,Monaco,2026-06-07T13:00:00Z,Constructor,McLaren,,,12,,,118,3
+2026,6,Monaco,2026-06-07T13:00:00Z,Constructor,Red Bull,,,15,,,72,4
 2026,6,Monaco,2026-06-07T13:00:00Z,Constructor,RB F1 Team,,,18,,,39,6
 2026,6,Monaco,2026-06-07T13:00:00Z,Constructor,Alpine F1 Team,,,6,,,41,5
 2026,6,Monaco,2026-06-07T13:00:00Z,Constructor,Haas F1 Team,,,2,,,21,7
@@ -617,8 +642,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,6,Monaco,2026-06-07T13:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,7,Barcelona,2026-06-14T13:00:00Z,Constructor,Mercedes,,,18,,,262,1
 2026,7,Barcelona,2026-06-14T13:00:00Z,Constructor,Ferrari,,,25,,,190,2
-2026,7,Barcelona,2026-06-14T13:00:00Z,Constructor,Red Bull,,,20,,,92,4
 2026,7,Barcelona,2026-06-14T13:00:00Z,Constructor,McLaren,,,25,,,143,3
+2026,7,Barcelona,2026-06-14T13:00:00Z,Constructor,Red Bull,,,20,,,92,4
 2026,7,Barcelona,2026-06-14T13:00:00Z,Constructor,RB F1 Team,,,6,,,45,6
 2026,7,Barcelona,2026-06-14T13:00:00Z,Constructor,Alpine F1 Team,,,7,,,48,5
 2026,7,Barcelona,2026-06-14T13:00:00Z,Constructor,Haas F1 Team,,,0,,,21,7
@@ -628,8 +653,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,7,Barcelona,2026-06-14T13:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,8,Austria,2026-06-28T13:00:00Z,Constructor,Mercedes,,,40,,,302,1
 2026,8,Austria,2026-06-28T13:00:00Z,Constructor,Ferrari,,,14,,,204,2
-2026,8,Austria,2026-06-28T13:00:00Z,Constructor,Red Bull,,,26,,,118,4
 2026,8,Austria,2026-06-28T13:00:00Z,Constructor,McLaren,,,18,,,161,3
+2026,8,Austria,2026-06-28T13:00:00Z,Constructor,Red Bull,,,26,,,118,4
 2026,8,Austria,2026-06-28T13:00:00Z,Constructor,RB F1 Team,,,3,,,48,5
 2026,8,Austria,2026-06-28T13:00:00Z,Constructor,Alpine F1 Team,,,0,,,48,6
 2026,8,Austria,2026-06-28T13:00:00Z,Constructor,Haas F1 Team,,,0,,,21,7
@@ -639,8 +664,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,8,Austria,2026-06-28T13:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,9,Great Britain,2026-07-05T14:00:00Z,Constructor,Mercedes,,,31,,,333,1
 2026,9,Great Britain,2026-07-05T14:00:00Z,Constructor,Ferrari,,,51,,,255,2
-2026,9,Great Britain,2026-07-05T14:00:00Z,Constructor,Red Bull,,,13,,,131,4
 2026,9,Great Britain,2026-07-05T14:00:00Z,Constructor,McLaren,,,20,,,181,3
+2026,9,Great Britain,2026-07-05T14:00:00Z,Constructor,Red Bull,,,13,,,131,4
 2026,9,Great Britain,2026-07-05T14:00:00Z,Constructor,RB F1 Team,,,15,,,63,5
 2026,9,Great Britain,2026-07-05T14:00:00Z,Constructor,Alpine F1 Team,,,3,,,51,6
 2026,9,Great Britain,2026-07-05T14:00:00Z,Constructor,Haas F1 Team,,,0,,,21,7
@@ -650,8 +675,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,9,Great Britain,2026-07-05T14:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,10,Belgium,2026-07-19T13:00:00Z,Constructor,Mercedes,,,25,,,358,1
 2026,10,Belgium,2026-07-19T13:00:00Z,Constructor,Ferrari,,,30,,,285,2
-2026,10,Belgium,2026-07-19T13:00:00Z,Constructor,Red Bull,,,23,,,154,4
 2026,10,Belgium,2026-07-19T13:00:00Z,Constructor,McLaren,,,16,,,197,3
+2026,10,Belgium,2026-07-19T13:00:00Z,Constructor,Red Bull,,,23,,,154,4
 2026,10,Belgium,2026-07-19T13:00:00Z,Constructor,RB F1 Team,,,2,,,65,5
 2026,10,Belgium,2026-07-19T13:00:00Z,Constructor,Alpine F1 Team,,,1,,,52,6
 2026,10,Belgium,2026-07-19T13:00:00Z,Constructor,Haas F1 Team,,,0,,,21,7
@@ -661,8 +686,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,10,Belgium,2026-07-19T13:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,11,Hungary,2026-07-26T13:00:00Z,Constructor,Mercedes,,,21,,,379,1
 2026,11,Hungary,2026-07-26T13:00:00Z,Constructor,Ferrari,,,22,,,307,2
-2026,11,Hungary,2026-07-26T13:00:00Z,Constructor,Red Bull,,,26,,,180,4
 2026,11,Hungary,2026-07-26T13:00:00Z,Constructor,McLaren,,,25,,,222,3
+2026,11,Hungary,2026-07-26T13:00:00Z,Constructor,Red Bull,,,26,,,180,4
 2026,11,Hungary,2026-07-26T13:00:00Z,Constructor,RB F1 Team,,,5,,,70,5
 2026,11,Hungary,2026-07-26T13:00:00Z,Constructor,Alpine F1 Team,,,0,,,52,6
 2026,11,Hungary,2026-07-26T13:00:00Z,Constructor,Haas F1 Team,,,0,,,21,7
@@ -672,8 +697,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,11,Hungary,2026-07-26T13:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,12,Netherlands,2026-08-23T13:00:00Z,Constructor,Mercedes,,,46,,,425,1
 2026,12,Netherlands,2026-08-23T13:00:00Z,Constructor,Ferrari,,,31,,,338,2
-2026,12,Netherlands,2026-08-23T13:00:00Z,Constructor,Red Bull,,,9,,,189,4
 2026,12,Netherlands,2026-08-23T13:00:00Z,Constructor,McLaren,,,43,,,265,3
+2026,12,Netherlands,2026-08-23T13:00:00Z,Constructor,Red Bull,,,9,,,189,4
 2026,12,Netherlands,2026-08-23T13:00:00Z,Constructor,RB F1 Team,,,0,,,70,5
 2026,12,Netherlands,2026-08-23T13:00:00Z,Constructor,Alpine F1 Team,,,2,,,54,6
 2026,12,Netherlands,2026-08-23T13:00:00Z,Constructor,Haas F1 Team,,,0,,,21,7
@@ -683,8 +708,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,12,Netherlands,2026-08-23T13:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,13,Italy,2026-09-06T13:00:00Z,Constructor,Mercedes,,,43,,,468,1
 2026,13,Italy,2026-09-06T13:00:00Z,Constructor,Ferrari,,,8,,,346,2
-2026,13,Italy,2026-09-06T13:00:00Z,Constructor,Red Bull,,,15,,,204,4
 2026,13,Italy,2026-09-06T13:00:00Z,Constructor,McLaren,,,22,,,287,3
+2026,13,Italy,2026-09-06T13:00:00Z,Constructor,Red Bull,,,15,,,204,4
 2026,13,Italy,2026-09-06T13:00:00Z,Constructor,RB F1 Team,,,5,,,75,5
 2026,13,Italy,2026-09-06T13:00:00Z,Constructor,Alpine F1 Team,,,8,,,62,6
 2026,13,Italy,2026-09-06T13:00:00Z,Constructor,Haas F1 Team,,,0,,,21,7
@@ -694,8 +719,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,13,Italy,2026-09-06T13:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,14,Madrid,2026-09-13T13:00:00Z,Constructor,Mercedes,,,35,,,503,1
 2026,14,Madrid,2026-09-13T13:00:00Z,Constructor,Ferrari,,,12,,,358,2
-2026,14,Madrid,2026-09-13T13:00:00Z,Constructor,Red Bull,,,26,,,230,4
 2026,14,Madrid,2026-09-13T13:00:00Z,Constructor,McLaren,,,19,,,306,3
+2026,14,Madrid,2026-09-13T13:00:00Z,Constructor,Red Bull,,,26,,,230,4
 2026,14,Madrid,2026-09-13T13:00:00Z,Constructor,RB F1 Team,,,2,,,77,5
 2026,14,Madrid,2026-09-13T13:00:00Z,Constructor,Alpine F1 Team,,,6,,,68,6
 2026,14,Madrid,2026-09-13T13:00:00Z,Constructor,Haas F1 Team,,,0,,,21,7
@@ -705,8 +730,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,14,Madrid,2026-09-13T13:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,15,Azerbaijan,2026-09-26T11:00:00Z,Constructor,Mercedes,,,35,,,538,1
 2026,15,Azerbaijan,2026-09-26T11:00:00Z,Constructor,Ferrari,,,20,,,378,2
-2026,15,Azerbaijan,2026-09-26T11:00:00Z,Constructor,Red Bull,,,33,,,263,4
 2026,15,Azerbaijan,2026-09-26T11:00:00Z,Constructor,McLaren,,,0,,,306,3
+2026,15,Azerbaijan,2026-09-26T11:00:00Z,Constructor,Red Bull,,,33,,,263,4
 2026,15,Azerbaijan,2026-09-26T11:00:00Z,Constructor,RB F1 Team,,,6,,,83,5
 2026,15,Azerbaijan,2026-09-26T11:00:00Z,Constructor,Alpine F1 Team,,,0,,,68,6
 2026,15,Azerbaijan,2026-09-26T11:00:00Z,Constructor,Haas F1 Team,,,6,,,27,7
@@ -716,8 +741,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,15,Azerbaijan,2026-09-26T11:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,16,Malaysia,2026-10-04T07:00:00Z,Constructor,Mercedes,,,18,,,556,1
 2026,16,Malaysia,2026-10-04T07:00:00Z,Constructor,Ferrari,,,27,,,405,2
-2026,16,Malaysia,2026-10-04T07:00:00Z,Constructor,Red Bull,,,35,,,298,4
 2026,16,Malaysia,2026-10-04T07:00:00Z,Constructor,McLaren,,,10,,,316,3
+2026,16,Malaysia,2026-10-04T07:00:00Z,Constructor,Red Bull,,,35,,,298,4
 2026,16,Malaysia,2026-10-04T07:00:00Z,Constructor,RB F1 Team,,,7,,,90,5
 2026,16,Malaysia,2026-10-04T07:00:00Z,Constructor,Alpine F1 Team,,,0,,,68,6
 2026,16,Malaysia,2026-10-04T07:00:00Z,Constructor,Haas F1 Team,,,0,,,27,7
@@ -727,8 +752,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,16,Malaysia,2026-10-04T07:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,17,Singapore,2026-10-11T12:00:00Z,Constructor,Mercedes,,,22,,,578,1
 2026,17,Singapore,2026-10-11T12:00:00Z,Constructor,Ferrari,,,39,,,444,2
-2026,17,Singapore,2026-10-11T12:00:00Z,Constructor,Red Bull,,,34,,,332,4
 2026,17,Singapore,2026-10-11T12:00:00Z,Constructor,McLaren,,,23,,,339,3
+2026,17,Singapore,2026-10-11T12:00:00Z,Constructor,Red Bull,,,34,,,332,4
 2026,17,Singapore,2026-10-11T12:00:00Z,Constructor,RB F1 Team,,,10,,,100,5
 2026,17,Singapore,2026-10-11T12:00:00Z,Constructor,Alpine F1 Team,,,0,,,68,6
 2026,17,Singapore,2026-10-11T12:00:00Z,Constructor,Haas F1 Team,,,3,,,30,7
@@ -738,8 +763,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,17,Singapore,2026-10-11T12:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,18,United States,2026-10-25T20:00:00Z,Constructor,Mercedes,,,29,,,607,1
 2026,18,United States,2026-10-25T20:00:00Z,Constructor,Ferrari,,,30,,,474,2
-2026,18,United States,2026-10-25T20:00:00Z,Constructor,Red Bull,,,23,,,355,3
-2026,18,United States,2026-10-25T20:00:00Z,Constructor,McLaren,,,16,,,355,4
+2026,18,United States,2026-10-25T20:00:00Z,Constructor,McLaren,,,16,,,355,3
+2026,18,United States,2026-10-25T20:00:00Z,Constructor,Red Bull,,,23,,,355,4
 2026,18,United States,2026-10-25T20:00:00Z,Constructor,RB F1 Team,,,2,,,102,5
 2026,18,United States,2026-10-25T20:00:00Z,Constructor,Alpine F1 Team,,,1,,,69,6
 2026,18,United States,2026-10-25T20:00:00Z,Constructor,Haas F1 Team,,,0,,,30,7
@@ -749,8 +774,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,18,United States,2026-10-25T20:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,19,Mexico,2026-11-01T20:00:00Z,Constructor,Mercedes,,,23,,,630,1
 2026,19,Mexico,2026-11-01T20:00:00Z,Constructor,Ferrari,,,30,,,504,2
-2026,19,Mexico,2026-11-01T20:00:00Z,Constructor,Red Bull,,,27,,,382,3
 2026,19,Mexico,2026-11-01T20:00:00Z,Constructor,McLaren,,,10,,,365,4
+2026,19,Mexico,2026-11-01T20:00:00Z,Constructor,Red Bull,,,27,,,382,3
 2026,19,Mexico,2026-11-01T20:00:00Z,Constructor,RB F1 Team,,,6,,,108,5
 2026,19,Mexico,2026-11-01T20:00:00Z,Constructor,Alpine F1 Team,,,0,,,69,6
 2026,19,Mexico,2026-11-01T20:00:00Z,Constructor,Haas F1 Team,,,1,,,31,7
@@ -760,8 +785,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,19,Mexico,2026-11-01T20:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,20,Brazil,2026-11-08T17:00:00Z,Constructor,Mercedes,,,22,,,652,1
 2026,20,Brazil,2026-11-08T17:00:00Z,Constructor,Ferrari,,,6,,,510,2
-2026,20,Brazil,2026-11-08T17:00:00Z,Constructor,Red Bull,,,33,,,415,3
 2026,20,Brazil,2026-11-08T17:00:00Z,Constructor,McLaren,,,33,,,398,4
+2026,20,Brazil,2026-11-08T17:00:00Z,Constructor,Red Bull,,,33,,,415,3
 2026,20,Brazil,2026-11-08T17:00:00Z,Constructor,RB F1 Team,,,6,,,114,5
 2026,20,Brazil,2026-11-08T17:00:00Z,Constructor,Alpine F1 Team,,,0,,,69,6
 2026,20,Brazil,2026-11-08T17:00:00Z,Constructor,Haas F1 Team,,,0,,,31,7
@@ -771,8 +796,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,20,Brazil,2026-11-08T17:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,21,Las Vegas,2026-11-22T04:00:00Z,Constructor,Mercedes,,,14,,,666,1
 2026,21,Las Vegas,2026-11-22T04:00:00Z,Constructor,Ferrari,,,7,,,517,2
-2026,21,Las Vegas,2026-11-22T04:00:00Z,Constructor,Red Bull,,,25,,,440,3
 2026,21,Las Vegas,2026-11-22T04:00:00Z,Constructor,McLaren,,,33,,,431,4
+2026,21,Las Vegas,2026-11-22T04:00:00Z,Constructor,Red Bull,,,25,,,440,3
 2026,21,Las Vegas,2026-11-22T04:00:00Z,Constructor,RB F1 Team,,,0,,,114,5
 2026,21,Las Vegas,2026-11-22T04:00:00Z,Constructor,Alpine F1 Team,,,18,,,87,6
 2026,21,Las Vegas,2026-11-22T04:00:00Z,Constructor,Haas F1 Team,,,0,,,31,7
@@ -782,8 +807,8 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,21,Las Vegas,2026-11-22T04:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
 2026,22,Qatar,2026-11-29T16:00:00Z,Constructor,Mercedes,,,43,,,709,1
 2026,22,Qatar,2026-11-29T16:00:00Z,Constructor,Ferrari,,,14,,,531,2
-2026,22,Qatar,2026-11-29T16:00:00Z,Constructor,Red Bull,,,16,,,456,3
-2026,22,Qatar,2026-11-29T16:00:00Z,Constructor,McLaren,,,25,,,456,4
+2026,22,Qatar,2026-11-29T16:00:00Z,Constructor,McLaren,,,25,,,456,3
+2026,22,Qatar,2026-11-29T16:00:00Z,Constructor,Red Bull,,,16,,,456,4
 2026,22,Qatar,2026-11-29T16:00:00Z,Constructor,RB F1 Team,,,2,,,116,5
 2026,22,Qatar,2026-11-29T16:00:00Z,Constructor,Alpine F1 Team,,,0,,,87,6
 2026,22,Qatar,2026-11-29T16:00:00Z,Constructor,Haas F1 Team,,,0,,,31,7
@@ -791,3 +816,14 @@ Season,Round,Event,Datetime,Type,Name,Driver_Code,Team,Points_Earned,Sprint_Poin
 2026,22,Qatar,2026-11-29T16:00:00Z,Constructor,Williams,,,0,,,16,9
 2026,22,Qatar,2026-11-29T16:00:00Z,Constructor,Aston Martin,,,0,,,7,10
 2026,22,Qatar,2026-11-29T16:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Constructor,Mercedes,,,25,,,734,1
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Constructor,Ferrari,,,14,,,545,2
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Constructor,McLaren,,,30,,,486,3
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Constructor,Red Bull,,,29,,,485,4
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Constructor,RB F1 Team,,,0,,,116,5
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Constructor,Alpine F1 Team,,,2,,,89,6
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Constructor,Haas F1 Team,,,1,,,32,7
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Constructor,Audi,,,0,,,29,8
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Constructor,Williams,,,0,,,16,9
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Constructor,Aston Martin,,,0,,,7,10
+2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Constructor,Cadillac F1 Team,,,0,,,0,11

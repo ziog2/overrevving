@@ -8167,816 +8167,2561 @@
   ],
   "sbk": [
     {
-      "name": "Nicolo BULEGA",
-      "pts": 491
+      "name": "Nicolo Bulega",
+      "pts": 726,
+      "number": 11,
+      "nat": "ITA",
+      "team": "Aruba.it Racing - Ducati",
+      "history": [
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        57,
+        62,
+        49,
+        62,
+        62
+      ],
+      "sprint_pts": 141,
+      "sprint_history": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        9,
+        12,
+        12
+      ],
+      "long_pts": 585,
+      "long_history": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        45,
+        50,
+        40,
+        50,
+        50
+      ]
     },
     {
-      "name": "Iker LECUONA",
-      "pts": 358
+      "name": "Iker Lecuona",
+      "pts": 563,
+      "number": 7,
+      "nat": "ESP",
+      "team": "Aruba.it Racing - Ducati",
+      "history": [
+        19,
+        49,
+        49,
+        49,
+        49,
+        49,
+        49,
+        45,
+        49,
+        62,
+        49,
+        45
+      ],
+      "sprint_pts": 94,
+      "sprint_history": [
+        1,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        0,
+        9,
+        12,
+        9,
+        9
+      ],
+      "long_pts": 469,
+      "long_history": [
+        18,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        45,
+        40,
+        50,
+        40,
+        36
+      ]
     },
     {
-      "name": "Yari MONTELLA",
-      "pts": 211
+      "name": "Yari Montella",
+      "pts": 318,
+      "number": 5,
+      "nat": "ITA",
+      "team": "Barni Spark Racing Team",
+      "history": [
+        26,
+        4,
+        18,
+        34,
+        39,
+        10,
+        39,
+        41,
+        34,
+        22,
+        21,
+        28
+      ],
+      "sprint_pts": 60,
+      "sprint_history": [
+        6,
+        4,
+        2,
+        5,
+        7,
+        1,
+        7,
+        9,
+        7,
+        6,
+        0,
+        6
+      ],
+      "long_pts": 256,
+      "long_history": [
+        20,
+        0,
+        16,
+        29,
+        32,
+        9,
+        32,
+        32,
+        27,
+        16,
+        21,
+        22
+      ]
     },
     {
-      "name": "Alex LOWES",
-      "pts": 182
+      "name": "Sam Lowes",
+      "pts": 268,
+      "number": 14,
+      "nat": "GBR",
+      "team": "ELF Marc VDS Racing Team",
+      "history": [
+        16,
+        27,
+        39,
+        17,
+        4,
+        39,
+        6,
+        29,
+        21,
+        21,
+        6,
+        43
+      ],
+      "sprint_pts": 43,
+      "sprint_history": [
+        5,
+        5,
+        7,
+        0,
+        0,
+        7,
+        0,
+        7,
+        0,
+        5,
+        0,
+        7
+      ],
+      "long_pts": 225,
+      "long_history": [
+        11,
+        22,
+        32,
+        17,
+        4,
+        32,
+        6,
+        22,
+        21,
+        16,
+        6,
+        36
+      ]
     },
     {
-      "name": "Sam LOWES",
-      "pts": 177
+      "name": "Alex Lowes",
+      "pts": 259,
+      "number": 22,
+      "nat": "GBR",
+      "team": "bimota by Kawasaki Racing Team",
+      "history": [
+        16,
+        32,
+        21,
+        13,
+        19,
+        31,
+        24,
+        26,
+        21,
+        25,
+        11,
+        22
+      ],
+      "sprint_pts": 47,
+      "sprint_history": [
+        7,
+        6,
+        5,
+        3,
+        1,
+        5,
+        0,
+        6,
+        5,
+        4,
+        0,
+        5
+      ],
+      "long_pts": 214,
+      "long_history": [
+        9,
+        26,
+        16,
+        10,
+        18,
+        26,
+        24,
+        20,
+        16,
+        21,
+        11,
+        17
+      ]
     },
     {
-      "name": "Axel BASSANI",
-      "pts": 153
+      "name": "Lorenzo Baldassarri",
+      "pts": 236,
+      "number": 34,
+      "nat": "ITA",
+      "team": "Team Goeleven",
+      "history": [
+        25,
+        15,
+        18,
+        20,
+        29,
+        10,
+        6,
+        22,
+        26,
+        22,
+        21,
+        22
+      ],
+      "sprint_pts": 31,
+      "sprint_history": [
+        2,
+        0,
+        0,
+        7,
+        6,
+        0,
+        5,
+        4,
+        3,
+        0,
+        1,
+        3
+      ],
+      "long_pts": 205,
+      "long_history": [
+        23,
+        15,
+        18,
+        13,
+        23,
+        10,
+        1,
+        18,
+        23,
+        22,
+        20,
+        19
+      ]
     },
     {
-      "name": "Lorenzo BALDASSARRI",
-      "pts": 145
+      "name": "Axel Bassani",
+      "pts": 222,
+      "number": 47,
+      "nat": "ITA",
+      "team": "bimota by Kawasaki Racing Team",
+      "history": [
+        42,
+        18,
+        7,
+        0,
+        19,
+        23,
+        19,
+        25,
+        14,
+        15,
+        24,
+        14
+      ],
+      "sprint_pts": 30,
+      "sprint_history": [
+        9,
+        2,
+        0,
+        0,
+        0,
+        4,
+        6,
+        5,
+        0,
+        0,
+        4,
+        0
+      ],
+      "long_pts": 190,
+      "long_history": [
+        33,
+        16,
+        7,
+        0,
+        19,
+        19,
+        13,
+        20,
+        14,
+        15,
+        20,
+        14
+      ]
     },
     {
-      "name": "Garrett GERLOFF",
-      "pts": 110
+      "name": "Alberto Surra",
+      "pts": 198,
+      "number": 67,
+      "nat": "ITA",
+      "team": "Motocorsa Racing",
+      "history": [
+        11,
+        1,
+        1,
+        21,
+        22,
+        16,
+        23,
+        0,
+        26,
+        20,
+        39,
+        19
+      ],
+      "sprint_pts": 40,
+      "sprint_history": [
+        0,
+        0,
+        0,
+        4,
+        5,
+        6,
+        3,
+        0,
+        6,
+        7,
+        7,
+        2
+      ],
+      "long_pts": 159,
+      "long_history": [
+        11,
+        1,
+        1,
+        17,
+        17,
+        10,
+        20,
+        0,
+        20,
+        13,
+        32,
+        17
+      ]
     },
     {
-      "name": "Alvaro BAUTISTA",
-      "pts": 107
+      "name": "Alvaro Bautista",
+      "pts": 167,
+      "number": 19,
+      "nat": "ESP",
+      "team": "Barni Spark Racing Team",
+      "history": [
+        19,
+        8,
+        32,
+        22,
+        0,
+        11,
+        7,
+        8,
+        15,
+        6,
+        12,
+        30
+      ],
+      "sprint_pts": 27,
+      "sprint_history": [
+        3,
+        1,
+        6,
+        6,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        5,
+        4
+      ],
+      "long_pts": 143,
+      "long_history": [
+        16,
+        7,
+        26,
+        16,
+        0,
+        9,
+        7,
+        8,
+        15,
+        6,
+        7,
+        26
+      ]
     },
     {
-      "name": "Miguel OLIVEIRA",
-      "pts": 106
+      "name": "Garrett Gerloff",
+      "pts": 165,
+      "number": 31,
+      "nat": "USA",
+      "team": "Kawasaki WorldSBK Team",
+      "history": [
+        15,
+        9,
+        0,
+        16,
+        28,
+        17,
+        6,
+        19,
+        17,
+        19,
+        15,
+        5
+      ],
+      "sprint_pts": 11,
+      "sprint_history": [
+        4,
+        0,
+        0,
+        2,
+        4,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "long_pts": 155,
+      "long_history": [
+        11,
+        9,
+        0,
+        14,
+        24,
+        17,
+        6,
+        18,
+        17,
+        19,
+        15,
+        5
+      ]
     },
     {
-      "name": "Andrea LOCATELLI",
-      "pts": 99
+      "name": "Miguel Oliveira",
+      "pts": 142,
+      "number": 88,
+      "nat": "POR",
+      "team": "ROKiT BMW Motorrad WorldSBK Team",
+      "history": [
+        17,
+        39,
+        13,
+        16,
+        0,
+        0,
+        12,
+        9,
+        1,
+        2,
+        27,
+        6
+      ],
+      "sprint_pts": 19,
+      "sprint_history": [
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        2,
+        6,
+        0
+      ],
+      "long_pts": 123,
+      "long_history": [
+        17,
+        32,
+        13,
+        16,
+        0,
+        0,
+        8,
+        9,
+        1,
+        0,
+        21,
+        6
+      ]
     },
     {
-      "name": "Alberto SURRA",
-      "pts": 95
+      "name": "Andrea Locatelli",
+      "pts": 121,
+      "number": 55,
+      "nat": "ITA",
+      "team": "Pata Maxus Yamaha",
+      "history": [
+        14,
+        11,
+        19,
+        9,
+        15,
+        3,
+        20,
+        8,
+        4,
+        15,
+        0,
+        3
+      ],
+      "sprint_pts": 3,
+      "sprint_history": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "long_pts": 118,
+      "long_history": [
+        14,
+        11,
+        18,
+        9,
+        15,
+        3,
+        18,
+        8,
+        4,
+        15,
+        0,
+        3
+      ]
     },
     {
-      "name": "Tarran MACKENZIE",
-      "pts": 81
+      "name": "Xavi Vierge",
+      "pts": 113,
+      "number": 97,
+      "nat": "ESP",
+      "team": "Pata Maxus Yamaha",
+      "history": [
+        0,
+        15,
+        19,
+        10,
+        9,
+        3,
+        9,
+        15,
+        12,
+        0,
+        13,
+        5
+      ],
+      "sprint_pts": 14,
+      "sprint_history": [
+        0,
+        3,
+        4,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        3,
+        1
+      ],
+      "long_pts": 96,
+      "long_history": [
+        0,
+        12,
+        15,
+        10,
+        9,
+        3,
+        9,
+        13,
+        11,
+        0,
+        10,
+        4
+      ]
     },
     {
-      "name": "Xavi VIERGE",
-      "pts": 80
+      "name": "Thomas Bridewell",
+      "pts": 83,
+      "number": 46,
+      "nat": "GBR",
+      "team": "Superbike Advocates",
+      "history": [
+        0,
+        3,
+        3,
+        2,
+        11,
+        21,
+        5,
+        14,
+        4,
+        3,
+        5,
+        12
+      ],
+      "sprint_pts": 15,
+      "sprint_history": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        3,
+        0,
+        3,
+        4,
+        3,
+        0,
+        0
+      ],
+      "long_pts": 68,
+      "long_history": [
+        0,
+        3,
+        3,
+        2,
+        9,
+        18,
+        5,
+        11,
+        0,
+        0,
+        5,
+        12
+      ]
     },
     {
-      "name": "Thomas BRIDEWELL",
-      "pts": 59
+      "name": "Tarran Mackenzie",
+      "pts": 81,
+      "number": 95,
+      "nat": "GBR",
+      "team": "MGM Optical Express Racing",
+      "history": [
+        17,
+        2,
+        13,
+        13,
+        8,
+        11,
+        17,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprint_pts": 5,
+      "sprint_history": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "long_pts": 76,
+      "long_history": [
+        17,
+        2,
+        13,
+        12,
+        5,
+        11,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
-      "name": "Danilo PETRUCCI",
-      "pts": 48
+      "name": "Remy Gardner",
+      "pts": 63,
+      "number": 87,
+      "nat": "AUS",
+      "team": "GYTR GRT Yamaha WorldSBK Team",
+      "history": [
+        3,
+        9,
+        4,
+        7,
+        3,
+        4,
+        8,
+        7,
+        8,
+        4,
+        5,
+        1
+      ],
+      "sprint_pts": 2,
+      "sprint_history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "long_pts": 61,
+      "long_history": [
+        3,
+        9,
+        4,
+        7,
+        3,
+        4,
+        8,
+        7,
+        6,
+        4,
+        5,
+        1
+      ]
     },
     {
-      "name": "Remy GARDNER",
-      "pts": 45
+      "name": "Danilo Petrucci",
+      "pts": 61,
+      "number": 9,
+      "nat": "ITA",
+      "team": "ROKiT BMW Motorrad WorldSBK Team",
+      "history": [
+        16,
+        15,
+        10,
+        5,
+        0,
+        0,
+        0,
+        2,
+        6,
+        6,
+        0,
+        0
+      ],
+      "sprint_pts": 3,
+      "sprint_history": [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "long_pts": 57,
+      "long_history": [
+        16,
+        15,
+        7,
+        5,
+        0,
+        0,
+        0,
+        2,
+        6,
+        6,
+        0,
+        0
+      ]
     },
     {
-      "name": "Stefano MANZI",
-      "pts": 34
+      "name": "Stefano Manzi",
+      "pts": 46,
+      "number": 62,
+      "nat": "ITA",
+      "team": "GYTR GRT Yamaha WorldSBK Team",
+      "history": [
+        2,
+        5,
+        1,
+        7,
+        7,
+        6,
+        6,
+        0,
+        0,
+        10,
+        2,
+        0
+      ],
+      "sprint_pts": 0,
+      "sprint_history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "long_pts": 46,
+      "long_history": [
+        2,
+        5,
+        1,
+        7,
+        7,
+        6,
+        6,
+        0,
+        0,
+        10,
+        2,
+        0
+      ]
     },
     {
-      "name": "Michael VAN DER MARK",
-      "pts": 23
+      "name": "Jake Dixon",
+      "pts": 41,
+      "number": 96,
+      "nat": "GBR",
+      "team": "Honda HRC",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        18,
+        12,
+        6
+      ],
+      "sprint_pts": 3,
+      "sprint_history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0
+      ],
+      "long_pts": 39,
+      "long_history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        17,
+        10,
+        6
+      ]
     },
     {
-      "name": "Somkiat CHANTRA",
-      "pts": 8
+      "name": "Michael van der Mark",
+      "pts": 23,
+      "number": 60,
+      "nat": "NED",
+      "team": "ROKiT BMW Motorrad WorldSBK Team",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        5,
+        11,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprint_pts": 0,
+      "sprint_history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "long_pts": 23,
+      "long_history": [
+        0,
+        0,
+        0,
+        0,
+        5,
+        11,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
-      "name": "Tetsuta NAGASHIMA",
-      "pts": 7
+      "name": "Somkiat Chantra",
+      "pts": 23,
+      "number": 35,
+      "nat": "THA",
+      "team": "Honda HRC",
+      "history": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        2,
+        4,
+        0,
+        2,
+        6,
+        5,
+        2
+      ],
+      "sprint_pts": 0,
+      "sprint_history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "long_pts": 23,
+      "long_history": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        2,
+        4,
+        0,
+        2,
+        6,
+        5,
+        2
+      ]
     },
     {
-      "name": "Jonathan REA",
-      "pts": 6
+      "name": "Tetsuta Nagashima",
+      "pts": 7,
+      "number": 45,
+      "nat": "JPN",
+      "team": "Honda HRC",
+      "history": [
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprint_pts": 0,
+      "sprint_history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "long_pts": 7,
+      "long_history": [
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
-      "name": "Bahattin SOFUOGLU",
-      "pts": 4
+      "name": "Loris Baz",
+      "pts": 7,
+      "number": 76,
+      "nat": "FRA",
+      "team": "MGM Optical Express Racing",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        4
+      ],
+      "sprint_pts": 0,
+      "sprint_history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "long_pts": 7,
+      "long_history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        4
+      ]
     },
     {
-      "name": "Mattia RATO",
-      "pts": 2
+      "name": "Jonathan Rea",
+      "pts": 6,
+      "number": 65,
+      "nat": "GBR",
+      "team": "Honda HRC",
+      "history": [
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprint_pts": 0,
+      "sprint_history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "long_pts": 6,
+      "long_history": [
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
-      "name": "Ryan VICKERS",
-      "pts": 1
+      "name": "Bahattin Sofuoglu",
+      "pts": 4,
+      "number": 54,
+      "nat": "TUR",
+      "team": "Motoxracing WorldSBK Team",
+      "history": [
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprint_pts": 0,
+      "sprint_history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "long_pts": 4,
+      "long_history": [
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Mattia Rato",
+      "pts": 3,
+      "number": 13,
+      "nat": "ITA",
+      "team": "Motoxracing WorldSBK Team",
+      "history": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "sprint_pts": 0,
+      "sprint_history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "long_pts": 3,
+      "long_history": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Ryan Vickers",
+      "pts": 1,
+      "number": 17,
+      "nat": "GBR",
+      "team": "Honda HRC",
+      "history": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprint_pts": 0,
+      "sprint_history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "long_pts": 1,
+      "long_history": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     }
   ],
   "sbk_constructors": [
     {
       "name": "DUCATI",
-      "pts": 496
+      "pts": 744
     },
     {
       "name": "BIMOTA",
-      "pts": 220
+      "pts": 316
     },
     {
       "name": "BMW",
-      "pts": 136
+      "pts": 184
     },
     {
       "name": "YAMAHA",
-      "pts": 131
+      "pts": 183
     },
     {
       "name": "KAWASAKI",
-      "pts": 110
+      "pts": 165
     },
     {
       "name": "HONDA",
-      "pts": 20
+      "pts": 64
     }
   ],
   "sbk_teams": [
     {
       "name": "Aruba.it Racing - Ducati",
-      "pts": 25
+      "pts": 1289
     },
     {
       "name": "Barni Spark Racing Team",
-      "pts": 20
-    },
-    {
-      "name": "Team Goeleven",
-      "pts": 16
-    },
-    {
-      "name": "ELF Marc VDS Racing Team",
-      "pts": 11
+      "pts": 485
     },
     {
       "name": "bimota by Kawasaki Racing Team",
-      "pts": 9
+      "pts": 481
     },
     {
-      "name": "ROKiT BMW Motorrad WorldSBK Team",
-      "pts": 8
+      "name": "ELF Marc VDS Racing Team",
+      "pts": 268
     },
     {
-      "name": "Motocorsa Racing",
-      "pts": 7
-    },
-    {
-      "name": "Kawasaki WorldSBK Team",
-      "pts": 5
-    },
-    {
-      "name": "MGM Optical Express Racing",
-      "pts": 4
+      "name": "Team Goeleven",
+      "pts": 236
     },
     {
       "name": "Pata Maxus Yamaha",
-      "pts": 3
+      "pts": 234
+    },
+    {
+      "name": "ROKiT BMW Motorrad WorldSBK Team",
+      "pts": 226
+    },
+    {
+      "name": "Motocorsa Racing",
+      "pts": 198
+    },
+    {
+      "name": "Kawasaki WorldSBK Team",
+      "pts": 165
     },
     {
       "name": "GYTR GRT Yamaha WorldSBK Team",
-      "pts": 3
+      "pts": 109
+    },
+    {
+      "name": "MGM Optical Express Racing",
+      "pts": 88
     },
     {
       "name": "Superbike Advocates",
-      "pts": 3
+      "pts": 83
     },
     {
       "name": "Honda HRC",
-      "pts": 1
+      "pts": 78
     },
     {
       "name": "Motoxracing WorldSBK Team",
-      "pts": 1
+      "pts": 7
     }
   ],
   "mxgp": [
     {
       "name": "Jeffrey Herlings",
-      "pts": 973
+      "pts": 973,
+      "number": "84",
+      "bike": "Honda",
+      "nat": "NED"
     },
     {
       "name": "Romain Febvre",
-      "pts": 805
+      "pts": 805,
+      "number": "1",
+      "bike": "Kawasaki",
+      "nat": "FRA"
     },
     {
       "name": "Tim Gajser",
-      "pts": 659
+      "pts": 659,
+      "number": "243",
+      "bike": "Yamaha",
+      "nat": "SLO"
     },
     {
       "name": "Tom Vialle",
-      "pts": 641
+      "pts": 641,
+      "number": "16",
+      "bike": "Honda",
+      "nat": "FRA"
     },
     {
       "name": "Andrea Adamo",
-      "pts": 637
+      "pts": 637,
+      "number": "80",
+      "bike": "KTM",
+      "nat": "ITA"
     },
     {
       "name": "Lucas Coenen",
-      "pts": 566
+      "pts": 566,
+      "number": "5",
+      "bike": "KTM",
+      "nat": "BEL"
     },
     {
       "name": "Ruben Fernandez",
-      "pts": 523
+      "pts": 523,
+      "number": "70",
+      "bike": "Honda",
+      "nat": "ESP"
     },
     {
       "name": "Maxime Renaux",
-      "pts": 449
+      "pts": 449,
+      "number": "959",
+      "bike": "Yamaha",
+      "nat": "FRA"
     },
     {
       "name": "Pauls Jonass",
-      "pts": 438
+      "pts": 438,
+      "number": "41",
+      "bike": "Kawasaki",
+      "nat": "LAT"
     },
     {
       "name": "Kay de Wolf",
-      "pts": 428
+      "pts": 428,
+      "number": "74",
+      "bike": "Husqvarna",
+      "nat": "NED"
     },
     {
       "name": "Calvin Vlaanderen",
-      "pts": 368
+      "pts": 368,
+      "number": "10",
+      "bike": "Ducati",
+      "nat": "NED"
     },
     {
       "name": "Jan Pancar",
-      "pts": 338
+      "pts": 338,
+      "number": "253",
+      "bike": "KTM",
+      "nat": "SLO"
     },
     {
       "name": "Kevin Horgmo",
-      "pts": 303
+      "pts": 303,
+      "number": "24",
+      "bike": "Honda",
+      "nat": "NOR"
     },
     {
       "name": "Jago Geerts",
-      "pts": 248
+      "pts": 248,
+      "number": "93",
+      "bike": "Beta",
+      "nat": "BEL"
     },
     {
       "name": "Alberto Forato",
-      "pts": 221
+      "pts": 221,
+      "number": "303",
+      "bike": "Fantic",
+      "nat": "ITA"
     },
     {
       "name": "Oriol Oliver",
-      "pts": 187
+      "pts": 187,
+      "number": "83",
+      "bike": "KTM",
+      "nat": "ESP"
     },
     {
       "name": "Jeremy Seewer",
-      "pts": 171
+      "pts": 171,
+      "number": "91",
+      "bike": "KTM",
+      "nat": "SUI"
     },
     {
       "name": "Ben Watson",
-      "pts": 151
+      "pts": 151,
+      "number": "919",
+      "bike": "Triumph",
+      "nat": "GBR"
     },
     {
       "name": "Brent Van doninck",
-      "pts": 146
+      "pts": 146,
+      "number": "32",
+      "bike": "Fantic",
+      "nat": "BEL"
     },
     {
       "name": "Roan Van De Moosdijk",
-      "pts": 117
+      "pts": 117,
+      "number": "39",
+      "bike": "KTM",
+      "nat": "NED"
     },
     {
       "name": "Isak Gifting",
-      "pts": 88
+      "pts": 88,
+      "number": "517",
+      "bike": "Yamaha",
+      "nat": "SWE"
     },
     {
       "name": "Rick Elzinga",
-      "pts": 88
+      "pts": 88,
+      "number": "4",
+      "bike": "KTM",
+      "nat": "NED"
     },
     {
       "name": "Andrea Bonacorsi",
-      "pts": 80
+      "pts": 80,
+      "number": "132",
+      "bike": "Ducati",
+      "nat": "ITA"
     },
     {
       "name": "Mattia Guadagnini",
-      "pts": 69
+      "pts": 69,
+      "number": "101",
+      "bike": "KTM",
+      "nat": "ITA"
     },
     {
       "name": "Jorgen-Matthias Talviku",
-      "pts": 62
+      "pts": 62,
+      "number": "261",
+      "bike": "Fantic",
+      "nat": "EST"
     },
     {
       "name": "Maximilian Spies",
-      "pts": 57
+      "pts": 57,
+      "number": "55",
+      "bike": "KTM",
+      "nat": "GER"
     },
     {
       "name": "Kevin Brumann",
-      "pts": 54
+      "pts": 54,
+      "number": "87",
+      "bike": "Husqvarna",
+      "nat": "SUI"
     },
     {
       "name": "Ivo Monticelli",
-      "pts": 47
+      "pts": 47,
+      "number": "128",
+      "bike": "Yamaha",
+      "nat": "ITA"
     },
     {
       "name": "Dylan Walsh",
-      "pts": 45
+      "pts": 45,
+      "number": "53",
+      "bike": "KTM",
+      "nat": "NZL"
     },
     {
       "name": "Thibault Benistant",
-      "pts": 40
+      "pts": 40,
+      "number": "9",
+      "bike": "Honda",
+      "nat": "FRA"
     },
     {
       "name": "Glenn Coldenhoff",
-      "pts": 39
+      "pts": 39,
+      "number": "259",
+      "bike": "Yamaha",
+      "nat": "NED"
     },
     {
       "name": "Tom Koch",
-      "pts": 29
+      "pts": 29,
+      "number": "226",
+      "bike": "KTM",
+      "nat": "GER"
     },
     {
       "name": "Adam Sterry",
-      "pts": 29
+      "pts": 29,
+      "number": "811",
+      "bike": "KTM",
+      "nat": "GBR"
     },
     {
       "name": "Brian Hsu",
-      "pts": 22
+      "pts": 22,
+      "number": "781",
+      "bike": "JHL",
+      "nat": "GER"
     },
     {
       "name": "Levi Rogers",
-      "pts": 19
+      "pts": 19,
+      "number": "341",
+      "bike": "Yamaha",
+      "nat": "AUS"
     },
     {
       "name": "Ryley Fitzpatrick",
-      "pts": 17
+      "pts": 17,
+      "number": "185",
+      "bike": "KTM",
+      "nat": "AUS"
     },
     {
       "name": "Noah Ludwig",
-      "pts": 16
+      "pts": 16,
+      "number": "300",
+      "bike": "KTM",
+      "nat": "GER"
     },
     {
       "name": "Romain Pape",
-      "pts": 16
+      "pts": 16,
+      "number": "64",
+      "bike": "Yamaha",
+      "nat": "FRA"
     },
     {
       "name": "Riga Wu",
-      "pts": 15
+      "pts": 15,
+      "number": "361",
+      "bike": "Yamaha",
+      "nat": "CHN"
     },
     {
       "name": "Yuzhang Li",
-      "pts": 15
+      "pts": 15,
+      "number": "171",
+      "bike": "JHL",
+      "nat": "CHN"
     },
     {
       "name": "Cooper Holroyd",
-      "pts": 14
+      "pts": 14,
+      "number": "281",
+      "bike": "Honda",
+      "nat": "AUS"
     },
     {
       "name": "Taylor Hammal",
-      "pts": 10
+      "pts": 10,
+      "number": "223",
+      "bike": "Kawasaki",
+      "nat": "GBR"
     },
     {
       "name": "Cato Nickel",
-      "pts": 10
+      "pts": 10,
+      "number": "131",
+      "bike": "Honda",
+      "nat": "GER"
     },
     {
       "name": "Yigit Ali Selek",
-      "pts": 10
+      "pts": 10,
+      "number": "301",
+      "bike": "GASGAS",
+      "nat": "TUR"
     },
     {
       "name": "Rhys Budd",
-      "pts": 7
+      "pts": 7,
+      "number": "168",
+      "bike": "Honda",
+      "nat": "AUS"
     },
     {
       "name": "Enzo Lopes",
-      "pts": 7
+      "pts": 7,
+      "number": "166",
+      "bike": "Honda",
+      "nat": "BRA"
     },
     {
       "name": "Alvin Östlund",
-      "pts": 7
+      "pts": 7,
+      "number": "202",
+      "bike": "Triumph",
+      "nat": "SWE"
     },
     {
       "name": "Nicholas Lapucci",
-      "pts": 6
+      "pts": 6,
+      "number": "21",
+      "bike": "Honda",
+      "nat": "ITA"
     },
     {
       "name": "Souya Nakajima",
-      "pts": 5
+      "pts": 5,
+      "number": "215",
+      "bike": "Yamaha",
+      "nat": "JPN"
     },
     {
       "name": "Jose Butron",
-      "pts": 5
+      "pts": 5,
+      "number": "173",
+      "bike": "KTM",
+      "nat": "ESP"
     },
     {
       "name": "Jere Haavisto",
-      "pts": 5
+      "pts": 5,
+      "number": "142",
+      "bike": "KTM",
+      "nat": "FIN"
     },
     {
       "name": "Cameron Anthony Durow",
-      "pts": 5
+      "pts": 5,
+      "number": "584",
+      "bike": "KTM",
+      "nat": "RSA"
     },
     {
       "name": "Joaquin Poli",
-      "pts": 5
+      "pts": 5,
+      "number": "179",
+      "bike": "Kawasaki",
+      "nat": "ARG"
     },
     {
       "name": "Slade Smith",
-      "pts": 4
+      "pts": 4,
+      "number": "737",
+      "bike": "Yamaha",
+      "nat": "RSA"
     },
     {
       "name": "Markuss Kokins",
-      "pts": 4
+      "pts": 4,
+      "number": "611",
+      "bike": "GASGAS",
+      "nat": "LAT"
     },
     {
       "name": "Lars van Berkel",
-      "pts": 4
+      "pts": 4,
+      "number": "107",
+      "bike": "Honda",
+      "nat": "NED"
     },
     {
       "name": "Benoit Paturel",
-      "pts": 3
+      "pts": 3,
+      "number": "6",
+      "bike": "Yamaha",
+      "nat": "FRA"
     },
     {
       "name": "Tristan Purdon",
-      "pts": 3
+      "pts": 3,
+      "number": "411",
+      "bike": "Kawasaki",
+      "nat": "RSA"
     },
     {
       "name": "Cedric Soubeyras",
-      "pts": 3
+      "pts": 3,
+      "number": "120",
+      "bike": "Honda",
+      "nat": "FRA"
     },
     {
       "name": "Jakub Teresak",
-      "pts": 3
+      "pts": 3,
+      "number": "224",
+      "bike": "KTM",
+      "nat": "CZE"
     },
     {
       "name": "Arnaud Tonus",
-      "pts": 2
+      "pts": 2,
+      "number": "200",
+      "bike": "Yamaha",
+      "nat": "SUI"
     },
     {
       "name": "Matthew Malan",
-      "pts": 2
+      "pts": 2,
+      "number": "157",
+      "bike": "Yamaha",
+      "nat": "RSA"
     },
     {
       "name": "Victor Alonso",
-      "pts": 2
+      "pts": 2,
+      "number": "96",
+      "bike": "Ducati",
+      "nat": "ESP"
     },
     {
       "name": "Boris Blanken",
-      "pts": 2
+      "pts": 2,
+      "number": "521",
+      "bike": "KTM",
+      "nat": "NED"
     },
     {
       "name": "Jayden Proctor",
-      "pts": 2
+      "pts": 2,
+      "number": "62",
+      "bike": "Yamaha",
+      "nat": "RSA"
     },
     {
       "name": "Erki Kahro",
-      "pts": 2
+      "pts": 2,
+      "number": "110",
+      "bike": "KTM",
+      "nat": "EST"
     },
     {
       "name": "Olle Martensson",
-      "pts": 2
+      "pts": 2,
+      "number": "315",
+      "bike": "Kawasaki",
+      "nat": "SWE"
     },
     {
       "name": "Ander Valentin",
-      "pts": 1
+      "pts": 1,
+      "number": "292",
+      "bike": "Triumph",
+      "nat": "ESP"
     },
     {
       "name": "Filip Olsson",
-      "pts": 1
+      "pts": 1,
+      "number": "338",
+      "bike": "Honda",
+      "nat": "SWE"
     },
     {
       "name": "Bogdan Krajewski",
-      "pts": 1
+      "pts": 1,
+      "number": "234",
+      "bike": "Yamaha",
+      "nat": "FRA"
     },
     {
       "name": "Tom Grimshaw",
-      "pts": 1
+      "pts": 1,
+      "number": "76",
+      "bike": "Honda",
+      "nat": "GBR"
     }
   ],
   "mx2": [
     {
       "name": "Guillem Farres",
-      "pts": 904
+      "pts": 904,
+      "number": "99",
+      "bike": "Triumph",
+      "nat": "ESP"
     },
     {
       "name": "Camden McLellan",
-      "pts": 868
+      "pts": 868,
+      "number": "8",
+      "bike": "Triumph",
+      "nat": "RSA"
     },
     {
       "name": "Sacha Coenen",
-      "pts": 814
+      "pts": 814,
+      "number": "19",
+      "bike": "KTM",
+      "nat": "BEL"
     },
     {
       "name": "Liam Everts",
-      "pts": 795
+      "pts": 795,
+      "number": "26",
+      "bike": "Husqvarna",
+      "nat": "BEL"
     },
     {
       "name": "Simon Längenfelder",
-      "pts": 768
+      "pts": 768,
+      "number": "1",
+      "bike": "KTM",
+      "nat": "GER"
     },
     {
       "name": "Janis Martins Reisulis",
-      "pts": 691
+      "pts": 691,
+      "number": "772",
+      "bike": "Yamaha",
+      "nat": "LAT"
     },
     {
       "name": "Karlis Alberts Reisulis",
-      "pts": 555
+      "pts": 555,
+      "number": "47",
+      "bike": "Yamaha",
+      "nat": "LAT"
     },
     {
       "name": "Valerio Lata",
-      "pts": 414
+      "pts": 414,
+      "number": "18",
+      "bike": "Honda",
+      "nat": "ITA"
     },
     {
       "name": "Julius Mikula",
-      "pts": 401
+      "pts": 401,
+      "number": "20",
+      "bike": "KTM",
+      "nat": "CZE"
     },
     {
       "name": "Kay Karssemakers",
-      "pts": 388
+      "pts": 388,
+      "number": "33",
+      "bike": "Kawasaki",
+      "nat": "NED"
     },
     {
       "name": "Maxime Grau",
-      "pts": 354
+      "pts": 354,
+      "number": "83",
+      "bike": "Honda",
+      "nat": "FRA"
     },
     {
       "name": "Mathis Valin",
-      "pts": 352
+      "pts": 352,
+      "number": "317",
+      "bike": "Kawasaki",
+      "nat": "FRA"
     },
     {
       "name": "Noel Zanocz",
-      "pts": 237
+      "pts": 237,
+      "number": "716",
+      "bike": "KTM",
+      "nat": "HUN"
     },
     {
       "name": "Ferruccio Zanchi",
-      "pts": 172
+      "pts": 172,
+      "number": "73",
+      "bike": "Ducati",
+      "nat": "ITA"
     },
     {
       "name": "Jens Walvoort",
-      "pts": 168
+      "pts": 168,
+      "number": "48",
+      "bike": "KTM",
+      "nat": "NED"
     },
     {
       "name": "Scott Smulders",
-      "pts": 138
+      "pts": 138,
+      "number": "408",
+      "bike": "Husqvarna",
+      "nat": "NED"
     },
     {
       "name": "Andrea Rossi",
-      "pts": 112
+      "pts": 112,
+      "number": "420",
+      "bike": "KTM",
+      "nat": "ITA"
     },
     {
       "name": "Cas Valk",
-      "pts": 87
+      "pts": 87,
+      "number": "172",
+      "bike": "TM",
+      "nat": "NED"
     },
     {
       "name": "Ollie Colmer",
-      "pts": 79
+      "pts": 79,
+      "number": "456",
+      "bike": "KTM",
+      "nat": "GBR"
     },
     {
       "name": "Pelle Gundersen",
-      "pts": 70
+      "pts": 70,
+      "number": "12",
+      "bike": "Husqvarna",
+      "nat": "NOR"
     },
     {
       "name": "Byron Dennis",
-      "pts": 61
+      "pts": 61,
+      "number": "265",
+      "bike": "KTM",
+      "nat": "AUS"
     },
     {
       "name": "Alessandro Gaspari",
-      "pts": 51
+      "pts": 51,
+      "number": "98",
+      "bike": "KTM",
+      "nat": "ITA"
     },
     {
       "name": "Alve Callemo",
-      "pts": 45
+      "pts": 45,
+      "number": "496",
+      "bike": "Husqvarna",
+      "nat": "SWE"
     },
     {
       "name": "Gyan Doensen",
-      "pts": 40
+      "pts": 40,
+      "number": "574",
+      "bike": "KTM",
+      "nat": "NED"
     },
     {
       "name": "Valentin Kees",
-      "pts": 38
+      "pts": 38,
+      "number": "170",
+      "bike": "KTM",
+      "nat": "GER"
     },
     {
       "name": "Ben Mustoe",
-      "pts": 37
+      "pts": 37,
+      "number": "163",
+      "bike": "GASGAS",
+      "nat": "GBR"
     },
     {
       "name": "Nike Korsbeck",
-      "pts": 37
+      "pts": 37,
+      "number": "44",
+      "bike": "Triumph",
+      "nat": "SWE"
     },
     {
       "name": "Rodolfo Bicalho",
-      "pts": 35
+      "pts": 35,
+      "number": "938",
+      "bike": "KTM",
+      "nat": "BRA"
     },
     {
       "name": "Brian Gyles",
-      "pts": 32
+      "pts": 32,
+      "number": "576",
+      "bike": "KTM",
+      "nat": "GBR"
     },
     {
       "name": "Simone Mancini",
-      "pts": 27
+      "pts": 27,
+      "number": "97",
+      "bike": "Ducati",
+      "nat": "ITA"
     },
     {
       "name": "Francisco Garcia",
-      "pts": 25
+      "pts": 25,
+      "number": "29",
+      "bike": "Kawasaki",
+      "nat": "ESP"
     },
     {
       "name": "Hugo Forsgren",
-      "pts": 25
+      "pts": 25,
+      "number": "422",
+      "bike": "Honda",
+      "nat": "SWE"
     },
     {
       "name": "Luca Ruffini",
-      "pts": 23
+      "pts": 23,
+      "number": "669",
+      "bike": "Husqvarna",
+      "nat": "ITA"
     },
     {
       "name": "Deacon Paice",
-      "pts": 20
+      "pts": 20,
+      "number": "137",
+      "bike": "Honda",
+      "nat": "AUS"
     },
     {
       "name": "William Askew",
-      "pts": 20
+      "pts": 20,
+      "number": "441",
+      "bike": "Triumph",
+      "nat": "GBR"
     },
     {
       "name": "Adria Monne",
-      "pts": 20
+      "pts": 20,
+      "number": "365",
+      "bike": "GASGAS",
+      "nat": "ESP"
     },
     {
       "name": "Joshua Voelker",
-      "pts": 19
+      "pts": 19,
+      "number": "290",
+      "bike": "KTM",
+      "nat": "GER"
     },
     {
       "name": "Manuel Carreras",
-      "pts": 18
+      "pts": 18,
+      "number": "82",
+      "bike": "GASGAS",
+      "nat": "ESP"
     },
     {
       "name": "Benjamin Garib",
-      "pts": 18
+      "pts": 18,
+      "number": "398",
+      "bike": "Honda",
+      "nat": "CHI"
     },
     {
       "name": "Francesco Bellei",
-      "pts": 18
+      "pts": 18,
+      "number": "141",
+      "bike": "KTM",
+      "nat": "ITA"
     },
     {
       "name": "Riley BURGESS",
-      "pts": 17
+      "pts": 17,
+      "number": "275",
+      "bike": "KTM",
+      "nat": "AUS"
     },
     {
       "name": "Tommaso Lodi",
-      "pts": 17
+      "pts": 17,
+      "number": "140",
+      "bike": "Kawasaki",
+      "nat": "ITA"
     },
     {
       "name": "Morgan Bennati",
-      "pts": 17
+      "pts": 17,
+      "number": "71",
+      "bike": "Triumph",
+      "nat": "ITA"
     },
     {
-      "name": "Thomas O&#39;NEILL",
-      "pts": 15
+      "name": "Thomas O'NEILL",
+      "pts": 15,
+      "number": "43",
+      "bike": "Yamaha",
+      "nat": "AUS"
     },
     {
       "name": "Trey Cox",
-      "pts": 14
+      "pts": 14,
+      "number": "17",
+      "bike": "KTM",
+      "nat": "RSA"
     },
     {
       "name": "Remo Schudel",
-      "pts": 14
+      "pts": 14,
+      "number": "23",
+      "bike": "KTM",
+      "nat": "SUI"
     },
     {
       "name": "Jinyu Yang",
-      "pts": 13
+      "pts": 13,
+      "number": "434",
+      "bike": "Yamaha",
+      "nat": "CHN"
     },
     {
       "name": "Italo Medina",
-      "pts": 13
+      "pts": 13,
+      "number": "92",
+      "bike": "JHL",
+      "nat": "ECU"
     },
     {
       "name": "Noah Ludwig",
-      "pts": 12
+      "pts": 12,
+      "number": "300",
+      "bike": "KTM",
+      "nat": "GER"
     },
     {
       "name": "Jake Cannon",
-      "pts": 12
+      "pts": 12,
+      "number": "30",
+      "bike": "Kawasaki",
+      "nat": "AUS"
     },
     {
       "name": "Brando Polato",
-      "pts": 12
+      "pts": 12,
+      "number": "567",
+      "bike": "GASGAS",
+      "nat": "ITA"
     },
     {
       "name": "Jordan van Wyk",
-      "pts": 12
+      "pts": 12,
+      "number": "747",
+      "bike": "Honda",
+      "nat": "RSA"
     },
     {
       "name": "Valentino Vazquez",
-      "pts": 11
+      "pts": 11,
+      "number": "252",
+      "bike": "GASGAS",
+      "nat": "ESP"
     },
     {
       "name": "Joe Brookes",
-      "pts": 10
+      "pts": 10,
+      "number": "419",
+      "bike": "Honda",
+      "nat": "GBR"
     },
     {
       "name": "Carlos Andres Padilla Duran",
-      "pts": 10
+      "pts": 10,
+      "number": "154",
+      "bike": "GASGAS",
+      "nat": "BOL"
     },
     {
       "name": "Nicolai Skovbjerg",
-      "pts": 10
+      "pts": 10,
+      "number": "69",
+      "bike": "Husqvarna",
+      "nat": "DEN"
     },
     {
       "name": "Junior Bal",
-      "pts": 9
+      "pts": 9,
+      "number": "717",
+      "bike": "Husqvarna",
+      "nat": "BEL"
     },
     {
       "name": "Jaka Peklaj",
-      "pts": 9
+      "pts": 9,
+      "number": "63",
+      "bike": "Husqvarna",
+      "nat": "SLO"
     },
     {
       "name": "David Braceras",
-      "pts": 8
+      "pts": 8,
+      "number": "22",
+      "bike": "Triumph",
+      "nat": "ESP"
     },
     {
       "name": "Riley Rocher",
-      "pts": 8
+      "pts": 8,
+      "number": "229",
+      "bike": "GASGAS",
+      "nat": "ZIM"
     },
     {
       "name": "Felipe Quirno Costa",
-      "pts": 8
+      "pts": 8,
+      "number": "204",
+      "bike": "Honda",
+      "nat": "ARG"
     },
     {
       "name": "Samuel Oechslin",
-      "pts": 8
+      "pts": 8,
+      "number": "61",
+      "bike": "KTM",
+      "nat": "SUI"
     },
     {
       "name": "Sandro Sools",
-      "pts": 8
+      "pts": 8,
+      "number": "920",
+      "bike": "KTM",
+      "nat": "SWE"
     },
     {
       "name": "Charlie Richmond",
-      "pts": 8
+      "pts": 8,
+      "number": "330",
+      "bike": "Honda",
+      "nat": "GBR"
     },
     {
       "name": "Lotte Van Drunen",
-      "pts": 8
+      "pts": 8,
+      "number": "401",
+      "bike": "Yamaha",
+      "nat": "NED"
     },
     {
       "name": "Alessandro Traversini",
-      "pts": 7
+      "pts": 7,
+      "number": "321",
+      "bike": "KTM",
+      "nat": "ITA"
     },
     {
       "name": "Juan Felipe Garcia",
-      "pts": 7
+      "pts": 7,
+      "number": "117",
+      "bike": "Fantic",
+      "nat": "ARG"
     },
     {
       "name": "Tristan Durow",
-      "pts": 6
+      "pts": 6,
+      "number": "444",
+      "bike": "KTM",
+      "nat": "RSA"
     },
     {
       "name": "Miguel Rojas",
-      "pts": 6
+      "pts": 6,
+      "number": "66",
+      "bike": "KTM",
+      "nat": "COL"
     },
     {
       "name": "Ledi Wang",
-      "pts": 5
+      "pts": 5,
+      "number": "159",
+      "bike": "Honda",
+      "nat": "CHN"
     },
     {
       "name": "Aiden Henley",
-      "pts": 5
+      "pts": 5,
+      "number": "38",
+      "bike": "Yamaha",
+      "nat": "RSA"
     },
     {
       "name": "Alfonso Bratschi",
-      "pts": 5
+      "pts": 5,
+      "number": "146",
+      "bike": "KTM",
+      "nat": "URU"
     },
     {
       "name": "Martin Ashton",
-      "pts": 5
+      "pts": 5,
+      "number": "423",
+      "bike": "Yamaha",
+      "nat": "RSA"
     },
     {
       "name": "Sebastian Sundman",
-      "pts": 5
+      "pts": 5,
+      "number": "320",
+      "bike": "Triumph",
+      "nat": "SWE"
     },
     {
       "name": "Thomas Oechslin",
-      "pts": 4
+      "pts": 4,
+      "number": "214",
+      "bike": "KTM",
+      "nat": "SUI"
     },
     {
       "name": "Jan Krug",
-      "pts": 4
+      "pts": 4,
+      "number": "511",
+      "bike": "Triumph",
+      "nat": "GER"
     },
     {
       "name": "Luke John Grundy",
-      "pts": 4
+      "pts": 4,
+      "number": "450",
+      "bike": "Husqvarna",
+      "nat": "RSA"
     },
     {
       "name": "Rodrigo Stuardo",
-      "pts": 4
+      "pts": 4,
+      "number": "34",
+      "bike": "Fantic",
+      "nat": "CHI"
     },
     {
       "name": "Ben Almagor",
-      "pts": 4
+      "pts": 4,
+      "number": "50",
+      "bike": "KTM",
+      "nat": "ISR"
     },
     {
       "name": "Petr Rathousky",
-      "pts": 4
+      "pts": 4,
+      "number": "199",
+      "bike": "KTM",
+      "nat": "CZE"
     },
     {
       "name": "Douwe Van Mechgelen",
-      "pts": 3
+      "pts": 3,
+      "number": "518",
+      "bike": "KTM",
+      "nat": "BEL"
     },
     {
       "name": "Jose Morera",
-      "pts": 3
+      "pts": 3,
+      "number": "104",
+      "bike": "Kawasaki",
+      "nat": "VEN"
     },
     {
       "name": "Thor Johnson",
-      "pts": 2
+      "pts": 2,
+      "number": "169",
+      "bike": "Yamaha",
+      "nat": "RSA"
     },
     {
       "name": "Manuel Torrado",
-      "pts": 2
+      "pts": 2,
+      "number": "13",
+      "bike": "GASGAS",
+      "nat": "ARG"
     },
     {
       "name": "Damian Zdunek",
-      "pts": 1
+      "pts": 1,
+      "number": "731",
+      "bike": "KTM",
+      "nat": "POL"
     }
   ],
   "sx450": [
@@ -9452,7 +11197,7 @@
   "f1": [
     {
       "name": "Andrea Kimi Antonelli",
-      "pts": 427,
+      "pts": 442,
       "history": [
         18,
         29,
@@ -9475,7 +11220,8 @@
         15,
         10,
         12,
-        25
+        25,
+        15
       ],
       "sprint_pts": 31,
       "sprint_history": [
@@ -9500,9 +11246,10 @@
         0,
         0,
         0,
+        0,
         0
       ],
-      "long_pts": 396,
+      "long_pts": 411,
       "long_history": [
         18,
         25,
@@ -9525,12 +11272,13 @@
         15,
         10,
         12,
-        25
+        25,
+        15
       ]
     },
     {
       "name": "Max Verstappen",
-      "pts": 316,
+      "pts": 341,
       "history": [
         8,
         0,
@@ -9553,7 +11301,8 @@
         25,
         18,
         25,
-        12
+        12,
+        25
       ],
       "sprint_pts": 20,
       "sprint_history": [
@@ -9578,9 +11327,10 @@
         0,
         0,
         0,
+        0,
         0
       ],
-      "long_pts": 296,
+      "long_pts": 321,
       "long_history": [
         8,
         0,
@@ -9603,12 +11353,13 @@
         25,
         18,
         25,
-        12
+        12,
+        25
       ]
     },
     {
       "name": "George Russell",
-      "pts": 282,
+      "pts": 292,
       "history": [
         25,
         26,
@@ -9631,7 +11382,8 @@
         8,
         12,
         2,
-        18
+        18,
+        10
       ],
       "sprint_pts": 34,
       "sprint_history": [
@@ -9656,9 +11408,10 @@
         0,
         0,
         0,
+        0,
         0
       ],
-      "long_pts": 248,
+      "long_pts": 258,
       "long_history": [
         25,
         18,
@@ -9681,12 +11434,94 @@
         8,
         12,
         2,
-        18
+        18,
+        10
+      ]
+    },
+    {
+      "name": "Lando Norris",
+      "pts": 286,
+      "history": [
+        10,
+        5,
+        10,
+        26,
+        7,
+        0,
+        15,
+        6,
+        18,
+        6,
+        25,
+        31,
+        12,
+        15,
+        0,
+        2,
+        13,
+        10,
+        10,
+        25,
+        18,
+        10,
+        12
+      ],
+      "sprint_pts": 33,
+      "sprint_history": [
+        0,
+        5,
+        0,
+        8,
+        7,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "long_pts": 253,
+      "long_history": [
+        10,
+        0,
+        10,
+        18,
+        0,
+        0,
+        15,
+        6,
+        12,
+        6,
+        25,
+        25,
+        12,
+        15,
+        0,
+        2,
+        12,
+        10,
+        10,
+        25,
+        18,
+        10,
+        12
       ]
     },
     {
       "name": "Lewis Hamilton",
-      "pts": 275,
+      "pts": 283,
       "history": [
         12,
         21,
@@ -9709,6 +11544,7 @@
         18,
         2,
         6,
+        8,
         8
       ],
       "sprint_pts": 27,
@@ -9734,9 +11570,10 @@
         0,
         0,
         0,
+        0,
         0
       ],
-      "long_pts": 248,
+      "long_pts": 256,
       "long_history": [
         12,
         15,
@@ -9759,90 +11596,13 @@
         18,
         2,
         6,
+        8,
         8
       ]
     },
     {
-      "name": "Lando Norris",
-      "pts": 274,
-      "history": [
-        10,
-        5,
-        10,
-        26,
-        7,
-        0,
-        15,
-        6,
-        18,
-        6,
-        25,
-        31,
-        12,
-        15,
-        0,
-        2,
-        13,
-        10,
-        10,
-        25,
-        18,
-        10
-      ],
-      "sprint_pts": 33,
-      "sprint_history": [
-        0,
-        5,
-        0,
-        8,
-        7,
-        0,
-        0,
-        0,
-        6,
-        0,
-        0,
-        6,
-        0,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "long_pts": 241,
-      "long_history": [
-        10,
-        0,
-        10,
-        18,
-        0,
-        0,
-        15,
-        6,
-        12,
-        6,
-        25,
-        25,
-        12,
-        15,
-        0,
-        2,
-        12,
-        10,
-        10,
-        25,
-        18,
-        10
-      ]
-    },
-    {
       "name": "Charles Leclerc",
-      "pts": 256,
+      "pts": 262,
       "history": [
         15,
         19,
@@ -9865,6 +11625,7 @@
         12,
         4,
         1,
+        6,
         6
       ],
       "sprint_pts": 34,
@@ -9890,9 +11651,10 @@
         0,
         0,
         0,
+        0,
         0
       ],
-      "long_pts": 222,
+      "long_pts": 228,
       "long_history": [
         15,
         12,
@@ -9915,12 +11677,13 @@
         12,
         4,
         1,
+        6,
         6
       ]
     },
     {
       "name": "Oscar Piastri",
-      "pts": 182,
+      "pts": 200,
       "history": [
         0,
         3,
@@ -9943,7 +11706,8 @@
         0,
         8,
         15,
-        15
+        15,
+        18
       ],
       "sprint_pts": 21,
       "sprint_history": [
@@ -9968,9 +11732,10 @@
         0,
         0,
         0,
+        0,
         0
       ],
-      "long_pts": 161,
+      "long_pts": 179,
       "long_history": [
         0,
         0,
@@ -9993,12 +11758,13 @@
         0,
         8,
         15,
-        15
+        15,
+        18
       ]
     },
     {
       "name": "Isack Hadjar",
-      "pts": 126,
+      "pts": 130,
       "history": [
         0,
         4,
@@ -10021,6 +11787,7 @@
         2,
         15,
         0,
+        4,
         4
       ],
       "sprint_pts": 0,
@@ -10046,9 +11813,10 @@
         0,
         0,
         0,
+        0,
         0
       ],
-      "long_pts": 126,
+      "long_pts": 130,
       "long_history": [
         0,
         4,
@@ -10071,6 +11839,7 @@
         2,
         15,
         0,
+        4,
         4
       ]
     },
@@ -10099,7 +11868,8 @@
         6,
         6,
         0,
-        2
+        2,
+        0
       ],
       "sprint_pts": 7,
       "sprint_history": [
@@ -10120,6 +11890,7 @@
         0,
         0,
         4,
+        0,
         0,
         0,
         0,
@@ -10149,12 +11920,13 @@
         6,
         6,
         0,
-        2
+        2,
+        0
       ]
     },
     {
       "name": "Pierre Gasly",
-      "pts": 52,
+      "pts": 54,
       "history": [
         1,
         8,
@@ -10177,7 +11949,8 @@
         0,
         0,
         10,
-        0
+        0,
+        2
       ],
       "sprint_pts": 2,
       "sprint_history": [
@@ -10202,9 +11975,10 @@
         0,
         0,
         0,
+        0,
         0
       ],
-      "long_pts": 50,
+      "long_pts": 52,
       "long_history": [
         1,
         8,
@@ -10227,7 +12001,8 @@
         0,
         0,
         10,
-        0
+        0,
+        2
       ]
     },
     {
@@ -10255,6 +12030,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "sprint_pts": 1,
@@ -10264,6 +12040,7 @@
         0,
         0,
         1,
+        0,
         0,
         0,
         0,
@@ -10305,6 +12082,7 @@
         0,
         0,
         0,
+        0,
         0
       ]
     },
@@ -10333,10 +12111,12 @@
         0,
         0,
         8,
+        0,
         0
       ],
       "sprint_pts": 0,
       "sprint_history": [
+        0,
         0,
         0,
         0,
@@ -10383,12 +12163,13 @@
         0,
         0,
         8,
+        0,
         0
       ]
     },
     {
       "name": "Oliver Bearman",
-      "pts": 23,
+      "pts": 24,
       "history": [
         6,
         11,
@@ -10411,7 +12192,8 @@
         0,
         0,
         0,
-        0
+        0,
+        1
       ],
       "sprint_pts": 4,
       "sprint_history": [
@@ -10436,9 +12218,10 @@
         0,
         0,
         0,
+        0,
         0
       ],
-      "long_pts": 19,
+      "long_pts": 20,
       "long_history": [
         6,
         10,
@@ -10461,7 +12244,8 @@
         0,
         0,
         0,
-        0
+        0,
+        1
       ]
     },
     {
@@ -10489,10 +12273,12 @@
         4,
         0,
         0,
-        1
+        1,
+        0
       ],
       "sprint_pts": 0,
       "sprint_history": [
+        0,
         0,
         0,
         0,
@@ -10539,7 +12325,8 @@
         4,
         0,
         0,
-        1
+        1,
+        0
       ]
     },
     {
@@ -10567,6 +12354,7 @@
         0,
         1,
         0,
+        0,
         0
       ],
       "sprint_pts": 2,
@@ -10588,6 +12376,7 @@
         0,
         0,
         2,
+        0,
         0,
         0,
         0,
@@ -10617,6 +12406,7 @@
         0,
         1,
         0,
+        0,
         0
       ]
     },
@@ -10645,10 +12435,12 @@
         0,
         0,
         4,
+        0,
         0
       ],
       "sprint_pts": 0,
       "sprint_history": [
+        0,
         0,
         0,
         0,
@@ -10695,6 +12487,7 @@
         0,
         0,
         4,
+        0,
         0
       ]
     },
@@ -10723,10 +12516,12 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "sprint_pts": 0,
       "sprint_history": [
+        0,
         0,
         0,
         0,
@@ -10767,6 +12562,7 @@
         0,
         0,
         4,
+        0,
         0,
         0,
         0,
@@ -10801,10 +12597,12 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "sprint_pts": 0,
       "sprint_history": [
+        0,
         0,
         0,
         0,
@@ -10851,6 +12649,7 @@
         0,
         0,
         0,
+        0,
         0
       ]
     },
@@ -10879,10 +12678,12 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "sprint_pts": 0,
       "sprint_history": [
+        0,
         0,
         0,
         0,
@@ -10929,6 +12730,7 @@
         0,
         0,
         0,
+        0,
         0
       ]
     },
@@ -10957,10 +12759,12 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "sprint_pts": 0,
       "sprint_history": [
+        0,
         0,
         0,
         0,
@@ -10999,6 +12803,7 @@
         0,
         0,
         1,
+        0,
         0,
         0,
         0,
@@ -11035,10 +12840,12 @@
         1,
         0,
         0,
+        0,
         0
       ],
       "sprint_pts": 0,
       "sprint_history": [
+        0,
         0,
         0,
         0,
@@ -11085,6 +12892,7 @@
         1,
         0,
         0,
+        0,
         0
       ]
     },
@@ -11092,6 +12900,7 @@
       "name": "Lance Stroll",
       "pts": 0,
       "history": [
+        0,
         0,
         0,
         0,
@@ -11138,10 +12947,12 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "long_pts": 0,
       "long_history": [
+        0,
         0,
         0,
         0,
@@ -11191,6 +13002,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "sprint_pts": 0,
@@ -11216,10 +13028,12 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "long_pts": 0,
       "long_history": [
+        0,
         0,
         0,
         0,
@@ -11269,6 +13083,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "sprint_pts": 0,
@@ -11294,10 +13109,12 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "long_pts": 0,
       "long_history": [
+        0,
         0,
         0,
         0,
@@ -11347,10 +13164,12 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "sprint_pts": 0,
       "sprint_history": [
+        0,
         0,
         0,
         0,
@@ -11397,16 +13216,15 @@
         0,
         0,
         0,
+        0,
         0
       ]
     }
   ],
-  "_season": 2026,
-  "_updated": "2026-12-06 00:25:45 · Auto-update",
   "f1_constructors": [
     {
       "name": "Mercedes",
-      "pts": 709,
+      "pts": 734,
       "history": [
         43,
         55,
@@ -11429,12 +13247,13 @@
         23,
         22,
         14,
-        43
+        43,
+        25
       ]
     },
     {
       "name": "Ferrari",
-      "pts": 531,
+      "pts": 545,
       "history": [
         27,
         40,
@@ -11457,40 +13276,13 @@
         30,
         6,
         7,
+        14,
         14
       ]
     },
     {
-      "name": "Red Bull",
-      "pts": 456,
-      "history": [
-        8,
-        4,
-        4,
-        14,
-        27,
-        15,
-        20,
-        26,
-        13,
-        23,
-        26,
-        9,
-        15,
-        26,
-        33,
-        35,
-        34,
-        23,
-        27,
-        33,
-        25,
-        16
-      ]
-    },
-    {
       "name": "McLaren",
-      "pts": 456,
+      "pts": 486,
       "history": [
         10,
         8,
@@ -11513,7 +13305,37 @@
         10,
         33,
         33,
-        25
+        25,
+        30
+      ]
+    },
+    {
+      "name": "Red Bull",
+      "pts": 485,
+      "history": [
+        8,
+        4,
+        4,
+        14,
+        27,
+        15,
+        20,
+        26,
+        13,
+        23,
+        26,
+        9,
+        15,
+        26,
+        33,
+        35,
+        34,
+        23,
+        27,
+        33,
+        25,
+        16,
+        29
       ]
     },
     {
@@ -11541,12 +13363,13 @@
         6,
         6,
         0,
-        2
+        2,
+        0
       ]
     },
     {
       "name": "Alpine F1 Team",
-      "pts": 87,
+      "pts": 89,
       "history": [
         1,
         9,
@@ -11569,12 +13392,13 @@
         0,
         0,
         18,
-        0
+        0,
+        2
       ]
     },
     {
       "name": "Haas F1 Team",
-      "pts": 31,
+      "pts": 32,
       "history": [
         6,
         11,
@@ -11597,7 +13421,8 @@
         1,
         0,
         0,
-        0
+        0,
+        1
       ]
     },
     {
@@ -11625,7 +13450,8 @@
         4,
         1,
         0,
-        1
+        1,
+        0
       ]
     },
     {
@@ -11653,6 +13479,7 @@
         0,
         0,
         4,
+        0,
         0
       ]
     },
@@ -11676,6 +13503,7 @@
         0,
         0,
         4,
+        0,
         0,
         0,
         0,
@@ -11709,8 +13537,104 @@
         0,
         0,
         0,
+        0,
         0
       ]
     }
-  ]
+  ],
+  "_season": 2026,
+  "_updated": "2026-12-06 23:40:55 · Auto-update",
+  "mxgp_constructors": [
+    {
+      "name": "HONDA",
+      "pts": 1063
+    },
+    {
+      "name": "KTM",
+      "pts": 893
+    },
+    {
+      "name": "KAWASAKI",
+      "pts": 834
+    },
+    {
+      "name": "YAMAHA",
+      "pts": 794
+    },
+    {
+      "name": "HUSQVARNA",
+      "pts": 461
+    },
+    {
+      "name": "DUCATI",
+      "pts": 411
+    },
+    {
+      "name": "FANTIC",
+      "pts": 317
+    },
+    {
+      "name": "BETA",
+      "pts": 248
+    },
+    {
+      "name": "TRIUMPH",
+      "pts": 155
+    },
+    {
+      "name": "JHL",
+      "pts": 19
+    },
+    {
+      "name": "GASGAS",
+      "pts": 14
+    }
+  ],
+  "mx2_constructors": [
+    {
+      "name": "TRIUMPH",
+      "pts": 1037
+    },
+    {
+      "name": "KTM",
+      "pts": 983
+    },
+    {
+      "name": "HUSQVARNA",
+      "pts": 808
+    },
+    {
+      "name": "YAMAHA",
+      "pts": 747
+    },
+    {
+      "name": "KAWASAKI",
+      "pts": 583
+    },
+    {
+      "name": "HONDA",
+      "pts": 557
+    },
+    {
+      "name": "DUCATI",
+      "pts": 199
+    },
+    {
+      "name": "GASGAS",
+      "pts": 95
+    },
+    {
+      "name": "TM MOTO",
+      "pts": 87
+    },
+    {
+      "name": "JHL",
+      "pts": 13
+    },
+    {
+      "name": "FANTIC",
+      "pts": 8
+    }
+  ],
+  "sx_season": 2026
 }

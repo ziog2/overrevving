@@ -1,0 +1,51 @@
+{
+  "year": 2027,
+  "series": {
+    "mxgp": [
+      {"round": 1, "name": "Andalucia", "date": "2027-02-28", "location": "Almonte"},
+      {"round": 2, "name": "Argentina", "date": "2027-03-14", "location": "Bariloche"},
+      {"round": 3, "name": "Italy", "date": "2027-03-28", "location": "Montevarchi"},
+      {"round": 4, "name": "Sardegna (ITA)", "date": "2027-04-04", "location": "Riola Sardo"},
+      {"round": 5, "name": "Extremadura", "date": "2027-04-18", "location": "Mérida"},
+      {"round": 6, "name": "Trentino (ITA)", "date": "2027-04-25", "location": "Pietramurata"},
+      {"round": 7, "name": "China", "date": "2027-05-02", "location": "Shanghai"},
+      {"round": 8, "name": "Portugal", "date": "2027-05-23", "location": "Agueda"},
+      {"round": 9, "name": "France", "date": "2027-05-30", "location": "Saint Jean D'Angely"},
+      {"round": 10, "name": "Latvia", "date": "2027-06-13", "location": "Kegums"},
+      {"round": 11, "name": "Germany", "date": "2027-06-20", "location": "Teutschenthal"},
+      {"round": 12, "name": "Great Britain", "date": "2027-06-27", "location": "Foxhills"},
+      {"round": 13, "name": "Czech Republic", "date": "2027-07-25", "location": "Loket"},
+      {"round": 14, "name": "Flanders (BEL)", "date": "2027-08-01", "location": "Lommel"},
+      {"round": 15, "name": "Sweden", "date": "2027-08-15", "location": "Uddevalla"},
+      {"round": 16, "name": "The Netherlands", "date": "2027-08-22", "location": "Arnhem"},
+      {"round": 17, "name": "Turkiye", "date": "2027-09-05", "location": "Afyonkarahisar"},
+      {"round": 18, "name": "Ziyang (China)", "date": "2027-09-12", "location": "Ziyang"},
+      {"round": 19, "name": "Australia", "date": "2027-09-19", "location": "Darwin"},
+      {"round": 20, "name": "Payerne", "date": "2027-10-03", "location": "Combremont-le-Petit"}
+    ],
+    "mx2": [
+      {"round": 1, "name": "Andalucia", "date": "2027-02-28", "location": "Almonte"},
+      {"round": 2, "name": "Argentina", "date": "2027-03-14", "location": "Bariloche"},
+      {"round": 3, "name": "Italy", "date": "2027-03-28", "location": "Montevarchi"},
+      {"round": 4, "name": "Sardegna (ITA)", "date": "2027-04-04", "location": "Riola Sardo"},
+      {"round": 5, "name": "Extremadura", "date": "2027-04-18", "location": "Mérida"},
+      {"round": 6, "name": "Trentino (ITA)", "date": "2027-04-25", "location": "Pietramurata"},
+      {"round": 7, "name": "China", "date": "2027-05-02", "location": "Shanghai"},
+      {"round": 8, "name": "Portugal", "date": "2027-05-23", "location": "Agueda"},
+      {"round": 9, "name": "France", "date": "2027-05-30", "location": "Saint Jean D'Angely"},
+      {"round": 10, "name": "Latvia", "date": "2027-06-13", "location": "Kegums"},
+      {"round": 11, "name": "Germany", "date": "2027-06-20", "location": "Teutschenthal"},
+      {"round": 12, "name": "Great Britain", "date": "2027-06-27", "location": "Foxhills"},
+      {"round": 13, "name": "Czech Republic", "date": "2027-07-25", "location": "Loket"},
+      {"round": 14, "name": "Flanders (BEL)", "date": "2027-08-01", "location": "Lommel"},
+      {"round": 15, "name": "Sweden", "date": "2027-08-15", "location": "Uddevalla"},
+      {"round": 16, "name": "The Netherlands", "date": "2027-08-22", "location": "Arnhem"},
+      {"round": 17, "name": "Turkiye", "date": "2027-09-05", "location": "Afyonkarahisar"},
+      {"round": 18, "name": "Ziyang (China)", "date": "2027-09-12", "location": "Ziyang"},
+      {"round": 19, "name": "Australia", "date": "2027-09-19", "location": "Darwin"},
+      {"round": 20, "name": "Payerne", "date": "2027-10-03", "location": "Combremont-le-Petit"}
+    ]
+  },
+  "motogp_rounds": [],
+  "motogp_tests": []
+}
