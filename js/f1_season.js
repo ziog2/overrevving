@@ -217,34 +217,26 @@
 
   function renderGrid() {
     var n = S.standings.rounds || 0;
-    if (!n) { document.getElementById('results-grid').innerHTML = '<div class="empty">No races yet</div>'; return; }
-    var h = '<table class="data-table grid-table"><thead><tr><th class="sticky">Driver</th>';
-    for (var i = 1; i <= n; i++) {
-      var r = S.rounds[i - 1];
-      h += '<th class="rnd" title="' + esc(r ? r.race : '') + '"><a href="f1_event.html?year=' + YEAR + '&round=' + i + '" style="color:inherit;text-decoration:none">' +
-        esc(r ? r.name.slice(0, 3).toUpperCase() : i) + '</a></th>';
-    }
-    h += '<th class="r">Pts</th></tr></thead><tbody>';
-    (S.standings.drivers || []).forEach(function (s) {
+    var rounds = S.rounds.slice(0, n).map(function (r) {
+      var fix = { 'Austria': 'AUT', 'Great Britain': 'GBR', 'United States': 'USA', 'Abu Dhabi': 'ABU', 'Saudi Arabia': 'KSA', 'Las Vegas': 'LVG', 'Netherlands': 'NED' };
+      return { code: r.name, label: fix[r.name] || r.name.slice(0, 3).toUpperCase(), name: r.race, href: 'f1_event.html?year=' + YEAR + '&round=' + r.round };
+    });
+    var riders = (S.standings.drivers || []).map(function (s) {
       var d = S.driverById[s.id] || {};
-      h += '<tr><td class="sticky name"><span class="team-bar" style="height:18px;background:' + teamCol(d.team) + '"></span>' + esc(d.code || s.id) + '</td>';
-      for (var i = 1; i <= n; i++) {
-        var res = S.results[String(i)] || {};
+      var cells = rounds.map(function (rd, i) {
+        var res = S.results[String(i + 1)] || {};
         var row = (res.R || []).filter(function (x) { return x[2] === s.id; })[0];
         var spr = (res.S || []).filter(function (x) { return x[2] === s.id; })[0];
-        var txt = '', cls = '';
-        if (row) {
-          if (classified(row)) {
-            txt = row[0]; cls = row[0] <= 3 ? 'p' + row[0] : row[7] > 0 ? 'pts' : '';
-          } else { txt = row[1] === 'R' ? 'DNF' : row[1] === 'D' ? 'DSQ' : row[1] === 'W' ? 'DNS' : row[1]; cls = 'out'; }
-        }
-        var title = row ? (S.rounds[i - 1] || {}).name + ': ' + row[6] + ', ' + row[7] + ' pts' : '';
-        if (spr && spr[0] === 1) txt += '<sup style="color:var(--accent-yellow)">S</sup>';
-        h += '<td class="cell ' + cls + '" title="' + esc(title) + '">' + txt + '</td>';
-      }
-      h += '<td class="r"><b>' + s.pts + '</b></td></tr>';
+        if (!row) return ['', '', spr && spr[0] === 1 ? 1 : 0, ''];
+        var txt, cls;
+        if (classified(row)) { txt = String(row[0]); cls = row[0] <= 3 ? 'p' + row[0] : row[7] > 0 ? 'pts' : ''; }
+        else { txt = row[1] === 'R' ? 'DNF' : row[1] === 'D' ? 'DSQ' : row[1] === 'W' ? 'DNS' : row[1]; cls = 'out'; }
+        var tip = (S.rounds[i] || {}).name + ': ' + row[6] + ', ' + row[7] + ' pts' + (spr ? ' · sprint P' + spr[0] + ', ' + spr[7] + ' pts' : '');
+        return [txt, cls, spr && spr[0] === 1 ? 1 : 0, tip];
+      });
+      return { name: s.id, label: d.code || s.id, col: teamCol(d.team), pts: s.pts, cells: cells };
     });
-    document.getElementById('results-grid').innerHTML = h + '</tbody></table>';
+    renderResultsGrid('results-grid', { rounds: rounds, riders: riders, title: 'Driver' });
   }
 
   function renderAll() {

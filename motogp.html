@@ -399,6 +399,7 @@
 </style>
 <script src="js/chart.min.js"></script>
 <script src="js/season.js"></script>
+<script src="js/results_grid.js" defer></script>
 <script src="js/motogp_rider_styles.js"></script>
 </head>
 <body>
@@ -546,6 +547,12 @@
     </div>
 
     <!-- Gemini AI Season Insight Card (Moved to bottom of all charts) -->
+    <!-- Season at a glance: finishing position of every rider in every round -->
+    <div class="panel" data-results-grid style="display:none;">
+      <div class="panel-head"><span>Season at a glance</span><span class="count" data-grid-note></span></div>
+      <div id="results-grid"><div class="loading">⏳ Loading…</div></div>
+    </div>
+
     <div class="ai-insight-card" id="ai-insight-card" style="display:none; margin-top: 20px;">
       <div class="ai-insight-header">
         <div class="ai-badge">
@@ -1253,6 +1260,16 @@ function renderChartInstance(canvasId, containerId, modeKey, riders) {
 }
 
 init();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  siteSeasonYear().then(function (y) {
+    loadResultsGrid('results-grid', 'motogp', y, {
+      href: function (r) { return 'event.html?year=' + y + '&round=' + r.round; },
+      colour: function (n) { return (RIDER_STYLES[n] || {}).color; }
+    });
+  });
+});
 </script>
 <script src="js/site_tools.js" defer></script>
 <script src="js/stats.js" defer></script>
