@@ -703,6 +703,7 @@ def main():
         html_content = f.read()
 
     orig_len = len(html_content)
+    dropped_bytes = 0
 
     events_url = f"https://api.motogp.pulselive.com/motogp/v1/results/events?seasonUuid={SEASON_UUID}&categoryUuid={CAT_MOTOGP}"
     try:
@@ -1146,6 +1147,7 @@ def update_light_class(cls, label, cat_uuid, default_laps):
         html_content = f.read()
 
     orig_len = len(html_content)
+    dropped_bytes = 0
     CAT_MOTO2 = cat_uuid
     events_url = f"https://api.motogp.pulselive.com/motogp/v1/results/events?seasonUuid={SEASON_UUID}&categoryUuid={CAT_MOTO2}"
     try:
@@ -1225,8 +1227,10 @@ def update_light_class(cls, label, cat_uuid, default_laps):
             if has_race and rac_sess and rac_folder != "RAC" and race_looks_partial(existing.get("race")):
                 print(f"  ! {short}: gara salvata = parte 1 interrotta, ricarico {rac_folder}")
                 has_race = False
+                before = len(html_content)
                 html_content = drop_round_entry(html_content, 'const EVENT_LAPS_DATA', short)
                 html_content = drop_round_entry(html_content, '"RAC":', short)
+                dropped_bytes += before - len(html_content)
             if has_q2 and (has_duplicates(existing.get("grid")) or has_duplicates(existing.get("q2")) or len(existing.get("q2") or []) > 20):
                 print(f"  ! {short}: griglia/Q2 con piloti duplicati, ricarico Q1/Q2")
                 has_q1 = has_q2 = False
@@ -1379,8 +1383,10 @@ def update_light_class(cls, label, cat_uuid, default_laps):
                         print(f"  = {short}: nessun pilota in più nel nuovo parsing, tengo i dati attuali")
                         sec_data = None
                     if sec_data and old_laps_count:
+                        before = len(html_content)
                         html_content = drop_round_entry(html_content, 'const EVENT_LAPS_DATA', short)
                         html_content = drop_round_entry(html_content, '"RAC":', short)
+                        dropped_bytes += before - len(html_content)
                     if sec_data:
                         sec_json = json.dumps(sec_data, separators=(',', ':'))
                         m_sec = re.search(r'const EVENT_LAPS_DATA\s*=\s*\{', html_content)
@@ -1401,8 +1407,10 @@ def update_light_class(cls, label, cat_uuid, default_laps):
                                 print(f"  ✓ Inserito LapChart {label} {short}!")
 
     if updated:
-        if len(html_content) < orig_len * 0.95:
-            raise RuntimeError(f"ABORT: html_content shrunk suspiciously from {orig_len} to {len(html_content)}")
+        # Rounds dropped on purpose (self-repair) were stored pretty-printed and
+        # come back compact, so they do not count towards the shrink check.
+        if len(html_content) < (orig_len - dropped_bytes) * 0.95:
+            raise RuntimeError(f"ABORT: html_content shrunk suspiciously from {orig_len} to {len(html_content)} ({dropped_bytes} bytes dropped on purpose)")
         for req_tag in ("const SESSION_WEATHER_DATA =", "const STATIC_EVENT_DATA =", "const EVENT_LAP_CHARTS_DATA =", "const EVENT_LAPS_DATA =", "// END_STATIC_EVENT_DATA"):
             if req_tag not in html_content:
                 raise RuntimeError(f"ABORT: Missing required section '{req_tag}' in js/{cls}_event_data.js")
