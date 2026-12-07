@@ -81,22 +81,20 @@
       else if (r === win) gap = esc(r.time);
       else if (win && r.laps < win.laps) gap = '+' + (win.laps - r.laps) + ' lap' + (win.laps - r.laps > 1 ? 's' : '');
       else { var t = totalSec(r.time); gap = (t != null && winT != null && t > winT) ? '+' + (t - winT).toFixed(3) : esc(r.time); }
-      var g = r.gained == null ? '' : (r.gained > 0 ? '<span class="ins-up">▲' + r.gained + '</span>' : r.gained < 0 ? '<span class="ins-down">▼' + (-r.gained) + '</span>' : '<span class="muted">=</span>');
       var l1 = r.lap1Pos == null ? '–' : 'P' + r.lap1Pos + (r.lap1Gain ? ' <span class="' + (r.lap1Gain > 0 ? 'ins-up' : 'ins-down') + '">' + (r.lap1Gain > 0 ? '+' : '') + r.lap1Gain + '</span>' : '');
       return '<tr class="' + (r.pos && r.pos <= 3 ? 'pos-' + r.pos : '') + '">' +
         '<td class="c">' + (r.pos != null ? r.pos : '–') + '</td>' + riderCell(r) +
-        '<td class="c">' + (r.grid != null ? r.grid : '–') + '</td><td class="c">' + g + '</td>' +
+        '<td class="c">' + (r.grid != null ? r.grid : '–') + '</td>' +
         '<td class="c">' + l1 + '</td>' +
         '<td class="r' + (r.bestLap === bestLap ? ' best' : '') + '">' + lap(r.bestLap) + (r.bestLapNo ? ' <span class="muted">L' + r.bestLapNo + '</span>' : '') + '</td>' +
         '<td class="r' + (r.topSpeed === topSpeed ? ' best' : '') + '">' + (r.topSpeed ? r.topSpeed.toFixed(1) : '–') + '</td>' +
         '<td class="r' + (r.avgPace === bestPace ? ' best' : '') + '">' + lap(r.avgPace) + '</td>' +
-        '<td class="r">' + (r.paceStd != null ? r.paceStd.toFixed(3) : '–') + '</td>' +
         '<td class="r">' + gap + '</td><td class="r">' + (r.pts ? r.pts : '') + '</td></tr>';
     }).join('');
     return '<div class="ins-scroll"><table class="data-table ins-table"><thead><tr>' +
-      '<th class="c">Pos</th><th>Rider</th><th class="c">Grid</th><th class="c">+/−</th><th class="c">Lap 1</th>' +
+      '<th class="c">Pos</th><th>Rider</th><th class="c">Grid</th><th class="c">Lap 1</th>' +
       '<th class="r">Best lap</th><th class="r">Top km/h</th><th class="r" title="Average of clean laps: no lap 1, no last lap, nothing slower than 107% of the rider\'s median">Avg pace</th>' +
-      '<th class="r" title="Standard deviation of the clean laps: lower = more consistent">Consistency σ</th><th class="r">Time / Gap</th><th class="r">Pts</th>' +
+      '<th class="r">Time / Gap</th><th class="r">Pts</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
@@ -172,8 +170,8 @@
     }).join('') + '</div>' : '';
     host.innerHTML =
       '<div class="sector-section' + (isMin ? ' minimized' : '') + '" id="insights-section">' +
-      '<div class="sector-header"><div><div class="sector-title"><span>&#x1F3C1; ' + label.toUpperCase() + ' INSIGHTS - Key numbers, classification, top speed, manufacturers &amp; team-mates</span></div>' +
-      '<div class="sector-subtitle">Pace and consistency use clean laps only (no lap 1, no last lap, nothing slower than 107% of the rider\'s median) · purple = best</div></div>' +
+      '<div class="sector-header"><div><div class="sector-title"><span>&#x1F3C1; ' + label.toUpperCase() + ' INSIGHTS - Key numbers, classification, top speed &amp; team-mates</span></div>' +
+      '<div class="sector-subtitle">Average pace uses clean laps only (no lap 1, no last lap, nothing slower than 107% of the rider\'s median) · purple = best</div></div>' +
       '<div class="ins-head-right">' + toggle +
       '<button class="win-btn" id="insights-min-btn" title="Minimize / Expand"><svg width="12" height="12" viewBox="0 0 12 12" fill="none">' +
       (isMin ? '<rect x="2" y="2" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.6" fill="none"/>' : '<path d="M2 6H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>') +
@@ -184,7 +182,6 @@
       '<div class="sector-card"><div class="sector-card-title"><span>Top Speed</span><span class="sector-card-badge">km/h · best of the race</span></div><div style="position:relative;width:100%"><canvas id="chart-ins-speed"></canvas></div></div>' +
       '</div>' +
       '<div class="ins-grid ins-grid-2">' +
-      ((st.manufacturers || []).length > 1 ? '<div class="sector-card"><div class="sector-card-title"><span>Manufacturers</span><span class="sector-card-badge">Avg pace · best result</span></div>' + manufacturersHtml(st) + '</div>' : '') +
       ((st.teammates || []).length ? '<div class="sector-card"><div class="sector-card-title"><span>Team-mates</span><span class="sector-card-badge">Head to head</span></div>' + teammatesHtml(st) + '</div>' : '') +
       '</div></div></div>';
     host.querySelectorAll('[data-ins-session]').forEach(function (b) {
@@ -199,6 +196,57 @@
     });
     if (!isMin) drawSpeed(st);
   }
+
+  // +/- column of the Sprint / Race result tables: places gained or lost from the grid.
+  function normName(n) { return String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  window.buildGridPosMap = function (gridList) {
+    var map = {};
+    (gridList || []).forEach(function (g, i) {
+      if (!g || g.synthetic) return;
+      var name = g.rider ? (typeof g.rider === 'string' ? g.rider : (g.rider.full_name || g.name)) : g.name;
+      var pos = Number(g.pos || g.position || (i + 1));
+      if (name && pos > 0) map[normName(name)] = pos;
+    });
+    return map;
+  };
+  window.gridGainCell = function (map, rawName, posNum, isDNF) {
+    var g = map && map[normName(rawName)];
+    var p = Number(posNum);
+    if (isDNF || !g || !(p > 0)) return '<td class="gain-cell"></td>';
+    var d = g - p;
+    var title = ' title="Grid P' + g + '"';
+    if (d > 0) return '<td class="gain-cell ins-up"' + title + '>▲' + d + '</td>';
+    if (d < 0) return '<td class="gain-cell ins-down"' + title + '>▼' + (-d) + '</td>';
+    return '<td class="gain-cell muted"' + title + '>=</td>';
+  };
+
+  // Consistency (σ of the clean laps) computed by build_round_files.js, shown in the
+  // "Lap times range & density" charts of the Sprint / Race. Falls back to the laps given.
+  window.getRiderConsistency = function (gpShort, sessionKey, rName, laps) {
+    var sess = sessionKey === 'SPR' ? 'sprint' : 'race';
+    var st = (typeof EVENT_STATS_DATA !== 'undefined' && EVENT_STATS_DATA && EVENT_STATS_DATA[gpShort] && EVENT_STATS_DATA[gpShort][sess]) || null;
+    if (st && st.riders) {
+      var key = normName(rName);
+      for (var i = 0; i < st.riders.length; i++) {
+        if (normName(st.riders[i].rider) === key && st.riders[i].paceStd != null) return st.riders[i].paceStd;
+      }
+    }
+    var t = (laps || []).map(function (l) { return l.time; }).filter(function (x) { return x > 0; });
+    if (t.length < 2) return null;
+    var avg = t.reduce(function (a, b) { return a + b; }, 0) / t.length;
+    return Math.sqrt(t.reduce(function (a, b) { return a + (b - avg) * (b - avg); }, 0) / (t.length - 1));
+  };
+
+  // Manufacturers comparison inside the Sprint / Race sections (#spr-manufacturers, #rac-manufacturers).
+  window.renderManufacturersCard = function (gpShort, sessionKey) {
+    var host = document.getElementById(sessionKey === 'SPR' ? 'spr-manufacturers' : 'rac-manufacturers');
+    if (!host) return;
+    var sess = sessionKey === 'SPR' ? 'sprint' : 'race';
+    var st = (typeof EVENT_STATS_DATA !== 'undefined' && EVENT_STATS_DATA && EVENT_STATS_DATA[gpShort] && EVENT_STATS_DATA[gpShort][sess]) || null;
+    var html = st ? manufacturersHtml(st) : '';
+    host.innerHTML = html ? '<div class="sector-card"><div class="sector-card-title"><span>Manufacturers</span>' +
+      '<span class="sector-card-badge">Avg pace · best result · ' + (sess === 'sprint' ? 'Sprint' : 'Race') + '</span></div>' + html + '</div>' : '';
+  };
 
   // Several page functions may ask for a redraw in the same tick: draw once.
   window.renderRaceInsights = function (gpShort) {

@@ -2394,6 +2394,7 @@
 
         gridResults = source.map((r, idx) => ({
 
+          synthetic: true,
           position: r.position || idx + 1,
 
           rider: r.rider,
@@ -3857,6 +3858,7 @@
       if (!currentGpShort) currentGpShort = (window.CURRENT_EVENT_SHORT || (typeof gp !== 'undefined' && gp ? gp.short : 'THA'));
       if (typeof updateFavoriteHints === 'function') updateFavoriteHints(currentGpShort);
       if (typeof renderRaceInsights === 'function') renderRaceInsights(currentGpShort);
+      if (typeof renderManufacturersCard === 'function') renderManufacturersCard(currentGpShort, 'SPR');
 
       const sectionEl = document.getElementById('spr-progression-section');
 
@@ -3949,6 +3951,7 @@
       if (!currentGpShort) currentGpShort = (window.CURRENT_EVENT_SHORT || (typeof gp !== 'undefined' && gp ? gp.short : 'THA'));
       if (typeof updateFavoriteHints === 'function') updateFavoriteHints(currentGpShort);
       if (typeof renderRaceInsights === 'function') renderRaceInsights(currentGpShort);
+      if (typeof renderManufacturersCard === 'function') renderManufacturersCard(currentGpShort, 'RAC');
 
       const sectionEl = document.getElementById('rac-progression-section');
 
@@ -6296,7 +6299,7 @@
 
       if (badgeEl) {
 
-        badgeEl.textContent = 'L2 - L' + maxFlyingLapNum + ' · Excludes Lap 1';
+        badgeEl.innerHTML = 'L2 - L' + maxFlyingLapNum + ' · Excludes Lap 1 · <span style="text-transform:none">σ</span> = consistency';
 
       }
 
@@ -6312,7 +6315,9 @@
 
       // X Labels: 2-line array ['P1', 'M. Marquez'] for clean display
 
-      const xLabels = densityRiders.map(r => [r.posLabel, r.formattedName]);
+      // Consistency σ (clean laps) under each rider: lower = steadier
+      densityRiders.forEach(r => { r.sigma = (typeof getRiderConsistency === 'function') ? getRiderConsistency(currentGpShort, sessionKey, r.name, r.laps) : null; });
+      const xLabels = densityRiders.map(r => r.sigma != null ? [r.posLabel, r.formattedName, '\u03C3 ' + r.sigma.toFixed(3)] : [r.posLabel, r.formattedName]);
 
 
 
@@ -6432,7 +6437,8 @@
 
                     ' Lap time spread: +' + deltaEscursione + 's',
 
-                    ' Valid laps: ' + r.laps.length
+                    ' Valid laps: ' + r.laps.length,
+                    ...(r.sigma != null ? [' Consistency \u03C3: ' + r.sigma.toFixed(3) + 's (clean laps: no lap 1, no last lap, within 107% of median)'] : [])
 
                   ];
 
@@ -7152,6 +7158,7 @@
 
 
 
+      const gridPosMap = (typeof buildGridPosMap === 'function') ? buildGridPosMap(gridResults) : {};
       let sprintRows = '';
 
       if (sprintResults.length) {
@@ -7194,6 +7201,7 @@
 
             </td>
 
+            ${gridGainCell(gridPosMap, rawName, posNum, isDNF)}
             <td class="pts-scored" style="${isDNF ? 'color: #666;' : ''}">${pts}</td>
 
           </tr>`;
@@ -7202,7 +7210,7 @@
 
       } else {
 
-        sprintRows = `<tr><td colspan="4" style="text-align:center; padding: 24px; color: var(--text-sub);">No Sprint Race data available for this round.</td></tr>`;
+        sprintRows = `<tr><td colspan="5" style="text-align:center; padding: 24px; color: var(--text-sub);">No Sprint Race data available for this round.</td></tr>`;
 
       }
 
@@ -7332,6 +7340,7 @@
 
             </td>
 
+            ${gridGainCell(gridPosMap, rawName, posNum, isDNF)}
             <td class="pts-scored" style="${isDNF ? 'color: #666;' : ''}">${pts}</td>
 
           </tr>`;
@@ -7340,7 +7349,7 @@
 
       } else if (isRaceCancelled) {
 
-        raceRows = `<tr><td colspan="4" style="text-align:center; padding: 32px 16px;">
+        raceRows = `<tr><td colspan="5" style="text-align:center; padding: 32px 16px;">
 
           <div style="display:inline-block; padding: 6px 14px; background: rgba(231, 76, 60, 0.15); border: 1px solid rgba(231, 76, 60, 0.4); border-radius: 6px; color: #ff6b6b; font-weight: 600; font-size: 13px; margin-bottom: 6px;">
 
@@ -7358,7 +7367,7 @@
 
       } else {
 
-        raceRows = `<tr><td colspan="4" style="text-align:center; padding: 24px; color: var(--text-sub);">No Main Race data available for this round.</td></tr>`;
+        raceRows = `<tr><td colspan="5" style="text-align:center; padding: 24px; color: var(--text-sub);">No Main Race data available for this round.</td></tr>`;
 
       }
 
@@ -7887,7 +7896,7 @@
 
             <table class="standings-table" style="table-layout: fixed;">
 
-              <colgroup><col style="width: 22px;"><col style="width: 24px;"><col style="width: 210px;"><col style="width: 69px;"></colgroup>
+              <colgroup><col style="width: 22px;"><col style="width: 24px;"><col style="width: 180px;"><col style="width: 34px;"><col style="width: 65px;"></colgroup>
 
               <thead>
 
@@ -7899,6 +7908,7 @@
 
                   <th>Rider</th>
 
+                  <th style="text-align:center" title="Places gained (▲) or lost (▼) from the grid">±</th>
                   <th style="text-align:right">Pts</th>
 
                 </tr>
@@ -7967,7 +7977,7 @@
 
             <table class="standings-table" style="table-layout: fixed;">
 
-              <colgroup><col style="width: 22px;"><col style="width: 24px;"><col style="width: 210px;"><col style="width: 69px;"></colgroup>
+              <colgroup><col style="width: 22px;"><col style="width: 24px;"><col style="width: 180px;"><col style="width: 34px;"><col style="width: 65px;"></colgroup>
 
               <thead>
 
@@ -7979,6 +7989,7 @@
 
                   <th>Rider</th>
 
+                  <th style="text-align:center" title="Places gained (▲) or lost (▼) from the grid">±</th>
                   <th style="text-align:right">Pts</th>
 
                 </tr>
@@ -8668,6 +8679,9 @@
 
           </div>
 
+          <!-- MANUFACTURERS (js/event_stats.js) -->
+          <div class="ins-man-block" id="spr-manufacturers"></div>
+
           <!-- SPRINT RACE TRACK SECTORS SUB-SECTION (T1, T2, T3, T4) -->
           <div class="fp1-sectors-block spr-sectors-block" id="spr-sector-section" style="display: none; margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08);">
             <div class="sector-card-title" style="margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between;">
@@ -8865,6 +8879,9 @@
             </div>
 
           </div>
+
+          <!-- MANUFACTURERS (js/event_stats.js) -->
+          <div class="ins-man-block" id="rac-manufacturers"></div>
 
           <!-- MAIN RACE TRACK SECTORS SUB-SECTION (T1, T2, T3, T4) -->
           <div class="fp1-sectors-block rac-sectors-block" id="sector-section" style="display: none; margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08);">
