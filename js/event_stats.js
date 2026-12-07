@@ -170,7 +170,7 @@
     }).join('') + '</div>' : '';
     host.innerHTML =
       '<div class="sector-section' + (isMin ? ' minimized' : '') + '" id="insights-section">' +
-      '<div class="sector-header"><div><div class="sector-title"><span>&#x1F3C1; ' + label.toUpperCase() + ' INSIGHTS - Key numbers, classification, top speed, manufacturers &amp; team-mates</span></div>' +
+      '<div class="sector-header"><div><div class="sector-title"><span>&#x1F3C1; ' + label.toUpperCase() + ' INSIGHTS - Key numbers, classification, top speed &amp; team-mates</span></div>' +
       '<div class="sector-subtitle">Average pace uses clean laps only (no lap 1, no last lap, nothing slower than 107% of the rider\'s median) · purple = best</div></div>' +
       '<div class="ins-head-right">' + toggle +
       '<button class="win-btn" id="insights-min-btn" title="Minimize / Expand"><svg width="12" height="12" viewBox="0 0 12 12" fill="none">' +
@@ -182,7 +182,6 @@
       '<div class="sector-card"><div class="sector-card-title"><span>Top Speed</span><span class="sector-card-badge">km/h · best of the race</span></div><div style="position:relative;width:100%"><canvas id="chart-ins-speed"></canvas></div></div>' +
       '</div>' +
       '<div class="ins-grid ins-grid-2">' +
-      ((st.manufacturers || []).length > 1 ? '<div class="sector-card"><div class="sector-card-title"><span>Manufacturers</span><span class="sector-card-badge">Avg pace · best result</span></div>' + manufacturersHtml(st) + '</div>' : '') +
       ((st.teammates || []).length ? '<div class="sector-card"><div class="sector-card-title"><span>Team-mates</span><span class="sector-card-badge">Head to head</span></div>' + teammatesHtml(st) + '</div>' : '') +
       '</div></div></div>';
     host.querySelectorAll('[data-ins-session]').forEach(function (b) {
@@ -236,6 +235,17 @@
     if (t.length < 2) return null;
     var avg = t.reduce(function (a, b) { return a + b; }, 0) / t.length;
     return Math.sqrt(t.reduce(function (a, b) { return a + (b - avg) * (b - avg); }, 0) / (t.length - 1));
+  };
+
+  // Manufacturers comparison inside the Sprint / Race sections (#spr-manufacturers, #rac-manufacturers).
+  window.renderManufacturersCard = function (gpShort, sessionKey) {
+    var host = document.getElementById(sessionKey === 'SPR' ? 'spr-manufacturers' : 'rac-manufacturers');
+    if (!host) return;
+    var sess = sessionKey === 'SPR' ? 'sprint' : 'race';
+    var st = (typeof EVENT_STATS_DATA !== 'undefined' && EVENT_STATS_DATA && EVENT_STATS_DATA[gpShort] && EVENT_STATS_DATA[gpShort][sess]) || null;
+    var html = st ? manufacturersHtml(st) : '';
+    host.innerHTML = html ? '<div class="sector-card"><div class="sector-card-title"><span>Manufacturers</span>' +
+      '<span class="sector-card-badge">Avg pace · best result · ' + (sess === 'sprint' ? 'Sprint' : 'Race') + '</span></div>' + html + '</div>' : '';
   };
 
   // Several page functions may ask for a redraw in the same tick: draw once.

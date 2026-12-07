@@ -3858,6 +3858,7 @@
       if (!currentGpShort) currentGpShort = (window.CURRENT_EVENT_SHORT || (typeof gp !== 'undefined' && gp ? gp.short : 'THA'));
       if (typeof updateFavoriteHints === 'function') updateFavoriteHints(currentGpShort);
       if (typeof renderRaceInsights === 'function') renderRaceInsights(currentGpShort);
+      if (typeof renderManufacturersCard === 'function') renderManufacturersCard(currentGpShort, 'SPR');
 
       const sectionEl = document.getElementById('spr-progression-section');
 
@@ -3950,6 +3951,7 @@
       if (!currentGpShort) currentGpShort = (window.CURRENT_EVENT_SHORT || (typeof gp !== 'undefined' && gp ? gp.short : 'THA'));
       if (typeof updateFavoriteHints === 'function') updateFavoriteHints(currentGpShort);
       if (typeof renderRaceInsights === 'function') renderRaceInsights(currentGpShort);
+      if (typeof renderManufacturersCard === 'function') renderManufacturersCard(currentGpShort, 'RAC');
 
       const sectionEl = document.getElementById('rac-progression-section');
 
@@ -8677,6 +8679,9 @@
 
           </div>
 
+          <!-- MANUFACTURERS (js/event_stats.js) -->
+          <div class="ins-man-block" id="spr-manufacturers"></div>
+
           <!-- SPRINT RACE TRACK SECTORS SUB-SECTION (T1, T2, T3, T4) -->
           <div class="fp1-sectors-block spr-sectors-block" id="spr-sector-section" style="display: none; margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08);">
             <div class="sector-card-title" style="margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between;">
@@ -8874,6 +8879,9 @@
             </div>
 
           </div>
+
+          <!-- MANUFACTURERS (js/event_stats.js) -->
+          <div class="ins-man-block" id="rac-manufacturers"></div>
 
           <!-- MAIN RACE TRACK SECTORS SUB-SECTION (T1, T2, T3, T4) -->
           <div class="fp1-sectors-block rac-sectors-block" id="sector-section" style="display: none; margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08);">

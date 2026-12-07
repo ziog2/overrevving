@@ -523,3 +523,6 @@ body .round-nav-bar { justify-content: center; }
 .standings-table td.gain-cell.ins-up { color: var(--accent-green); }
 .standings-table td.gain-cell.ins-down { color: #e74c3c; }
 .standings-table td.gain-cell.muted { color: var(--text-muted); }
+.ins-man-block { margin-top: 16px; }
+.ins-man-block:empty { display: none; }
+.sector-section.minimized .ins-man-block { display: none; }

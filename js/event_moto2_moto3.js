@@ -1674,6 +1674,7 @@
       if (!currentGpShort) currentGpShort = window.CURRENT_EVENT_SHORT;
       if (typeof updateFavoriteHints === 'function') updateFavoriteHints(currentGpShort);
       if (typeof renderRaceInsights === 'function') renderRaceInsights(currentGpShort);
+      if (typeof renderManufacturersCard === 'function') renderManufacturersCard(currentGpShort, 'RAC');
       if (!currentGpShort) return;
 
       const sessionLapData = (typeof EVENT_LAP_CHARTS_DATA !== 'undefined' && EVENT_LAP_CHARTS_DATA['RAC']) ? EVENT_LAP_CHARTS_DATA['RAC'][currentGpShort] : null;
@@ -2611,6 +2612,8 @@
               </div>
             </div>
           </div>
+          <!-- MANUFACTURERS (js/event_stats.js) -->
+          <div class="ins-man-block" id="rac-manufacturers"></div>
         </div>
 
         <!-- RACE: SECTOR TIMES COMPARISON -->
