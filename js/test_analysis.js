@@ -95,21 +95,8 @@
   }
 
   function classifyRuns(runs) {
-    if (!runs || !runs.length) return [];
-    const validFastest = runs.filter(r => r.fastestSec > 0).map(r => r.fastestSec);
-    const pbSec = validFastest.length ? Math.min(...validFastest) : 999;
-    return runs.map((r, idx) => {
-      const flying = (r.flying || []).slice().sort((a, b) => a - b);
-      const fastestSec = r.fastestSec || (flying[0] || 999);
-      const rhythmLaps = flying.filter(s => s <= fastestSec + 1.25);
-      const deltaToPB = +(fastestSec - pbSec).toFixed(3);
-      const lapsCount = r.lapsCount || 0;
-      let isTA = false;
-      if (rhythmLaps.length <= 2 && deltaToPB <= 0.45) isTA = true;
-      else if (idx === runs.length - 1 && lapsCount <= 5 && deltaToPB <= 0.05 && rhythmLaps.length <= 3) isTA = true;
-      else if (lapsCount <= 4 && deltaToPB <= 0.30) isTA = true;
-      return { ...r, isTA, stintType: isTA ? 'TA' : 'PACE' };
-    });
+    // Shared rules in js/stint_classifier.js
+    return StintClassifier.classifyRuns(runs, { session: 'test' });
   }
 
   function getRoundStints() {
@@ -405,7 +392,7 @@
     ctx.restore();
 
     // Legend
-    const legW = 160;
+    const legW = 200;
     const legX = Math.max(leftPad + 10, width - rightPad - legW);
     const legY = 13;
     ctx.save();
@@ -423,6 +410,11 @@
     else ctx.fillRect(legX + 62, legY - 2.5, 14, 5);
     ctx.fillStyle = '#cbd5e1';
     ctx.fillText('Time Attack', legX + 80, legY);
+    // Other (out/in laps, practice starts)
+    ctx.fillStyle = StintClassifier.COLORS.OTHER;
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(legX + 146, legY - 2.5, 14, 5, 2); ctx.fill(); } else { ctx.fillRect(legX + 146, legY - 2.5, 14, 5); }
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillText('Other', legX + 164, legY);
     ctx.restore();
 
     // Grid
@@ -531,7 +523,7 @@
           if (rText && blockW >= 16) ctx.fillText(rText, xStart + blockW / 2, rowY + narrowH + wideH / 2);
         }
 
-        const stintTypeColor = stint.isTA ? STINT_COLOR_TA : STINT_COLOR_PACE;
+        const stintTypeColor = (stint.isOther ? StintClassifier.COLORS.OTHER : stint.isTA ? STINT_COLOR_TA : STINT_COLOR_PACE);
         const lineH = 3.5;
         ctx.fillStyle = stintTypeColor;
         if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(xStart, rowY + rowTotalH - lineH, blockW, lineH, [0, 0, 4, 4]); ctx.fill(); }
@@ -550,8 +542,8 @@
       const mouseY = e.clientY - cRect.top;
       const hit = hitAreas.find(ha => mouseX >= ha.x && mouseX <= ha.x + ha.w && mouseY >= ha.y && mouseY <= ha.y + ha.h);
       if (hit && tooltipEl) {
-        const stintTypeLabel = hit.stint.isTA ? 'Time Attack' : 'Pace';
-        const stintTypeColor = hit.stint.isTA ? STINT_COLOR_TA : STINT_COLOR_PACE;
+        const stintTypeLabel = (hit.stint.isOther ? 'Other' : hit.stint.isTA ? 'Time Attack' : 'Pace');
+        const stintTypeColor = (hit.stint.isOther ? StintClassifier.COLORS.OTHER : hit.stint.isTA ? STINT_COLOR_TA : STINT_COLOR_PACE);
         tooltipEl.innerHTML = `
           <div class="tt-title">${hit.rider.code} &middot; ${hit.rider.name} &middot; Run #${hit.runNum}</div>
           <div class="tt-row"><span>Stint Type:</span> <span class="tt-val" style="color:${stintTypeColor}; font-weight:700;">${stintTypeLabel}</span></div>

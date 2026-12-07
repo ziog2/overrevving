@@ -239,63 +239,8 @@ function createPracticeAnalysisController(cfg) {
   const FP1_STINT_COLOR_TA = '#ff7a00';   // Orange / Arancione (distinct from green, red, white, yellow, blue)
 
   function classifyFp1Runs(runs) {
-
-    if (!runs || !runs.length) return [];
-
-    const validFastest = runs.filter(r => r.fastestSec > 0).map(r => r.fastestSec);
-
-    const pbSec = validFastest.length ? Math.min(...validFastest) : 999;
-
-    return runs.map((r, idx) => {
-
-      const flying = (r.flying || []).slice().sort((a, b) => a - b);
-
-      const fastestSec = r.fastestSec || (flying[0] || 999);
-
-      const rhythmLaps = flying.filter(s => s <= fastestSec + 1.25);
-
-      const deltaToPB = +(fastestSec - pbSec).toFixed(3);
-
-      const lapsCount = r.lapsCount || 0;
-
-      let isTA = false;
-
-      // 1) Push-cool-push or one-shot: <= 2 rhythm laps and within 0.45s of PB
-
-      if (rhythmLaps.length <= 2 && deltaToPB <= 0.45) {
-
-        isTA = true;
-
-      }
-
-      // 2) Final run attack: last run, <= 5 total laps, sets or matches PB, <= 3 rhythm laps
-
-      else if (idx === runs.length - 1 && lapsCount <= 5 && deltaToPB <= 0.05 && rhythmLaps.length <= 3) {
-
-        isTA = true;
-
-      }
-
-      // 3) Short dash: <= 4 total laps and within 0.30s of PB
-
-      else if (lapsCount <= 4 && deltaToPB <= 0.30) {
-
-        isTA = true;
-
-      }
-
-      return {
-
-        ...r,
-
-        isTA: isTA,
-
-        stintType: isTA ? 'TA' : 'PACE'
-
-      };
-
-    });
-
+    // Shared rules in js/stint_classifier.js (runs[].stintType comes precomputed in the round files)
+    return StintClassifier.classifyRuns(runs, { session: p });
   }
 
   let currentFp1DensityMode = 'runs';
@@ -1634,7 +1579,7 @@ function createPracticeAnalysisController(cfg) {
 
     // Small legend in alto nel grafico (Pace = Purple, Time Attack = Orange)
 
-    const legW = 160;
+    const legW = 200;
 
     const legX = Math.max(leftPad + 10, width - rightPad - legW);
 
@@ -1691,6 +1636,16 @@ function createPracticeAnalysisController(cfg) {
     ctx.fillStyle = '#cbd5e1';
 
     ctx.fillText('Time Attack', legX + 80, legY);
+
+    // Other (out/in laps, practice starts)
+
+    ctx.fillStyle = StintClassifier.COLORS.OTHER;
+
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(legX + 146, legY - 2.5, 14, 5, 2); ctx.fill(); } else { ctx.fillRect(legX + 146, legY - 2.5, 14, 5); }
+
+    ctx.fillStyle = '#cbd5e1';
+
+    ctx.fillText('Other', legX + 164, legY);
 
     ctx.restore();
 
@@ -2017,7 +1972,7 @@ function createPracticeAnalysisController(cfg) {
 
         // Line at bottom of stint box indicating Pace vs Time Attack
 
-        const stintTypeColor = stint.isTA ? FP1_STINT_COLOR_TA : FP1_STINT_COLOR_PACE;
+        const stintTypeColor = (stint.isOther ? StintClassifier.COLORS.OTHER : stint.isTA ? FP1_STINT_COLOR_TA : FP1_STINT_COLOR_PACE);
 
         const lineH = 3.5;
 
@@ -2087,9 +2042,9 @@ function createPracticeAnalysisController(cfg) {
 
         const rName = compoundNames[hit.stint.rear] || hit.stint.rear;
 
-        const stintTypeLabel = hit.stint.isTA ? 'Time Attack' : 'Pace';
+        const stintTypeLabel = (hit.stint.isOther ? 'Other' : hit.stint.isTA ? 'Time Attack' : 'Pace');
 
-        const stintTypeColor = hit.stint.isTA ? FP1_STINT_COLOR_TA : FP1_STINT_COLOR_PACE;
+        const stintTypeColor = (hit.stint.isOther ? StintClassifier.COLORS.OTHER : hit.stint.isTA ? FP1_STINT_COLOR_TA : FP1_STINT_COLOR_PACE);
 
         const tyreRows = hasComp
           ? `<div class="tt-row"><span>Front Tyre:</span> <span class="tt-val">${fName} (${hit.stint.lapsCount} laps)</span></div>

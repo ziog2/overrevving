@@ -307,7 +307,8 @@ def parse_analysis_pdf_all(pdf_bytes):
             valid_secs = [l['sec'] for l in laps if not l['pit']]
             if valid_secs:
                 min_sec = min(valid_secs)
-                flying = [l for l in laps if l['sec'] <= min_sec * 1.15 and l['sec'] < 180.0]
+                # In-laps left out: where the pit entry is before the line they are shorter than a real lap
+                flying = [l for l in laps if not l['pit'] and l['sec'] <= min_sec * 1.15 and l['sec'] < 180.0]
                 if flying:
                     best = min(flying, key=lambda x: x['sec'])
                     fastest_str = best['time']
