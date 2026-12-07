@@ -103,33 +103,6 @@
     font-size: 13px;
     color: #666;
   }
-  .cal-list {
-    display: flex;
-    flex-direction: column;
-  }
-  .cal-item {
-    padding: 10px 14px;
-    border-bottom: 1px solid #28282e;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    text-decoration: none;
-    color: inherit;
-    transition: background 0.15s ease;
-  }
-  .cal-item:hover {
-    background: rgba(255, 255, 255, 0.06);
-  }
-  .cal-item:last-child { border-bottom: none; }
-  .cal-item.past {
-    opacity: 0.45;
-    background: rgba(0, 0, 0, 0.15);
-  }
-  .cal-item.past .cal-name { color: #888; }
-  .cal-item.past .cal-date { color: #555; }
-  .cal-name { font-weight: 600; color: #eee; }
-  .cal-date { color: #777; font-size: 11px; }
   .footer-social {
     max-width: 1100px;
     margin: 40px auto 0;
@@ -256,19 +229,6 @@
     width: 12px;
     height: 12px;
   }
-  .cal-weather-badge {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid #4a4a54;
-    color: #e0e0e0;
-    border-radius: 4px;
-    padding: 1px 5px;
-    font-size: 10px;
-    font-weight: 700;
-    margin-left: 8px;
-    letter-spacing: 0.02em;
-    font-family: monospace;
-    display: inline-block;
-  }
   /* Gemini AI Insight Card */
 </style>
 <script src="js/chart.min.js"></script>
@@ -276,6 +236,7 @@
 <script src="js/season.js"></script>
 <script src="js/results_grid.js"></script>
 <script src="js/season_header.js"></script>
+<script src="js/season_calendar.js"></script>
 </head>
 <body>
 
@@ -326,7 +287,6 @@
               <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z"/></svg>
               <span>.ICS</span>
             </button>
-            <span class="count" id="cal-count"></span>
           </div>
         </div>
         <div class="cal-list" id="cal-list"><div class="loading">⏳ Loading…</div></div>
@@ -439,6 +399,7 @@ const CATEGORY_META = {
 
 // Season calendars of every series: data/calendars/<year>.json
 let CALENDARS = {};
+let MOTOGP_ROUNDS = [];
 let SEASON_YEAR = '';
 
 function getCatId() {
@@ -478,6 +439,8 @@ async function init() {
   SEASON_YEAR = await siteSeasonYear();
   const seasonCal = await loadSeasonCalendar(SEASON_YEAR);
   CALENDARS = (seasonCal && seasonCal.series) || {};
+  MOTOGP_ROUNDS = (seasonCal && seasonCal.motogp_rounds) || [];
+  document.documentElement.style.setProperty('--series', meta.color);
 
   document.title = `${meta.label} · Motorsport Standings ${SEASON_YEAR}`;
   document.getElementById('hero-title').textContent = meta.label;
@@ -581,48 +544,23 @@ function renderTeamsTable(rows) {
 function renderCalendar() {
   const catId = getCatId();
   const events = CALENDARS[catId] || [];
-  const el = document.getElementById('cal-list');
-  const now = new Date();
-
-  let completedCount = 0;
-  let html = '';
-
-  events.forEach((ev, idx) => {
-    const evStart = new Date(new Date(ev.date + 'T00:00:00').getTime() - 2 * 86400000);
-    const evEnd = new Date(ev.date + 'T18:00:00');
-    const evLateEnd = new Date(ev.date + 'T23:59:59');
-    const hasRaceWeather = Boolean(ev.weather && ev.weather.includes('RACE'));
-    const isPast = (evEnd < now) || hasRaceWeather;
-    const isOngoing = !isPast && ((now >= evStart && now <= evLateEnd) || Boolean(ev.weather));
-    if (isPast) completedCount++;
-
-    const d = new Date(ev.date);
-    const dateStr = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    const statusIcon = isPast
-      ? '<span style="color:#2ecc71;margin-right:6px;font-size:11px;" title="Completed">✓</span>'
-      : (isOngoing ? '<span style="color:#f39c12;margin-right:6px;font-size:11px;" title="Weekend in progress">🏁</span>' : '');
-    const weatherBadge = ((isPast || isOngoing) && ev.weather) ? `<span class="cal-weather-badge">${ev.weather}</span>` : '';
-    
-    const rNum = 'R' + String(idx + 1).padStart(2, '0');
-    let eventHref = '';
-    if (catId === 'moto2') {
-      eventHref = `event_moto2.html?year=${SEASON_YEAR}&round=${rNum}`;
-    } else if (catId === 'moto3') {
-      eventHref = `event_moto3.html?year=${SEASON_YEAR}&round=${rNum}`;
-    } else if (catId === 'motogp') {
-      eventHref = `event.html?year=${SEASON_YEAR}&round=${rNum}`;
-    }
-    const tag = eventHref ? 'a' : 'div';
-    const hrefAttr = eventHref ? ` href="${eventHref}"` : '';
-    html += `<${tag}${hrefAttr} class="cal-item${isPast ? ' past' : (isOngoing ? ' ongoing' : '')}">
-      <span class="cal-name">${statusIcon}${ev.name}${weatherBadge}</span>
-      <span class="cal-date">${dateStr}</span>
-    </${tag}>`;
+  const page = { motogp: 'event.html', moto2: 'event_moto2.html', moto3: 'event_moto3.html' }[catId];
+  renderSeasonCalendar({
+    el: document.getElementById('cal-list'),
+    year: SEASON_YEAR,
+    gridCat: catId,
+    colour: n => (RIDER_STYLES[n] || {}).color,
+    events: events.map((ev, idx) => {
+      const rNum = 'R' + String(idx + 1).padStart(2, '0');
+      const mgp = MOTOGP_ROUNDS.find(r => r.round === rNum && r.date && r.date.includes(String(new Date(ev.date + 'T12:00:00').getDate()).padStart(2, '0')));
+      return {
+        num: ev.round || idx + 1, name: ev.name, date: ev.date,
+        circuit: ev.circuit || (page && mgp ? mgp.circuit : ''),
+        weather: ev.weather, done: Boolean(ev.weather && ev.weather.includes('RACE')),
+        href: page ? `${page}?year=${SEASON_YEAR}&round=${rNum}` : ''
+      };
+    })
   });
-
-  const pct = events.length ? Math.round((completedCount / events.length) * 100) : 0;
-  document.getElementById('cal-count').textContent = `${completedCount}/${events.length} completed (${pct}%)`;
-  el.innerHTML = html;
 }
 
 const LINE_COLORS = [

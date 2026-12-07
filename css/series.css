@@ -56,7 +56,6 @@ body { padding-bottom: 40px; --series: var(--accent-red); }
 .data-table .sub { display: block; font-size: 10.5px; color: var(--text-muted); margin-top: 1px; }
 .gap { font-weight: normal; color: var(--text-muted); font-size: var(--fs-xs); margin-left: 4px; }
 .team-bar { width: 4px; height: 26px; border-radius: 2px; flex-shrink: 0; background: #888; }
-.team-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
 .status-tag {
   display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px;
   background: rgba(231, 76, 60, 0.15); color: #ff8a7a; letter-spacing: 0.03em;
@@ -83,21 +82,6 @@ body { padding-bottom: 40px; --series: var(--accent-red); }
 .toggle-btn small { display: block; font-size: 10px; font-weight: 500; opacity: 0.75; margin-top: 1px; }
 .session-bar { margin: 0 0 20px; }
 
-/* ---------- Calendar list ---------- */
-.cal-list { display: flex; flex-direction: column; }
-.cal-item {
-  padding: 10px 14px; border-bottom: 1px solid #28282e; display: flex; justify-content: space-between;
-  align-items: center; gap: 10px; font-size: var(--fs-sm); text-decoration: none; color: inherit;
-  transition: background 0.15s ease;
-}
-.cal-item:hover { background: rgba(255, 255, 255, 0.06); }
-.cal-item:last-child { border-bottom: none; }
-.cal-item.past { background: rgba(0, 0, 0, 0.15); }
-.cal-item.past .cal-name { color: #999; }
-.cal-item.next { box-shadow: inset 3px 0 0 var(--series); background: rgba(255,255,255,0.04); }
-.cal-name { font-weight: 600; color: #eee; }
-.cal-date { color: #777; font-size: var(--fs-xs); }
-.cal-right { text-align: right; font-size: var(--fs-xs); color: var(--text-sub); }
 
 .icon-btn {
   background: rgba(255, 255, 255, 0.06); border: 1px solid var(--card-border); color: #bbb;
