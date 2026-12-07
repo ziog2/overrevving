@@ -45,7 +45,7 @@ CREATE TABLE race_laps (season INT, series TEXT, gp TEXT, session TEXT, rider TE
   s1 REAL, s2 REAL, s3 REAL, s4 REAL, top_speed REAL);
 CREATE TABLE race_positions (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, lap INT, position INT);
 CREATE TABLE practice_stints (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, number TEXT, run INT,
-  front_tyre TEXT, rear_tyre TEXT, laps INT, start_lap INT, end_lap INT, fastest_s REAL);
+  front_tyre TEXT, rear_tyre TEXT, laps INT, start_lap INT, end_lap INT, fastest_s REAL, stint_type TEXT);
 CREATE TABLE practice_laps (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, run INT, front_tyre TEXT,
   rear_tyre TEXT, lap INT, lap_time TEXT, lap_s REAL, s1 REAL, s2 REAL, s3 REAL, s4 REAL, pit INT);
 CREATE TABLE test_laps (season INT, test TEXT, test_code TEXT, session TEXT, rider TEXT, run INT, lap INT,
@@ -198,7 +198,8 @@ def main():
             for rider, d in stints.items():
                 for i, run in enumerate(d.get("runs") or [], 1):
                     rows.append((y, cls, gp, sess.lower(), rider, d.get("number"), i, run.get("front"), run.get("rear"),
-                                 run.get("lapsCount"), run.get("startLap"), run.get("endLap"), run.get("fastestSec") or None))
+                                 run.get("lapsCount"), run.get("startLap"), run.get("endLap"), run.get("fastestSec") or None,
+                                 run.get("stintType")))
             ins("practice_stints", rows)
             secs = (g.get(f"EVENT_{sess}_SECTORS_DATA") or {}).get(gp) or {}
             rows = []

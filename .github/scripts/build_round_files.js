@@ -111,26 +111,67 @@ function renameDeep(obj, map) {
   }
   return out;
 }
-// 2. Practice stints without "flying" laps (older rounds): rebuild them from
-//    the sector data, with the same rule as update_motogp_sessions.py, so the
-//    "True pace" and "Lap time density" charts work.
-function fillFlying(data, short) {
+// 2. Practice stints: rebuild "flying" and the fastest lap of each run from the
+//    sector data, leaving out in-laps (where the pit entry comes before the
+//    finish line the in-lap is shorter and was taken as the best lap), then
+//    classify each run as PACE / TA / OTHER (js/stint_classifier.js) and store
+//    it as runs[].stintType for the charts and the database.
+const StintClassifier = require(path.join(ROOT, 'js', 'stint_classifier.js'));
+function fmtLap(sec) {
+  const m = Math.floor(sec / 60);
+  const s = (sec - m * 60).toFixed(3).padStart(6, '0');
+  return `${m}'${s}`;
+}
+function repairStints(data, short) {
   for (const s of ['FP1', 'PR', 'FP2']) {
     const st = data[`EVENT_${s}_STINTS_DATA`] && data[`EVENT_${s}_STINTS_DATA`][short];
     const se = data[`EVENT_${s}_SECTORS_DATA`] && data[`EVENT_${s}_SECTORS_DATA`][short];
-    if (!st || !se) continue;
+    if (!st) continue;
     for (const [rider, rd] of Object.entries(st)) {
       const runs = rd && rd.runs;
-      if (!Array.isArray(runs) || runs.some(r => Array.isArray(r.flying) && r.flying.length)) continue;
-      const secRuns = se[rider] && se[rider].runs;
-      if (!Array.isArray(secRuns) || secRuns.length !== runs.length) continue;
-      runs.forEach((r, i) => {
-        const laps = (secRuns[i].laps || []).filter(l => l.sec > 0);
-        const valid = laps.filter(l => !l.pit).map(l => l.sec);
+      if (!Array.isArray(runs) || !runs.length) continue;
+      // The sector data has the same runs; match them by position, and only
+      // when the lap count agrees (lap numbers can be shifted by a lap the PDF
+      // left out).
+      const secRuns = (se && se[rider] && se[rider].runs) || [];
+      const sameRuns = secRuns.length === runs.length;
+      // Otherwise (e.g. all laps in one block) by lap number, but only when the
+      // sector laps are exactly laps 1..N of the stints.
+      const byLap = {};
+      let nSec = 0;
+      for (const run of secRuns) for (const l of (run.laps || [])) { if (l && l.lap > 0) { byLap[l.lap] = l; nSec++; } }
+      const nStint = runs.reduce((t, r) => t + (r.lapsCount || 0), 0);
+      const byNumber = nSec === nStint && Object.keys(byLap).length === nSec && !!byLap[nSec];
+      const lapsOf = r => {
+        const i = runs.indexOf(r);
+        let laps = sameRuns && secRuns[i] && secRuns[i].laps;
+        if (!(Array.isArray(laps) && laps.length === r.lapsCount)) {
+          laps = null;
+          if (byNumber && r.startLap > 0 && r.endLap >= r.startLap) {
+            laps = [];
+            for (let n = r.startLap; n <= r.endLap; n++) laps.push(byLap[n]);
+          }
+        }
+        return laps && laps.every(l => l && l.sec > 0) ? laps : null;
+      };
+      runs.forEach(r => {
+        const laps = lapsOf(r);
+        if (!laps) return;
+        const valid = laps.filter(l => !l.pit);
         if (!valid.length) return;
-        const min = Math.min(...valid);
-        r.flying = laps.filter(l => l.sec <= min * 1.15 && l.sec < 180).map(l => Math.round(l.sec * 1000) / 1000).sort((a, b) => a - b);
+        const min = Math.min(...valid.map(l => l.sec));
+        r.flying = valid.filter(l => l.sec <= min * 1.15 && l.sec < 240).map(l => Math.round(l.sec * 1000) / 1000).sort((a, b) => a - b);
+        const best = valid.find(l => l.sec === min);
+        r.fastestSec = Math.round(min * 1000) / 1000;
+        r.fastest = best.time || fmtLap(min);
       });
+      // Same runs the charts draw (lapsCount > 0), in order.
+      const shown = runs.filter(r => r.lapsCount > 0);
+      const typed = StintClassifier.classifyRuns(shown.map(r => ({ ...r, stintType: undefined })), {
+        session: s.toLowerCase(),
+        sectorLaps: (_, i) => lapsOf(shown[i]),
+      });
+      shown.forEach((r, i) => { r.stintType = typed[i].stintType; });
     }
   }
 }
@@ -169,7 +210,7 @@ for (const [cls, files] of Object.entries(CLASSES)) {
   if (Object.keys(renameMap).length) console.log(`  ${cls}: names unified`, renameMap);
   for (const [short, data] of Object.entries(perRound)) {
     perRound[short] = renameDeep(data, renameMap);
-    fillFlying(perRound[short], short);
+    repairStints(perRound[short], short);
   }
 
   const outDir = path.join(ROOT, 'data', 'rounds', YEAR, cls);
