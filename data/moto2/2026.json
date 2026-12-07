@@ -1,7 +1,7 @@
 {
   "season": 2026,
   "category": "moto2",
-  "lastUpdated": "2026-12-07 13:58:41 · Auto-update",
+  "lastUpdated": "2026-12-07 18:30:35 · Auto-update",
   "calendar": [
     {
       "round": 1,
@@ -139,6 +139,10 @@
   "riders": [
     {
       "name": "Manuel Gonzalez",
+      "team": "LIQUI MOLY Dynavolt Intact GP",
+      "manufacturer": "Kalex",
+      "number": 18,
+      "nat": "ES",
       "pts": 302.5,
       "history": [
         12.5,
@@ -217,6 +221,10 @@
     },
     {
       "name": "Izan Guevara",
+      "team": "BLU CRU Pramac Yamaha Moto2",
+      "manufacturer": "Boscoscuro",
+      "number": 28,
+      "nat": "ES",
       "pts": 302,
       "history": [
         10,
@@ -295,6 +303,10 @@
     },
     {
       "name": "Ivan Ortola",
+      "team": "QJMOTOR - MSI",
+      "manufacturer": "Kalex",
+      "number": 4,
+      "nat": "ES",
       "pts": 230.5,
       "history": [
         6.5,
@@ -373,6 +385,10 @@
     },
     {
       "name": "Daniel Holgado",
+      "team": "CFMOTO Inde Aspar Team",
+      "manufacturer": "Kalex",
+      "number": 96,
+      "nat": "ES",
       "pts": 225,
       "history": [
         8,
@@ -451,6 +467,10 @@
     },
     {
       "name": "David Alonso",
+      "team": "CFMOTO Inde Aspar Team",
+      "manufacturer": "Kalex",
+      "number": 80,
+      "nat": "CO",
       "pts": 217,
       "history": [
         0,
@@ -529,6 +549,10 @@
     },
     {
       "name": "Senna Agius",
+      "team": "LIQUI MOLY Dynavolt Intact GP",
+      "manufacturer": "Kalex",
+      "number": 81,
+      "nat": "AU",
       "pts": 216,
       "history": [
         0,
@@ -607,6 +631,10 @@
     },
     {
       "name": "Filip Salac",
+      "team": "OnlyFans American Racing Team",
+      "manufacturer": "Kalex",
+      "number": 12,
+      "nat": "CZ",
       "pts": 170,
       "history": [
         0,
@@ -685,6 +713,10 @@
     },
     {
       "name": "Celestino Vietti",
+      "team": "BETA Tools SpeedRS Team",
+      "manufacturer": "Boscoscuro",
+      "number": 13,
+      "nat": "IT",
       "pts": 156,
       "history": [
         5,
@@ -763,6 +795,10 @@
     },
     {
       "name": "Alonso Lopez",
+      "team": "ITALJET Gresini Moto2",
+      "manufacturer": "Kalex",
+      "number": 21,
+      "nat": "ES",
       "pts": 154.5,
       "history": [
         4.5,
@@ -841,6 +877,10 @@
     },
     {
       "name": "Daniel Muñoz",
+      "team": "Italtrans Racing Team",
+      "manufacturer": "Kalex",
+      "number": 17,
+      "nat": "ES",
       "pts": 131,
       "history": [
         4,
@@ -919,6 +959,10 @@
     },
     {
       "name": "Collin Veijer",
+      "team": "Red Bull KTM Ajo",
+      "manufacturer": "Kalex",
+      "number": 95,
+      "nat": "NL",
       "pts": 98.5,
       "history": [
         5.5,
@@ -997,6 +1041,10 @@
     },
     {
       "name": "Alex Escrig",
+      "team": "KLINT Racing Team",
+      "manufacturer": "Forward",
+      "number": 11,
+      "nat": "ES",
       "pts": 95,
       "history": [
         2,
@@ -1075,6 +1123,10 @@
     },
     {
       "name": "Tony Arbolino",
+      "team": "REDS Fantic Racing",
+      "manufacturer": "Kalex",
+      "number": 14,
+      "nat": "IT",
       "pts": 88.5,
       "history": [
         1.5,
@@ -1153,6 +1205,10 @@
     },
     {
       "name": "Adrian Huertas",
+      "team": "Italtrans Racing Team",
+      "manufacturer": "Kalex",
+      "number": 99,
+      "nat": "ES",
       "pts": 75,
       "history": [
         0,
@@ -1231,6 +1287,10 @@
     },
     {
       "name": "Barry Baltus",
+      "team": "REDS Fantic Racing",
+      "manufacturer": "Kalex",
+      "number": 7,
+      "nat": "BE",
       "pts": 68,
       "history": [
         1,
@@ -1309,6 +1369,10 @@
     },
     {
       "name": "Jose Antonio Rueda",
+      "team": "Red Bull KTM Ajo",
+      "manufacturer": "Kalex",
+      "number": 98,
+      "nat": "ES",
       "pts": 56,
       "history": [
         0,
@@ -1387,6 +1451,10 @@
     },
     {
       "name": "Deniz Öncü",
+      "team": "ELF Marc VDS Racing Team",
+      "manufacturer": "Boscoscuro",
+      "number": 53,
+      "nat": "TR",
       "pts": 51.5,
       "history": [
         3.5,
@@ -1465,6 +1533,10 @@
     },
     {
       "name": "Joe Roberts",
+      "team": "OnlyFans American Racing Team",
+      "manufacturer": "Kalex",
+      "number": 16,
+      "nat": "US",
       "pts": 47,
       "history": [
         0,
@@ -1543,6 +1615,10 @@
     },
     {
       "name": "Luca Lunetta",
+      "team": "BETA Tools SpeedRS Team",
+      "manufacturer": "Boscoscuro",
+      "number": 32,
+      "nat": "IT",
       "pts": 40,
       "history": [
         0,
@@ -1621,6 +1697,10 @@
     },
     {
       "name": "Angel Piqueras",
+      "team": "QJMOTOR - MSI",
+      "manufacturer": "Kalex",
+      "number": 36,
+      "nat": "ES",
       "pts": 27,
       "history": [
         0,
@@ -1699,6 +1779,10 @@
     },
     {
       "name": "Ayumu Sasaki",
+      "team": "Momoven Idrofoglia RW Racing Team",
+      "manufacturer": "Kalex",
+      "number": 71,
+      "nat": "JP",
       "pts": 26,
       "history": [
         3,
@@ -1777,6 +1861,10 @@
     },
     {
       "name": "Alberto Ferrandez",
+      "team": "BLU CRU Pramac Yamaha Moto2",
+      "manufacturer": "Boscoscuro",
+      "number": 54,
+      "nat": "ES",
       "pts": 20.5,
       "history": [
         0.5,
@@ -1855,6 +1943,10 @@
     },
     {
       "name": "Aron Canet",
+      "team": "ELF Marc VDS Racing Team",
+      "manufacturer": "Boscoscuro",
+      "number": 44,
+      "nat": "ES",
       "pts": 20.5,
       "history": [
         2.5,
@@ -1933,6 +2025,10 @@
     },
     {
       "name": "Zonta Vd Goorbergh",
+      "team": "Momoven Idrofoglia RW Racing Team",
+      "manufacturer": "Kalex",
+      "number": 84,
+      "nat": "NL",
       "pts": 20,
       "history": [
         0,
@@ -2011,6 +2107,10 @@
     },
     {
       "name": "Taiyo Furusato",
+      "team": "Idemitsu Honda Team Asia",
+      "manufacturer": "Kalex",
+      "number": 72,
+      "nat": "JP",
       "pts": 17,
       "history": [
         0,
@@ -2089,6 +2189,10 @@
     },
     {
       "name": "Sergio Garcia",
+      "team": "ITALJET Gresini Moto2",
+      "manufacturer": "Kalex",
+      "number": 3,
+      "nat": "ES",
       "pts": 11,
       "history": [
         0,
@@ -2167,6 +2271,10 @@
     },
     {
       "name": "Mario Aji",
+      "team": "Idemitsu Honda Team Asia",
+      "manufacturer": "Kalex",
+      "number": 64,
+      "nat": "ID",
       "pts": 3,
       "history": [
         0,
@@ -2245,6 +2353,10 @@
     },
     {
       "name": "Xabi Zurutuza",
+      "team": "KLINT Racing Team",
+      "manufacturer": "Forward",
+      "number": 85,
+      "nat": "ES",
       "pts": 1,
       "history": [
         0,
@@ -2323,6 +2435,10 @@
     },
     {
       "name": "Marcos Ramirez",
+      "team": "KLINT Racing Team",
+      "manufacturer": "Forward",
+      "number": 24,
+      "nat": "ES",
       "pts": 0,
       "history": [
         0,
@@ -2401,6 +2517,10 @@
     },
     {
       "name": "Unai Orradre",
+      "team": "QJMOTOR - MSI",
+      "manufacturer": "Kalex",
+      "number": 10,
+      "nat": "ES",
       "pts": 0,
       "history": [
         0,
@@ -2479,6 +2599,10 @@
     },
     {
       "name": "Jorge Navarro",
+      "team": "REDS Fantic Racing",
+      "manufacturer": "Kalex",
+      "number": 9,
+      "nat": "ES",
       "pts": 0,
       "history": [
         0,
@@ -2557,6 +2681,10 @@
     },
     {
       "name": "Matteo Ferrari",
+      "team": "ITALJET Gresini Moto2",
+      "manufacturer": "Kalex",
+      "number": 23,
+      "nat": "IT",
       "pts": 0,
       "history": [
         0,
@@ -2635,6 +2763,10 @@
     },
     {
       "name": "Dennis Foggia",
+      "team": "BETA Tools SpeedRS Team",
+      "manufacturer": "Boscoscuro",
+      "number": 8,
+      "nat": "IT",
       "pts": 0,
       "history": [
         0,
@@ -2713,6 +2845,10 @@
     },
     {
       "name": "Jacob Roulstone",
+      "team": "Idemitsu Honda Team Asia",
+      "manufacturer": "Kalex",
+      "number": 22,
+      "nat": "AU",
       "pts": 0,
       "history": [
         0,
@@ -2791,6 +2927,10 @@
     },
     {
       "name": "Milan Pawelec",
+      "team": "Red Bull KTM Ajo",
+      "manufacturer": "Kalex",
+      "number": 40,
+      "nat": "PL",
       "pts": 0,
       "history": [
         0,

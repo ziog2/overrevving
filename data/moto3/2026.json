@@ -1,7 +1,7 @@
 {
   "season": 2026,
   "category": "moto3",
-  "lastUpdated": "2026-12-07 13:58:41 · Auto-update",
+  "lastUpdated": "2026-12-07 18:30:35 · Auto-update",
   "calendar": [
     {
       "round": 1,
@@ -139,6 +139,10 @@
   "riders": [
     {
       "name": "Maximo Quiles",
+      "team": "CFMOTO Valresa Aspar Team",
+      "manufacturer": "KTM",
+      "number": 28,
+      "nat": "ES",
       "pts": 433,
       "history": [
         20,
@@ -217,6 +221,10 @@
     },
     {
       "name": "David Almansa",
+      "team": "Liqui Moly Dynavolt Intact GP",
+      "manufacturer": "KTM",
+      "number": 22,
+      "nat": "ES",
       "pts": 291,
       "history": [
         25,
@@ -295,6 +303,10 @@
     },
     {
       "name": "Alvaro Carpe",
+      "team": "Red Bull KTM Ajo",
+      "manufacturer": "KTM",
+      "number": 83,
+      "nat": "ES",
       "pts": 244,
       "history": [
         13,
@@ -373,6 +385,10 @@
     },
     {
       "name": "Brian Uriarte",
+      "team": "Red Bull KTM Ajo",
+      "manufacturer": "KTM",
+      "number": 51,
+      "nat": "ES",
       "pts": 230,
       "history": [
         9,
@@ -451,6 +467,10 @@
     },
     {
       "name": "Adrian Fernandez",
+      "team": "Leopard Racing",
+      "manufacturer": "Honda",
+      "number": 31,
+      "nat": "ES",
       "pts": 202,
       "history": [
         10,
@@ -529,6 +549,10 @@
     },
     {
       "name": "Marco Morelli",
+      "team": "CFMOTO Valresa Aspar Team",
+      "manufacturer": "KTM",
+      "number": 97,
+      "nat": "AR",
       "pts": 151,
       "history": [
         8,
@@ -607,6 +631,10 @@
     },
     {
       "name": "Veda Pratama",
+      "team": "Honda Team Asia",
+      "manufacturer": "Honda",
+      "number": 9,
+      "nat": "ID",
       "pts": 148,
       "history": [
         11,
@@ -685,6 +713,10 @@
     },
     {
       "name": "Hakim Danish",
+      "team": "AEON Credit - MT Helmets - MSI",
+      "manufacturer": "KTM",
+      "number": 13,
+      "nat": "MY",
       "pts": 128,
       "history": [
         0,
@@ -763,6 +795,10 @@
     },
     {
       "name": "Valentin Perrone",
+      "team": "Red Bull KTM Tech3",
+      "manufacturer": "KTM",
+      "number": 73,
+      "nat": "AR",
       "pts": 127,
       "history": [
         16,
@@ -841,6 +877,10 @@
     },
     {
       "name": "Rico Salmela",
+      "team": "Red Bull KTM Tech3",
+      "manufacturer": "KTM",
+      "number": 27,
+      "nat": "FI",
       "pts": 124,
       "history": [
         0,
@@ -919,6 +959,10 @@
     },
     {
       "name": "Matteo Bertelle",
+      "team": "LEVEL UP - MTA",
+      "manufacturer": "KTM",
+      "number": 18,
+      "nat": "IT",
       "pts": 105,
       "history": [
         0,
@@ -997,6 +1041,10 @@
     },
     {
       "name": "Guido Pini",
+      "team": "Leopard Racing",
+      "manufacturer": "Honda",
+      "number": 94,
+      "nat": "IT",
       "pts": 95,
       "history": [
         0,
@@ -1075,6 +1123,10 @@
     },
     {
       "name": "Adrian Cruces",
+      "team": "CIP Green Power",
+      "manufacturer": "KTM",
+      "number": 11,
+      "nat": "ES",
       "pts": 91,
       "history": [
         3,
@@ -1153,6 +1205,10 @@
     },
     {
       "name": "Joel Esteban",
+      "team": "LEVEL UP - MTA",
+      "manufacturer": "KTM",
+      "number": 78,
+      "nat": "ES",
       "pts": 89,
       "history": [
         7,
@@ -1231,6 +1287,10 @@
     },
     {
       "name": "Joel Kelso",
+      "team": "GRYD Racing",
+      "manufacturer": "Honda",
+      "number": 66,
+      "nat": "AU",
       "pts": 85,
       "history": [
         2,
@@ -1309,6 +1369,10 @@
     },
     {
       "name": "David Muñoz",
+      "team": "Liqui Moly Dynavolt Intact GP",
+      "manufacturer": "KTM",
+      "number": 64,
+      "nat": "ES",
       "pts": 75,
       "history": [
         6,
@@ -1387,6 +1451,10 @@
     },
     {
       "name": "Casey O'gorman",
+      "team": "SIC58 Squadra Corse",
+      "manufacturer": "Honda",
+      "number": 67,
+      "nat": "IE",
       "pts": 73,
       "history": [
         5,
@@ -1465,6 +1533,10 @@
     },
     {
       "name": "Eddie O'shea",
+      "team": "GRYD Racing",
+      "manufacturer": "Honda",
+      "number": 8,
+      "nat": "GB",
       "pts": 66,
       "history": [
         1,
@@ -1543,6 +1615,10 @@
     },
     {
       "name": "Jesus Rios",
+      "team": "Rivacold Snipers Team",
+      "manufacturer": "Honda",
+      "number": 54,
+      "nat": "ES",
       "pts": 57,
       "history": [
         0,
@@ -1621,6 +1697,10 @@
     },
     {
       "name": "Ryusei Yamanaka",
+      "team": "AEON Credit - MT Helmets - MSI",
+      "manufacturer": "KTM",
+      "number": 6,
+      "nat": "JP",
       "pts": 53,
       "history": [
         0,
@@ -1699,6 +1779,10 @@
     },
     {
       "name": "Scott Ogden",
+      "team": "CIP Green Power",
+      "manufacturer": "KTM",
+      "number": 19,
+      "nat": "GB",
       "pts": 47,
       "history": [
         4,
@@ -1777,6 +1861,10 @@
     },
     {
       "name": "David Gonzalez",
+      "team": "Liqui Moly Dynavolt Intact GP",
+      "manufacturer": "KTM",
+      "number": 71,
+      "nat": "ES",
       "pts": 7,
       "history": [
         0,
@@ -1855,6 +1943,10 @@
     },
     {
       "name": "Zen Mitani",
+      "team": "Honda Team Asia",
+      "manufacturer": "Honda",
+      "number": 32,
+      "nat": "JP",
       "pts": 6,
       "history": [
         0,
@@ -1933,6 +2025,10 @@
     },
     {
       "name": "Marcos Uriarte",
+      "team": "CODE Motorsports",
+      "manufacturer": "KTM",
+      "number": 88,
+      "nat": "ES",
       "pts": 5,
       "history": [
         0,
@@ -2011,6 +2107,10 @@
     },
     {
       "name": "Cormac Buchanan",
+      "team": "CODE Motorsports",
+      "manufacturer": "KTM",
+      "number": 14,
+      "nat": "NZ",
       "pts": 5,
       "history": [
         0,
@@ -2089,6 +2189,10 @@
     },
     {
       "name": "Leo Rammerstorfer",
+      "team": "SIC58 Squadra Corse",
+      "manufacturer": "Honda",
+      "number": 5,
+      "nat": "AT",
       "pts": 2,
       "history": [
         0,
@@ -2167,6 +2271,10 @@
     },
     {
       "name": "Kiattisak Singhapong",
+      "team": "Rivacold Snipers Team",
+      "manufacturer": "Honda",
+      "number": 85,
+      "nat": "TH",
       "pts": 1,
       "history": [
         0,
@@ -2245,6 +2353,10 @@
     },
     {
       "name": "Ruche Moodley",
+      "team": "CODE Motorsports",
+      "manufacturer": "KTM",
+      "number": 21,
+      "nat": "ZA",
       "pts": 0,
       "history": [
         0,
@@ -2323,6 +2435,10 @@
     },
     {
       "name": "Ryota Ogiwara",
+      "team": "CODE Motorsports",
+      "manufacturer": "KTM",
+      "number": 79,
+      "nat": "JP",
       "pts": 0,
       "history": [
         0,
@@ -2401,6 +2517,10 @@
     },
     {
       "name": "Nicola Carraro",
+      "team": "Rivacold Snipers Team",
+      "manufacturer": "Honda",
+      "number": 10,
+      "nat": "IT",
       "pts": 0,
       "history": [
         0,
@@ -2479,6 +2599,10 @@
     },
     {
       "name": "Leonardo Abruzzo",
+      "team": "CODE Motorsports",
+      "manufacturer": "KTM",
+      "number": 25,
+      "nat": "IT",
       "pts": 0,
       "history": [
         0,
@@ -2557,6 +2681,10 @@
     },
     {
       "name": "Beñat Fernandez",
+      "team": "LEVEL UP - MTA",
+      "manufacturer": "KTM",
+      "number": 7,
+      "nat": "ES",
       "pts": 0,
       "history": [
         0,
@@ -2635,6 +2763,10 @@
     },
     {
       "name": "Eduardo Gutierrez",
+      "team": "CODE Motorsports",
+      "manufacturer": "KTM",
+      "number": 41,
+      "nat": "ES",
       "pts": 0,
       "history": [
         0,
@@ -2713,6 +2845,10 @@
     },
     {
       "name": "Kgopotso Mononyane",
+      "team": "CODE Motorsports",
+      "manufacturer": "KTM",
+      "number": 45,
+      "nat": "ZA",
       "pts": 0,
       "history": [
         0,
