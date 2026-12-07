@@ -3627,6 +3627,166 @@ function createPracticeAnalysisController(cfg) {
 
   }
 
+  // ---- TOP SPEED ANALYSIS (km/h): min - max range per rider, white marker = average of the 5 highest readings ----
+  let currentSpeedMode = 'favs';
+  let speedChartInst = null;
+  const speedLabelsPlugin = {
+    id: p + 'SpeedLabels',
+    afterDatasetsDraw: (chart) => {
+      const ctx = chart.ctx, meta = chart.getDatasetMeta(0), xs = chart.scales && chart.scales.x, area = chart.chartArea;
+      const items = chart.customSpeedItems || [];
+      if (!meta || !meta.data) return;
+      ctx.save();
+      ctx.textBaseline = 'middle';
+      meta.data.forEach((bar, idx) => {
+        const it = items[idx];
+        if (!it) return;
+        if (xs && area) {
+          const minX = xs.getPixelForValue(it.minSpeed);
+          if (minX - area.left >= 34) {
+            ctx.font = '600 9.5px Inter, sans-serif'; ctx.fillStyle = '#9ca3af'; ctx.textAlign = 'right';
+            ctx.fillText(it.minSpeed.toFixed(1), minX - 6, bar.y);
+          }
+        }
+        if (xs && it.avgSpeed >= xs.min && it.avgSpeed <= xs.max) {
+          const ax = xs.getPixelForValue(it.avgSpeed);
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = 'rgba(15, 16, 22, 0.85)'; ctx.lineWidth = 4.5;
+          ctx.beginPath(); ctx.moveTo(ax, bar.y - 9); ctx.lineTo(ax, bar.y + 9); ctx.stroke();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(ax, bar.y - 9); ctx.lineTo(ax, bar.y + 9); ctx.stroke();
+        }
+        ctx.font = '700 10.5px Inter, sans-serif'; ctx.fillStyle = '#f0f6fc'; ctx.textAlign = 'left';
+        ctx.fillText(it.maxSpeed.toFixed(1) + ' km/h (avg ' + it.avgSpeed.toFixed(1) + ')', bar.x + 8, bar.y);
+      });
+      ctx.restore();
+    }
+  };
+
+  function ensureSpeedBlock() {
+    let block = document.getElementById(p + '-speed-block');
+    if (block) return block;
+    const section = document.getElementById(p + '-analysis-section');
+    if (!section) return null;
+    block = document.createElement('div');
+    block.className = 'speed-block';
+    block.id = p + '-speed-block';
+    block.innerHTML =
+      '<div class="sector-card-title speed-block-head">' +
+        '<div class="speed-block-title"><span>&#x1F680; Top Speed Analysis (km/h)</span>' +
+        '<span class="sector-card-badge">Min &ndash; Max Range &middot; Avg on Top 5 Laps</span></div>' +
+        '<div class="fp1-toggle-group">' +
+          ['favs', 'top10', 'all'].map(m => '<button type="button" class="fp1-toggle-btn' + (m === currentSpeedMode ? ' active' : '') +
+            '" id="' + p + '-speed-btn-' + m + '" onclick="set' + cfg.capPrefix + 'SpeedMode(\'' + m + '\')">' +
+            (m === 'favs' ? 'Favorites (&#x2605;)' : m === 'top10' ? 'Top 10' : 'All Riders') + '</button>').join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="sector-card"><div class="speed-canvas-container" id="' + p + '-speed-container">' +
+        '<canvas id="chart-' + p + '-speed"></canvas>' +
+        '<div class="speed-empty-msg" id="' + p + '-speed-empty" style="display:none;"></div>' +
+      '</div></div>';
+    const sectors = document.getElementById(p + '-sectors-container');
+    if (sectors && sectors.parentNode === section) sectors.insertAdjacentElement('afterend', block);
+    else section.appendChild(block);
+    return block;
+  }
+
+  function riderSpeedStats(rd) {
+    const speeds = [];
+    ((rd && rd.runs) || []).forEach(run => (run.laps || []).forEach(l => {
+      if (typeof l.speed === 'number' && l.speed > 0) speeds.push(l.speed);
+    }));
+    if (!speeds.length) return null;
+    speeds.sort((a, b) => b - a);
+    const top = speeds.slice(0, 5);
+    return { maxSpeed: speeds[0], minSpeed: speeds[speeds.length - 1], avgSpeed: +(top.reduce((a, b) => a + b, 0) / top.length).toFixed(1), topCount: top.length, readings: speeds.length };
+  }
+
+  function setSpeedMode(mode) {
+    currentSpeedMode = mode;
+    ['favs', 'top10', 'all'].forEach(m => {
+      const b = document.getElementById(p + '-speed-btn-' + m);
+      if (b) b.classList.toggle('active', m === mode);
+    });
+    const cur = window.CURRENT_EVENT_SHORT || (typeof gp !== 'undefined' && gp ? gp.short : null);
+    const root = getStintsRoot();
+    if (cur && root && root[cur]) renderSpeedChart(cur, getActiveFp1Riders(cur, root[cur], cfg.staticKey));
+  }
+
+  function renderSpeedChart(gpShort, favList) {
+    if (!ensureSpeedBlock()) return;
+    const cvs = document.getElementById('chart-' + p + '-speed');
+    const box = document.getElementById(p + '-speed-container');
+    const emptyEl = document.getElementById(p + '-speed-empty');
+    if (!cvs || !box) return;
+    if (speedChartInst) { try { speedChartInst.destroy(); } catch (e) {} speedChartInst = null; }
+    const showEmpty = (msg) => { box.style.height = '90px'; cvs.style.display = 'none'; if (emptyEl) { emptyEl.innerHTML = msg; emptyEl.style.display = 'flex'; } };
+    const secs = (getSectorsRoot() && getSectorsRoot()[gpShort]) || {};
+    const all = Object.keys(secs).map(n => ({ n, st: riderSpeedStats(secs[n]) })).filter(x => x.st);
+    if (!all.length) { showEmpty('Speed trap readings are not available for this session yet.'); return; }
+    let pick;
+    if (currentSpeedMode === 'favs') {
+      const want = new Set((favList || []).map(normalizeFp1RiderKey));
+      pick = all.filter(x => want.has(normalizeFp1RiderKey(x.n)));
+    } else if (currentSpeedMode === 'top10') {
+      pick = all.slice().sort((a, b) => b.st.maxSpeed - a.st.maxSpeed).slice(0, 10);
+    } else pick = all;
+    if (!pick.length) { showEmpty('No speed readings for the selected riders.'); return; }
+    const items = pick.map((x, i) => {
+      const style = getFp1RiderStyle(x.n, i);
+      return Object.assign({ name: x.n, code: getRiderCode(x.n), color: style.color || '#3498db' }, x.st);
+    }).sort((a, b) => b.maxSpeed - a.maxSpeed || b.avgSpeed - a.avgSpeed);
+    if (emptyEl) emptyEl.style.display = 'none';
+    cvs.style.display = 'block';
+    box.style.height = Math.max(150, items.length * 28 + 56) + 'px';
+    const xMin = Math.floor(Math.min(...items.map(x => x.minSpeed)) - 5);
+    const xMax = Math.ceil(Math.max(...items.map(x => x.maxSpeed)) + 5);
+    const fmt = (typeof formatName === 'function') ? formatName : (n => n);
+    speedChartInst = new Chart(cvs.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: items.map(it => it.code + ' · ' + fmt(it.name)),
+        datasets: [{
+          data: items.map(it => [it.minSpeed === it.maxSpeed ? +(it.minSpeed - 0.3).toFixed(1) : it.minSpeed, it.maxSpeed]),
+          backgroundColor: items.map(it => it.color + 'cc'), borderColor: items.map(it => it.color),
+          borderWidth: 1.5, borderSkipped: false, borderRadius: 4, barThickness: 16
+        }]
+      },
+      plugins: (typeof watermarkPlugin !== 'undefined' ? [watermarkPlugin] : []).concat([speedLabelsPlugin]),
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
+        layout: { padding: { right: 148 } },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#1b1c24', titleColor: '#fff', bodyColor: '#ddd', borderColor: '#2e2f3d', borderWidth: 1, padding: 10,
+            callbacks: {
+              title: (l) => { const it = items[l[0].dataIndex]; return it ? it.name + ' (' + it.code + ')' : ''; },
+              label: (c) => {
+                const it = items[c.dataIndex];
+                if (!it) return '';
+                return [
+                  ' Peak Top Speed: ' + it.maxSpeed.toFixed(1) + ' km/h',
+                  ' ' + (it.topCount < 5 ? 'Top ' + it.topCount + '/5' : 'Top 5') + ' Avg Speed: ' + it.avgSpeed.toFixed(1) + ' km/h',
+                  ' Min Recorded Speed: ' + it.minSpeed.toFixed(1) + ' km/h',
+                  ' Range (Max - Min): ' + (it.maxSpeed - it.minSpeed).toFixed(1) + ' km/h',
+                  ' Delta to Fastest: ' + (it.maxSpeed - items[0].maxSpeed).toFixed(1) + ' km/h',
+                  ' Readings: ' + it.readings + ' laps'
+                ];
+              }
+            }
+          }
+        },
+        scales: {
+          x: { min: xMin, max: xMax, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#888', font: { family: 'Inter', size: 10, weight: '600' }, callback: v => v + ' km/h' } },
+          y: { grid: { display: false }, ticks: { color: '#ddd', font: { family: 'Inter', size: 11, weight: '600' } } }
+        }
+      }
+    });
+    speedChartInst.customSpeedItems = items;
+    speedChartInst.update('none');
+  }
+
   function renderFp1AnalysisSection(currentGpShort) {
 
     if (!currentGpShort) currentGpShort = (window.CURRENT_EVENT_SHORT || (typeof gp !== 'undefined' && gp ? gp.short : 'THA'));
@@ -3744,6 +3904,7 @@ function createPracticeAnalysisController(cfg) {
     renderFp1DensityChart(currentGpShort, activeFavRiders);
     renderFp1TruePaceChart(currentGpShort, activeFavRiders);
     renderFp1SectorCharts(currentGpShort, activeFavRiders);
+    renderSpeedChart(currentGpShort, activeFavRiders);
     updateFavoriteHints(currentGpShort);
 
   }
@@ -3755,6 +3916,7 @@ function createPracticeAnalysisController(cfg) {
     setSectorRiderMode: setFp1SectorRiderMode,
     setHeatmapMode: setFp1HeatmapMode,
     setDegFilter: setFp1DegFilter,
+    setSpeedMode: setSpeedMode,
     renderSection: renderFp1AnalysisSection,
     redrawCanvases: function(cur) {
       const sec = document.getElementById(p + '-analysis-section');
@@ -3822,6 +3984,7 @@ function setFp1TruePaceK(k) { return PRACTICE_ANALYSIS_CONTROLLERS.fp1.setTruePa
 function setFp1SectorRiderMode(m) { return PRACTICE_ANALYSIS_CONTROLLERS.fp1.setSectorRiderMode(m); }
 function setFp1HeatmapMode(m) { return PRACTICE_ANALYSIS_CONTROLLERS.fp1.setHeatmapMode(m); }
 function setFp1DegFilter(c) { return PRACTICE_ANALYSIS_CONTROLLERS.fp1.setDegFilter(c); }
+function setFp1SpeedMode(m) { return PRACTICE_ANALYSIS_CONTROLLERS.fp1.setSpeedMode(m); }
 function renderFp1AnalysisSection(cur) { return PRACTICE_ANALYSIS_CONTROLLERS.fp1.renderSection(cur); }
 
 function togglePrAnalysisMinimize() { return PRACTICE_ANALYSIS_CONTROLLERS.pr.toggleMinimize(); }
@@ -3830,6 +3993,7 @@ function setPrTruePaceK(k) { return PRACTICE_ANALYSIS_CONTROLLERS.pr.setTruePace
 function setPrSectorRiderMode(m) { return PRACTICE_ANALYSIS_CONTROLLERS.pr.setSectorRiderMode(m); }
 function setPrHeatmapMode(m) { return PRACTICE_ANALYSIS_CONTROLLERS.pr.setHeatmapMode(m); }
 function setPrDegFilter(c) { return PRACTICE_ANALYSIS_CONTROLLERS.pr.setDegFilter(c); }
+function setPrSpeedMode(m) { return PRACTICE_ANALYSIS_CONTROLLERS.pr.setSpeedMode(m); }
 function renderPrAnalysisSection(cur) { return PRACTICE_ANALYSIS_CONTROLLERS.pr.renderSection(cur); }
 
 function toggleFp2AnalysisMinimize() { return PRACTICE_ANALYSIS_CONTROLLERS.fp2.toggleMinimize(); }
@@ -3838,6 +4002,7 @@ function setFp2TruePaceK(k) { return PRACTICE_ANALYSIS_CONTROLLERS.fp2.setTruePa
 function setFp2SectorRiderMode(m) { return PRACTICE_ANALYSIS_CONTROLLERS.fp2.setSectorRiderMode(m); }
 function setFp2HeatmapMode(m) { return PRACTICE_ANALYSIS_CONTROLLERS.fp2.setHeatmapMode(m); }
 function setFp2DegFilter(c) { return PRACTICE_ANALYSIS_CONTROLLERS.fp2.setDegFilter(c); }
+function setFp2SpeedMode(m) { return PRACTICE_ANALYSIS_CONTROLLERS.fp2.setSpeedMode(m); }
 function renderFp2AnalysisSection(cur) { return PRACTICE_ANALYSIS_CONTROLLERS.fp2.renderSection(cur); }
 
 function renderAllPracticeAnalysisSections(cur) {

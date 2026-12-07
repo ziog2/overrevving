@@ -47,7 +47,7 @@ CREATE TABLE race_positions (season INT, series TEXT, gp TEXT, session TEXT, rid
 CREATE TABLE practice_stints (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, number TEXT, run INT,
   front_tyre TEXT, rear_tyre TEXT, laps INT, start_lap INT, end_lap INT, fastest_s REAL, stint_type TEXT);
 CREATE TABLE practice_laps (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, run INT, front_tyre TEXT,
-  rear_tyre TEXT, lap INT, lap_time TEXT, lap_s REAL, s1 REAL, s2 REAL, s3 REAL, s4 REAL, pit INT);
+  rear_tyre TEXT, lap INT, lap_time TEXT, lap_s REAL, s1 REAL, s2 REAL, s3 REAL, s4 REAL, pit INT, top_speed REAL);
 CREATE TABLE race_rider_stats (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, number TEXT, team TEXT,
   manufacturer TEXT, position INT, status TEXT, laps INT, points REAL, grid INT, positions_gained INT, lap1_position INT,
   lap1_gain INT, best_lap_s REAL, best_lap_no INT, top_speed REAL, top_speed_lap INT, avg_pace_s REAL, pace_std_s REAL,
@@ -61,7 +61,8 @@ CREATE TABLE race_session_stats (season INT, series TEXT, gp TEXT, session TEXT,
   fastest_lap_rider TEXT, fastest_lap_s REAL, fastest_lap_no INT, top_speed_rider TEXT, top_speed REAL,
   most_gained_rider TEXT, most_gained INT, starters INT, finishers INT);
 CREATE TABLE practice_rider_stats (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, laps INT,
-  best_lap_s REAL, ideal_lap_s REAL, best5_avg_s REAL, best_s1 REAL, best_s2 REAL, best_s3 REAL, best_s4 REAL);
+  best_lap_s REAL, ideal_lap_s REAL, best5_avg_s REAL, best_s1 REAL, best_s2 REAL, best_s3 REAL, best_s4 REAL,
+  max_speed REAL, min_speed REAL, top5_avg_speed REAL);
 CREATE TABLE test_laps (season INT, test TEXT, test_code TEXT, session TEXT, rider TEXT, run INT, lap INT,
   lap_s REAL, s1 REAL, s2 REAL, s3 REAL, s4 REAL, top_speed REAL);
 CREATE TABLE test_stints (season INT, test TEXT, test_code TEXT, session TEXT, rider TEXT, number TEXT, run INT,
@@ -222,7 +223,7 @@ def main():
                     for lp in run.get("laps") or []:
                         rows.append((y, cls, gp, sess.lower(), rider, run.get("run"), run.get("front"), run.get("rear"),
                                      num(lp.get("lap")), lp.get("time"), lp.get("sec"), lp.get("t1"), lp.get("t2"),
-                                     lp.get("t3"), lp.get("t4"), 1 if lp.get("pit") else 0))
+                                     lp.get("t3"), lp.get("t4"), 1 if lp.get("pit") else 0, lp.get("speed")))
             ins("practice_laps", rows)
             # Computed per rider: best lap, ideal lap (sum of best sectors) and average of the 5 best laps
             rows = []
@@ -236,7 +237,11 @@ def main():
                             for k in ("t1", "t2", "t3", "t4")]
                 ideal = round(sum(best_sec), 3) if all(best_sec) else None
                 b5 = round(sum(times[:5]) / len(times[:5]), 3)
-                rows.append((y, cls, gp, sess.lower(), rider, len(laps), round(times[0], 3), ideal, b5) + tuple(best_sec))
+                # Speed trap: max, min and average of the 5 highest readings (same as the page chart)
+                spd = sorted((lp.get("speed") for run in d.get("runs") or [] for lp in run.get("laps") or []
+                              if isinstance(lp.get("speed"), (int, float)) and lp.get("speed") > 0), reverse=True)
+                sp = (spd[0], spd[-1], round(sum(spd[:5]) / len(spd[:5]), 1)) if spd else (None, None, None)
+                rows.append((y, cls, gp, sess.lower(), rider, len(laps), round(times[0], 3), ideal, b5) + tuple(best_sec) + sp)
             ins("practice_rider_stats", rows)
         # Race / sprint statistics computed by build_round_files.js (the same numbers the event page shows)
         for sess, st in ((g.get("EVENT_STATS_DATA") or {}).get(gp) or {}).items():
