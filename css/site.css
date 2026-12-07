@@ -417,3 +417,67 @@ tbody tr.favorite td { background: transparent !important; }
 .cal-badge.live { background: var(--series, var(--accent-red)); border-color: var(--series, var(--accent-red)); color: #fff; margin-left: 0; }
 .cal-badge.wet { background: rgba(52, 152, 219, 0.18); border-color: rgba(52, 152, 219, 0.5); color: #8ec5f0; }
 .cal-check { color: var(--accent-green); }
+
+/* ---------- Data tables (standings, classifications; F1 format on every page) ---------- */
+.data-table { width: 100%; border-collapse: collapse; font-size: var(--fs-md); }
+.data-table th {
+  text-align: left; padding: 8px 10px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em;
+  color: #777; background: rgba(0,0,0,0.15); border-bottom: 1px solid #2e2e34; white-space: nowrap;
+}
+.data-table td { padding: 8px 10px; border-bottom: 1px solid #28282e; color: #ccc; white-space: nowrap; }
+.data-table .r, .data-table th.r { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table .c { text-align: center; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover td { background: rgba(255,255,255,0.02); }
+.data-table tr.pos-1 td:first-child { color: var(--accent-yellow); font-weight: 700; }
+.data-table tr.pos-2 td:first-child { color: #bdc3c7; font-weight: 700; }
+.data-table tr.pos-3 td:first-child { color: #e67e22; font-weight: 700; }
+.data-table .muted, .muted { color: var(--text-muted); }
+.data-table .best { color: #b36bff; font-weight: 700; }        /* overall best (purple) */
+.data-table .pb { color: var(--accent-green); }                 /* personal best */
+.data-table td.name > * { display: inline-block; vertical-align: middle; }
+.data-table td.name > .team-bar { margin-right: 8px; }
+.data-table td.name > span:last-child { max-width: calc(100% - 14px); }
+.data-table .sub { display: block; font-size: 10.5px; color: var(--text-muted); margin-top: 1px; }
+.gap { font-weight: normal; color: var(--text-muted); font-size: var(--fs-xs); margin-left: 4px; }
+.team-bar { width: 4px; height: 26px; border-radius: 2px; flex-shrink: 0; background: #888; }
+
+/* ---------- Standings mode toggle (Overall / Sprint / Main races) ---------- */
+.standings-toggle-bar {
+  display: flex;
+  background: #1e1e22;
+  border-radius: 10px;
+  padding: 4px;
+  margin: 12px 14px 4px;
+  gap: 4px;
+  border: 1px solid #2e2e34;
+}
+.standings-toggle-bar .toggle-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #999;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  font-family: inherit;
+  text-align: center;
+}
+.standings-toggle-bar .toggle-btn:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.05);
+}
+.standings-toggle-bar .toggle-btn.active {
+  background: var(--series, var(--accent-red));
+  color: #fff;
+}
+
+#riders-table, #constructors-table, #teams-table { overflow-x: auto; }
+.data-table td.name > span:last-child { white-space: normal; min-width: 0; }
+/* Season standings: the name column takes the free width, long team names are cut with … */
+:is(#riders-table, #constructors-table, #teams-table) td.name { width: 100%; max-width: 0; }
+:is(#riders-table, #constructors-table, #teams-table) td.name > span:last-child { white-space: normal; }
+:is(#riders-table, #constructors-table, #teams-table) td.name .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -29,7 +29,7 @@
   }
   .layout {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
   }
   @media (max-width: 900px) {
@@ -61,75 +61,6 @@
     text-transform: none;
   }
 
-  /* Toggle bar per classifiche MotoGP */
-  .standings-toggle-bar {
-    display: flex;
-    background: #1e1e22;
-    border-radius: 10px;
-    padding: 4px;
-    margin: 12px 14px 4px;
-    gap: 4px;
-    border: 1px solid #2e2e34;
-  }
-  .toggle-btn {
-    flex: 1;
-    background: transparent;
-    border: none;
-    color: #999;
-    padding: 8px 10px;
-    border-radius: 7px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.15s, color 0.15s;
-    font-family: inherit;
-    text-align: center;
-  }
-  .toggle-btn:hover {
-    color: #fff;
-    background: rgba(255,255,255,0.05);
-  }
-  .toggle-btn.active {
-    background: #c0392b;
-    color: #fff;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
-  th {
-    text-align: left;
-    padding: 8px 12px;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #777;
-    background: rgba(0,0,0,0.15);
-    border-bottom: 1px solid #2e2e34;
-  }
-  th:last-child, td:last-child { text-align: right; }
-  #constructors-table th, #constructors-table td,
-  #teams-table th, #teams-table td {
-    text-align: left !important;
-  }
-  td {
-    padding: 9px 12px;
-    border-bottom: 1px solid #28282e;
-    color: #ccc;
-  }
-  tr:last-child td { border-bottom: none; }
-  tr:hover td { background: rgba(255,255,255,0.02); }
-  tr.pos-1 td:first-child { color: #f1c40f; font-weight: 700; }
-  tr.pos-2 td:first-child { color: #bdc3c7; font-weight: 700; }
-  tr.pos-3 td:first-child { color: #e67e22; font-weight: 700; }
-  .gap {
-    font-weight: normal;
-    color: #666;
-    font-size: 11px;
-    margin-left: 4px;
-  }
   .loading {
     padding: 30px;
     text-align: center;
@@ -263,6 +194,7 @@
 <script src="js/results_grid.js"></script>
 <script src="js/season_header.js"></script>
 <script src="js/season_calendar.js"></script>
+<script src="js/standings_tables.js"></script>
 <script src="js/motogp_rider_styles.js"></script>
 </head>
 <body>
@@ -517,13 +449,13 @@ async function loadRidersData() {
     const riders = record[catId] || [];
     currentRiders = riders;
 
-    renderRidersTable(riders);
-
     const constructors = record[catId + '_constructors'] || [];
-    renderConstructorsTable(constructors);
-
     const teams = record[catId + '_teams'] || [];
+    STANDINGS = { riders, constructors, teams };
+    renderRidersTable(riders);
+    renderConstructorsTable(constructors);
     renderTeamsTable(teams);
+    loadWins(catId);
 
     try {
       renderAllCharts(riders);
@@ -559,61 +491,37 @@ function getHistoryForMode(rider, mode) {
   return rider.history || [];
 }
 
+let RIDER_WINS = {};
+let STANDINGS = { riders: [], constructors: [], teams: [] };
+
 function renderRidersTable(rows) {
-  const el = document.getElementById('riders-table');
   document.getElementById('riders-count').textContent = rows.length ? rows.length + ' riders' : '';
-  if (!rows.length) { el.innerHTML = '<div class="empty">No data available</div>'; return; }
-
-  // Clone and sort according to active mode
-  const sortedRows = [...rows].sort((a, b) => getPtsForMode(b, currentMode) - getPtsForMode(a, currentMode));
-
-  const leaderPts = getPtsForMode(sortedRows[0], currentMode);
-  let html = '';
-  sortedRows.forEach((r, i) => {
-    const pts = getPtsForMode(r, currentMode);
-    const pc = i===0?'pos-1':i===1?'pos-2':i===2?'pos-3':'';
-    const gap = i === 0 ? '' : `<span class="gap">-${leaderPts - pts}</span>`;
-    const favKey = catId + ':' + r.name;
-    const isFav = favorites.has(favKey);
-
-    html += `<tr class="${pc}${isFav ? ' favorite' : ''}" data-fav="${favKey}">
-      <td>${i+1}</td>
-      <td>${formatName(r.name)}</td>
-      <td>${pts}${gap}</td>
-      <td><button class="fav-btn${isFav ? ' active' : ''}" onclick="toggleFav('${favKey}')" title="Favourite rider">★</button></td>
-    </tr>`;
+  renderRiderStandings(document.getElementById('riders-table'), rows, {
+    cat: catId, mode: currentMode, pts: getPtsForMode, wins: RIDER_WINS,
+    colour: n => (RIDER_STYLES[n] || {}).color
   });
-  el.innerHTML = `<table><thead><tr><th>#</th><th>Rider</th><th>Pts</th><th class="star-col"></th></tr></thead><tbody>${html}</tbody></table>`;
 }
 
 function renderConstructorsTable(rows) {
-  const el = document.getElementById('constructors-table');
   document.getElementById('constructors-count').textContent = rows.length ? rows.length + ' manufacturers' : '';
-  if (!rows.length) { el.innerHTML = '<div class="empty">No data available yet</div>'; return; }
-
-  const leader = rows[0].pts;
-  let html = '';
-  rows.forEach((r, i) => {
-    const pc = i===0?'pos-1':i===1?'pos-2':i===2?'pos-3':'';
-    const gap = i === 0 ? '' : `<span class="gap">-${leader - r.pts}</span>`;
-    html += `<tr class="${pc}"><td>${i+1}</td><td>${r.name}</td><td>${r.pts}${gap}</td></tr>`;
-  });
-  el.innerHTML = `<table><thead><tr><th>#</th><th>Constructor</th><th>Pts</th></tr></thead><tbody>${html}</tbody></table>`;
+  renderTeamStandings(document.getElementById('constructors-table'), rows,
+    { label: 'Constructor', wins: aggregateWins(STANDINGS.riders, RIDER_WINS, 'manufacturer', rows) });
 }
 
 function renderTeamsTable(rows) {
-  const el = document.getElementById('teams-table');
   document.getElementById('teams-count').textContent = rows.length ? rows.length + ' teams' : '';
-  if (!rows.length) { el.innerHTML = '<div class="empty">No data available yet</div>'; return; }
+  renderTeamStandings(document.getElementById('teams-table'), rows,
+    { label: 'Team', wins: aggregateWins(STANDINGS.riders, RIDER_WINS, 'team', rows) });
+}
 
-  const leader = rows[0].pts;
-  let html = '';
-  rows.forEach((r, i) => {
-    const pc = i===0?'pos-1':i===1?'pos-2':i===2?'pos-3':'';
-    const gap = i === 0 ? '' : `<span class="gap">-${leader - r.pts}</span>`;
-    html += `<tr class="${pc}"><td>${i+1}</td><td>${r.name}</td><td>${r.pts}${gap}</td></tr>`;
+// Wins come from the season grid: tables are drawn again once it is loaded
+function loadWins(cat) {
+  loadStandingsWins(cat, SEASON_YEAR).then(w => {
+    RIDER_WINS = w;
+    renderRidersTable(STANDINGS.riders);
+    renderConstructorsTable(STANDINGS.constructors);
+    renderTeamsTable(STANDINGS.teams);
   });
-  el.innerHTML = `<table><thead><tr><th>#</th><th>Team</th><th>Pts</th></tr></thead><tbody>${html}</tbody></table>`;
 }
 
 function circuitOf(round) {
