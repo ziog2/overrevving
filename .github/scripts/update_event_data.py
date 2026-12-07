@@ -255,6 +255,7 @@ def parse_dorna_analysis_pdf(pdf_bytes):
             rname_to_cmap[r_name] = font_to_cmap[f_obj]
 
     decoded_pages = []
+    carry = ""
     for m in sorted(stream_matches, key=lambda x: int(x.group(1))):
         s_start = m.end()
         if s_start < len(pdf_bytes) and pdf_bytes[s_start] == 13: s_start += 1
@@ -265,13 +266,38 @@ def parse_dorna_analysis_pdf(pdf_bytes):
             dec_bytes = decompress_stream(s_bytes)
             if not dec_bytes: continue
             content_str = dec_bytes.decode('latin-1', errors='ignore')
+            if not ("BT" in content_str and "ET" in content_str) and not carry:
+                continue
+            # A page's content can be split over several streams, even in the
+            # middle of a text array ("[(Rico S)...(A)]" | "TJ"): carry the
+            # unfinished last line over to the next stream.
+            content_str = carry + content_str
+            carry = ""
+            c_lines = re.split(r'[\r\n]+', content_str)
+            while c_lines and not c_lines[-1].strip():
+                c_lines.pop()
+            if c_lines and re.search(r'[\])]\s*$', c_lines[-1]):
+                carry = c_lines.pop() + " "
+            content_str = "\n".join(c_lines)
+            # Operator on the line after its operand.
+            content_str = re.sub(r'\]\s*\n\s*TJ', '] TJ', content_str)
+            content_str = re.sub(r'\)\s*\n\s*Tj', ') Tj', content_str)
             if "BT" in content_str and "ET" in content_str:
                 cur_cmap = None
                 page_text = ""
+                tf_size = 1.0
+                pending_nl = 0      # newlines owed by Tm lines, written before the next text
+                pending_pos = None  # (x, y, size) set by the last Tm
+                last = None         # (x, y, size, text) of the text shown after the last Tm
                 for line in re.split(r'[\r\n]+', content_str):
-                    tf_m = re.search(r'/([A-Za-z0-9_]+)\s+[\d\.]+\s+Tf', line)
-                    if tf_m and tf_m.group(1) in rname_to_cmap:
-                        cur_cmap = rname_to_cmap[tf_m.group(1)]
+                    tf_m = re.search(r'/([A-Za-z0-9_]+)\s+([\d\.]+)\s+Tf', line)
+                    if tf_m:
+                        try:
+                            tf_size = float(tf_m.group(2))
+                        except ValueError:
+                            pass
+                        if tf_m.group(1) in rname_to_cmap:
+                            cur_cmap = rname_to_cmap[tf_m.group(1)]
 
                     tj_arr = re.search(r'\[(.*)\]\s*TJ', line)
                     tj_single = re.search(r'\(((?:\\.|[^\\)])*)\)\s*Tj', line) if not tj_arr else None
@@ -292,9 +318,37 @@ def parse_dorna_analysis_pdf(pdf_bytes):
                                 else:
                                     decoded_str += ch
                         if decoded_str.strip():
+                            # Glyphs drawn on their own with the same baseline right
+                            # after a word ("Case" + "y" + " O'GORMAN") belong to it.
+                            if pending_nl and pending_pos and last and abs(pending_pos[1] - last[1]) < 0.5 \
+                                    and re.search(r'[A-Za-z]$', last[3]) and re.match(r'[A-Za-z ]', decoded_str):
+                                est = len(last[3]) * last[2] * 0.6
+                                dx = pending_pos[0] - last[0]
+                                if 0 < dx <= est * 1.1:
+                                    page_text = page_text[:-1] if page_text.endswith(" ") else page_text
+                                    pending_nl = 0
+                            page_text += "\n" * pending_nl
+                            pending_nl = 0
                             page_text += decoded_str + " "
-                    if "Tm" in line or "Td" in line or "T*" in line:
-                        page_text += "\n"
+                            if pending_pos:
+                                last = (pending_pos[0], pending_pos[1], pending_pos[2], decoded_str)
+                                pending_pos = None
+                            elif last:
+                                last = (last[0], last[1], last[2], last[3] + decoded_str)
+                    if "Tm" in line:
+                        tm_m = re.search(r'(-?[\d\.]+)\s+(-?[\d\.]+)\s+(-?[\d\.]+)\s+(-?[\d\.]+)\s+(-?[\d\.]+)\s+(-?[\d\.]+)\s+Tm', line)
+                        if tm_m:
+                            try:
+                                pending_pos = (float(tm_m.group(5)), float(tm_m.group(6)), abs(float(tm_m.group(1))) * tf_size)
+                            except ValueError:
+                                pending_pos = None
+                        pending_nl += 1
+                    elif "Td" in line or "T*" in line:
+                        page_text += "\n" * pending_nl + "\n"
+                        pending_nl = 0
+                        pending_pos = None
+                        last = None
+                page_text += "\n" * pending_nl
                 decoded_pages.append(page_text)
     return "\n=== PAGE ===\n".join(decoded_pages)
 
@@ -1105,7 +1159,7 @@ def drop_round_entry(text, block_marker, short):
 
 
 
-LAPS_PARSER_VERSION = 2
+LAPS_PARSER_VERSION = 3
 LAPS_RETRY_FILE = os.path.join("data", "laps_repair_state.json")
 
 
