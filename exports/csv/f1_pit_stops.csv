@@ -1,11 +1,165 @@
 Season,Round,Event,Session,Session_Start,Driver_Number,Driver_Code,Driver_Name,Team,Lap,Pit_Lane_s,Stationary_s
+2026,2,China,Sprint,2026-03-14T03:00:00Z,63,RUS,George Russell,Mercedes,13,23.4,3.5
+2026,2,China,Sprint,2026-03-14T03:00:00Z,16,LEC,Charles Leclerc,Ferrari,13,23.2,2.8
+2026,2,China,Sprint,2026-03-14T03:00:00Z,1,NOR,Lando Norris,McLaren,13,22.5,2.4
+2026,2,China,Sprint,2026-03-14T03:00:00Z,44,HAM,Lewis Hamilton,Ferrari,13,27.9,2.7
+2026,2,China,Sprint,2026-03-14T03:00:00Z,12,ANT,Kimi Antonelli,Mercedes,13,33.7,13.7
+2026,2,China,Sprint,2026-03-14T03:00:00Z,81,PIA,Oscar Piastri,McLaren,13,23.5,2.7
+2026,2,China,Sprint,2026-03-14T03:00:00Z,3,VER,Max Verstappen,Red Bull Racing,13,24.1,
+2026,2,China,Sprint,2026-03-14T03:00:00Z,43,COL,Franco Colapinto,Alpine,13,23.6,2.8
+2026,2,China,Sprint,2026-03-14T03:00:00Z,23,ALB,Alexander Albon,Williams,13,24.3,4.3
+2026,2,China,Sprint,2026-03-14T03:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,13,31.2,5.5
+2026,2,China,Sprint,2026-03-14T03:00:00Z,18,STR,Lance Stroll,Aston Martin,13,23.1,2.7
+2026,2,China,Sprint,2026-03-14T03:00:00Z,11,PER,Sergio Perez,Cadillac,13,25.8,5.0
 2026,4,Miami,Sprint,2026-05-02T16:00:00Z,23,ALB,Alexander Albon,Williams,13,40.8,20.6
+2026,4,Miami,Race,2026-05-03T17:00:00Z,27,HUL,Nico Hulkenberg,Audi,1,33.7,12.7
+2026,4,Miami,Race,2026-05-03T17:00:00Z,3,VER,Max Verstappen,Red Bull Racing,6,22.5,2.4
+2026,4,Miami,Race,2026-05-03T17:00:00Z,77,BOT,Valtteri Bottas,Cadillac,6,23.5,3.0
+2026,4,Miami,Race,2026-05-03T17:00:00Z,77,BOT,Valtteri Bottas,Cadillac,21,23.8,3.3
+2026,4,Miami,Race,2026-05-03T17:00:00Z,77,BOT,Valtteri Bottas,Cadillac,30,17.1,
+2026,4,Miami,Race,2026-05-03T17:00:00Z,63,RUS,George Russell,Mercedes,20,22.0,
+2026,4,Miami,Race,2026-05-03T17:00:00Z,16,LEC,Charles Leclerc,Ferrari,21,23.4,3.7
+2026,4,Miami,Race,2026-05-03T17:00:00Z,18,STR,Lance Stroll,Aston Martin,21,22.6,2.8
+2026,4,Miami,Race,2026-05-03T17:00:00Z,18,STR,Lance Stroll,Aston Martin,37,22.1,2.8
+2026,4,Miami,Race,2026-05-03T17:00:00Z,12,ANT,Kimi Antonelli,Mercedes,26,22.1,2.2
+2026,4,Miami,Race,2026-05-03T17:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,26,23.5,4.6
+2026,4,Miami,Race,2026-05-03T17:00:00Z,1,NOR,Lando Norris,McLaren,27,22.6,2.8
+2026,4,Miami,Race,2026-05-03T17:00:00Z,44,HAM,Lewis Hamilton,Ferrari,27,23.8,3.8
+2026,4,Miami,Race,2026-05-03T17:00:00Z,23,ALB,Alexander Albon,Williams,27,23.0,3.3
+2026,4,Miami,Race,2026-05-03T17:00:00Z,81,PIA,Oscar Piastri,McLaren,28,23.0,3.4
+2026,4,Miami,Race,2026-05-03T17:00:00Z,55,SAI,Carlos Sainz,Williams,28,23.6,4.2
+2026,4,Miami,Race,2026-05-03T17:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,28,22.7,2.5
+2026,4,Miami,Race,2026-05-03T17:00:00Z,11,PER,Sergio Perez,Cadillac,29,23.2,
+2026,4,Miami,Race,2026-05-03T17:00:00Z,43,COL,Franco Colapinto,Alpine,31,23.1,2.9
+2026,4,Miami,Race,2026-05-03T17:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,31,24.0,3.9
+2026,4,Miami,Race,2026-05-03T17:00:00Z,5,BOR,Gabriel Bortoleto,Audi,32,24.0,3.1
+2026,4,Miami,Race,2026-05-03T17:00:00Z,14,ALO,Fernando Alonso,Aston Martin,41,23.2,3.1
 2026,5,Canada,Sprint,2026-05-23T16:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,7,155.1,
 2026,5,Canada,Sprint,2026-05-23T16:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,9,23.6,2.4
 2026,5,Canada,Sprint,2026-05-23T16:00:00Z,23,ALB,Alexander Albon,Williams,14,24.1,2.8
 2026,5,Canada,Sprint,2026-05-23T16:00:00Z,14,ALO,Fernando Alonso,Aston Martin,15,24.6,3.4
 2026,5,Canada,Sprint,2026-05-23T16:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,18,38.4,
 2026,5,Canada,Sprint,2026-05-23T16:00:00Z,10,GAS,Pierre Gasly,Alpine,19,70.7,48.8
+2026,5,Canada,Race,2026-05-24T20:00:00Z,81,PIA,Oscar Piastri,McLaren,1,24.1,2.7
+2026,5,Canada,Race,2026-05-24T20:00:00Z,81,PIA,Oscar Piastri,McLaren,12,36.6,14.5
+2026,5,Canada,Race,2026-05-24T20:00:00Z,81,PIA,Oscar Piastri,McLaren,51,36.1,14.4
+2026,5,Canada,Race,2026-05-24T20:00:00Z,1,NOR,Lando Norris,McLaren,2,23.4,2.2
+2026,5,Canada,Race,2026-05-24T20:00:00Z,1,NOR,Lando Norris,McLaren,15,28.9,7.5
+2026,5,Canada,Race,2026-05-24T20:00:00Z,27,HUL,Nico Hulkenberg,Audi,2,24.9,
+2026,5,Canada,Race,2026-05-24T20:00:00Z,27,HUL,Nico Hulkenberg,Audi,20,31.0,9.0
+2026,5,Canada,Race,2026-05-24T20:00:00Z,55,SAI,Carlos Sainz,Williams,2,24.8,2.7
+2026,5,Canada,Race,2026-05-24T20:00:00Z,55,SAI,Carlos Sainz,Williams,30,25.6,
+2026,5,Canada,Race,2026-05-24T20:00:00Z,5,BOR,Gabriel Bortoleto,Audi,2,28.2,2.4
+2026,5,Canada,Race,2026-05-24T20:00:00Z,5,BOR,Gabriel Bortoleto,Audi,18,24.8,2.6
+2026,5,Canada,Race,2026-05-24T20:00:00Z,11,PER,Sergio Perez,Cadillac,2,25.7,
+2026,5,Canada,Race,2026-05-24T20:00:00Z,11,PER,Sergio Perez,Cadillac,15,25.1,
+2026,5,Canada,Race,2026-05-24T20:00:00Z,11,PER,Sergio Perez,Cadillac,29,24.9,
+2026,5,Canada,Race,2026-05-24T20:00:00Z,77,BOT,Valtteri Bottas,Cadillac,3,28.3,6.4
+2026,5,Canada,Race,2026-05-24T20:00:00Z,77,BOT,Valtteri Bottas,Cadillac,9,24.8,
+2026,5,Canada,Race,2026-05-24T20:00:00Z,77,BOT,Valtteri Bottas,Cadillac,29,24.4,3.0
+2026,5,Canada,Race,2026-05-24T20:00:00Z,77,BOT,Valtteri Bottas,Cadillac,49,31.1,9.5
+2026,5,Canada,Race,2026-05-24T20:00:00Z,18,STR,Lance Stroll,Aston Martin,14,24.2,3.2
+2026,5,Canada,Race,2026-05-24T20:00:00Z,18,STR,Lance Stroll,Aston Martin,49,24.1,2.9
+2026,5,Canada,Race,2026-05-24T20:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,16,24.8,3.2
+2026,5,Canada,Race,2026-05-24T20:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,30,35.4,13.4
+2026,5,Canada,Race,2026-05-24T20:00:00Z,14,ALO,Fernando Alonso,Aston Martin,20,24.7,3.2
+2026,5,Canada,Race,2026-05-24T20:00:00Z,43,COL,Franco Colapinto,Alpine,30,25.6,3.8
+2026,5,Canada,Race,2026-05-24T20:00:00Z,30,LAW,Liam Lawson,Racing Bulls,30,24.2,2.3
+2026,5,Canada,Race,2026-05-24T20:00:00Z,10,GAS,Pierre Gasly,Alpine,30,25.6,4.1
+2026,5,Canada,Race,2026-05-24T20:00:00Z,12,ANT,Kimi Antonelli,Mercedes,31,25.2,3.4
+2026,5,Canada,Race,2026-05-24T20:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,30,44.9,
+2026,5,Canada,Race,2026-05-24T20:00:00Z,3,VER,Max Verstappen,Red Bull Racing,31,25.2,2.7
+2026,5,Canada,Race,2026-05-24T20:00:00Z,44,HAM,Lewis Hamilton,Ferrari,31,25.9,4.3
+2026,5,Canada,Race,2026-05-24T20:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,31,24.9,
+2026,5,Canada,Race,2026-05-24T20:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,52,34.7,
+2026,5,Canada,Race,2026-05-24T20:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,62,34.8,
+2026,5,Canada,Race,2026-05-24T20:00:00Z,16,LEC,Charles Leclerc,Ferrari,31,30.1,3.2
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,77,BOT,Valtteri Bottas,Cadillac,1,26.8,4.7
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,1,25.9,3.0
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,43,24.7,2.2
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,58,20.3,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,59,24.8,2.5
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,65,22.7,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,67,2029.9,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,5,BOR,Gabriel Bortoleto,Audi,68,63.9,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,32.1,10.0
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,3,25.0,3.0
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,58,26.3,4.3
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,59,20.2,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,65,24.0,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,67,2024.7,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,68,64.9,35.7
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,11,PER,Sergio Perez,Cadillac,4,27.1,5.1
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,11,PER,Sergio Perez,Cadillac,9,19.7,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,11,PER,Sergio Perez,Cadillac,59,26.0,3.9
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,11,PER,Sergio Perez,Cadillac,65,23.8,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,11,PER,Sergio Perez,Cadillac,67,2026.8,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,11,PER,Sergio Perez,Cadillac,68,65.8,35.3
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,18,STR,Lance Stroll,Aston Martin,4,24.8,2.7
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,9,25.5,3.4
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,59,19.9,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,65,21.4,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,67,2025.9,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,68,62.7,33.5
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,27,HUL,Nico Hulkenberg,Audi,12,24.8,2.6
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,27,HUL,Nico Hulkenberg,Audi,58,20.5,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,27,HUL,Nico Hulkenberg,Audi,59,19.9,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,27,HUL,Nico Hulkenberg,Audi,65,22.3,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,27,HUL,Nico Hulkenberg,Audi,67,2027.0,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,27,HUL,Nico Hulkenberg,Audi,68,61.9,32.6
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,28,24.1,2.1
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,60,31.2,8.6
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,61,24.2,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,66,22.5,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,68,2156.2,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,63,RUS,George Russell,Mercedes,31,24.0,2.4
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,63,RUS,George Russell,Mercedes,60,35.3,5.5
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,63,RUS,George Russell,Mercedes,66,22.5,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,63,RUS,George Russell,Mercedes,68,2158.1,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,63,RUS,George Russell,Mercedes,72,19.7,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,32,24.8,3.1
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,60,19.6,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,66,22.3,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,68,2156.6,9.8
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,35,25.3,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,60,34.9,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,61,20.0,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,43,COL,Franco Colapinto,Alpine,35,25.8,3.6
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,43,COL,Franco Colapinto,Alpine,59,21.9,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,43,COL,Franco Colapinto,Alpine,65,23.3,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,43,COL,Franco Colapinto,Alpine,67,2025.8,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,43,COL,Franco Colapinto,Alpine,68,64.4,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,37,24.1,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,61,26.8,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,66,20.7,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,68,2154.1,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,23,ALB,Alexander Albon,Williams,43,25.6,3.2
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,23,ALB,Alexander Albon,Williams,59,19.7,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,23,ALB,Alexander Albon,Williams,65,22.7,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,23,ALB,Alexander Albon,Williams,67,2024.1,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,23,ALB,Alexander Albon,Williams,68,62.2,31.8
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,44,25.6,3.4
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,60,19.9,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,66,20.3,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,68,2146.0,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,10,GAS,Pierre Gasly,Alpine,45,25.5,3.3
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,10,GAS,Pierre Gasly,Alpine,60,19.8,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,10,GAS,Pierre Gasly,Alpine,66,23.3,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,10,GAS,Pierre Gasly,Alpine,68,2151.6,29.4
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,81,PIA,Oscar Piastri,McLaren,48,24.2,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,81,PIA,Oscar Piastri,McLaren,59,31.4,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,81,PIA,Oscar Piastri,McLaren,60,20.1,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,81,PIA,Oscar Piastri,McLaren,66,23.4,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,81,PIA,Oscar Piastri,McLaren,68,2151.5,67.2
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,55,SAI,Carlos Sainz,Williams,52,25.7,4.0
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,55,SAI,Carlos Sainz,Williams,59,19.8,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,55,SAI,Carlos Sainz,Williams,65,22.1,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,55,SAI,Carlos Sainz,Williams,67,2025.7,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,55,SAI,Carlos Sainz,Williams,68,62.0,8.9
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,59,20.2,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,65,22.7,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,67,2023.0,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,68,62.6,11.8
 2026,7,Barcelona,Race,2026-06-14T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,11,22.5,2.5
 2026,7,Barcelona,Race,2026-06-14T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,27,22.5,2.6
 2026,7,Barcelona,Race,2026-06-14T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,41,22.8,2.8
