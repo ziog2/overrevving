@@ -107,6 +107,27 @@ function getActiveFp1Riders(gpShort, fp1Data, staticKey) {
     .map(x => x.rName);
 }
 
+// Section subtitles start with "Comparing favorite riders (★)". When no rider of this
+// event is starred the charts fall back to the top 3, and the subtitle says so.
+function updateFavoriteHints(gpShort) {
+  const ev = (typeof STATIC_EVENT_DATA !== 'undefined' && gpShort && STATIC_EVENT_DATA[gpShort]) || {};
+  let hasFav = false;
+  if (typeof isRiderFavorite === 'function') {
+    for (const list of Object.values(ev)) {
+      if (Array.isArray(list) && list.some(it => it && isRiderFavorite(typeof it.rider === 'string' ? it.rider : '')) ) { hasFav = true; break; }
+    }
+  }
+  const favText = 'Comparing favorite riders (★)';
+  const topText = 'No favorite riders yet: showing the top 3 · tap ★ next to a name to pick yours';
+  document.querySelectorAll('.sector-subtitle').forEach(el => {
+    const txt = el.textContent;
+    const rest = txt.startsWith(favText) ? txt.slice(favText.length)
+      : (txt.startsWith(topText) ? txt.slice(topText.length) : null);
+    if (rest === null) return;
+    el.textContent = (hasFav ? favText : topText) + rest;
+  });
+}
+
 function createPracticeAnalysisController(cfg) {
   const p = cfg.prefix;
   const getStintsRoot = () => (typeof window !== 'undefined' && window[cfg.stintsGlobal]) ? window[cfg.stintsGlobal] : null;
@@ -3723,6 +3744,7 @@ function createPracticeAnalysisController(cfg) {
     renderFp1DensityChart(currentGpShort, activeFavRiders);
     renderFp1TruePaceChart(currentGpShort, activeFavRiders);
     renderFp1SectorCharts(currentGpShort, activeFavRiders);
+    updateFavoriteHints(currentGpShort);
 
   }
 

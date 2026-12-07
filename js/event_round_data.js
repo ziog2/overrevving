@@ -42,6 +42,7 @@
       return getJson('data/rounds/' + year + '/' + cls + '/' + short + '.json')
         .then(function (file) {
           Object.keys(file.globals || {}).forEach(function (name) { window[name] = file.globals[name]; });
+          window.EVENT_ROUND_UPDATED = file.updated || '';
           return true;
         })
         .catch(function () { return false; });

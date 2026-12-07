@@ -176,6 +176,23 @@ function repairStints(data, short) {
   }
 }
 
+// Time of the last real change of a GP file (Rome time, like the other "_updated"
+// fields), shown on the event page. Kept as is when the data did not change.
+function romeNow() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hour12: false,
+  }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+}
+function writeRoundFile(file, obj) {
+  let prev = null;
+  if (fs.existsSync(file)) { try { prev = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { prev = null; } }
+  if (prev && JSON.stringify(prev.globals) === JSON.stringify(obj.globals) && prev.updated) obj.updated = prev.updated;
+  else if (!prev || JSON.stringify(prev.globals) !== JSON.stringify(obj.globals)) obj.updated = romeNow();
+  return writeIfChanged(file, obj);
+}
+
 let written = 0;
 for (const [cls, files] of Object.entries(CLASSES)) {
   const globals = {};
@@ -216,7 +233,7 @@ for (const [cls, files] of Object.entries(CLASSES)) {
   const outDir = path.join(ROOT, 'data', 'rounds', YEAR, cls);
   const withResults = [];
   for (const [short, data] of Object.entries(perRound)) {
-    if (writeIfChanged(path.join(outDir, short + '.json'), { year: Number(YEAR), cls, short, globals: data })) written++;
+    if (writeRoundFile(path.join(outDir, short + '.json'), { year: Number(YEAR), cls, short, globals: data })) written++;
     if (RESULT_GLOBALS.some(g => data[g] && hasContent(data[g][short]))) withResults.push(short);
   }
   // Remove files of rounds that no longer exist in the source data.

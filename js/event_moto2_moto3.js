@@ -1669,6 +1669,7 @@
       const sectionEl = document.getElementById('rac-progression-section');
       if (!sectionEl) return;
       if (!currentGpShort) currentGpShort = window.CURRENT_EVENT_SHORT;
+      if (typeof updateFavoriteHints === 'function') updateFavoriteHints(currentGpShort);
       if (!currentGpShort) return;
 
       const sessionLapData = (typeof EVENT_LAP_CHARTS_DATA !== 'undefined' && EVENT_LAP_CHARTS_DATA['RAC']) ? EVENT_LAP_CHARTS_DATA['RAC'][currentGpShort] : null;
@@ -2013,7 +2014,7 @@
               <h1 class="event-title">${gp.name}</h1>
               <div class="event-meta">
                 <span class="meta-item">${flagHtml} ${gp.circuit} &middot; ${gp.location}</span>
-                <span class="meta-item">📅 ${gp.date}</span>
+                <span class="meta-item">📅 ${gp.date}</span>${window.EVENT_ROUND_UPDATED ? `<span class="meta-item meta-updated">Updated <b>${window.EVENT_ROUND_UPDATED}</b></span>` : ''}
               </div>
             </div>
           </div>
@@ -2693,10 +2694,10 @@
         const latest = await latestRoundWithData(EVENT_CLASS.id, year, GP_ROUNDS);
         round = latest ? latest.round : GP_ROUNDS[0].round;
       }
-      const roundIdx = GP_ROUNDS.findIndex(r => r.round === round);
+      const roundIdx = GP_ROUNDS.findIndex(r => r.round === round || String(r.short || '').toUpperCase() === round);
       const gp = GP_ROUNDS[roundIdx >= 0 ? roundIdx : 0];
       // Shareable address: put year and GP in the link if they were not there
-      if (!params.round || !params.year) {
+      if (!params.round || !params.year || params.round !== gp.round) {
         const q = new URLSearchParams(location.search);
         q.set('year', year); q.set('round', gp.round);
         history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
