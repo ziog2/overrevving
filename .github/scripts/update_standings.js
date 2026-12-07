@@ -216,6 +216,9 @@ async function main() {
       const standings = (standingsData.classification && standingsData.classification.rider) || [];
 
       const officialPts = {};
+      const riderInfo = {}; // team, manufacturer, number, nationality for the standings tables
+      const own = (o, k) => (o && Object.prototype.hasOwnProperty.call(o, k)) ? o[k] : undefined;
+      const pickName = v => (v && typeof v === 'object') ? (v.name || v.full_name || v.short_name || '') : (typeof v === 'string' ? v : '');
       for (const c of standings) {
         if (!c.rider || !c.rider.full_name) continue;
         let name = c.rider.full_name.trim();
@@ -223,6 +226,16 @@ async function main() {
         if (name.includes("Munoz") || name.includes("Mu.oz")) name = "Daniel Muñoz";
         if (name.includes("Oncu") || name.includes(".ncu")) name = "Deniz Öncü";
         officialPts[name] = parseFloat(c.points || 0);
+        const info = {};
+        const team = pickName(own(c, 'team')) || pickName(own(c, 'team_name'));
+        const manu = pickName(own(c, 'constructor')) || pickName(own(c, 'manufacturer')) || pickName(own(own(c, 'team'), 'constructor'));
+        const numb = c.rider.number || (c.rider.current_career_step && c.rider.current_career_step.number);
+        const nat = (c.rider.country && (c.rider.country.iso || c.rider.country.name)) || c.rider.nationality || '';
+        if (team) info.team = String(team).trim();
+        if (manu) info.manufacturer = manu.trim();
+        if (numb) info.number = numb;
+        if (nat && typeof nat === 'string') info.nat = nat;
+        riderInfo[name] = info;
       }
 
       const riderMatrix = {};
@@ -292,6 +305,7 @@ async function main() {
 
         cleanRiders.push({
           name: name,
+          ...(riderInfo[name] || {}),
           pts: Number.isInteger(officialTotal) ? officialTotal : officialTotal,
           history: totHist,
           sprint_pts: Number.isInteger(sprPts) ? sprPts : sprPts,

@@ -1,0 +1,116 @@
+// Overrevving – riders', constructors' and teams' standings in the F1 format, shared by the season pages.
+// Rider row: pos · colour bar · "First LAST" + team · wins · points + gap to the leader · ★
+(function () {
+  'use strict';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function num(v) { return +(+v || 0).toFixed(1); }
+  function title(w) { return w === w.toUpperCase() && w.length > 1 ? w.charAt(0) + w.slice(1).toLowerCase() : w; }
+
+  // Manufacturer / team colour from the name (motorcycle series)
+  var BRANDS = [
+    [/ducati|gresini|pertamina|vr46|aruba|barni|motocorsa|go eleven/i, '#d4001a'],
+    [/aprilia|trackhouse/i, '#41bfe3'],
+    [/ktm|tech ?3|red bull|intact|leopard/i, '#ff6600'],
+    [/honda|lcr/i, '#e2231a'],
+    [/yamaha|pramac|gyts|ten kate|gmt94/i, '#1d4ed8'],
+    [/bmw|rokit/i, '#3388ff'],
+    [/bimota|kawasaki|kryt/i, '#2fbf4a'],
+    [/kalex/i, '#8a8a99'],
+    [/boscoscuro/i, '#d8c27a'],
+    [/forward/i, '#c3c3c3'],
+    [/gasgas/i, '#e60012'],
+    [/husqvarna/i, '#2f4b8f'],
+    [/cfmoto/i, '#1aa7b8'],
+    [/triumph/i, '#9aa3ad']
+  ];
+  function brandColour(name) {
+    for (var i = 0; i < BRANDS.length; i++) if (BRANDS[i][0].test(name || '')) return BRANDS[i][1];
+    return '#666';
+  }
+  window.standingsBrandColour = brandColour;
+
+  function gapCell(i, lead, pts) {
+    return '<td class="r"><b>' + pts + '</b>' + (i ? '<span class="gap">−' + num(lead - pts) + '</span>' : '') + '</td>';
+  }
+
+  // opts: { cat, mode ('overall'|'sprint'|'long'), pts(r, mode), colour(name), wins: { name: n }, onFav: 'fnName' }
+  window.renderRiderStandings = function (el, riders, opts) {
+    opts = opts || {};
+    if (!riders.length) { el.innerHTML = '<div class="empty">No data available</div>'; return; }
+    var mode = opts.mode || 'overall';
+    var rows = riders.map(function (r) { return { r: r, pts: num(opts.pts ? opts.pts(r, mode) : r.pts) }; });
+    rows.sort(function (a, b) { return b.pts - a.pts; });
+    var favs;
+    try { favs = new Set(JSON.parse(localStorage.getItem('overrevving_favorites') || '[]')); } catch (e) { favs = new Set(); }
+    var wins = opts.wins || {};
+    var showWins = mode !== 'sprint';
+    var lead = rows[0].pts;
+    var h = '<table class="data-table"><thead><tr><th>Pos</th><th>Rider</th><th class="r">' + (showWins ? 'Wins' : '') +
+      '</th><th class="r">Pts</th><th class="star-col"></th></tr></thead><tbody>';
+    rows.forEach(function (x, i) {
+      var r = x.r, key = opts.cat + ':' + r.name, fav = favs.has(key);
+      var parts = String(r.name).trim().split(' ');
+      var first = parts.length > 1 ? parts[0] : '', last = parts.length > 1 ? parts.slice(1).map(title).join(' ') : r.name;
+      var team = r.team || '';
+      var col = (opts.colour && opts.colour(r.name)) || brandColour(team);
+      h += '<tr class="pos-' + (i + 1) + (fav ? ' favorite' : '') + '" data-fav="' + esc(key) + '"><td>' + (i + 1) + '</td>' +
+        '<td class="name"><span class="team-bar" style="background:' + esc(col) + '"></span><span>' +
+        esc(first) + ' <b>' + esc(last) + '</b>' +
+        (team ? '<span class="sub">' + esc(team) + '</span>' : '') + '</span></td>' +
+        '<td class="r muted">' + (showWins && wins[r.name] ? wins[r.name] : '') + '</td>' + gapCell(i, lead, x.pts) +
+        '<td class="star-col"><button class="fav-btn' + (fav ? ' active' : '') + '" onclick="' + (opts.onFav || 'toggleFav') +
+        '(\'' + esc(key).replace(/'/g, "\\'") + '\')" title="Favourite rider">★</button></td></tr>';
+    });
+    el.innerHTML = h + '</tbody></table>';
+  };
+
+  // Constructors or teams. opts: { label, wins: { name: n } }
+  window.renderTeamStandings = function (el, rows, opts) {
+    opts = opts || {};
+    if (!rows.length) { el.innerHTML = '<div class="empty">No data available yet</div>'; return; }
+    var wins = opts.wins || {};
+    var anyWins = Object.keys(wins).length > 0;
+    var lead = num(rows[0].pts);
+    var h = '<table class="data-table"><thead><tr><th>Pos</th><th>' + esc(opts.label || 'Team') + '</th>' +
+      (anyWins ? '<th class="r">Wins</th>' : '') + '<th class="r">Pts</th></tr></thead><tbody>';
+    rows.forEach(function (t, i) {
+      var name = /^[A-Z0-9 \-]+$/.test(t.name) ? t.name.split(' ').map(title).join(' ').replace(/^Ktm$/, 'KTM').replace(/^Bmw$/, 'BMW') : t.name;
+      h += '<tr class="pos-' + (i + 1) + '"><td>' + (i + 1) + '</td><td class="name"><span class="team-bar" style="background:' +
+        brandColour(t.name) + '"></span><span>' + esc(name) + '</span></td>' +
+        (anyWins ? '<td class="r muted">' + (wins[t.name] || '') + '</td>' : '') + gapCell(i, lead, num(t.pts)) + '</tr>';
+    });
+    el.innerHTML = h + '</tbody></table>';
+  };
+
+  // Wins of a constructor/team: sum of its riders' wins, matching riders[field] with the table names
+  window.aggregateWins = function (riders, wins, field, rows) {
+    var out = {};
+    rows.forEach(function (t) {
+      var tn = String(t.name).toLowerCase();
+      riders.forEach(function (r) {
+        var v = String(r[field] || '').toLowerCase();
+        if (v && wins[r.name] && (v === tn || v.indexOf(tn) >= 0 || tn.indexOf(v) >= 0)) out[t.name] = (out[t.name] || 0) + wins[r.name];
+      });
+    });
+    return out;
+  };
+
+  // Main race wins per rider from data/grid/<year>/<cat>.json (SBK cells hold "Race 1·Race 2")
+  window.loadStandingsWins = function (cat, year) {
+    if (!window.getResultsGridData) return Promise.resolve({});
+    return window.getResultsGridData(cat, year).then(function (g) {
+      var wins = {};
+      (g.riders || []).forEach(function (rd) {
+        (rd.cells || []).forEach(function (c) {
+          String(c && c[0] || '').split('·').forEach(function (p) { if (p === '1') wins[rd.name] = (wins[rd.name] || 0) + 1; });
+        });
+      });
+      return wins;
+    }).catch(function () { return {}; });
+  };
+})();
