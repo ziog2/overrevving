@@ -22,7 +22,8 @@
     if (!seasonPromise) {
       seasonPromise = getJson('data/season.json')
         .then(function (s) { return String(s.year); })
-        .catch(function () { return String(new Date().getFullYear()); });
+        .catch(function () { return String(new Date().getFullYear()); })
+        .then(function (y) { window.OVR_SEASON_YEAR = y; return y; });
     }
     return seasonPromise;
   };

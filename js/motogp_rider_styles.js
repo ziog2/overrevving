@@ -125,9 +125,11 @@
   }
 
   function getMotoGPRiderStyles(year) {
-    // Unknown or missing year: use the most recent season that has colours.
+    // Missing year: the season shown by the site (OVR_SEASON_YEAR), else the latest season
+    // that has already started by calendar year, so next year's line-ups never leak into this one.
     const years = Object.keys(MOTOGP_RIDER_STYLES_BY_YEAR).map(Number).sort((a, b) => b - a);
-    const y = Number(year) || years[0];
+    const thisYear = new Date().getFullYear();
+    const y = Number(year) || Number(root.OVR_SEASON_YEAR) || years.find(v => v <= thisYear) || years[years.length - 1];
     return MOTOGP_RIDER_STYLES_BY_YEAR[y] || MOTOGP_RIDER_STYLES_BY_YEAR[years[0]];
   }
 

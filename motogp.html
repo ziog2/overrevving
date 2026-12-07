@@ -430,6 +430,7 @@ function switchStandingsMode(mode) {
 async function init() {
   SEASON_YEAR = await siteSeasonYear();
   showSeasonYear(SEASON_YEAR);
+  if (typeof getMotoGPRiderStyles === 'function') RIDER_STYLES = getMotoGPRiderStyles(SEASON_YEAR);
   const cal = await loadSeasonCalendar(SEASON_YEAR);
   if (cal) {
     CALENDAR = ((cal.series && cal.series.motogp) || []).map(ev => ({ ...ev, round: 'R' + String(ev.round).padStart(2, '0') }));
@@ -623,7 +624,8 @@ const LINE_COLORS = [
   '#e67e22', '#1abc9c', '#e84393', '#00cec9', '#fdcb6e'
 ];
 
-const RIDER_STYLES = (typeof getMotoGPRiderStyles === 'function') ? getMotoGPRiderStyles() : {};
+// Colours of the season shown (set again in init() once the season year is known)
+let RIDER_STYLES = (typeof getMotoGPRiderStyles === 'function') ? getMotoGPRiderStyles() : {};
 
 const logoImg = new Image();
 logoImg.src = 'logo.png';
