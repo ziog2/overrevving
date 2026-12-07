@@ -1410,7 +1410,7 @@
       // Update badge
       const badgeEl = document.getElementById('rac-density-badge');
       if (badgeEl) {
-        badgeEl.textContent = 'L2 - L' + maxFlyingLapNum + ' · Excludes Lap 1';
+        badgeEl.innerHTML = 'L2 - L' + maxFlyingLapNum + ' · Excludes Lap 1 · <span style="text-transform:none">σ</span> = consistency';
       }
 
       // Compute Y scale bounds
@@ -1418,7 +1418,9 @@
       const yMax = Math.ceil((globalSlowest + 0.3) * 2) / 2;
 
       // X Labels: 2-line array ['P1', 'A. Ogura'] for clean display
-      const xLabels = densityRiders.map(r => [r.posLabel, r.formattedName]);
+      // Consistency σ (clean laps) under each rider: lower = steadier
+      densityRiders.forEach(r => { r.sigma = (typeof getRiderConsistency === 'function') ? getRiderConsistency(currentGpShort, sessionKey, r.name, r.laps) : null; });
+      const xLabels = densityRiders.map(r => r.sigma != null ? [r.posLabel, r.formattedName, '\u03C3 ' + r.sigma.toFixed(3)] : [r.posLabel, r.formattedName]);
 
       const chartData = {
         labels: xLabels,
@@ -1475,7 +1477,8 @@
                     ' Best lap: ' + formatLapTime(r.fastest) + (r.bestLapNum ? (' (Lap ' + r.bestLapNum + ')') : ''),
                     ' Slowest lap: ' + formatLapTime(r.slowest) + (r.worstLapNum ? (' (Lap ' + r.worstLapNum + ')') : ''),
                     ' Lap time spread: +' + deltaEscursione + 's',
-                    ' Valid laps: ' + r.laps.length
+                    ' Valid laps: ' + r.laps.length,
+                    ...(r.sigma != null ? [' Consistency \u03C3: ' + r.sigma.toFixed(3) + 's (clean laps: no lap 1, no last lap, within 107% of median)'] : [])
                   ];
                 }
               }
@@ -1954,7 +1957,7 @@
 
       function renderRaceRows(items) {
         if (isRaceCancelled) {
-          return `<tr><td colspan="4" style="text-align:center; padding: 32px 16px;">
+          return `<tr><td colspan="5" style="text-align:center; padding: 32px 16px;">
             <div style="display:inline-block; padding: 6px 14px; background: rgba(231, 76, 60, 0.15); border: 1px solid rgba(231, 76, 60, 0.4); border-radius: 6px; color: #ff6b6b; font-weight: 600; font-size: 13px; margin-bottom: 6px;">
               🛑 Race Cancelled
             </div>
@@ -1964,7 +1967,7 @@
           </td></tr>`;
         }
         if (!items || items.length === 0) {
-          return '<tr><td colspan="4" style="text-align:center; padding: 24px; color: var(--text-sub);">No Race data available for this round.</td></tr>';
+          return '<tr><td colspan="5" style="text-align:center; padding: 24px; color: var(--text-sub);">No Race data available for this round.</td></tr>';
         }
         let html = '';
         items.forEach((r, idx) => {
@@ -1985,6 +1988,7 @@
             <td>
               <div class="rider-name">${formatName(rawName)}</div>
             </td>
+            ${gridGainCell(gridPosMap, rawName, posNum, isDNF)}
             <td class="pts-scored" style="${isDNF ? 'color: #666;' : ''}">${pts}</td>
           </tr>`;
         });
@@ -1997,6 +2001,7 @@
       const q1Rows = renderStandardRows(q1Results);
       const q2Rows = renderStandardRows(q2Results);
       const gridRows = renderGridRows(gridResults);
+      const gridPosMap = (typeof buildGridPosMap === 'function') ? buildGridPosMap(gridResults) : {};
       const raceRows = renderRaceRows(raceResults);
 
       const flagHtml = gp.countryCode ? `<img src="https://flagcdn.com/w20/${gp.countryCode}.png" srcset="https://flagcdn.com/w40/${gp.countryCode}.png 2x" class="flag-img" alt="${gp.location}">` : '';
@@ -2170,13 +2175,14 @@
             <div class="col-card" data-session="race">
               <div class="col-header race-header"><div class="col-header-title">&#x1F3C1; RACE</div><div class="col-header-sub" id="race-weather">${raceW}</div></div>
               <table class="standings-table" style="table-layout: fixed;">
-                <colgroup><col style="width: 22px;"><col style="width: 24px;"><col style="width: 210px;"><col style="width: 69px;"></colgroup>
+                <colgroup><col style="width: 22px;"><col style="width: 24px;"><col style="width: 180px;"><col style="width: 34px;"><col style="width: 65px;"></colgroup>
                 <thead>
                   <tr>
                     <th class="star-col"></th>
                     <th style="text-align:center">#</th>
                     <th>Rider</th>
-                    <th style="text-align:right">Pts</th>
+                    <th style="text-align:center" title="Places gained (▲) or lost (▼) from the grid">±</th>
+                  <th style="text-align:right">Pts</th>
                   </tr>
                 </thead>
                 <tbody>${raceRows}</tbody>
