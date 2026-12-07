@@ -155,7 +155,7 @@
           borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0.15 };
       }) },
       options: { maintainAspectRatio: false, interaction: { mode: 'nearest', intersect: false },
-        plugins: { legend: { position: 'bottom' }, tooltip: { itemSort: function (a, b) { return b.parsed.y - a.parsed.y; } } },
+        plugins: { legend: { position: 'top' }, tooltip: { itemSort: function (a, b) { return b.parsed.y - a.parsed.y; } } },
         scales: { y: { beginAtZero: true, title: { display: true, text: 'Points' } } } }
     });
   }

@@ -28,7 +28,7 @@
     try { favs = new Set(JSON.parse(localStorage.getItem('overrevving_favorites') || '[]')); } catch (e) { favs = new Set(); }
     model.riders.forEach(function (rd) {
       var fav = model.cat && favs.has(model.cat + ':' + rd.name);
-      h += '<tr' + (fav ? ' class="favorite"' : '') + '><td class="rg-sticky">' + (fav ? '<span class="rg-star">★</span>' : '') + '<span class="rg-bar"' + (rd.col ? ' style="background:' + esc(rd.col) + '"' : '') + '></span>' +
+      h += '<tr><td class="rg-sticky' + (fav ? ' rg-fav' : '') + '">' + (fav ? '<span class="rg-star">★</span>' : '') + '<span class="rg-bar"' + (rd.col ? ' style="background:' + esc(rd.col) + '"' : '') + '></span>' +
         esc(rd.label || rd.name) + '</td>';
       rd.cells.forEach(function (c) {
         h += '<td class="cell ' + esc(c[1] || '') + '"' + (c[3] ? ' title="' + esc(c[3]) + '"' : '') + '>' + esc(c[0]) +

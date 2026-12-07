@@ -296,7 +296,7 @@
     F1.chart('chart-laps', {
       type: 'line', data: { labels: labels, datasets: datasets },
       options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-        plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: function (c) { return c.dataset.label + '  ' + lap(c.parsed.y); } },
+        plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: function (c) { return c.dataset.label + '  ' + lap(c.parsed.y); } },
           itemSort: function (a, b) { return a.parsed.y - b.parsed.y; } } },
         scales: { x: { title: { display: true, text: 'Lap' } }, y: { ticks: { callback: function (v) { return lap(v); } } } } }
     });
@@ -324,7 +324,7 @@
           borderWidth: 1.6, pointRadius: 0, pointHoverRadius: 3, spanGaps: true, tension: 0 };
       }) },
       options: { maintainAspectRatio: false, interaction: { mode: 'nearest', intersect: false },
-        plugins: { legend: { position: 'bottom' } },
+        plugins: { legend: { position: 'top' } },
         scales: { y: { reverse: true, min: 1, max: nums.length, ticks: { stepSize: 1 } }, x: { title: { display: true, text: 'Lap' } } } }
     });
   }
@@ -342,7 +342,7 @@
           borderDash: dash[k], borderWidth: 1.6, pointRadius: 0, pointHoverRadius: 3, tension: 0.1 };
       }) },
       options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-        plugins: { legend: { position: 'bottom' }, tooltip: { itemSort: function (a, b) { return a.parsed.y - b.parsed.y; },
+        plugins: { legend: { position: 'top' }, tooltip: { itemSort: function (a, b) { return a.parsed.y - b.parsed.y; },
           callbacks: { label: function (c) { return c.dataset.label + '  +' + c.parsed.y.toFixed(1) + ' s'; } } } },
         scales: { y: { reverse: true, beginAtZero: true, title: { display: true, text: 'Seconds' } }, x: { title: { display: true, text: 'Lap (same drivers as the lap-time chart)' } } } }
     });
@@ -443,7 +443,7 @@
         { label: 'Air', data: w.series.map(function (p) { return p[1]; }), borderColor: '#3498db', backgroundColor: '#3498db', pointRadius: 0, borderWidth: 2 },
         { label: 'Rain', type: 'bar', data: w.series.map(function (p) { return p[3] ? Math.max.apply(null, w.track || [40]) : null; }), backgroundColor: 'rgba(52,152,219,0.25)', yAxisID: 'y' }
       ] },
-      options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom' } },
+      options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'top' } },
         scales: { x: { title: { display: true, text: 'Minutes from session start' } } } }
     });
   }

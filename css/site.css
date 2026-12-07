@@ -361,7 +361,7 @@ tbody tr.favorite td { background: transparent !important; }
 .rg-legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 10px 14px 12px; font-size: var(--fs-xs); color: var(--text-sub); }
 .rg-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .rg-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-.rg-table tr.favorite td.rg-sticky { background: #2a1f3a !important; }
+.rg-table td.rg-sticky.rg-fav { background: #2a1f3a; }
 .rg-star { color: var(--gold); font-size: 10px; margin-right: 4px; }
 .rg-empty { padding: 30px; text-align: center; font-size: var(--fs-md); color: #777; }
 
