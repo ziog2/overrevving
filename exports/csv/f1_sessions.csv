@@ -1,4 +1,265 @@
 Season,Round,Event,Session,Session_Start,Driver_Number,Driver_Code,Driver_Name,Team,Position,Laps,Duration_s,Best_Lap_s,Best_Lap_Number,Top_Speed_kmh,Status,Q1_s,Q2_s,Q3_s
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,63,RUS,George Russell,Mercedes,1,27,91.666,91.666,14,285,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,12,ANT,Kimi Antonelli,Mercedes,2,26,91.692,91.692,12,285,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,1,NOR,Lando Norris,McLaren,3,20,91.798,91.798,14,281,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,81,PIA,Oscar Piastri,McLaren,4,23,91.865,91.865,15,297,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,16,LEC,Charles Leclerc,Ferrari,5,25,91.955,91.955,17,290,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,44,HAM,Lewis Hamilton,Ferrari,6,23,92.04,92.04,13,284,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,3,VER,Max Verstappen,Red Bull Racing,7,27,92.457,92.457,9,290,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,30,LAW,Liam Lawson,Racing Bulls,8,27,92.529,92.529,18,286,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,9,23,92.601,92.601,15,281,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,10,29,92.665,92.665,21,297,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,5,BOR,Gabriel Bortoleto,Audi,11,27,92.759,92.759,17,286,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,27,HUL,Nico Hulkenberg,Audi,12,26,92.798,92.798,12,284,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,13,27,92.803,92.803,12,290,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,14,27,92.9,92.9,13,281,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,10,GAS,Pierre Gasly,Alpine,15,25,92.978,92.978,15,291,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,43,COL,Franco Colapinto,Alpine,16,24,93.361,93.361,16,284,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,55,SAI,Carlos Sainz,Williams,17,26,93.383,93.383,8,294,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,23,ALB,Alexander Albon,Williams,18,22,93.697,93.697,17,281,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,11,PER,Sergio Perez,Cadillac,19,18,94.221,94.221,12,288,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,77,BOT,Valtteri Bottas,Cadillac,20,24,94.49,94.49,15,293,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,18,STR,Lance Stroll,Aston Martin,21,22,95.294,95.294,19,277,,,,
+2026,3,Japan,Practice 1,2026-03-27T02:30:00Z,34,CRA,Jak Crawford,Aston Martin,22,11,96.362,96.362,10,269,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,81,PIA,Oscar Piastri,McLaren,1,29,90.133,90.133,9,292,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,28,90.225,90.225,10,288,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,63,RUS,George Russell,Mercedes,3,29,90.338,90.338,12,281,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,1,NOR,Lando Norris,McLaren,4,17,90.649,90.649,10,289,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,16,LEC,Charles Leclerc,Ferrari,5,28,90.846,90.846,10,293,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,44,HAM,Lewis Hamilton,Ferrari,6,27,90.98,90.98,15,280,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,27,HUL,Nico Hulkenberg,Audi,7,27,91.441,91.441,11,295,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,23,ALB,Alexander Albon,Williams,8,30,91.496,91.496,12,285,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,9,28,91.498,91.498,12,295,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,3,VER,Max Verstappen,Red Bull Racing,10,29,91.509,91.509,10,288,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,11,30,91.532,91.532,14,283,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,30,LAW,Liam Lawson,Racing Bulls,12,31,91.59,91.59,14,289,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,55,SAI,Carlos Sainz,Williams,13,30,91.608,91.608,12,289,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,10,GAS,Pierre Gasly,Alpine,14,29,91.734,91.734,15,291,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,15,29,91.759,91.759,11,284,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,5,BOR,Gabriel Bortoleto,Audi,16,11,91.933,91.933,8,284,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,43,COL,Franco Colapinto,Alpine,17,28,92.438,92.438,10,288,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,77,BOT,Valtteri Bottas,Cadillac,18,28,92.615,92.615,9,290,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,14,ALO,Fernando Alonso,Aston Martin,19,24,93.596,93.596,16,288,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,11,PER,Sergio Perez,Cadillac,20,14,93.689,93.689,4,286,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,18,STR,Lance Stroll,Aston Martin,21,21,93.951,93.951,15,280,,,,
+2026,3,Japan,Practice 2,2026-03-27T06:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,22,1,,,,149,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,12,ANT,Kimi Antonelli,Mercedes,1,18,89.362,89.362,11,281,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,63,RUS,George Russell,Mercedes,2,18,89.616,89.616,11,282,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,16,LEC,Charles Leclerc,Ferrari,3,20,90.229,90.229,6,286,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,81,PIA,Oscar Piastri,McLaren,4,19,90.364,90.364,10,282,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,44,HAM,Lewis Hamilton,Ferrari,5,23,90.383,90.383,18,283,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,1,NOR,Lando Norris,McLaren,6,13,90.6,90.6,8,279,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,27,HUL,Nico Hulkenberg,Audi,7,21,90.658,90.658,12,286,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,3,VER,Max Verstappen,Red Bull Racing,8,22,90.91,90.91,15,288,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,5,BOR,Gabriel Bortoleto,Audi,9,21,91.0,91.0,14,288,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,10,GAS,Pierre Gasly,Alpine,10,20,91.082,91.082,16,282,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,11,21,91.094,91.094,14,287,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,30,LAW,Liam Lawson,Racing Bulls,12,21,91.097,91.097,18,287,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,13,17,91.288,91.288,7,285,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,14,22,91.326,91.326,18,285,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,15,18,91.558,91.558,8,281,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,23,ALB,Alexander Albon,Williams,16,20,91.733,91.733,14,285,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,43,COL,Franco Colapinto,Alpine,17,25,91.759,91.759,23,279,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,55,SAI,Carlos Sainz,Williams,18,26,91.829,91.829,19,309,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,77,BOT,Valtteri Bottas,Cadillac,19,20,92.503,92.503,15,289,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,11,PER,Sergio Perez,Cadillac,20,18,92.54,92.54,13,283,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,18,STR,Lance Stroll,Aston Martin,21,19,93.485,93.485,12,276,,,,
+2026,3,Japan,Practice 3,2026-03-28T02:30:00Z,14,ALO,Fernando Alonso,Aston Martin,22,14,93.529,93.529,10,282,,,,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,15,,88.778,11,282,,90.035,89.048,88.778
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,63,RUS,George Russell,Mercedes,2,21,,89.076,17,282,,89.967,89.686,89.076
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,81,PIA,Oscar Piastri,McLaren,3,20,,89.132,16,285,,90.2,89.451,89.132
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,16,LEC,Charles Leclerc,Ferrari,4,18,,89.303,11,285,,89.915,89.303,89.405
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,1,NOR,Lando Norris,McLaren,5,20,,89.409,16,283,,90.401,89.795,89.409
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,44,HAM,Lewis Hamilton,Ferrari,6,20,,89.567,16,284,,90.309,89.589,89.567
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,10,GAS,Pierre Gasly,Alpine,7,18,,89.691,17,285,,90.584,89.874,89.691
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,8,17,,89.978,14,290,,90.662,90.104,89.978
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,5,BOR,Gabriel Bortoleto,Audi,9,20,,89.99,13,288,,90.359,89.99,90.274
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,10,21,,90.109,14,288,,90.781,90.109,90.319
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,3,VER,Max Verstappen,Red Bull Racing,11,12,,90.262,11,286,,90.519,90.262,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,12,15,,90.309,14,282,,90.915,90.309,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,27,HUL,Nico Hulkenberg,Audi,13,14,,90.358,7,287,,90.358,90.387,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,30,LAW,Liam Lawson,Racing Bulls,14,15,,90.495,14,291,,90.657,90.495,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,43,COL,Franco Colapinto,Alpine,15,12,,90.627,11,283,,90.931,90.627,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,55,SAI,Carlos Sainz,Williams,16,15,,90.927,8,291,,90.927,91.033,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,23,ALB,Alexander Albon,Williams,17,9,,91.088,8,287,,91.088,,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,18,9,,91.09,8,278,,91.09,,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,11,PER,Sergio Perez,Cadillac,19,6,,92.206,5,283,,92.206,,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,77,BOT,Valtteri Bottas,Cadillac,20,9,,92.33,8,286,,92.33,,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,14,ALO,Fernando Alonso,Aston Martin,21,9,,92.646,8,282,,92.646,,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,18,STR,Lance Stroll,Aston Martin,22,9,,92.92,5,277,,92.92,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,41,89.31,89.31,36,324,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,3,VER,Max Verstappen,Red Bull Racing,2,41,89.607,89.607,35,333,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,81,PIA,Oscar Piastri,McLaren,3,35,89.758,60.351,35,315,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,44,HAM,Lewis Hamilton,Ferrari,4,35,89.777,89.777,30,324,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,12,ANT,Kimi Antonelli,Mercedes,5,24,90.079,90.079,8,323,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,63,RUS,George Russell,Mercedes,6,34,90.1,90.1,26,325,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,1,NOR,Lando Norris,McLaren,7,35,90.208,90.208,13,323,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,10,GAS,Pierre Gasly,Alpine,8,34,90.587,90.587,29,318,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,9,40,90.873,90.873,35,321,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,55,SAI,Carlos Sainz,Williams,10,37,90.93,90.93,32,327,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,43,COL,Franco Colapinto,Alpine,11,33,91.015,91.015,27,322,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,23,ALB,Alexander Albon,Williams,12,39,91.024,91.024,33,326,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,13,35,91.091,91.091,29,325,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,5,BOR,Gabriel Bortoleto,Audi,14,28,91.111,91.111,23,328,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,27,HUL,Nico Hulkenberg,Audi,15,33,91.595,91.595,14,322,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,16,36,91.635,91.635,33,318,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,30,LAW,Liam Lawson,Racing Bulls,17,41,91.648,91.648,34,319,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,11,PER,Sergio Perez,Cadillac,18,25,92.047,92.047,22,314,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,14,ALO,Fernando Alonso,Aston Martin,19,29,92.593,92.593,26,305,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,77,BOT,Valtteri Bottas,Cadillac,20,33,92.762,92.762,28,312,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,21,41,92.862,92.862,34,320,,,,
+2026,4,Miami,Practice 1,2026-05-01T16:00:00Z,18,STR,Lance Stroll,Aston Martin,22,28,92.959,92.959,24,301,,,,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,1,NOR,Lando Norris,McLaren,1,15,,87.869,14,322,,88.723,89.366,87.869
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,12,ANT,Kimi Antonelli,Mercedes,2,14,,88.091,13,333,,89.312,89.209,88.091
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,81,PIA,Oscar Piastri,McLaren,3,11,,88.108,10,324,,89.169,88.506,88.108
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,16,LEC,Charles Leclerc,Ferrari,4,15,,88.239,14,328,,88.733,88.333,88.239
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,3,VER,Max Verstappen,Red Bull Racing,5,12,,88.461,11,327,,89.801,89.093,88.461
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,63,RUS,George Russell,Mercedes,6,15,,88.493,14,333,,89.659,88.903,88.493
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,44,HAM,Lewis Hamilton,Ferrari,7,15,,88.618,14,327,,89.255,88.841,88.618
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,43,COL,Franco Colapinto,Alpine,8,15,,89.32,14,328,,90.386,89.527,89.32
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,9,15,,89.422,14,322,,90.352,89.75,89.422
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,10,GAS,Pierre Gasly,Alpine,10,15,,89.474,14,328,,89.984,89.973,89.474
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,5,BOR,Gabriel Bortoleto,Audi,11,12,,89.994,8,322,,90.561,89.994,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,27,HUL,Nico Hulkenberg,Audi,12,12,,90.019,8,319,,90.27,90.019,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,13,9,,90.116,8,325,,90.614,90.116,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,55,SAI,Carlos Sainz,Williams,14,12,,90.224,8,336,,90.987,90.224,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,15,9,,90.573,8,320,,90.872,90.573,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,30,LAW,Liam Lawson,Racing Bulls,16,5,,91.043,4,318,,91.043,,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,17,6,,91.245,5,320,,91.245,,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,11,PER,Sergio Perez,Cadillac,18,3,,91.255,2,318,,91.255,,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,23,ALB,Alexander Albon,Williams,19,6,,90.216,8,331,,91.322,90.216,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,77,BOT,Valtteri Bottas,Cadillac,20,6,,91.826,5,319,,91.826,,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,14,ALO,Fernando Alonso,Aston Martin,,6,,92.49,4,308,,101.311,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,1,NOR,Lando Norris,McLaren,1,19,1755.045,91.885,10,307,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,81,PIA,Oscar Piastri,McLaren,2,19,1758.811,92.079,16,311,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,16,LEC,Charles Leclerc,Ferrari,3,19,1761.296,91.964,11,328,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,63,RUS,George Russell,Mercedes,4,19,1767.996,92.387,10,337,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,3,VER,Max Verstappen,Red Bull Racing,5,19,1768.684,92.201,19,338,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,12,ANT,Kimi Antonelli,Mercedes,6,19,1768.822,91.932,11,327,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,44,HAM,Lewis Hamilton,Ferrari,7,19,1776.71,92.448,6,314,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,10,GAS,Pierre Gasly,Alpine,8,19,1785.57,93.072,10,313,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,9,19,1790.391,93.119,10,317,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,43,COL,Franco Colapinto,Alpine,10,19,1792.015,93.139,6,322,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,11,19,1812.017,94.409,6,316,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,12,19,1812.41,94.524,6,319,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,55,SAI,Carlos Sainz,Williams,13,19,1813.549,94.008,5,324,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,30,LAW,Liam Lawson,Racing Bulls,14,19,1814.403,94.204,10,313,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,14,ALO,Fernando Alonso,Aston Martin,15,19,1831.112,94.72,11,321,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,11,PER,Sergio Perez,Cadillac,16,19,1831.736,95.015,6,308,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,18,STR,Lance Stroll,Aston Martin,17,19,1832.671,95.009,10,307,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,23,ALB,Alexander Albon,Williams,18,19,1843.218,93.473,18,327,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,77,BOT,Valtteri Bottas,Cadillac,19,19,1844.642,95.856,10,311,,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,27,HUL,Nico Hulkenberg,Audi,,0,,,,,DNS,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,,0,,,,,DNS,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,5,BOR,Gabriel Bortoleto,Audi,,,,94.174,8,312,DSQ,,,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,17,,87.798,14,327,,88.653,88.289,87.798
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,3,VER,Max Verstappen,Red Bull Racing,2,15,,87.964,14,324,,89.099,88.116,87.964
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,16,LEC,Charles Leclerc,Ferrari,3,21,,88.143,17,324,,88.938,88.315,88.143
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,1,NOR,Lando Norris,McLaren,4,20,,88.183,16,321,,89.183,88.92,88.183
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,63,RUS,George Russell,Mercedes,5,18,,88.197,14,326,,89.492,88.477,88.197
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,44,HAM,Lewis Hamilton,Ferrari,6,21,,88.319,20,326,,89.483,88.477,88.319
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,81,PIA,Oscar Piastri,McLaren,7,20,,88.332,13,317,,89.92,88.332,88.5
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,43,COL,Franco Colapinto,Alpine,8,19,,88.762,16,327,,89.584,88.975,88.762
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,10,GAS,Pierre Gasly,Alpine,9,20,,88.81,19,327,,89.914,89.07,88.81
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,27,HUL,Nico Hulkenberg,Audi,10,14,,89.439,13,326,,89.645,89.439,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,30,LAW,Liam Lawson,Racing Bulls,11,14,,89.499,13,321,,89.595,89.499,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,12,12,,89.34,5,326,,89.34,89.567,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,55,SAI,Carlos Sainz,Williams,13,15,,89.54,8,322,,89.54,89.568,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,14,15,,89.772,14,324,,89.838,89.772,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,23,ALB,Alexander Albon,Williams,15,15,,89.72,8,321,,89.72,89.946,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,16,9,,90.133,8,322,,90.133,,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,14,ALO,Fernando Alonso,Aston Martin,17,8,,91.098,5,303,,91.098,,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,18,STR,Lance Stroll,Aston Martin,18,9,,91.164,5,307,,91.164,,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,77,BOT,Valtteri Bottas,Cadillac,19,9,,91.629,8,306,,91.629,,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,11,PER,Sergio Perez,Cadillac,20,9,,91.967,8,318,,91.967,,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,5,BOR,Gabriel Bortoleto,Audi,21,3,,93.737,2,281,,93.737,,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,,0,,88.789,17,322,,,88.941,88.789
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,12,ANT,Kimi Antonelli,Mercedes,1,33,73.402,73.402,26,317,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,63,RUS,George Russell,Mercedes,2,35,73.544,73.544,29,316,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,44,HAM,Lewis Hamilton,Ferrari,3,36,74.176,74.176,30,334,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,16,LEC,Charles Leclerc,Ferrari,4,36,74.355,74.355,27,329,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,3,VER,Max Verstappen,Red Bull Racing,5,31,74.366,74.366,25,311,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,1,NOR,Lando Norris,McLaren,6,32,74.799,74.799,26,316,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,81,PIA,Oscar Piastri,McLaren,7,32,74.963,74.963,12,323,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,8,33,75.452,75.452,15,321,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,27,HUL,Nico Hulkenberg,Audi,9,28,75.698,75.698,20,319,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,14,ALO,Fernando Alonso,Aston Martin,10,31,75.863,75.863,26,304,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,5,BOR,Gabriel Bortoleto,Audi,11,33,76.214,76.214,28,331,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,12,29,76.253,76.253,4,324,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,13,32,76.497,76.497,21,331,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,23,ALB,Alexander Albon,Williams,14,15,76.642,76.642,12,312,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,55,SAI,Carlos Sainz,Williams,15,36,76.66,76.66,13,318,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,10,GAS,Pierre Gasly,Alpine,16,29,76.809,76.809,16,321,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,18,STR,Lance Stroll,Aston Martin,17,30,76.978,76.978,25,305,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,30,LAW,Liam Lawson,Racing Bulls,18,5,77.431,77.431,4,302,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,19,26,77.77,77.77,18,324,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,77,BOT,Valtteri Bottas,Cadillac,20,28,77.868,77.868,12,315,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,11,PER,Sergio Perez,Cadillac,21,28,77.926,77.926,17,316,,,,
+2026,5,Canada,Practice 1,2026-05-22T16:30:00Z,43,COL,Franco Colapinto,Alpine,22,1,,,,74,,,,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,63,RUS,George Russell,Mercedes,1,19,,72.965,18,321,,74.772,73.026,72.965
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,12,ANT,Kimi Antonelli,Mercedes,2,16,,73.033,15,320,,74.01,73.551,73.033
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,1,NOR,Lando Norris,McLaren,3,15,,73.28,14,317,,74.265,73.957,73.28
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,81,PIA,Oscar Piastri,McLaren,4,15,,73.299,14,314,,74.665,73.858,73.299
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,44,HAM,Lewis Hamilton,Ferrari,5,23,,73.326,22,330,,73.889,73.465,73.326
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,16,LEC,Charles Leclerc,Ferrari,6,19,,73.41,18,322,,75.006,73.554,73.41
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,3,VER,Max Verstappen,Red Bull Racing,7,15,,73.504,14,319,,74.028,74.412,73.504
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,6,HAD,Isack Hadjar,Red Bull Racing,8,17,,73.605,14,318,,74.541,74.239,73.605
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,41,LIN,Arvid Lindblad,Racing Bulls,9,19,,73.737,18,330,,74.517,74.14,73.737
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,55,SAI,Carlos Sainz,Williams,10,24,,74.536,23,326,,75.5,74.547,74.536
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,27,HUL,Nico Hulkenberg,Audi,11,14,,74.595,13,323,,75.673,74.595,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,5,BOR,Gabriel Bortoleto,Audi,12,14,,74.627,13,324,,75.801,74.627,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,43,COL,Franco Colapinto,Alpine,13,16,,74.702,15,316,,75.484,74.702,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,31,OCO,Esteban Ocon,Haas F1 Team,14,17,,74.928,16,318,,75.76,74.928,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,87,BEA,Oliver Bearman,Haas F1 Team,15,17,,75.197,16,321,,75.872,75.197,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,14,ALO,Fernando Alonso,Aston Martin,16,7,,75.76,5,308,,75.76,,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,11,PER,Sergio Perez,Cadillac,17,8,,76.002,6,312,,76.002,,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,18,STR,Lance Stroll,Aston Martin,18,9,,76.354,5,309,,76.354,,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,10,GAS,Pierre Gasly,Alpine,19,8,,76.642,3,313,,76.642,,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,77,BOT,Valtteri Bottas,Cadillac,20,8,,76.866,5,311,,76.866,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,63,RUS,George Russell,Mercedes,1,23,1730.951,74.702,16,333,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,1,NOR,Lando Norris,McLaren,2,23,1732.223,74.596,11,346,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,23,1732.794,74.38,11,353,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,81,PIA,Oscar Piastri,McLaren,4,23,1740.748,74.793,17,346,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,16,LEC,Charles Leclerc,Ferrari,5,23,1740.88,74.741,11,334,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,44,HAM,Lewis Hamilton,Ferrari,6,23,1741.496,74.695,12,350,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,3,VER,Max Verstappen,Red Bull Racing,7,23,1746.886,74.974,11,328,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,8,23,1760.661,75.653,14,337,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,43,COL,Franco Colapinto,Alpine,9,23,1762.572,75.478,12,349,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,55,SAI,Carlos Sainz,Williams,10,23,1767.744,75.943,17,334,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,30,LAW,Liam Lawson,Racing Bulls,11,23,1792.295,76.257,6,353,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,5,BOR,Gabriel Bortoleto,Audi,12,23,1792.765,75.98,9,344,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,13,23,1795.16,76.849,9,320,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,11,PER,Sergio Perez,Cadillac,14,23,1801.353,76.641,9,342,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,27,HUL,Nico Hulkenberg,Audi,15,23,1803.109,76.297,20,351,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,18,STR,Lance Stroll,Aston Martin,16,22,,77.12,17,336,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,77,BOT,Valtteri Bottas,Cadillac,17,22,,77.212,17,320,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,18,22,,76.21,22,346,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,23,ALB,Alexander Albon,Williams,19,22,,75.717,18,338,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,10,GAS,Pierre Gasly,Alpine,20,22,,76.15,12,347,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,21,20,,74.941,12,330,,,,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,14,ALO,Fernando Alonso,Aston Martin,,15,,77.543,8,328,DNF,,,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,63,RUS,George Russell,Mercedes,1,24,,72.578,23,321,,73.953,73.079,72.578
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,24,,72.646,23,323,,73.38,73.076,72.646
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,1,NOR,Lando Norris,McLaren,3,28,,72.729,23,318,,73.503,73.049,72.729
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,81,PIA,Oscar Piastri,McLaren,4,29,,72.781,28,318,,73.559,73.285,72.781
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,44,HAM,Lewis Hamilton,Ferrari,5,27,,72.868,23,328,,73.767,73.041,72.868
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,3,VER,Max Verstappen,Red Bull Racing,6,23,,72.907,22,319,,74.067,73.479,72.907
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,7,22,,72.935,21,323,,73.654,72.975,72.935
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,16,LEC,Charles Leclerc,Ferrari,8,29,,72.976,28,324,,73.825,73.496,72.976
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,9,28,,73.28,27,327,,73.895,73.548,73.28
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,43,COL,Franco Colapinto,Alpine,10,27,,73.697,22,323,,74.466,73.857,73.697
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,27,HUL,Nico Hulkenberg,Audi,11,21,,73.886,20,320,,74.562,73.886,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,30,LAW,Liam Lawson,Racing Bulls,12,22,,73.897,21,321,,74.346,73.897,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,5,BOR,Gabriel Bortoleto,Audi,13,22,,74.071,21,329,,74.775,74.071,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,10,GAS,Pierre Gasly,Alpine,14,20,,74.187,19,320,,74.698,74.187,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,55,SAI,Carlos Sainz,Williams,15,21,,74.273,20,320,,74.276,74.273,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,16,22,,74.416,21,323,,74.449,74.416,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,17,12,,74.845,11,322,,74.845,,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,23,ALB,Alexander Albon,Williams,18,13,,74.851,9,316,,74.851,,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,14,ALO,Fernando Alonso,Aston Martin,19,11,,75.196,10,320,,75.196,,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,11,PER,Sergio Perez,Cadillac,20,11,,75.429,9,321,,75.429,,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,18,STR,Lance Stroll,Aston Martin,21,10,,76.195,8,314,,76.195,,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,77,BOT,Valtteri Bottas,Cadillac,22,10,,76.272,5,315,,76.272,,
 2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,1,31,73.978,73.978,25,281,,,,
 2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,44,HAM,Lewis Hamilton,Ferrari,2,28,74.204,74.204,22,280,,,,
 2026,6,Monaco,Practice 1,2026-06-05T11:30:00Z,3,VER,Max Verstappen,Red Bull Racing,3,26,74.491,74.491,23,281,,,,
@@ -65,6 +326,28 @@ Season,Round,Event,Session,Session_Start,Driver_Number,Driver_Code,Driver_Name,T
 2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,77,BOT,Valtteri Bottas,Cadillac,20,17,75.451,75.451,15,282,,,,
 2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,21,26,75.567,75.567,24,276,,,,
 2026,6,Monaco,Practice 3,2026-06-06T10:30:00Z,18,STR,Lance Stroll,Aston Martin,22,22,75.921,75.921,18,276,,,,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,28,,72.051,27,283,,73.599,72.704,72.051
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,2,26,,72.094,25,282,,73.49,72.499,72.094
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,28,,72.279,27,281,,73.777,72.934,72.279
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,4,29,,72.351,27,281,,73.293,72.774,72.351
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,5,25,,72.434,24,282,,74.408,72.722,72.434
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,63,RUS,George Russell,Mercedes,6,28,,72.445,27,283,,74.214,73.238,72.445
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,81,PIA,Oscar Piastri,McLaren,7,29,,72.624,28,282,,74.159,72.983,72.624
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,1,NOR,Lando Norris,McLaren,8,28,,72.765,24,281,,73.63,72.919,72.765
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,10,GAS,Pierre Gasly,Alpine,9,32,,73.226,31,284,,74.469,73.762,73.226
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,30,LAW,Liam Lawson,Racing Bulls,10,29,,73.412,28,284,,74.498,73.471,73.412
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,23,ALB,Alexander Albon,Williams,11,24,,73.787,23,285,,74.321,73.787,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,55,SAI,Carlos Sainz,Williams,12,23,,73.815,22,285,,74.348,73.815,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,13,21,,73.902,16,284,,73.923,73.902,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,43,COL,Franco Colapinto,Alpine,14,24,,73.995,21,284,,74.573,73.995,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,15,23,,74.248,15,283,,74.685,74.248,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,16,10,,74.683,4,284,,74.683,,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,17,14,,74.722,10,282,,74.722,,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,11,PER,Sergio Perez,Cadillac,18,12,,74.747,9,282,,74.747,,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,19,14,,74.814,13,281,,74.814,,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,77,BOT,Valtteri Bottas,Cadillac,20,13,,75.283,12,281,,75.283,,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,21,13,,75.349,9,278,,75.349,,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,18,STR,Lance Stroll,Aston Martin,22,11,,76.061,5,276,,76.061,,
 2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,63,RUS,George Russell,Mercedes,1,27,76.363,76.363,11,331,,,,
 2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,81,PIA,Oscar Piastri,McLaren,2,29,76.566,76.566,16,330,,,,
 2026,7,Barcelona,Practice 1,2026-06-12T11:30:00Z,16,LEC,Charles Leclerc,Ferrari,3,29,76.883,76.883,16,336,,,,
@@ -130,6 +413,28 @@ Season,Round,Event,Session,Session_Start,Driver_Number,Driver_Code,Driver_Name,T
 2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,20,18,79.496,79.496,13,322,,,,
 2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,77,BOT,Valtteri Bottas,Cadillac,21,14,79.962,79.962,5,341,,,,
 2026,7,Barcelona,Practice 3,2026-06-13T10:30:00Z,18,STR,Lance Stroll,Aston Martin,22,17,80.103,80.103,12,324,,,,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,63,RUS,George Russell,Mercedes,1,13,,74.679,12,334,,75.717,75.228,74.679
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,2,14,,74.743,13,333,,75.625,75.418,74.743
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,14,,74.998,13,333,,75.977,75.295,74.998
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,1,NOR,Lando Norris,McLaren,4,14,,75.001,13,336,,76.287,75.361,75.001
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,5,12,,75.021,11,336,,76.352,75.484,75.021
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,6,14,,75.077,13,335,,76.427,75.754,75.077
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,81,PIA,Oscar Piastri,McLaren,7,15,,75.09,14,333,,76.138,75.518,75.09
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,30,LAW,Liam Lawson,Racing Bulls,8,14,,75.585,8,332,,76.673,75.585,76.542
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,9,17,,75.768,11,332,,76.066,75.768,76.657
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,10,8,,75.281,5,331,DNF,75.964,75.281,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,11,8,,75.84,5,334,,76.425,75.84,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,12,9,,76.001,8,334,,76.616,76.001,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,43,COL,Franco Colapinto,Alpine,13,12,,76.191,11,336,,76.59,76.191,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,10,GAS,Pierre Gasly,Alpine,14,12,,76.261,11,340,,76.599,76.261,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,15,15,,76.389,14,336,,76.571,76.389,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,55,SAI,Carlos Sainz,Williams,16,15,,76.881,8,326,,76.881,77.827,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,17,9,,77.073,8,337,,77.073,,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,23,ALB,Alexander Albon,Williams,18,9,,77.424,8,324,,77.424,,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,11,PER,Sergio Perez,Cadillac,19,6,,77.545,5,334,,77.545,,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,77,BOT,Valtteri Bottas,Cadillac,20,9,,77.757,8,334,,77.757,,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,18,STR,Lance Stroll,Aston Martin,21,8,,78.758,7,325,,78.758,,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,22,8,,78.815,7,327,,78.815,,
 2026,7,Barcelona,Race,2026-06-14T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,1,66,5548.105,80.122,44,338,,,,
 2026,7,Barcelona,Race,2026-06-14T13:00:00Z,63,RUS,George Russell,Mercedes,2,66,5567.666,80.64,43,339,,,,
 2026,7,Barcelona,Race,2026-06-14T13:00:00Z,1,NOR,Lando Norris,McLaren,3,66,5571.824,80.232,37,345,,,,
@@ -218,6 +523,28 @@ Season,Round,Event,Session,Session_Start,Driver_Number,Driver_Code,Driver_Name,T
 2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,77,BOT,Valtteri Bottas,Cadillac,20,24,69.74,69.74,19,305,,,,
 2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,14,ALO,Fernando Alonso,Aston Martin,21,21,70.421,70.421,15,297,,,,
 2026,8,Austria,Practice 3,2026-06-27T10:30:00Z,18,STR,Lance Stroll,Aston Martin,22,19,70.567,70.567,16,297,,,,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,63,RUS,George Russell,Mercedes,1,20,,66.113,19,323,,67.398,66.979,66.113
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,2,15,,66.349,14,308,,67.543,67.03,66.349
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,14,,66.408,13,314,,67.29,66.994,66.408
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,4,17,,66.414,13,321,,67.083,66.763,66.414
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,3,VER,Max Verstappen,Red Bull Racing,5,11,,66.475,8,316,,67.407,67.183,66.475
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,1,NOR,Lando Norris,McLaren,6,15,,66.502,14,315,,67.259,66.897,66.502
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,81,PIA,Oscar Piastri,McLaren,7,14,,66.511,13,317,,67.487,66.89,66.511
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,8,18,,66.632,17,314,,67.408,67.086,66.632
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,30,LAW,Liam Lawson,Racing Bulls,9,18,,66.955,17,316,,67.385,67.136,66.955
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,10,18,,67.007,17,315,,67.549,67.155,67.007
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,10,GAS,Pierre Gasly,Alpine,11,12,,67.223,11,319,,68.038,67.223,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,5,BOR,Gabriel Bortoleto,Audi,12,12,,67.293,11,311,,68.035,67.293,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,13,12,,67.523,11,310,,68.061,67.523,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,27,HUL,Nico Hulkenberg,Audi,14,15,,67.611,14,311,,68.066,67.611,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,15,15,,67.817,14,308,,68.231,67.817,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,43,COL,Franco Colapinto,Alpine,16,11,,67.894,5,319,,67.894,68.171,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,55,SAI,Carlos Sainz,Williams,17,9,,68.252,8,317,,68.252,,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,23,ALB,Alexander Albon,Williams,18,9,,68.509,5,316,,68.509,,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,11,PER,Sergio Perez,Cadillac,19,9,,68.945,5,310,,68.945,,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,77,BOT,Valtteri Bottas,Cadillac,20,9,,69.03,5,313,,69.03,,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,21,9,,69.942,8,301,,69.942,,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,18,STR,Lance Stroll,Aston Martin,22,8,,70.363,5,299,,70.363,,
 2026,8,Austria,Race,2026-06-28T13:00:00Z,63,RUS,George Russell,Mercedes,1,71,5197.979,70.683,49,313,,,,
 2026,8,Austria,Race,2026-06-28T13:00:00Z,3,VER,Max Verstappen,Red Bull Racing,2,71,5199.59,70.483,57,322,,,,
 2026,8,Austria,Race,2026-06-28T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,71,5199.965,70.374,59,334,,,,
@@ -306,6 +633,28 @@ Season,Round,Event,Session,Session_Start,Driver_Number,Driver_Code,Driver_Name,T
 2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,14,ALO,Fernando Alonso,Aston Martin,20,17,1664.001,96.301,8,332,,,,
 2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,18,STR,Lance Stroll,Aston Martin,21,16,,95.028,16,320,,,,
 2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,11,PER,Sergio Perez,Cadillac,22,16,,94.528,16,320,,,,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,1,19,,88.111,18,302,,89.719,88.493,88.111
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,2,18,,88.286,17,307,,89.534,88.626,88.286
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,17,,88.458,16,317,,89.644,88.864,88.458
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,63,RUS,George Russell,Mercedes,4,17,,88.481,13,299,,89.985,88.92,88.481
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,6,HAD,Isack Hadjar,Red Bull Racing,5,18,,88.746,17,305,,89.276,89.069,88.746
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,1,NOR,Lando Norris,McLaren,6,17,,88.877,16,304,,90.186,89.383,88.877
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,3,VER,Max Verstappen,Red Bull Racing,7,18,,88.893,17,304,,89.549,89.113,88.893
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,81,PIA,Oscar Piastri,McLaren,8,18,,89.032,17,308,,89.971,89.218,89.032
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,41,LIN,Arvid Lindblad,Racing Bulls,9,17,,89.305,16,306,,89.661,89.324,89.305
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,30,LAW,Liam Lawson,Racing Bulls,10,20,,89.3,8,306,,89.3,89.429,89.716
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,5,BOR,Gabriel Bortoleto,Audi,11,10,,89.461,9,298,,90.269,89.461,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,10,GAS,Pierre Gasly,Alpine,12,12,,90.063,11,307,,90.345,90.063,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,27,HUL,Nico Hulkenberg,Audi,13,15,,89.539,8,300,,89.539,90.076,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,14,15,,90.501,14,302,,90.57,90.501,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,55,SAI,Carlos Sainz,Williams,15,15,,90.562,8,315,,90.562,90.623,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,23,ALB,Alexander Albon,Williams,16,14,,90.638,7,296,,90.638,91.341,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,17,9,,90.68,8,298,,90.68,,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,77,BOT,Valtteri Bottas,Cadillac,18,8,,91.227,7,304,,91.227,,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,43,COL,Franco Colapinto,Alpine,19,5,,91.321,2,300,,91.321,,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,11,PER,Sergio Perez,Cadillac,20,9,,91.451,8,303,,91.451,,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,18,STR,Lance Stroll,Aston Martin,21,9,,92.863,8,292,,92.863,,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,22,9,,92.888,8,292,,93.025,,
 2026,9,Great Britain,Race,2026-07-05T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,52,5231.335,92.871,43,315,,,,
 2026,9,Great Britain,Race,2026-07-05T14:00:00Z,63,RUS,George Russell,Mercedes,2,52,5231.762,92.489,36,332,,,,
 2026,9,Great Britain,Race,2026-07-05T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,52,5232.107,92.309,25,351,,,,
