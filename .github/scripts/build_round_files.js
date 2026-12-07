@@ -48,6 +48,81 @@ function writeIfChanged(file, obj) {
   return true;
 }
 
+
+// ---- Repairs applied to every GP file -------------------------------------
+// 1. Rider names: the PDFs and the API spell some names differently
+//    ("Deniz öncü" / "Deniz Öncü", "Casey O'gorman", "Be??at Fernandez").
+//    The pages join results, laps and colours by name, so one spelling is kept.
+const PARTICLES = new Set(['de', 'di', 'da', 'del', 'della', 'dos', 'van', 'der', 'den', 'von', 'la', 'le']);
+function canonName(n) {
+  let out = n.split(' ').map((w, i) => {
+    if (!w) return w;
+    if (i > 0 && PARTICLES.has(w)) return w;
+    w = w.charAt(0).toLocaleUpperCase() + w.slice(1);
+    return w.replace(/^(O|D|Mc)'([a-zà-ÿ])/, (m, p, c) => `${p}'${c.toLocaleUpperCase()}`);
+  }).join(' ');
+  return out;
+}
+function collectNames(obj, out) {
+  if (Array.isArray(obj)) { obj.forEach(v => collectNames(v, out)); return; }
+  if (!obj || typeof obj !== 'object') return;
+  for (const [k, v] of Object.entries(obj)) {
+    if ((k === 'rider' || k === 'name') && typeof v === 'string') out.add(v);
+    collectNames(v, out);
+  }
+}
+function buildRenameMap(names) {
+  const good = [...names].filter(n => !n.includes('?') && !n.includes('�'));
+  const map = {};
+  for (const n of names) {
+    let c = n;
+    if (/[?�]/.test(n)) {
+      const re = new RegExp('^' + n.split(/[?�]+/).map(x => x.replace(/[.*+^${}()|[\]\\]/g, '\\$&')).join('.') + '$');
+      const hits = [...new Set(good.filter(g => re.test(g)).map(canonName))];
+      if (hits.length === 1) c = hits[0];
+    } else {
+      c = canonName(n);
+    }
+    if (c !== n) map[n] = c;
+  }
+  return map;
+}
+function renameDeep(obj, map) {
+  if (Array.isArray(obj)) return obj.map(v => renameDeep(v, map));
+  if (!obj || typeof obj !== 'object') return obj;
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) {
+    const nk = map[k] || k;
+    const nv = ((k === 'rider' || k === 'name') && typeof v === 'string' && map[v]) ? map[v] : renameDeep(v, map);
+    if (nk in out && out[nk] && typeof out[nk] === 'object' && !Array.isArray(out[nk])) continue; // keep first
+    out[nk] = nv;
+  }
+  return out;
+}
+// 2. Practice stints without "flying" laps (older rounds): rebuild them from
+//    the sector data, with the same rule as update_motogp_sessions.py, so the
+//    "True pace" and "Lap time density" charts work.
+function fillFlying(data, short) {
+  for (const s of ['FP1', 'PR', 'FP2']) {
+    const st = data[`EVENT_${s}_STINTS_DATA`] && data[`EVENT_${s}_STINTS_DATA`][short];
+    const se = data[`EVENT_${s}_SECTORS_DATA`] && data[`EVENT_${s}_SECTORS_DATA`][short];
+    if (!st || !se) continue;
+    for (const [rider, rd] of Object.entries(st)) {
+      const runs = rd && rd.runs;
+      if (!Array.isArray(runs) || runs.some(r => Array.isArray(r.flying) && r.flying.length)) continue;
+      const secRuns = se[rider] && se[rider].runs;
+      if (!Array.isArray(secRuns) || secRuns.length !== runs.length) continue;
+      runs.forEach((r, i) => {
+        const laps = (secRuns[i].laps || []).filter(l => l.sec > 0);
+        const valid = laps.filter(l => !l.pit).map(l => l.sec);
+        if (!valid.length) return;
+        const min = Math.min(...valid);
+        r.flying = laps.filter(l => l.sec <= min * 1.15 && l.sec < 180).map(l => Math.round(l.sec * 1000) / 1000).sort((a, b) => a - b);
+      });
+    }
+  }
+}
+
 let written = 0;
 for (const [cls, files] of Object.entries(CLASSES)) {
   const globals = {};
@@ -73,6 +148,16 @@ for (const [cls, files] of Object.entries(CLASSES)) {
         slot(short)[gName] = { [short]: data };
       }
     }
+  }
+
+  const allNames = new Set();
+  collectNames(globals, allNames);
+  for (const v of Object.values(globals)) if (v && typeof v === 'object') for (const byShort of Object.values(v)) if (byShort && typeof byShort === 'object') Object.keys(byShort).forEach(k => / /.test(k) && allNames.add(k));
+  const renameMap = buildRenameMap(allNames);
+  if (Object.keys(renameMap).length) console.log(`  ${cls}: names unified`, renameMap);
+  for (const [short, data] of Object.entries(perRound)) {
+    perRound[short] = renameDeep(data, renameMap);
+    fillFlying(perRound[short], short);
   }
 
   const outDir = path.join(ROOT, 'data', 'rounds', YEAR, cls);

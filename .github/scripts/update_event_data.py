@@ -79,6 +79,7 @@ def clean_name(name):
         else:
             words.append(w)
     clean = " ".join(words)
+    clean = re.sub(r"\b(O|D|Mc)'([a-z])", lambda m: m.group(1) + "'" + m.group(2).upper(), clean)
     u = clean.upper()
     if "VINALES" in u or "VIÑALES" in u or re.search(r"VI.ALES", u): return "Maverick Viñales"
     if "MUÑOZ" in u or "MUNOZ" in u or re.search(r"MU.OZ", u):
@@ -367,8 +368,18 @@ def extract_sectors_from_pdf(pdf_bytes, max_laps):
     clean = re.sub(r'(?m)^These data/results.*$', '', clean)
     clean = clean.replace('=== PAGE ===', '')
 
-    pat = r'(?m)[A-Z]{3}\s*\r?\n([^\r\n]+)\s*\r?\n(?:\d+(?:st|nd|rd|th|t\\)|NC|unfinished)'
+    ordinal = r'(?:\d+(?:st|nd|rd|th|t\\)|NC|unfinished)'
+    pat = r'(?m)[A-Z]{3}\s*\r?\n([^\r\n]+)\s*\r?\n' + ordinal
     matches = list(re.finditer(pat, clean))
+    # Some headers have the FIM nation code glued to the first name on the
+    # same line ("...COLDavid ALONSO"): those riders were silently merged into
+    # the previous rider's block and lost. Add them, without duplicates.
+    glued = r"(?m)[A-Z]{3}([A-Z][a-zà-ÿ'\-]+(?:\s+[A-Za-zÀ-ÿ'\-\.]+)+?)\s*\r?\n" + ordinal
+    taken = [(m.start(), m.end()) for m in matches]
+    for g in re.finditer(glued, clean):
+        if not any(a <= g.start(1) < b for a, b in taken):
+            matches.append(g)
+    matches.sort(key=lambda m: m.start())
     result = {}
 
     for i, m in enumerate(matches):
@@ -1092,6 +1103,39 @@ def drop_round_entry(text, block_marker, short):
     return text[:obj_start] + body + text[obj_end:]
 
 
+
+LAPS_PARSER_VERSION = 2
+LAPS_RETRY_FILE = os.path.join("data", "laps_repair_state.json")
+
+
+def _laps_retry_state():
+    try:
+        with open(LAPS_RETRY_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def laps_retry_due(cls, short):
+    return _laps_retry_state().get(f"{SEASON_YEAR}/{cls}/{short}", 0) < LAPS_PARSER_VERSION
+
+
+def mark_laps_retry(cls, short):
+    st = _laps_retry_state()
+    key = f"{SEASON_YEAR}/{cls}/{short}"
+    if st.get(key) == LAPS_PARSER_VERSION:
+        return
+    st[key] = LAPS_PARSER_VERSION
+    with open(LAPS_RETRY_FILE, "w", encoding="utf-8") as f:
+        json.dump(st, f, indent=0, sort_keys=True)
+
+
+def norm_rider(name):
+    import unicodedata
+    s = unicodedata.normalize("NFKD", name or "")
+    return "".join(c for c in s if c.isalnum()).lower()
+
+
 def update_light_class(cls, label, cat_uuid, default_laps):
     """Moto2 / Moto3 event data (js/<cls>_event_data.js)."""
     event_moto2_path = f"js/{cls}_event_data.js"
@@ -1310,6 +1354,19 @@ def update_light_class(cls, label, cat_uuid, default_laps):
         if rac_sess:
             idx_rac_sec = html_content.find('const EVENT_LAPS_DATA =')
             rac_sec_present = (f'"{short}":' in html_content[idx_rac_sec:]) if idx_rac_sec != -1 else False
+            # Self-repair (once per parser version): lap data that misses riders
+            # classified in the race is downloaded and parsed again.
+            old_laps_count = 0
+            if rac_sec_present and laps_retry_due(cls, short):
+                idx_end = html_content.find('const ', idx_rac_sec + 10)
+                _, _, laps_obj = find_matching_object(html_content[idx_rac_sec:idx_end if idx_end != -1 else len(html_content)], short)
+                finished = {norm_rider(r.get('rider')) for r in (existing.get('race') or []) if r.get('status') == 'INSTND'}
+                have = {norm_rider(k) for k in (laps_obj or {}).keys()}
+                if isinstance(laps_obj, dict) and finished - have:
+                    print(f"  ! {short}: giri gara senza {len(finished - have)} piloti classificati, rileggo Analysis.pdf")
+                    old_laps_count = len(laps_obj)
+                    rac_sec_present = False
+                mark_laps_retry(cls, short)
             if not rac_sec_present:
                 rf = rac_folder
                 ana_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/{label}/{rf}/Analysis.pdf"
@@ -1318,6 +1375,12 @@ def update_light_class(cls, label, cat_uuid, default_laps):
                     rac_class = existing.get("race", [])
                     win_laps = int(rac_class[0]['laps']) if (rac_class and str(rac_class[0].get('laps', '')).isdigit()) else default_laps
                     sec_data = extract_sectors_from_pdf(b, max_laps=win_laps)
+                    if sec_data and old_laps_count and len(sec_data) <= old_laps_count:
+                        print(f"  = {short}: nessun pilota in più nel nuovo parsing, tengo i dati attuali")
+                        sec_data = None
+                    if sec_data and old_laps_count:
+                        html_content = drop_round_entry(html_content, 'const EVENT_LAPS_DATA', short)
+                        html_content = drop_round_entry(html_content, '"RAC":', short)
                     if sec_data:
                         sec_json = json.dumps(sec_data, separators=(',', ':'))
                         m_sec = re.search(r'const EVENT_LAPS_DATA\s*=\s*\{', html_content)
