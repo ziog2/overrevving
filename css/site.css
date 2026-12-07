@@ -495,3 +495,27 @@ tbody tr.favorite td { background: transparent !important; }
 .hero-card { position: relative; }
 @media (max-width: 768px) { .event-nav { position: static; margin-bottom: 14px; } .event-nav select { flex: 1; min-width: 0; } }
 body .round-nav-bar { justify-content: center; }
+
+/* ---- Race insights on the MotoGP / Moto2 / Moto3 event pages (js/event_stats.js) ---- */
+#race-insights:empty { display: none; }
+.ins-head-right { display: flex; align-items: center; gap: 10px; }
+.ins-kpis { margin-bottom: 16px; }
+.ins-grid { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+.ins-grid-2 { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); margin-bottom: 0; }
+.ins-grid-2:empty { display: none; }
+.ins-scroll { overflow-x: auto; }
+.ins-table { font-size: var(--fs-sm, 12px); }
+.ins-table td, .ins-table th { padding: 6px 8px; }
+.ins-table td.name > span:last-child { display: inline-flex; flex-direction: column; line-height: 1.25; }
+.ins-rider { color: var(--text-main); font-weight: 600; }
+.ins-rider.fav-name { color: #b36bff; }
+.ins-team { font-size: 10px; color: var(--text-muted); }
+.ins-up { color: var(--accent-green); font-weight: 600; }
+.ins-down { color: #e74c3c; font-weight: 600; }
+.sector-section.minimized .ins-body { display: none; }
+@media (max-width: 900px) {
+  .ins-grid, .ins-grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .ins-head-right { flex-wrap: wrap; justify-content: flex-end; }
+}
+.ins-team-cell { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+.ins-rider, .ins-team { white-space: nowrap; }

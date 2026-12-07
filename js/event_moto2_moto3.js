@@ -1670,6 +1670,7 @@
       if (!sectionEl) return;
       if (!currentGpShort) currentGpShort = window.CURRENT_EVENT_SHORT;
       if (typeof updateFavoriteHints === 'function') updateFavoriteHints(currentGpShort);
+      if (typeof renderRaceInsights === 'function') renderRaceInsights(currentGpShort);
       if (!currentGpShort) return;
 
       const sessionLapData = (typeof EVENT_LAP_CHARTS_DATA !== 'undefined' && EVENT_LAP_CHARTS_DATA['RAC']) ? EVENT_LAP_CHARTS_DATA['RAC'][currentGpShort] : null;
@@ -2183,6 +2184,9 @@
             </div>
           </div>
         </div>
+
+        <!-- RACE INSIGHTS (js/event_stats.js) -->
+        <div id="race-insights"></div>
 
         <!-- FP1 ANALYSIS & STINTS STRATEGY SECTION -->
         <div class="sector-section" id="fp1-analysis-section" style="display: none;">

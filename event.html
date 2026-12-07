@@ -36,6 +36,7 @@
   <script src="js/event_round_data.js"></script>
   <script src="js/stint_classifier.js"></script>
   <script src="js/fp1_analysis.js"></script>
+  <script src="js/event_stats.js"></script>
   <style>
     body { display: flex; flex-direction: column; }
 
@@ -3855,6 +3856,7 @@
 
       if (!currentGpShort) currentGpShort = (window.CURRENT_EVENT_SHORT || (typeof gp !== 'undefined' && gp ? gp.short : 'THA'));
       if (typeof updateFavoriteHints === 'function') updateFavoriteHints(currentGpShort);
+      if (typeof renderRaceInsights === 'function') renderRaceInsights(currentGpShort);
 
       const sectionEl = document.getElementById('spr-progression-section');
 
@@ -3946,6 +3948,7 @@
 
       if (!currentGpShort) currentGpShort = (window.CURRENT_EVENT_SHORT || (typeof gp !== 'undefined' && gp ? gp.short : 'THA'));
       if (typeof updateFavoriteHints === 'function') updateFavoriteHints(currentGpShort);
+      if (typeof renderRaceInsights === 'function') renderRaceInsights(currentGpShort);
 
       const sectionEl = document.getElementById('rac-progression-section');
 
@@ -8037,6 +8040,9 @@
         </div>
 
 
+
+        <!-- RACE INSIGHTS (js/event_stats.js) -->
+        <div id="race-insights"></div>
 
         <!-- FP1 ANALYSIS & TYRE STRATEGY SECTION -->
 
