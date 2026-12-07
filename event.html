@@ -29,6 +29,7 @@
 
   <script src="js/chart.min.js"></script>
   <script src="js/chart_legend.js"></script>
+  <script src="js/event_nav.js"></script>
   <script src="js/motogp_rider_styles.js"></script>
 
   <script src="js/season.js"></script>
@@ -19481,6 +19482,7 @@
       mainEl.innerHTML = `
 
         <div class="hero-card">
+          ${eventNavHtml(GP_ROUNDS.map(r => ({ round: r.round, name: r.name, label: r.name })), gp.round, r => `event.html?year=${year}&round=${r.round}`)}
 
           <div class="hero-top">
 
@@ -20935,8 +20937,6 @@
 
         <div class="round-nav-bar">
 
-          ${prevGp ? `<a href="event.html?year=${year}&round=${prevGp.round}" class="nav-link">&larr; ${prevGp.round}: ${prevGp.name}</a>` : `<span class="nav-link disabled">&larr; First Round</span>`}
-
           
 
           <div class="footer-social-inline">
@@ -20972,10 +20972,6 @@
             </div>
 
           </div>
-
-
-
-          ${nextGp ? `<a href="event.html?year=${year}&round=${nextGp.round}" class="nav-link">${nextGp.round}: ${nextGp.name} &rarr;</a>` : `<span class="nav-link disabled">Final Round &rarr;</span>`}
 
         </div>
 

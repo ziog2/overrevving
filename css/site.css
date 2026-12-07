@@ -481,3 +481,17 @@ tbody tr.favorite td { background: transparent !important; }
 :is(#riders-table, #constructors-table, #teams-table) td.name { width: 100%; max-width: 0; }
 :is(#riders-table, #constructors-table, #teams-table) td.name > span:last-child { white-space: normal; }
 :is(#riders-table, #constructors-table, #teams-table) td.name .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Round navigation at the top of event pages (same look as F1) ---------- */
+.event-nav { position: absolute; top: 20px; right: 20px; display: flex; gap: 6px; z-index: 2; }
+.event-nav a, .event-nav select {
+  background: rgba(0,0,0,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+  border-radius: var(--radius-sm); padding: 6px 10px; font: 600 var(--fs-sm) var(--font-body);
+  text-decoration: none; cursor: pointer; max-width: 260px;
+}
+.event-nav a:hover, .event-nav select:hover { background: rgba(0,0,0,0.35); }
+.event-nav a.disabled { opacity: 0.35; pointer-events: none; }
+.event-nav option { color: #000; }
+.hero-card { position: relative; }
+@media (max-width: 768px) { .event-nav { position: static; margin-bottom: 14px; } .event-nav select { flex: 1; min-width: 0; } }
+body .round-nav-bar { justify-content: center; }

@@ -2005,6 +2005,7 @@
       const mainEl = document.getElementById('event-main');
       mainEl.innerHTML = `
         <div class="hero-card">
+          ${eventNavHtml(GP_ROUNDS.map(r => ({ round: r.round, name: r.name, label: r.name })), gp.round, r => `event_${EVENT_CLASS.id}.html?year=${year}&round=${r.round}`)}
           <div class="hero-top">
             <div>
               <span class="cat-badge">${EVENT_CLASS.label.toUpperCase()}</span>
@@ -2636,7 +2637,6 @@
         </div>
 
         <div class="round-nav-bar">
-          ${prevGp ? `<a href="event_${EVENT_CLASS.id}.html?year=${year}&round=${prevGp.round}" class="nav-link">&larr; ${prevGp.round}: ${prevGp.name}</a>` : `<span class="nav-link disabled">&larr; First Round</span>`}
           
           <div class="footer-social-inline">
             <div class="footer-social-title">Get in touch with ZioG</div>
@@ -2655,8 +2655,6 @@
               </a>
             </div>
           </div>
-
-          ${nextGp ? `<a href="event_${EVENT_CLASS.id}.html?year=${year}&round=${nextGp.round}" class="nav-link">${nextGp.round}: ${nextGp.name} &rarr;</a>` : `<span class="nav-link disabled">Final Round &rarr;</span>`}
         </div>
       `;
 
