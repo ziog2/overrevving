@@ -1,7 +1,7 @@
 // Overrevving service worker: offline copy of the pages, fresh data first,
 // and "results available" notifications (js/site_tools.js).
 'use strict';
-const VERSION = 'v1';
+const VERSION = 'v2';
 const STATIC = 'static-' + VERSION;
 const PAGES = 'pages-' + VERSION;
 const SHELL = [
@@ -19,17 +19,20 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
 });
 
-// Pages and data: network first (always fresh), cache as offline fallback.
-// Fonts, images and scripts: cached copy at once, refreshed in the background.
+// Pages, data, styles and scripts: network first (always fresh, revalidated so a page and its
+// CSS/JS always come from the same deploy), cache as offline fallback.
+// Fonts and images: cached copy at once, refreshed in the background.
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   const isData = url.pathname.includes('/data/') || req.mode === 'navigate' || url.pathname.endsWith('.html');
-  if (isData) {
-    e.respondWith(fetch(req).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(PAGES).then(c => c.put(req, copy)); }
+  const isCode = /\.(css|js)$/.test(url.pathname);
+  if (isData || isCode) {
+    const net = req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req, { cache: 'no-cache' });
+    e.respondWith(net.then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(isCode ? STATIC : PAGES).then(c => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: req.mode === 'navigate' }).then(r => r || caches.match('index.html'))));
     return;
