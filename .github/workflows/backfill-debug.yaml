@@ -1,0 +1,31 @@
+name: Backfill debug samples (temporary)
+on:
+  push:
+    branches: [claude/project-thread-ueno5l]
+    paths: ['.github/workflows/backfill-debug.yaml']
+permissions:
+  contents: write
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          D=backfill-logs/debug; mkdir -p $D
+          A=https://api.motogp.pulselive.com/motogp/v1/results
+          S24=$(curl -s "$A/seasons" | python3 -c "import json,sys;print([s['id'] for s in json.load(sys.stdin) if s['year']==2024][0])")
+          for C in e8c110ad-64aa-4e8e-8a86-f2f152f6a942 549640b8-fd9c-4245-acfd-60e4bc38b25c; do
+            E=$(curl -s "$A/events?seasonUuid=$S24&categoryUuid=$C" | python3 -c "import json,sys;print([e['id'] for e in json.load(sys.stdin) if e['short_name']=='QAT'][0])")
+            curl -s "$A/sessions?eventUuid=$E&categoryUuid=$C" | python3 -c "import json,sys;[print(s.get('type'),s.get('number'),s.get('status'),s.get('date')) for s in json.load(sys.stdin)]" > $D/sessions_2024_QAT_$C.txt
+          done
+          R=https://resources.motogp.com/files/results
+          for F in 2024/QAT/MotoGP/FP1/Analysis.pdf 2024/QAT/Moto2/FP1/Analysis.pdf 2024/QAT/Moto2/FP2/Analysis.pdf 2024/QAT/Moto2/PR/Analysis.pdf 2024/QAT/Moto2/P1/Analysis.pdf 2024/QAT/Moto2/P2/Analysis.pdf 2025/THA/MotoGP/SPR/LapChart.pdf 2025/THA/MotoGP/RAC/LapChart.pdf 2026/THA/MotoGP/RAC/LapChart.pdf; do
+            N=$(echo $F | tr '/' '_')
+            echo "$F $(curl -s -o $D/$N -w '%{http_code} %{size_download}' $R/$F)" >> $D/pdfs.txt
+          done
+          find $D -name '*.pdf' -size -2k -delete
+          ls -la $D
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add backfill-logs && git commit -m "debug samples [skip ci]" && git push
