@@ -238,8 +238,10 @@ def main():
                 ideal = round(sum(best_sec), 3) if all(best_sec) else None
                 b5 = round(sum(times[:5]) / len(times[:5]), 3)
                 # Speed trap: max, min and average of the 5 highest readings (same as the page chart)
-                spd = sorted((lp.get("speed") for run in d.get("runs") or [] for lp in run.get("laps") or []
+                # (first lap of each run = out-lap from the pits, left out)
+                spd = sorted((lp.get("speed") for run in d.get("runs") or [] for lp in (run.get("laps") or [])[1:]
                               if isinstance(lp.get("speed"), (int, float)) and lp.get("speed") > 0), reverse=True)
+                spd = [x for x in spd if x >= spd[0] * 0.85] if spd else spd  # slow laps out, as on the page
                 sp = (spd[0], spd[-1], round(sum(spd[:5]) / len(spd[:5]), 1)) if spd else (None, None, None)
                 rows.append((y, cls, gp, sess.lower(), rider, len(laps), round(times[0], 3), ideal, b5) + tuple(best_sec) + sp)
             ins("practice_rider_stats", rows)

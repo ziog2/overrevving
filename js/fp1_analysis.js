@@ -3674,7 +3674,7 @@ function createPracticeAnalysisController(cfg) {
     block.innerHTML =
       '<div class="sector-card-title speed-block-head">' +
         '<div class="speed-block-title"><span>&#x1F680; Top Speed Analysis (km/h)</span>' +
-        '<span class="sector-card-badge">Min &ndash; Max Range &middot; Avg on Top 5 Laps</span></div>' +
+        '<span class="sector-card-badge" title="Out-laps and readings under 85% of the rider\'s best (red flags, slow laps) are left out">Min &ndash; Max Range &middot; Avg on Top 5 Laps</span></div>' +
         '<div class="fp1-toggle-group">' +
           ['favs', 'top10', 'all'].map(m => '<button type="button" class="fp1-toggle-btn' + (m === currentSpeedMode ? ' active' : '') +
             '" id="' + p + '-speed-btn-' + m + '" onclick="set' + cfg.capPrefix + 'SpeedMode(\'' + m + '\')">' +
@@ -3693,11 +3693,16 @@ function createPracticeAnalysisController(cfg) {
 
   function riderSpeedStats(rd) {
     const speeds = [];
-    ((rd && rd.runs) || []).forEach(run => (run.laps || []).forEach(l => {
-      if (typeof l.speed === 'number' && l.speed > 0) speeds.push(l.speed);
+    // The first lap of each run is the out-lap: the speed trap is passed leaving the pits
+    // (~170-210 km/h), so it is not a real reading and is left out.
+    ((rd && rd.runs) || []).forEach(run => (run.laps || []).forEach((l, i) => {
+      if (i > 0 && typeof l.speed === 'number' && l.speed > 0) speeds.push(l.speed);
     }));
     if (!speeds.length) return null;
     speeds.sort((a, b) => b - a);
+    // Readings under 85% of the rider's best are slow laps (red flag, crash, rain, cool-down): left out.
+    const cut = speeds[0] * 0.85;
+    while (speeds.length > 1 && speeds[speeds.length - 1] < cut) speeds.pop();
     const top = speeds.slice(0, 5);
     return { maxSpeed: speeds[0], minSpeed: speeds[speeds.length - 1], avgSpeed: +(top.reduce((a, b) => a + b, 0) / top.length).toFixed(1), topCount: top.length, readings: speeds.length };
   }
