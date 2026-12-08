@@ -523,7 +523,46 @@ def extract_sectors_from_pdf(pdf_bytes, max_laps):
 
         if laps:
             result[canonical_name] = laps
-    return result
+    return complete_with_pypdf(result, pdf_bytes, max_laps)
+
+
+def complete_with_pypdf(result, pdf_bytes, max_laps):
+    """Second reading of the same Analysis.pdf with pypdf (the parser of the
+    practice sessions): adds riders the reader above missed (e.g. 2024 headers
+    where nationality, name and position are glued: "SPAAleix ESPARGARO1st")
+    and completes surnames it cut short ("Zonta Vd Goorbe")."""
+    try:
+        from update_motogp_sessions import parse_category_analysis_pdf
+        _, sectors = parse_category_analysis_pdf(pdf_bytes)
+    except Exception as e:  # noqa: BLE001 - pypdf missing or unreadable PDF
+        print(f"  (seconda lettura Analysis.pdf non riuscita: {e})")
+        return result
+    if not sectors:
+        return result
+    other = {}
+    for name, rd in sectors.items():
+        laps = [l for run in (rd.get("runs") or []) for l in (run.get("laps") or []) if l.get("lap")]
+        laps = [{k: l.get(k) for k in ("lap", "time", "t1", "t2", "t3", "t4", "speed")} for l in laps if l["lap"] <= max_laps]
+        if laps:
+            other[name] = sorted(laps, key=lambda l: l["lap"])
+    import unicodedata
+    def norm(n):
+        n = "".join(c for c in unicodedata.normalize("NFD", n or "") if not unicodedata.combining(c))
+        return re.sub(r"[^a-z ]", "", re.sub(r"\s+", " ", n.lower())).strip()
+    out = dict(result or {})
+    for name in list(out):
+        if name in other:
+            continue
+        longer = [o for o in other if norm(o).startswith(norm(name)) and o not in out]
+        if len(longer) == 1:
+            out[longer[0]] = out.pop(name)
+    have = {norm(n) for n in out}
+    added = [n for n in other if norm(n) not in have]
+    for n in added:
+        out[n] = other[n]
+    if added:
+        print(f"  + {len(added)} piloti aggiunti dalla seconda lettura: {', '.join(added)}")
+    return out
 
 def extract_lap_chart_from_pdf(pdf_bytes):
     ascii_str = pdf_bytes.decode('latin-1', errors='ignore')
