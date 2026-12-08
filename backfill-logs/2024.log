@@ -1065,21 +1065,21 @@ Controllo evento SLD (SOLIDARITY GRAND PRIX OF BARCELONA) [Status: FINISHED]
   ✓ Saved updated Moto3 FP2 stint and sector datasets.
 
 [Step 5/5] Refreshing exports and database...
-Updated /tmp/tmp.5OrYMK4WkW/repo/data/motogp/2024.json
-Updated /tmp/tmp.5OrYMK4WkW/repo/data/moto2/2024.json
-Updated /tmp/tmp.5OrYMK4WkW/repo/data/moto3/2024.json
-Updated /tmp/tmp.5OrYMK4WkW/repo/data/sbk/2024.json
-Updated /tmp/tmp.5OrYMK4WkW/repo/data/f1/2024.json
-Updated /tmp/tmp.5OrYMK4WkW/repo/data/mxgp/2024.json
-Updated /tmp/tmp.5OrYMK4WkW/repo/data/mx2/2024.json
-Updated /tmp/tmp.5OrYMK4WkW/repo/data/sx450/2024.json
-Updated /tmp/tmp.5OrYMK4WkW/repo/data/sx250e/2024.json
-Updated /tmp/tmp.5OrYMK4WkW/repo/data/sx250w/2024.json
-Wrote /tmp/tmp.5OrYMK4WkW/repo/exports/csv/season_standings.csv
-Wrote /tmp/tmp.5OrYMK4WkW/repo/exports/csv/calendar_events.csv
-Wrote /tmp/tmp.5OrYMK4WkW/repo/exports/csv/race_results_points.csv
-Wrote /tmp/tmp.5OrYMK4WkW/repo/exports/csv/motogp_fp1_stints.csv
-Generated /tmp/tmp.5OrYMK4WkW/repo/exports/motorsport_database_2024.xlsx via openpyxl
+Updated /tmp/tmp.XUchOUoZh7/repo/data/motogp/2024.json
+Updated /tmp/tmp.XUchOUoZh7/repo/data/moto2/2024.json
+Updated /tmp/tmp.XUchOUoZh7/repo/data/moto3/2024.json
+Updated /tmp/tmp.XUchOUoZh7/repo/data/sbk/2024.json
+Updated /tmp/tmp.XUchOUoZh7/repo/data/f1/2024.json
+Updated /tmp/tmp.XUchOUoZh7/repo/data/mxgp/2024.json
+Updated /tmp/tmp.XUchOUoZh7/repo/data/mx2/2024.json
+Updated /tmp/tmp.XUchOUoZh7/repo/data/sx450/2024.json
+Updated /tmp/tmp.XUchOUoZh7/repo/data/sx250e/2024.json
+Updated /tmp/tmp.XUchOUoZh7/repo/data/sx250w/2024.json
+Wrote /tmp/tmp.XUchOUoZh7/repo/exports/csv/season_standings.csv
+Wrote /tmp/tmp.XUchOUoZh7/repo/exports/csv/calendar_events.csv
+Wrote /tmp/tmp.XUchOUoZh7/repo/exports/csv/race_results_points.csv
+Wrote /tmp/tmp.XUchOUoZh7/repo/exports/csv/motogp_fp1_stints.csv
+Generated /tmp/tmp.XUchOUoZh7/repo/exports/motorsport_database_2024.xlsx via openpyxl
 
 ==================================================
 Update complete!
@@ -1087,14 +1087,18 @@ Update complete!
 === 2024: one file per GP and season grid ===
   motogp: names unified { 'Fabio Di Giannantoni': 'Fabio Di Giannantonio' }
 ✓ motogp: 20 file per GP in data/rounds/2024/motogp
-  moto2: names unified { 'Marcel Schrotte': 'Marcel Schrotter' }
+  moto2: names unified {
+  'Zonta Vd Goorbe': 'Zonta Vd Goorbergh',
+  'Marcel Schrotte': 'Marcel Schrotter'
+}
 ✓ moto2: 20 file per GP in data/rounds/2024/moto2
   moto3: names unified {
+  'Jose Antonio Rued': 'Jose Antonio Rueda',
   'Jakob Rosenthal': 'Jakob Rosenthaler',
   'Hamad Al Sahout': 'Hamad Al Sahouti'
 }
 ✓ moto3: 20 file per GP in data/rounds/2024/moto3
-59 file aggiornati.
+39 file aggiornati.
 = motogp results grid unchanged
 = moto2 results grid unchanged
 = moto3 results grid unchanged
