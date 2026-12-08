@@ -14,6 +14,10 @@
 //   3. The CSV exports of the old season are copied to exports/csv/archive/<old>/.
 //   4. data/season.json points to the new season (year + MotoGP season id).
 // Any error leaves everything as it is (the switch is retried on the next run).
+//
+// Loading a past season (backfill_season.sh): ROLLOVER_TARGET_YEAR=<year> makes
+// the same switch to that year right away, without archiving CSV files. It is
+// only used in a temporary copy of the repository.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -29,6 +33,8 @@ const SHORT_TO_CAL_NAME = {
   ITA: 'Italy', HUN: 'Hungary', CZE: 'Czechia', NED: 'Netherlands', GER: 'Germany',
   GBR: 'Great Britain', ARA: 'Aragon', RSM: 'San Marino', AUT: 'Austria', JPN: 'Japan',
   INA: 'Indonesia', AUS: 'Australia', MAL: 'Malaysia', QAT: 'Qatar', POR: 'Portugal', VAL: 'Valencia',
+  AME: 'Americas', ARG: 'Argentina', EMI: 'Emilia Romagna', SLD: 'Solidarity', IND: 'India',
+  KAZ: 'Kazakhstan', FIN: 'Finland',
 };
 const EVENT_FILES = ['event_data', 'fp1_data', 'fp1_sectors', 'pr_data', 'pr_sectors', 'fp2_data', 'fp2_sectors'];
 const CLASSES = ['motogp', 'moto2', 'moto3'];
@@ -37,6 +43,7 @@ const BY_SESSION = new Set(['EVENT_LAP_CHARTS_DATA']);
 // For tests: ROLLOVER_FIXTURES=<dir> reads API answers from local files, ROLLOVER_TODAY=YYYY-MM-DD.
 const FIXTURES = process.env.ROLLOVER_FIXTURES;
 const TODAY = process.env.ROLLOVER_TODAY || new Date().toISOString().slice(0, 10);
+const TARGET = Number(process.env.ROLLOVER_TARGET_YEAR) || 0;
 
 function getJson(url) {
   if (FIXTURES) {
@@ -115,16 +122,17 @@ function emptyJsGlobals(src) {
 
 async function main() {
   const season = JSON.parse(fs.readFileSync(SEASON_FILE, 'utf8'));
-  const nextYear = Number(season.year) + 1;
+  const nextYear = TARGET || Number(season.year) + 1;
 
   const seasons = await getJson(`${API}/seasons`);
   const next = (Array.isArray(seasons) ? seasons : []).find(s => Number(s.year) === nextYear);
   if (!next || !next.id) { console.log(`Stagione ${nextYear} non ancora pubblicata: resta ${season.year}.`); return; }
 
   const events = await getJson(`${API}/events?seasonUuid=${next.id}&categoryUuid=${CAT_MOTOGP}`);
-  const gps = (Array.isArray(events) ? events : []).filter(ev => !isTest(ev) && ev.date_start)
+  // A past season loaded later keeps only the GPs that took place.
+  const gps = (Array.isArray(events) ? events : []).filter(ev => !isTest(ev) && ev.date_start && (!TARGET || ev.status === 'FINISHED'))
     .sort((a, b) => day(a.date_start).localeCompare(day(b.date_start)));
-  if (!gps.length || day(gps[0].date_start) > TODAY) {
+  if (!gps.length || (!TARGET && day(gps[0].date_start) > TODAY)) {
     console.log(`Stagione ${nextYear}: primo GP ${gps.length ? day(gps[0].date_start) : 'non in calendario'}, resta ${season.year}.`);
     return;
   }
@@ -211,7 +219,7 @@ async function main() {
   // 3. Archive the old season's CSV exports
   const csvDir = path.join(ROOT, 'exports', 'csv');
   const archDir = path.join(csvDir, 'archive', String(season.year));
-  if (fs.existsSync(csvDir)) {
+  if (!TARGET && fs.existsSync(csvDir)) {
     fs.mkdirSync(archDir, { recursive: true });
     for (const f of fs.readdirSync(csvDir)) {
       if (f.endsWith('.csv') && !f.startsWith('site_')) fs.copyFileSync(path.join(csvDir, f), path.join(archDir, f));
@@ -220,7 +228,11 @@ async function main() {
   }
 
   // 4. Switch
-  fs.writeFileSync(SEASON_FILE, JSON.stringify({ ...season, year: nextYear, motogp_season_uuid: next.id }, null, 2) + '\n');
+  // The season that ends joins the archive of seasons shown by the season selector.
+  const archive = { ...(season.archive || {}) };
+  if (!TARGET) archive[String(season.year)] = ['motogp', 'moto2', 'moto3', 'sbk', 'f1', 'mxgp', 'mx2', 'sx450', 'sx250e', 'sx250w'];
+  delete archive[String(nextYear)];
+  fs.writeFileSync(SEASON_FILE, JSON.stringify({ ...season, year: nextYear, motogp_season_uuid: next.id, archive }, null, 2) + '\n');
   console.log(`✓ data/season.json → ${nextYear}`);
 }
 

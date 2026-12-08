@@ -129,6 +129,25 @@ def normalize_rider_name(raw_name):
     if "GARDNER" in n: return "Remy Gardner"
     return clean_name(raw_name)
 
+# Rider numbers of the event being processed (from the API classifications):
+# the LapChart PDFs only have numbers, and numbers change from season to season
+# (FULL_NUM_TO_RIDER is the fallback for the season in progress).
+EVENT_NUM_TO_RIDER = {}
+
+
+def remember_number(c, name):
+    try:
+        num = int((c.get('rider') or {}).get('number'))
+    except (TypeError, ValueError):
+        return
+    if name and name != 'Rider':
+        EVENT_NUM_TO_RIDER[num] = name
+
+
+def rider_for_number(num):
+    return EVENT_NUM_TO_RIDER.get(num) or FULL_NUM_TO_RIDER.get(num)
+
+
 def format_class(sess_id):
     if not sess_id: return []
     url = f"https://api.motogp.pulselive.com/motogp/v1/results/session/{sess_id}/classification?categoryUuid={CAT_MOTOGP}"
@@ -138,6 +157,7 @@ def format_class(sess_id):
         formatted = []
         for idx, c in enumerate(classification, start=1):
             r_name = normalize_rider_name(c.get('rider', {}).get('full_name') if c.get('rider') else 'Rider')
+            remember_number(c, r_name)
             pos_val = c.get('position', idx)
             laps_val = c.get('total_laps') if c.get('total_laps') is not None else (c.get('laps') if c.get('laps') is not None else "-")
             time_val = c.get('time') if c.get('time') else (c.get('best_lap', {}).get('time') if c.get('best_lap') else "-")
@@ -633,7 +653,7 @@ def extract_lap_chart_from_pdf(pdf_bytes):
     rider_laps = {}
     for g in grid_row:
         r_num = int(g["text"])
-        r_name = FULL_NUM_TO_RIDER.get(r_num)
+        r_name = rider_for_number(r_num)
         if r_name and r_name not in rider_laps:
             rider_laps[r_name] = [None] * len(lap_rows)
 
@@ -641,7 +661,7 @@ def extract_lap_chart_from_pdf(pdf_bytes):
         row_cells = sorted(lr["cells"], key=lambda c: c["x"])
         for pos_idx, cell in enumerate(row_cells):
             r_num = int(cell["text"])
-            r_name = FULL_NUM_TO_RIDER.get(r_num)
+            r_name = rider_for_number(r_num)
             if r_name:
                 if r_name not in rider_laps:
                     rider_laps[r_name] = [None] * len(lap_rows)
@@ -710,6 +730,17 @@ SHORT_TO_CAL_NAME = {
     'INA': 'Indonesia', 'AUS': 'Australia', 'MAL': 'Malaysia', 'QAT': 'Qatar',
     'POR': 'Portugal', 'VAL': 'Valencia'
 }
+
+def calendar_name_for(short, series="motogp"):
+    """Name of the GP in data/calendars/<year>.json: same position in
+    motogp_rounds and in series[<series>] (works for every season's GP codes)."""
+    doc = calendar_io.load_calendar(SEASON_YEAR)
+    shorts = [r.get("short") for r in doc.get("motogp_rounds", [])]
+    events = doc.get("series", {}).get(series, [])
+    if short in shorts and shorts.index(short) < len(events):
+        return events[shorts.index(short)].get("name")
+    return SHORT_TO_CAL_NAME.get(short)
+
 
 def get_track_cond(sess):
     if not sess:
@@ -784,6 +815,7 @@ def main():
 
         print(f"\n==========================================")
         print(f"Controllo evento {short} ({ev.get('name')}) [Status: {ev_status}]")
+        EVENT_NUM_TO_RIDER.clear()
 
         sessions_url = f"https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid={ev_id}&categoryUuid={CAT_MOTOGP}"
         try:
@@ -923,7 +955,7 @@ def main():
                         print(f"✓ Aggiornato meteo per {short} in SESSION_WEATHER_DATA!")
 
         # Update calendar badges in category.html and motogp.html
-        cal_name = SHORT_TO_CAL_NAME.get(short)
+        cal_name = calendar_name_for(short)
         if cal_name:
             raw_rac_sess = next((s for s in sessions if str(s.get('type', '')).startswith('RAC')), None)
             spr_cond = get_track_cond(spr_sess) if (spr_sess and spr) else None
@@ -1402,7 +1434,7 @@ def update_light_class(cls, label, cat_uuid, default_laps):
                     updated = True
                     print(f"✓ Aggiornato meteo {short} in SESSION_WEATHER_DATA {label}!")
 
-        cal_name = SHORT_TO_CAL_NAME.get(short)
+        cal_name = calendar_name_for(short, cls)
         if cal_name:
             rac_cond = get_track_cond(rac_sess) if rac_sess else (get_track_cond(raw_rac_sess) if (raw_rac_sess and raw_rac_sess.get('status') == 'CANCELLED') else None)
             if rac_cond:

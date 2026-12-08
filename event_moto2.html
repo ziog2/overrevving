@@ -24,6 +24,7 @@
   <script src="js/chart_legend.js"></script>
   <script src="js/event_nav.js"></script>
   <script src="js/season.js"></script>
+  <script src="js/team_colors.js"></script>
   <script src="js/event_round_data.js"></script>
   <script src="js/stint_classifier.js"></script>
   <script src="js/fp1_analysis.js"></script>
@@ -98,6 +99,9 @@
       id: 'moto2',
       label: 'Moto2',
       apiCategory: '549640b8-fd9c-4245-acfd-60e4bc38b25c',
+      // Season that rac2Rounds and riderStyles below refer to (other seasons:
+      // colours of their own teams, js/team_colors.js)
+      season: 2026,
       // Rounds whose race PDFs are published under RAC2 instead of RAC
       rac2Rounds: ['THA'],
       riderStyles: {

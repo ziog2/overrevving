@@ -524,3 +524,12 @@ body .round-nav-bar { justify-content: center; }
 .speed-empty-msg { position: absolute; inset: 0; align-items: center; justify-content: center; color: var(--text-sub); font-size: 12px; }
 .sector-section.minimized .speed-block { display: none; }
 .speed-block:empty { display: none; }
+
+/* ---- Season selector in the hero band (js/season.js renderSeasonPicker) ---- */
+.season-picker-slot { position: absolute; top: 20px; right: 24px; }
+.season-picker {
+  background: rgba(0, 0, 0, 0.25); color: #fff; border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 8px; padding: 5px 10px; font: inherit; font-size: var(--fs-sm); font-weight: 700; cursor: pointer;
+}
+.season-picker option { color: #111; }
+@media (max-width: 768px) { .season-picker-slot { top: 14px; right: 14px; } }

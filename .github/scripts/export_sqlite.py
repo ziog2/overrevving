@@ -152,18 +152,15 @@ def main():
         ins("tests", [(y, t.get("round"), t.get("code"), t.get("name"), t.get("date"), t.get("endDate"),
                        t.get("weatherDetails") or t.get("weather")) for t in doc.get("motogp_tests", [])])
 
-    # Standings and points per round (season in progress)
-    st = load(os.path.join(DATA, "standings_latest.json"), {})
-    cal = (calendar_io.load_calendar(SEASON).get("series") or {})
-    for sid in SERIES:
-        riders = st.get(sid) or []
-        ins("standings_riders", [(SEASON, sid, i, r.get("name"), r.get("pts"), str(r["number"]) if r.get("number") is not None else None,
-                                  r.get("team"), r.get("bike"), r.get("nat"), r.get("sprint_pts"), r.get("long_pts"))
+    # Standings and points per round: season in progress (standings_latest.json)
+    # and the final standings of past seasons (data/<series>/<year>.json).
+    def add_standings(season, sid, riders, constructors, teams, events):
+        ins("standings_riders", [(season, sid, i, r.get("name"), r.get("pts"), str(r["number"]) if r.get("number") is not None else None,
+                                  r.get("team"), r.get("bike") or r.get("manufacturer"), r.get("nat"), r.get("sprint_pts"), r.get("long_pts"))
                                  for i, r in enumerate(riders, 1)])
-        ins("standings_constructors", [(SEASON, sid, i, c.get("name"), c.get("pts")) for i, c in enumerate(st.get(sid + "_constructors") or [], 1)])
-        ins("standings_teams", [(SEASON, sid, i, c.get("name"), c.get("pts")) for i, c in enumerate(st.get(sid + "_teams") or [], 1)])
+        ins("standings_constructors", [(season, sid, i, c.get("name"), c.get("pts")) for i, c in enumerate(constructors or [], 1)])
+        ins("standings_teams", [(season, sid, i, c.get("name"), c.get("pts")) for i, c in enumerate(teams or [], 1)])
         rows = []
-        events = cal.get(sid, [])
         for r in riders:
             hist = r.get("history") or []
             spr = r.get("sprint_history") or [None] * len(hist)
@@ -172,9 +169,22 @@ def main():
             for i, p in enumerate(hist):
                 ev = events[i] if i < len(events) else {}
                 cum += p or 0
-                rows.append((SEASON, sid, i + 1, ev.get("name"), ev.get("date"), r.get("name"),
+                rows.append((season, sid, i + 1, ev.get("name"), ev.get("date"), r.get("name"),
                              spr[i] if i < len(spr) else None, lng[i] if i < len(lng) else None, p, cum))
         ins("round_points", rows)
+
+    st = load(os.path.join(DATA, "standings_latest.json"), {})
+    cal = (calendar_io.load_calendar(SEASON).get("series") or {})
+    for sid in SERIES:
+        add_standings(SEASON, sid, st.get(sid) or [], st.get(sid + "_constructors"), st.get(sid + "_teams"), cal.get(sid, []))
+    for sid in SERIES:
+        for path in sorted(glob.glob(os.path.join(DATA, sid, "[0-9][0-9][0-9][0-9].json"))):
+            doc = load(path, {}) or {}
+            y = doc.get("season")
+            if not y or int(y) == SEASON or not doc.get("riders"):
+                continue
+            past_cal = (calendar_io.load_calendar(y).get("series") or {}).get(sid) or doc.get("calendar") or []
+            add_standings(int(y), sid, doc.get("riders") or [], doc.get("constructors"), doc.get("teams"), past_cal)
 
     # MotoGP / Moto2 / Moto3: one file per GP, every season
     for path in sorted(glob.glob(os.path.join(DATA, "rounds", "*", "*", "*.json"))):

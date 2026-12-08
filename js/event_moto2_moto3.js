@@ -75,7 +75,11 @@
       MAL: { length: '5.54 km', corners: '15 (5 left &middot; 10 right)', straight: '920 m' },
       QAT: { length: '5.38 km', corners: '16 (6 left &middot; 10 right)', straight: '1068 m' },
       POR: { length: '4.59 km', corners: '15 (6 left &middot; 9 right)', straight: '970 m' },
-      VAL: { length: '4.01 km', corners: '14 (9 left &middot; 5 right)', straight: '876 m' }
+      VAL: { length: '4.01 km', corners: '14 (9 left &middot; 5 right)', straight: '876 m' },
+      AME: { length: '5.51 km', corners: '20 (11 left &middot; 9 right)', straight: '1200 m' },
+      ARG: { length: '4.81 km', corners: '14 (5 left &middot; 9 right)', straight: '1076 m' },
+      EMI: { length: '4.23 km', corners: '16 (6 left &middot; 10 right)', straight: '530 m' },
+      SLD: { length: '4.66 km', corners: '14 (6 left &middot; 8 right)', straight: '1047 m' }
     };
 
     
@@ -2008,7 +2012,7 @@
 
       const flagHtml = gp.countryCode ? `<img src="https://flagcdn.com/w20/${gp.countryCode}.png" srcset="https://flagcdn.com/w40/${gp.countryCode}.png 2x" class="flag-img" alt="${gp.location}">` : '';
       const specs = (typeof CIRCUIT_SPECS !== 'undefined' && CIRCUIT_SPECS[gp.short]) ? CIRCUIT_SPECS[gp.short] : { length: '4.55 km', corners: '12 (5 left &middot; 7 right)', straight: '1000 m' };
-      const racFolder = (EVENT_CLASS.rac2Rounds || []).includes(gp.short) ? 'RAC2' : 'RAC';
+      const racFolder = (String(year) === String(EVENT_CLASS.season) && (EVENT_CLASS.rac2Rounds || []).includes(gp.short)) ? 'RAC2' : 'RAC';
       const pdfBase = `https://resources.motogp.com/files/results/${year}/${gp.short}/${EVENT_CLASS.label}/${racFolder}`;
 
       const mainEl = document.getElementById('event-main');
@@ -2720,6 +2724,7 @@
       }
       // Only this GP's data is downloaded (data/rounds/<year>/<class>/<SHORT>.json).
       await loadEventRoundData(EVENT_CLASS.id, year, gp.short);
+      if (String(year) !== String(EVENT_CLASS.season)) await applySeasonRiderStyles(RIDER_STYLES, EVENT_CLASS.id, year);
       const prevGp = roundIdx > 0 ? GP_ROUNDS[roundIdx - 1] : null;
       const nextGp = roundIdx < GP_ROUNDS.length - 1 ? GP_ROUNDS[roundIdx + 1] : null;
 

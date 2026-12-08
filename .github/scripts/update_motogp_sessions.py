@@ -92,7 +92,8 @@ MOTOGP_RIDER_NUMBERS = {
 }
 
 def get_rider_code(name, fallback_num):
-    num = MOTOGP_RIDER_NUMBERS.get(name, fallback_num)
+    # MOTOGP_RIDER_NUMBERS is the 2026 grid: other seasons use the number in the PDF.
+    num = MOTOGP_RIDER_NUMBERS.get(name, fallback_num) if SEASON_YEAR == 2026 else fallback_num
     parts = name.strip().split()
     first_init = parts[0][0].upper() if parts else "X"
     last_init = parts[-1][0].upper() if parts else "X"
