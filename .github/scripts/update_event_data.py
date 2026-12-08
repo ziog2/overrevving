@@ -129,6 +129,25 @@ def normalize_rider_name(raw_name):
     if "GARDNER" in n: return "Remy Gardner"
     return clean_name(raw_name)
 
+# Rider numbers of the event being processed (from the API classifications):
+# the LapChart PDFs only have numbers, and numbers change from season to season
+# (FULL_NUM_TO_RIDER is the fallback for the season in progress).
+EVENT_NUM_TO_RIDER = {}
+
+
+def remember_number(c, name):
+    try:
+        num = int((c.get('rider') or {}).get('number'))
+    except (TypeError, ValueError):
+        return
+    if name and name != 'Rider':
+        EVENT_NUM_TO_RIDER[num] = name
+
+
+def rider_for_number(num):
+    return EVENT_NUM_TO_RIDER.get(num) or FULL_NUM_TO_RIDER.get(num)
+
+
 def format_class(sess_id):
     if not sess_id: return []
     url = f"https://api.motogp.pulselive.com/motogp/v1/results/session/{sess_id}/classification?categoryUuid={CAT_MOTOGP}"
@@ -138,6 +157,7 @@ def format_class(sess_id):
         formatted = []
         for idx, c in enumerate(classification, start=1):
             r_name = normalize_rider_name(c.get('rider', {}).get('full_name') if c.get('rider') else 'Rider')
+            remember_number(c, r_name)
             pos_val = c.get('position', idx)
             laps_val = c.get('total_laps') if c.get('total_laps') is not None else (c.get('laps') if c.get('laps') is not None else "-")
             time_val = c.get('time') if c.get('time') else (c.get('best_lap', {}).get('time') if c.get('best_lap') else "-")
@@ -503,7 +523,46 @@ def extract_sectors_from_pdf(pdf_bytes, max_laps):
 
         if laps:
             result[canonical_name] = laps
-    return result
+    return complete_with_pypdf(result, pdf_bytes, max_laps)
+
+
+def complete_with_pypdf(result, pdf_bytes, max_laps):
+    """Second reading of the same Analysis.pdf with pypdf (the parser of the
+    practice sessions): adds riders the reader above missed (e.g. 2024 headers
+    where nationality, name and position are glued: "SPAAleix ESPARGARO1st")
+    and completes surnames it cut short ("Zonta Vd Goorbe")."""
+    try:
+        from update_motogp_sessions import parse_category_analysis_pdf
+        _, sectors = parse_category_analysis_pdf(pdf_bytes)
+    except Exception as e:  # noqa: BLE001 - pypdf missing or unreadable PDF
+        print(f"  (seconda lettura Analysis.pdf non riuscita: {e})")
+        return result
+    if not sectors:
+        return result
+    other = {}
+    for name, rd in sectors.items():
+        laps = [l for run in (rd.get("runs") or []) for l in (run.get("laps") or []) if l.get("lap")]
+        laps = [{k: l.get(k) for k in ("lap", "time", "t1", "t2", "t3", "t4", "speed")} for l in laps if l["lap"] <= max_laps]
+        if laps:
+            other[name] = sorted(laps, key=lambda l: l["lap"])
+    import unicodedata
+    def norm(n):
+        n = "".join(c for c in unicodedata.normalize("NFD", n or "") if not unicodedata.combining(c))
+        return re.sub(r"[^a-z ]", "", re.sub(r"\s+", " ", n.lower())).strip()
+    out = dict(result or {})
+    for name in list(out):
+        if name in other:
+            continue
+        longer = [o for o in other if norm(o).startswith(norm(name)) and o not in out]
+        if len(longer) == 1:
+            out[longer[0]] = out.pop(name)
+    have = {norm(n) for n in out}
+    added = [n for n in other if norm(n) not in have]
+    for n in added:
+        out[n] = other[n]
+    if added:
+        print(f"  + {len(added)} piloti aggiunti dalla seconda lettura: {', '.join(added)}")
+    return out
 
 def extract_lap_chart_from_pdf(pdf_bytes):
     ascii_str = pdf_bytes.decode('latin-1', errors='ignore')
@@ -633,7 +692,7 @@ def extract_lap_chart_from_pdf(pdf_bytes):
     rider_laps = {}
     for g in grid_row:
         r_num = int(g["text"])
-        r_name = FULL_NUM_TO_RIDER.get(r_num)
+        r_name = rider_for_number(r_num)
         if r_name and r_name not in rider_laps:
             rider_laps[r_name] = [None] * len(lap_rows)
 
@@ -641,7 +700,7 @@ def extract_lap_chart_from_pdf(pdf_bytes):
         row_cells = sorted(lr["cells"], key=lambda c: c["x"])
         for pos_idx, cell in enumerate(row_cells):
             r_num = int(cell["text"])
-            r_name = FULL_NUM_TO_RIDER.get(r_num)
+            r_name = rider_for_number(r_num)
             if r_name:
                 if r_name not in rider_laps:
                     rider_laps[r_name] = [None] * len(lap_rows)
@@ -710,6 +769,17 @@ SHORT_TO_CAL_NAME = {
     'INA': 'Indonesia', 'AUS': 'Australia', 'MAL': 'Malaysia', 'QAT': 'Qatar',
     'POR': 'Portugal', 'VAL': 'Valencia'
 }
+
+def calendar_name_for(short, series="motogp"):
+    """Name of the GP in data/calendars/<year>.json: same position in
+    motogp_rounds and in series[<series>] (works for every season's GP codes)."""
+    doc = calendar_io.load_calendar(SEASON_YEAR)
+    shorts = [r.get("short") for r in doc.get("motogp_rounds", [])]
+    events = doc.get("series", {}).get(series, [])
+    if short in shorts and shorts.index(short) < len(events):
+        return events[shorts.index(short)].get("name")
+    return SHORT_TO_CAL_NAME.get(short)
+
 
 def get_track_cond(sess):
     if not sess:
@@ -784,6 +854,7 @@ def main():
 
         print(f"\n==========================================")
         print(f"Controllo evento {short} ({ev.get('name')}) [Status: {ev_status}]")
+        EVENT_NUM_TO_RIDER.clear()
 
         sessions_url = f"https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid={ev_id}&categoryUuid={CAT_MOTOGP}"
         try:
@@ -923,7 +994,7 @@ def main():
                         print(f"✓ Aggiornato meteo per {short} in SESSION_WEATHER_DATA!")
 
         # Update calendar badges in category.html and motogp.html
-        cal_name = SHORT_TO_CAL_NAME.get(short)
+        cal_name = calendar_name_for(short)
         if cal_name:
             raw_rac_sess = next((s for s in sessions if str(s.get('type', '')).startswith('RAC')), None)
             spr_cond = get_track_cond(spr_sess) if (spr_sess and spr) else None
@@ -953,7 +1024,7 @@ def main():
                 spr_lap_pdf_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/MotoGP/SPR/LapChart.pdf"
                 spr_lap_bytes = download_bytes(spr_lap_pdf_url)
                 spr_lap_data = extract_lap_chart_from_pdf(spr_lap_bytes) if spr_lap_bytes else None
-                if not spr_lap_data and spr:
+                if not (spr_lap_data and spr_lap_data.get('riders')) and spr:
                     # Fallback: compute lap chart positions from Analysis.pdf
                     spr_ana_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/MotoGP/SPR/Analysis.pdf"
                     ana_bytes = download_bytes(spr_ana_url)
@@ -1008,7 +1079,7 @@ def main():
                     if rac_lap_bytes:
                         break
                 rac_lap_data = extract_lap_chart_from_pdf(rac_lap_bytes) if rac_lap_bytes else None
-                if not rac_lap_data and rac:
+                if not (rac_lap_data and rac_lap_data.get('riders')) and rac:
                     # Fallback: compute lap chart positions from Analysis.pdf
                     for rf in rac_pdf_folders:
                         rac_ana_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/MotoGP/{rf}/Analysis.pdf"
@@ -1231,6 +1302,11 @@ def update_light_class(cls, label, cat_uuid, default_laps):
 
         fp_sess = [s for s in sessions if s.get('type') == 'FP' and s.get('status') == 'FINISHED']
         pr_sess = next((s for s in sessions if s.get('type') == 'PR' and s.get('status') == 'FINISHED'), None)
+        # 2024 format: FP, Practice 1, Practice 2 (type "P"): shown as FP1, PR, FP2.
+        p_sess = sorted([s for s in sessions if s.get('type') == 'P' and s.get('status') == 'FINISHED'], key=lambda s: s.get('date', ''))
+        if not pr_sess and p_sess:
+            pr_sess = p_sess[0]
+            fp_sess = fp_sess[:1] + p_sess[1:2]
         q_sess  = sorted([s for s in sessions if s.get('type') == 'Q' and s.get('status') == 'FINISHED'], key=lambda s: s.get('date', ''))
         rac_sessions = [s for s in sessions if str(s.get('type', '')).startswith('RAC')]
         # A red-flagged race restarted from scratch has two sessions (RAC, RAC2):
@@ -1402,7 +1478,7 @@ def update_light_class(cls, label, cat_uuid, default_laps):
                     updated = True
                     print(f"✓ Aggiornato meteo {short} in SESSION_WEATHER_DATA {label}!")
 
-        cal_name = SHORT_TO_CAL_NAME.get(short)
+        cal_name = calendar_name_for(short, cls)
         if cal_name:
             rac_cond = get_track_cond(rac_sess) if rac_sess else (get_track_cond(raw_rac_sess) if (raw_rac_sess and raw_rac_sess.get('status') == 'CANCELLED') else None)
             if rac_cond:

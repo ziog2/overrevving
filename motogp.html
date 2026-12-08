@@ -194,6 +194,7 @@
 <script src="js/chart.min.js"></script>
 <script src="js/chart_legend.js"></script>
 <script src="js/season.js"></script>
+<script src="js/team_colors.js"></script>
 <script src="js/results_grid.js"></script>
 <script src="js/season_header.js"></script>
 <script src="js/season_calendar.js"></script>
@@ -215,6 +216,7 @@
 <div class="hero">
   <div class="hero-band">
     <h1>MotoGP</h1>
+    <div class="season-picker-slot" id="season-picker"></div>
     <div class="hero-sub"><span data-season-year>2026</span> Season · Riders, constructors & calendar</div>
   </div>
   <div class="hero-meta" id="hero-meta"></div>
@@ -433,7 +435,11 @@ function switchStandingsMode(mode) {
 async function init() {
   SEASON_YEAR = await siteSeasonYear();
   showSeasonYear(SEASON_YEAR);
+  renderSeasonPicker(document.getElementById('season-picker'), 'motogp', SEASON_YEAR);
   if (typeof getMotoGPRiderStyles === 'function') RIDER_STYLES = getMotoGPRiderStyles(SEASON_YEAR);
+  if (typeof hasMotoGPRiderStyles === 'function' && !hasMotoGPRiderStyles(SEASON_YEAR)) {
+    await applySeasonRiderStyles(RIDER_STYLES, 'motogp', SEASON_YEAR);
+  }
   const cal = await loadSeasonCalendar(SEASON_YEAR);
   if (cal) {
     CALENDAR = ((cal.series && cal.series.motogp) || []).map(ev => ({ ...ev, round: 'R' + String(ev.round).padStart(2, '0') }));
@@ -447,9 +453,8 @@ async function init() {
 
 async function loadRidersData() {
   try {
-    const res = await fetch('data/standings_latest.json?t=' + Date.now());
-    if (!res.ok) throw new Error('Failed to load data/standings_latest.json');
-    const record = await res.json();
+    // Season in progress: live standings; past seasons: final standings
+    const record = await loadSeasonRecord(SEASON_YEAR, [catId]);
     const riders = record[catId] || [];
     currentRiders = riders;
 

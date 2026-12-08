@@ -200,6 +200,7 @@
 <script src="js/chart.min.js"></script>
 <script src="js/chart_legend.js"></script>
 <script src="js/season.js"></script>
+<script src="js/team_colors.js"></script>
 <script src="js/results_grid.js"></script>
 <script src="js/season_header.js"></script>
 <script src="js/season_calendar.js"></script>
@@ -220,6 +221,7 @@
 <div class="hero" id="hero">
   <div class="hero-band" id="hero-band">
     <h1 id="hero-title">Loading…</h1>
+    <div class="season-picker-slot" id="season-picker"></div>
     <div class="hero-sub" id="hero-sub"></div>
   </div>
   <div class="hero-meta" id="hero-meta"></div>
@@ -423,6 +425,10 @@ async function init() {
   });
   document.getElementById('hero-title').textContent = meta.label;
   document.getElementById('hero-sub').textContent = `${SEASON_YEAR} Season · Riders, constructors & calendar`;
+  renderSeasonPicker(document.getElementById('season-picker'), catId, SEASON_YEAR);
+  // RIDER_STYLES holds the colours of the season in progress: past seasons
+  // get the colours of their own teams.
+  if (SEASON_YEAR !== await siteCurrentSeason()) await applySeasonRiderStyles(RIDER_STYLES, catId, SEASON_YEAR);
   document.getElementById('hero-band').style.background = meta.color;
   document.getElementById('hero-band').style.color = '#fff';
 
@@ -437,9 +443,8 @@ async function init() {
 
 async function loadRidersData(catId) {
   try {
-    const res = await fetch('data/standings_latest.json?t=' + Date.now());
-    if (!res.ok) throw new Error('Failed to load data/standings_latest.json');
-    const record = await res.json();
+    // Season in progress: live standings; past seasons: final standings
+    const record = await loadSeasonRecord(SEASON_YEAR, [catId]);
     const riders = record[catId] || [];
     currentRiders = riders;
 

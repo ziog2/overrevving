@@ -92,7 +92,8 @@ MOTOGP_RIDER_NUMBERS = {
 }
 
 def get_rider_code(name, fallback_num):
-    num = MOTOGP_RIDER_NUMBERS.get(name, fallback_num)
+    # MOTOGP_RIDER_NUMBERS is the 2026 grid: other seasons use the number in the PDF.
+    num = MOTOGP_RIDER_NUMBERS.get(name, fallback_num) if SEASON_YEAR == 2026 else fallback_num
     parts = name.strip().split()
     first_init = parts[0][0].upper() if parts else "X"
     last_init = parts[-1][0].upper() if parts else "X"
@@ -197,7 +198,7 @@ def parse_analysis_pdf_all(pdf_bytes):
     #   "93 Ducati Lenovo Team\nSPA Marc MARQUEZ\n1st\nRuns=3 Total laps=15"
     #   "72 Aprilia Racing\nITAMarco BEZZECCHI\n1st\nRuns=3 Total laps=19"
     matches = list(re.finditer(
-        r'(?m)^(\d{1,2})\s+[^\n]*?\s+[A-Z]{3}\s*([A-ZÀ-ÖØ-Þ][^\n]+?)\s+(?:\d+(?:st|nd|rd|th)|NC|unfinished)[^\n]*?\s+Runs\s*=\s*(\d+)',
+        r'(?m)^(\d{1,2})\s+[^\n]*?\s+[A-Z]{3}\s*([A-ZÀ-ÖØ-Þ][^\n]+?)\s*(?:\d+(?:st|nd|rd|th)|NC|unfinished)[^\n]*?\s+Runs\s*=\s*(\d+)',
         full_text
     ))
 
@@ -385,7 +386,9 @@ def parse_category_analysis_pdf(pdf_bytes, known_names_map=None):
 
     # Match every rider block cleanly (2-line or 1-line header)
     header_re = re.compile(
-        r'(?m)^(\d{1,2})\s*\n([^\n]+)\n(?:(?:\d+(?:st|nd|rd|th)|NC|unfinished)[^\n]*?)?Runs\s*=\s*(\d+)[^\n]*'
+        # 2nd line: team + nationality + name; position and "Runs=" on the next
+        # line (2025-26) or on the same line (2024: "...SPAJaume MASIA1st Runs=1").
+        r'(?m)^(\d{1,2})\s*\n([^\n]+?)(?:\n|\s*(?=(?:\d+(?:st|nd|rd|th)|NC|unfinished)\b))(?:(?:\d+(?:st|nd|rd|th)|NC|unfinished)[^\n]*?)?\s*Runs\s*=\s*(\d+)[^\n]*'
     )
     matches = list(header_re.finditer(full_text))
 
@@ -598,6 +601,9 @@ def _has_speeds(round_sectors):
     return False
 
 
+SESSION_FOLDERS = {'FP1': ['FP1', 'FP'], 'PR': ['PR', 'P1'], 'FP2': ['FP2', 'P2']}
+
+
 def update_category_session_datasets(category_name, session_name):
     """
     Checks all rounds for Dorna Analysis.pdf for `category_name` ('MotoGP', 'Moto2', 'Moto3')
@@ -653,8 +659,13 @@ def update_category_session_datasets(category_name, session_name):
             tries[rnd] = tries.get(rnd, 0) + 1
             state_changed = True
 
-        url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{rnd}/{category_name}/{session_name}/Analysis.pdf"
-        pdf_bytes = download_url(url)
+        # Folder names of past formats: 2024 Moto2/Moto3 had FP, P1, P2.
+        pdf_bytes = None
+        for folder in SESSION_FOLDERS.get(session_name, [session_name]):
+            url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{rnd}/{category_name}/{folder}/Analysis.pdf"
+            pdf_bytes = download_url(url)
+            if pdf_bytes:
+                break
         if not pdf_bytes:
             continue
 

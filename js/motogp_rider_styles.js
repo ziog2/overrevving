@@ -130,7 +130,19 @@
     const years = Object.keys(MOTOGP_RIDER_STYLES_BY_YEAR).map(Number).sort((a, b) => b - a);
     const thisYear = new Date().getFullYear();
     const y = Number(year) || Number(root.OVR_SEASON_YEAR) || years.find(v => v <= thisYear) || years[years.length - 1];
+    // A season without its own table (e.g. 2024, 2025) gets an empty one, filled
+    // with that season's team colours by applySeasonRiderStyles (js/team_colors.js):
+    // never the colours of another season.
+    if (!MOTOGP_RIDER_STYLES_BY_YEAR[y] && Number(year)) {
+      MOTOGP_RIDER_STYLES_BY_YEAR[y] = Object.defineProperty({}, '__auto', { value: true });
+    }
     return MOTOGP_RIDER_STYLES_BY_YEAR[y] || MOTOGP_RIDER_STYLES_BY_YEAR[years[0]];
+  }
+
+  // True when the season has a hand-made colour table.
+  function hasMotoGPRiderStyles(year) {
+    const t = MOTOGP_RIDER_STYLES_BY_YEAR[Number(year)];
+    return Boolean(t && !t.__auto);
   }
 
   function getMotoGPRiderStyle(riderName, year, fallbackIdx) {
@@ -149,4 +161,5 @@
   root.MOTOGP_RIDER_STYLES_BY_YEAR = MOTOGP_RIDER_STYLES_BY_YEAR;
   root.getMotoGPRiderStyles = getMotoGPRiderStyles;
   root.getMotoGPRiderStyle = getMotoGPRiderStyle;
+  root.hasMotoGPRiderStyles = hasMotoGPRiderStyles;
 })(typeof window !== 'undefined' ? window : globalThis);

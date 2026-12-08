@@ -1,4 +1,16 @@
 {
   "year": 2026,
-  "motogp_season_uuid": "e88b4e43-2209-47aa-8e83-0e0b1cedde6e"
+  "motogp_season_uuid": "e88b4e43-2209-47aa-8e83-0e0b1cedde6e",
+  "archive": {
+    "2024": [
+      "motogp",
+      "moto2",
+      "moto3"
+    ],
+    "2025": [
+      "motogp",
+      "moto2",
+      "moto3"
+    ]
+  }
 }

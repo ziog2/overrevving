@@ -1,0 +1,71 @@
+name: Carica stagioni passate MotoGP/Moto2/Moto3
+
+# Loads past seasons (calendar, final standings, every session with laps,
+# sectors, speeds and stints) with the same scripts as the live updates:
+# .github/scripts/backfill_season.sh. Run it from the Actions tab when a
+# season has to be loaded again (e.g. after a parser fix).
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: 'Stagioni da caricare (separate da spazio)'
+        required: true
+        default: '2025 2024'
+
+concurrency:
+  group: update-motorsport
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installa dipendenze
+        run: pip install --quiet pypdf==6.21.2 openpyxl
+
+      - name: Carica le stagioni
+        run: |
+          FAILED=""
+          mkdir -p backfill-logs
+          for Y in ${{ github.event.inputs.years || '2025 2024' }}; do
+            bash .github/scripts/backfill_season.sh "$Y" 2>&1 | tee "backfill-logs/$Y.log" || FAILED="$FAILED $Y"
+          done
+          # A season that fails does not stop the others; the ones loaded are committed.
+          if [ -n "$FAILED" ]; then echo "::warning::Stagioni non caricate:$FAILED"; fi
+
+      - name: Commit dei dati
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add data/
+          # Outside main (test runs on a branch) the logs are kept for checking.
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then git add backfill-logs/; fi
+          if git diff --staged --quiet; then echo "Nessun dato nuovo."; exit 0; fi
+          git commit -m "Load past seasons: ${{ github.event.inputs.years || '2025 2024' }} [skip ci]"
+          for i in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1
+
+      - name: Pubblica database SQLite (release "database")
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 .github/scripts/export_sqlite.py
+          gh release upload database exports/overrevving.sqlite --clobber
