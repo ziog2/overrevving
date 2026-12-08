@@ -22,6 +22,7 @@ import json
 import urllib.request
 import urllib.error
 import pypdf
+import time
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.append(os.path.join(BASE_DIR, ".github", "scripts"))
@@ -286,6 +287,7 @@ def parse_analysis_pdf_all(pdf_bytes):
                     't2': t2,
                     't3': t3,
                     't4': t4,
+                    'speed': float(lap_m.group(6)) if lap_m.group(6) else None,
                     'pit': is_pit
                 })
 
@@ -483,6 +485,7 @@ def parse_category_analysis_pdf(pdf_bytes, known_names_map=None):
                     't2': t2,
                     't3': t3,
                     't4': t4,
+                    'speed': float(lap_m.group(6)) if lap_m.group(6) else None,
                     'pit': is_pit
                 })
 
@@ -566,6 +569,35 @@ def load_known_category_names(cat_key):
     except Exception:
         return {}
 
+# Rounds parsed before lap speeds were stored are read again once, within a time budget
+# per run (the workflow has 10 minutes), so the speed charts of the practice sessions fill in.
+SPEED_STATE_PATH = os.path.join(BASE_DIR, 'data', 'analysis_speed_state.json')
+REPARSE_BUDGET_S = float(os.environ.get('ANALYSIS_REPARSE_BUDGET', '150'))
+_REPARSE_START = time.time()
+
+
+def _load_speed_state():
+    try:
+        with open(SPEED_STATE_PATH, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def _save_speed_state(state):
+    with open(SPEED_STATE_PATH, 'w', encoding='utf-8') as f:
+        json.dump(state, f, indent=1, sort_keys=True)
+
+
+def _has_speeds(round_sectors):
+    for rider in (round_sectors or {}).values():
+        for run in (rider or {}).get('runs', []):
+            for lap in run.get('laps', []):
+                if lap.get('speed'):
+                    return True
+    return False
+
+
 def update_category_session_datasets(category_name, session_name):
     """
     Checks all rounds for Dorna Analysis.pdf for `category_name` ('MotoGP', 'Moto2', 'Moto3')
@@ -599,15 +631,27 @@ def update_category_session_datasets(category_name, session_name):
     known_names = load_known_category_names(cat_lower) if cat_lower in ('moto2', 'moto3') else None
     any_updated = False
 
+    speed_state = _load_speed_state()
+    state_key = f"{SEASON_YEAR}/{category_name}/{session_name}"
+    tries = speed_state.setdefault(state_key, {})
+    state_changed = False
+
     for rnd in ALL_ROUNDS:
-        if (
+        has_data = (
             rnd in stints_data
             and len(stints_data[rnd]) > 0
             and any(v.get('runs') for v in stints_data[rnd].values())
             and rnd in sectors_data
             and len(sectors_data[rnd]) > 0
-        ):
-            continue
+        )
+        if has_data:
+            # Already parsed: read again only if the laps have no speeds yet (max 3 tries).
+            if _has_speeds(sectors_data[rnd]) or tries.get(rnd, 0) >= 3:
+                continue
+            if time.time() - _REPARSE_START > REPARSE_BUDGET_S:
+                continue
+            tries[rnd] = tries.get(rnd, 0) + 1
+            state_changed = True
 
         url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{rnd}/{category_name}/{session_name}/Analysis.pdf"
         pdf_bytes = download_url(url)
@@ -624,6 +668,9 @@ def update_category_session_datasets(category_name, session_name):
             sectors_data[rnd] = r_sectors
             any_updated = True
             print(f"  ✓ {category_name} {rnd} {session_name}: parsed {len(r_stints)} riders from Analysis.pdf!")
+
+    if state_changed:
+        _save_speed_state(speed_state)
 
     if any_updated:
         with open(full_path, 'w', encoding='utf-8') as f:
