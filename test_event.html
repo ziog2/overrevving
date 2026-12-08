@@ -17,9 +17,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://overrevving.it/test_event.html">
 <meta name="twitter:card" content="summary_large_image">
-  <title>Test Details · Overrevving</title>
+<meta property="og:image:alt" content="Overrevving – motorsport standings, results and race analysis">
+  <title>MotoGP official tests: lap times & stints · Overrevving</title>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script src="js/seo.js"></script>
   <script src="js/chart.min.js"></script>
   <script src="js/chart_legend.js"></script>
   <script src="js/motogp_rider_styles.js"></script>
@@ -1329,6 +1331,12 @@
       const flagHtml = `<img src="https://flagcdn.com/w20/${ev.countryCode}.png" srcset="https://flagcdn.com/w40/${ev.countryCode}.png 2x" class="flag-img" alt="${ev.location}">`;
 
       document.title = `${ev.name} · Overrevving`;
+      if (window.SEO) SEO.update({
+        title: `MotoGP ${ev.name} ${year}: lap times & stints · Overrevving`,
+        description: `MotoGP ${ev.name} ${year} at ${ev.circuit}: combined lap times, long runs, stints and sectors of every day.`,
+        event: { name: `MotoGP ${ev.name} ${year}`, circuit: ev.circuit, location: ev.location, country: (ev.countryCode || '').toUpperCase(), dateText: ev.date },
+        breadcrumb: [['Overrevving', ''], ['MotoGP', 'motogp.html'], [ev.name, null]]
+      });
 
       const testData = (window.MOTOGP_TESTS_DATA && window.MOTOGP_TESTS_DATA[ev.round]) || { sessions: [] };
       const sessions = testData.sessions || [];
