@@ -301,6 +301,38 @@ function computeSessionStats(cls, results, grid, laps, lapChart, weather) {
     riders, manufacturers, teammates,
   };
 }
+// 4. Lap charts (position at the end of every lap) missing for a race or sprint:
+//    worked out from the lap times, like update_event_data.py does when the
+//    LapChart PDF cannot be read (e.g. some past seasons).
+function fillLapCharts(data, short) {
+  for (const [sess, lapsGlobal] of [['RAC', 'EVENT_LAPS_DATA'], ['SPR', 'EVENT_SPR_LAPS_DATA']]) {
+    const laps = data[lapsGlobal] && data[lapsGlobal][short];
+    const charts = data.EVENT_LAP_CHARTS_DATA || {};
+    const have = charts[sess] && charts[sess][short];
+    if (!laps || !Object.keys(laps).length || (have && have.riders && Object.keys(have.riders).length)) continue;
+    let total = 0;
+    for (const ls of Object.values(laps)) for (const l of (ls || [])) if (l && l.lap > total) total = l.lap;
+    if (!total) continue;
+    const cum = {};
+    for (const [rider, ls] of Object.entries(laps)) {
+      let t = 0, alive = true;
+      cum[rider] = [];
+      for (let n = 1; n <= total; n++) {
+        const l = (ls || []).find(x => x && x.lap === n);
+        const sec = l ? lapSec(l.time) : null;
+        if (alive && sec > 0) { t += sec; cum[rider].push(t); } else { alive = false; cum[rider].push(null); }
+      }
+    }
+    const riders = {};
+    Object.keys(cum).forEach(r => { riders[r] = new Array(total).fill(null); });
+    for (let i = 0; i < total; i++) {
+      Object.keys(cum).filter(r => cum[r][i] != null).sort((a, b) => cum[a][i] - cum[b][i])
+        .forEach((r, p) => { riders[r][i] = p + 1; });
+    }
+    charts[sess] = { ...(charts[sess] || {}), [short]: { totalLaps: total, riders } };
+    data.EVENT_LAP_CHARTS_DATA = charts;
+  }
+}
 function addRoundStats(cls, data, short) {
   const st = data.STATIC_EVENT_DATA && data.STATIC_EVENT_DATA[short];
   if (!st) return;
@@ -368,6 +400,7 @@ for (const [cls, files] of Object.entries(CLASSES)) {
   for (const [short, data] of Object.entries(perRound)) {
     perRound[short] = renameDeep(data, renameMap);
     repairStints(perRound[short], short);
+    fillLapCharts(perRound[short], short);
     addRoundStats(cls, perRound[short], short);
   }
 

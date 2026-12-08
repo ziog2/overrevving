@@ -985,7 +985,7 @@ def main():
                 spr_lap_pdf_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/MotoGP/SPR/LapChart.pdf"
                 spr_lap_bytes = download_bytes(spr_lap_pdf_url)
                 spr_lap_data = extract_lap_chart_from_pdf(spr_lap_bytes) if spr_lap_bytes else None
-                if not spr_lap_data and spr:
+                if not (spr_lap_data and spr_lap_data.get('riders')) and spr:
                     # Fallback: compute lap chart positions from Analysis.pdf
                     spr_ana_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/MotoGP/SPR/Analysis.pdf"
                     ana_bytes = download_bytes(spr_ana_url)
@@ -1040,7 +1040,7 @@ def main():
                     if rac_lap_bytes:
                         break
                 rac_lap_data = extract_lap_chart_from_pdf(rac_lap_bytes) if rac_lap_bytes else None
-                if not rac_lap_data and rac:
+                if not (rac_lap_data and rac_lap_data.get('riders')) and rac:
                     # Fallback: compute lap chart positions from Analysis.pdf
                     for rf in rac_pdf_folders:
                         rac_ana_url = f"https://resources.motogp.com/files/results/{SEASON_YEAR}/{short}/MotoGP/{rf}/Analysis.pdf"
@@ -1263,6 +1263,11 @@ def update_light_class(cls, label, cat_uuid, default_laps):
 
         fp_sess = [s for s in sessions if s.get('type') == 'FP' and s.get('status') == 'FINISHED']
         pr_sess = next((s for s in sessions if s.get('type') == 'PR' and s.get('status') == 'FINISHED'), None)
+        # 2024 format: FP, Practice 1, Practice 2 (type "P"): shown as FP1, PR, FP2.
+        p_sess = sorted([s for s in sessions if s.get('type') == 'P' and s.get('status') == 'FINISHED'], key=lambda s: s.get('date', ''))
+        if not pr_sess and p_sess:
+            pr_sess = p_sess[0]
+            fp_sess = fp_sess[:1] + p_sess[1:2]
         q_sess  = sorted([s for s in sessions if s.get('type') == 'Q' and s.get('status') == 'FINISHED'], key=lambda s: s.get('date', ''))
         rac_sessions = [s for s in sessions if str(s.get('type', '')).startswith('RAC')]
         # A red-flagged race restarted from scratch has two sessions (RAC, RAC2):
