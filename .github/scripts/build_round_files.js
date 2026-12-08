@@ -82,14 +82,14 @@ function buildRenameMap(names) {
       if (hits.length === 1) c = hits[0];
     } else {
       c = canonName(n);
-      // Surname cut short in a PDF ("Kgopotso Mononyan"): use the full name
-      // when exactly one other rider has it with 1-2 more letters.
+      // Surname cut short in a PDF ("Kgopotso Mononyan", "Zonta Vd Goorbe"): use
+      // the full name when exactly one other rider has it with 1-4 more letters.
       const w = c.split(' '), lastW = w[w.length - 1];
-      if (w.length > 1 && lastW.length >= 5) {
+      if (w.length > 1 && lastW.length >= 4) {
         const longer = [...new Set(good.map(canonName).filter(g => {
           const gw = g.split(' ');
           return gw.length === w.length && gw.slice(0, -1).join(' ') === w.slice(0, -1).join(' ') &&
-            gw[gw.length - 1].length - lastW.length >= 1 && gw[gw.length - 1].length - lastW.length <= 2 &&
+            gw[gw.length - 1].length - lastW.length >= 1 && gw[gw.length - 1].length - lastW.length <= 4 &&
             gw[gw.length - 1].startsWith(lastW);
         }))];
         if (longer.length === 1) c = longer[0];

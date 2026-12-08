@@ -5,7 +5,7 @@ name: Carica stagioni passate MotoGP/Moto2/Moto3
 # .github/scripts/backfill_season.sh. Run it from the Actions tab when a
 # season has to be loaded again (e.g. after a parser fix).
 on:
-  # TEMPORARY (removed before merge): load from the claude branch (run 3).
+  # TEMPORARY (removed before merge): load from the claude branch (run 4).
   push:
     branches: [claude/project-thread-ueno5l]
     paths: ['.github/workflows/backfill-seasons.yaml']
