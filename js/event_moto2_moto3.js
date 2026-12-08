@@ -2729,6 +2729,12 @@
       const nextGp = roundIdx < GP_ROUNDS.length - 1 ? GP_ROUNDS[roundIdx + 1] : null;
 
       document.title = `${year} ${EVENT_CLASS.label} ${gp.round} · ${gp.name} · Overrevving`;
+      if (window.SEO) SEO.update({
+        title: `${EVENT_CLASS.label} ${gp.name} ${year}: results & analysis · Overrevving`,
+        description: `${EVENT_CLASS.label} ${gp.name} ${year} at ${gp.circuit}: results, lap charts, sectors, race pace, stints and weather of every session.`,
+        event: { name: `${EVENT_CLASS.label} ${gp.name} ${year}`, circuit: gp.circuit, location: gp.location, country: (gp.countryCode || '').toUpperCase(), dateText: gp.date, superEvent: `${EVENT_CLASS.label} World Championship ${year}` },
+        breadcrumb: [['Overrevving', ''], [EVENT_CLASS.label, `category.html?cat=${EVENT_CLASS.id}`], [gp.name, null]]
+      });
 
       let fp1Results = [];
       let prResults = [];

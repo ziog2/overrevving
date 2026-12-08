@@ -25,6 +25,16 @@
   // ------------------------------------------------------------ header --
   function renderHeader() {
     document.title = 'F1 ' + EV.race + ' ' + YEAR + ' · Overrevving';
+    if (window.SEO) {
+      var days = Object.keys(EV.sessions || {}).map(function (k) { return String(EV.sessions[k]).slice(0, 10); }).sort();
+      SEO.update({
+        title: 'F1 ' + EV.race + ' ' + YEAR + ': results & analysis · Overrevving',
+        description: 'Formula 1 ' + EV.race + ' ' + YEAR + ' at ' + EV.circuit + ': classification, lap times, sectors, tyre strategy, pit stops and race control of every session.',
+        event: { name: EV.race + ' ' + YEAR, sport: 'Formula 1', circuit: EV.circuit, location: EV.locality, country: EV.country,
+                 dates: { start: days[0] || EV.date, end: EV.date }, superEvent: 'FIA Formula One World Championship ' + YEAR },
+        breadcrumb: [['Overrevving', ''], ['Formula 1', 'f1.html'], [EV.race, null]]
+      });
+    }
     $('ev-title').textContent = EV.race;
     $('ev-sub').textContent = 'Round ' + EV.round + ' of ' + S.rounds.length + ' · ' + EV.circuit + ', ' + EV.locality + ' · ' + F1.weekendRange(EV) + ' ' + YEAR;
     var prev = S.rounds[EV.round - 2], next = S.rounds[EV.round];

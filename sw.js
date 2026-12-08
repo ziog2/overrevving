@@ -1,7 +1,7 @@
 // Overrevving service worker: offline copy of the pages, fresh data first,
 // and "results available" notifications (js/site_tools.js).
 'use strict';
-const VERSION = 'v3';
+const VERSION = 'v4';
 const STATIC = 'static-' + VERSION;
 const PAGES = 'pages-' + VERSION;
 const SHELL = [

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Race weekend schedule of every series, results feed, calendar files and sitemap.
+Race weekend schedule of every series, results feed and calendar files.
 
 Writes (only when the content changes):
   data/schedule.json          upcoming and recent events with session start times (UTC)
@@ -8,7 +8,6 @@ Writes (only when the content changes):
   data/results_feed.json      latest finished races/sprints -> "results available"
                               notifications of the installed site (js/pwa.js)
   exports/calendar/<id>.ics   iCalendar files to subscribe to (all.ics = every series)
-  sitemap.xml                 every page and every event page of the season
 
 Sources (free, no key):
   MotoGP/Moto2/Moto3  api.motogp.pulselive.com/motogp/v1/events?seasonYear=<y>
@@ -294,23 +293,6 @@ def fold(line):
     return "\r\n".join(out)
 
 
-def build_sitemap():
-    pages = ["index.html", "calendar.html", "motogp.html", "category.html?cat=moto2", "category.html?cat=moto3",
-             "category.html?cat=sbk", "test_event.html"]
-    cal = calendar_io.load_calendar(SEASON_YEAR)
-    for r in cal.get("motogp_rounds", []):
-        for page in ("event.html", "event_moto2.html", "event_moto3.html"):
-            pages.append(f"{page}?year={SEASON_YEAR}&round={r['round']}")
-    for t in cal.get("motogp_tests", []):
-        pages.append(f"test_event.html?year={SEASON_YEAR}&test={t['round']}")
-    for extra in ("f1.html",):
-        if os.path.exists(os.path.join(BASE_DIR, extra)):
-            pages.append(extra)
-    urls = "\n".join(f"  <url><loc>{SITE_URL}/{p.replace('&', '&amp;')}</loc></url>" for p in pages)
-    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "\n</urlset>\n")
-
-
 def main():
     old = load_existing("data/schedule.json") or {}
     old_by_series = {}
@@ -357,7 +339,6 @@ def main():
     write_if_changed("exports/calendar/all.ics", build_ics(upcoming, "Overrevving · All series"))
     for sid, label in SERIES.items():
         write_if_changed(f"exports/calendar/{sid}.ics", build_ics([e for e in upcoming if e["series"] == sid], f"Overrevving · {label}"))
-    write_if_changed("sitemap.xml", build_sitemap())
 
 
 if __name__ == "__main__":
