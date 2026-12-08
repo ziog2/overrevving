@@ -3627,41 +3627,9 @@ function createPracticeAnalysisController(cfg) {
 
   }
 
-  // ---- TOP SPEED ANALYSIS (km/h): min - max range per rider, white marker = average of the 5 highest readings ----
+  // ---- TOP SPEED ANALYSIS (km/h): shared drawing in speedRange* helpers at the end of this file ----
   let currentSpeedMode = 'favs';
   let speedChartInst = null;
-  const speedLabelsPlugin = {
-    id: p + 'SpeedLabels',
-    afterDatasetsDraw: (chart) => {
-      const ctx = chart.ctx, meta = chart.getDatasetMeta(0), xs = chart.scales && chart.scales.x, area = chart.chartArea;
-      const items = chart.customSpeedItems || [];
-      if (!meta || !meta.data) return;
-      ctx.save();
-      ctx.textBaseline = 'middle';
-      meta.data.forEach((bar, idx) => {
-        const it = items[idx];
-        if (!it) return;
-        if (xs && area) {
-          const minX = xs.getPixelForValue(it.minSpeed);
-          if (minX - area.left >= 34) {
-            ctx.font = '600 9.5px Inter, sans-serif'; ctx.fillStyle = '#9ca3af'; ctx.textAlign = 'right';
-            ctx.fillText(it.minSpeed.toFixed(1), minX - 6, bar.y);
-          }
-        }
-        if (xs && it.avgSpeed >= xs.min && it.avgSpeed <= xs.max) {
-          const ax = xs.getPixelForValue(it.avgSpeed);
-          ctx.lineCap = 'round';
-          ctx.strokeStyle = 'rgba(15, 16, 22, 0.85)'; ctx.lineWidth = 4.5;
-          ctx.beginPath(); ctx.moveTo(ax, bar.y - 9); ctx.lineTo(ax, bar.y + 9); ctx.stroke();
-          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.moveTo(ax, bar.y - 9); ctx.lineTo(ax, bar.y + 9); ctx.stroke();
-        }
-        ctx.font = '700 10.5px Inter, sans-serif'; ctx.fillStyle = '#f0f6fc'; ctx.textAlign = 'left';
-        ctx.fillText(it.maxSpeed.toFixed(1) + ' km/h (avg ' + it.avgSpeed.toFixed(1) + ')', bar.x + 8, bar.y);
-      });
-      ctx.restore();
-    }
-  };
 
   function ensureSpeedBlock() {
     let block = document.getElementById(p + '-speed-block');
@@ -3671,20 +3639,8 @@ function createPracticeAnalysisController(cfg) {
     block = document.createElement('div');
     block.className = 'speed-block';
     block.id = p + '-speed-block';
-    block.innerHTML =
-      '<div class="sector-card-title speed-block-head">' +
-        '<div class="speed-block-title"><span>&#x1F680; Top Speed Analysis (km/h)</span>' +
-        '<span class="sector-card-badge" title="Out-laps and readings under 85% of the rider\'s best (red flags, slow laps) are left out">Min &ndash; Max Range &middot; Avg on Top 5 Laps</span></div>' +
-        '<div class="fp1-toggle-group">' +
-          ['favs', 'top10', 'all'].map(m => '<button type="button" class="fp1-toggle-btn' + (m === currentSpeedMode ? ' active' : '') +
-            '" id="' + p + '-speed-btn-' + m + '" onclick="set' + cfg.capPrefix + 'SpeedMode(\'' + m + '\')">' +
-            (m === 'favs' ? 'Favorites (&#x2605;)' : m === 'top10' ? 'Top 10' : 'All Riders') + '</button>').join('') +
-        '</div>' +
-      '</div>' +
-      '<div class="sector-card"><div class="speed-canvas-container" id="' + p + '-speed-container">' +
-        '<canvas id="chart-' + p + '-speed"></canvas>' +
-        '<div class="speed-empty-msg" id="' + p + '-speed-empty" style="display:none;"></div>' +
-      '</div></div>';
+    block.innerHTML = speedRangeBlockHtml(p, currentSpeedMode, 'set' + cfg.capPrefix + 'SpeedMode', 'Min &ndash; Max Range &middot; Avg on Top 5 Laps',
+      'Out-laps and readings under 85% of the rider\'s best (red flags, slow laps) are left out');
     const sectors = document.getElementById(p + '-sectors-container');
     if (sectors && sectors.parentNode === section) sectors.insertAdjacentElement('afterend', block);
     else section.appendChild(block);
@@ -3692,27 +3648,14 @@ function createPracticeAnalysisController(cfg) {
   }
 
   function riderSpeedStats(rd) {
-    const speeds = [];
     // The first lap of each run is the out-lap: the speed trap is passed leaving the pits
     // (~170-210 km/h), so it is not a real reading and is left out.
-    ((rd && rd.runs) || []).forEach(run => (run.laps || []).forEach((l, i) => {
-      if (i > 0 && typeof l.speed === 'number' && l.speed > 0) speeds.push(l.speed);
-    }));
-    if (!speeds.length) return null;
-    speeds.sort((a, b) => b - a);
-    // Readings under 85% of the rider's best are slow laps (red flag, crash, rain, cool-down): left out.
-    const cut = speeds[0] * 0.85;
-    while (speeds.length > 1 && speeds[speeds.length - 1] < cut) speeds.pop();
-    const top = speeds.slice(0, 5);
-    return { maxSpeed: speeds[0], minSpeed: speeds[speeds.length - 1], avgSpeed: +(top.reduce((a, b) => a + b, 0) / top.length).toFixed(1), topCount: top.length, readings: speeds.length };
+    return speedRangeStats(((rd && rd.runs) || []).map(run => (run.laps || []).slice(1)));
   }
 
   function setSpeedMode(mode) {
     currentSpeedMode = mode;
-    ['favs', 'top10', 'all'].forEach(m => {
-      const b = document.getElementById(p + '-speed-btn-' + m);
-      if (b) b.classList.toggle('active', m === mode);
-    });
+    speedRangeSetActive(p, mode);
     const cur = window.CURRENT_EVENT_SHORT || (typeof gp !== 'undefined' && gp ? gp.short : null);
     const root = getStintsRoot();
     if (cur && root && root[cur]) renderSpeedChart(cur, getActiveFp1Riders(cur, root[cur], cfg.staticKey));
@@ -3720,76 +3663,9 @@ function createPracticeAnalysisController(cfg) {
 
   function renderSpeedChart(gpShort, favList) {
     if (!ensureSpeedBlock()) return;
-    const cvs = document.getElementById('chart-' + p + '-speed');
-    const box = document.getElementById(p + '-speed-container');
-    const emptyEl = document.getElementById(p + '-speed-empty');
-    if (!cvs || !box) return;
-    if (speedChartInst) { try { speedChartInst.destroy(); } catch (e) {} speedChartInst = null; }
-    const showEmpty = (msg) => { box.style.height = '90px'; cvs.style.display = 'none'; if (emptyEl) { emptyEl.innerHTML = msg; emptyEl.style.display = 'flex'; } };
     const secs = (getSectorsRoot() && getSectorsRoot()[gpShort]) || {};
     const all = Object.keys(secs).map(n => ({ n, st: riderSpeedStats(secs[n]) })).filter(x => x.st);
-    if (!all.length) { showEmpty('Speed trap readings are not available for this session yet.'); return; }
-    let pick;
-    if (currentSpeedMode === 'favs') {
-      const want = new Set((favList || []).map(normalizeFp1RiderKey));
-      pick = all.filter(x => want.has(normalizeFp1RiderKey(x.n)));
-    } else if (currentSpeedMode === 'top10') {
-      pick = all.slice().sort((a, b) => b.st.maxSpeed - a.st.maxSpeed).slice(0, 10);
-    } else pick = all;
-    if (!pick.length) { showEmpty('No speed readings for the selected riders.'); return; }
-    const items = pick.map((x, i) => {
-      const style = getFp1RiderStyle(x.n, i);
-      return Object.assign({ name: x.n, code: getRiderCode(x.n), color: style.color || '#3498db' }, x.st);
-    }).sort((a, b) => b.maxSpeed - a.maxSpeed || b.avgSpeed - a.avgSpeed);
-    if (emptyEl) emptyEl.style.display = 'none';
-    cvs.style.display = 'block';
-    box.style.height = Math.max(150, items.length * 28 + 56) + 'px';
-    const xMin = Math.floor(Math.min(...items.map(x => x.minSpeed)) - 5);
-    const xMax = Math.ceil(Math.max(...items.map(x => x.maxSpeed)) + 5);
-    const fmt = (typeof formatName === 'function') ? formatName : (n => n);
-    speedChartInst = new Chart(cvs.getContext('2d'), {
-      type: 'bar',
-      data: {
-        labels: items.map(it => it.code + ' · ' + fmt(it.name)),
-        datasets: [{
-          data: items.map(it => [it.minSpeed === it.maxSpeed ? +(it.minSpeed - 0.3).toFixed(1) : it.minSpeed, it.maxSpeed]),
-          backgroundColor: items.map(it => it.color + 'cc'), borderColor: items.map(it => it.color),
-          borderWidth: 1.5, borderSkipped: false, borderRadius: 4, barThickness: 16
-        }]
-      },
-      plugins: (typeof watermarkPlugin !== 'undefined' ? [watermarkPlugin] : []).concat([speedLabelsPlugin]),
-      options: {
-        indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
-        layout: { padding: { right: 148 } },
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: '#1b1c24', titleColor: '#fff', bodyColor: '#ddd', borderColor: '#2e2f3d', borderWidth: 1, padding: 10,
-            callbacks: {
-              title: (l) => { const it = items[l[0].dataIndex]; return it ? it.name + ' (' + it.code + ')' : ''; },
-              label: (c) => {
-                const it = items[c.dataIndex];
-                if (!it) return '';
-                return [
-                  ' Peak Top Speed: ' + it.maxSpeed.toFixed(1) + ' km/h',
-                  ' ' + (it.topCount < 5 ? 'Top ' + it.topCount + '/5' : 'Top 5') + ' Avg Speed: ' + it.avgSpeed.toFixed(1) + ' km/h',
-                  ' Min Recorded Speed: ' + it.minSpeed.toFixed(1) + ' km/h',
-                  ' Range (Max - Min): ' + (it.maxSpeed - it.minSpeed).toFixed(1) + ' km/h',
-                  ' Delta to Fastest: ' + (it.maxSpeed - items[0].maxSpeed).toFixed(1) + ' km/h',
-                  ' Readings: ' + it.readings + ' laps'
-                ];
-              }
-            }
-          }
-        },
-        scales: {
-          x: { min: xMin, max: xMax, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#888', font: { family: 'Inter', size: 10, weight: '600' }, callback: v => v + ' km/h' } },
-          y: { grid: { display: false }, ticks: { color: '#ddd', font: { family: 'Inter', size: 11, weight: '600' } } }
-        }
-      }
-    });
-    speedChartInst.customSpeedItems = items;
-    speedChartInst.update('none');
+    speedChartInst = speedRangeDraw(p, speedChartInst, all, currentSpeedMode, favList);
   }
 
   function renderFp1AnalysisSection(currentGpShort) {
@@ -4025,3 +3901,205 @@ window.addEventListener('resize', () => {
     Object.values(PRACTICE_ANALYSIS_CONTROLLERS).forEach(ctrl => ctrl.redrawCanvases(cur));
   }, 150);
 });
+
+
+// ---- Top speed range chart (practice, Sprint and Race sections of the event pages) ----
+// Bar from the lowest to the highest kept speed-trap reading, white marker = average of the 5 highest.
+// Readings under 85% of the rider's best (red flags, crashes, rain, cool-down laps) are left out.
+function speedRangeStats(lapGroups) {
+  const speeds = [];
+  (lapGroups || []).forEach(laps => (laps || []).forEach(l => {
+    if (l && typeof l.speed === 'number' && l.speed > 0) speeds.push(l.speed);
+  }));
+  if (!speeds.length) return null;
+  speeds.sort((a, b) => b - a);
+  const cut = speeds[0] * 0.85;
+  while (speeds.length > 1 && speeds[speeds.length - 1] < cut) speeds.pop();
+  const top = speeds.slice(0, 5);
+  return { maxSpeed: speeds[0], minSpeed: speeds[speeds.length - 1], avgSpeed: +(top.reduce((a, b) => a + b, 0) / top.length).toFixed(1), topCount: top.length, readings: speeds.length };
+}
+
+function speedRangeBlockHtml(p, mode, setter, badge, badgeTitle) {
+  return '<div class="sector-card-title speed-block-head">' +
+      '<div class="speed-block-title"><span>&#x1F680; Top Speed Analysis (km/h)</span>' +
+      '<span class="sector-card-badge" title="' + badgeTitle + '">' + badge + '</span></div>' +
+      '<div class="fp1-toggle-group">' +
+        ['favs', 'top10', 'all'].map(m => '<button type="button" class="fp1-toggle-btn' + (m === mode ? ' active' : '') +
+          '" id="' + p + '-speed-btn-' + m + '" onclick="' + setter + '(\'' + m + '\')">' +
+          (m === 'favs' ? 'Favorites (&#x2605;)' : m === 'top10' ? 'Top 10' : 'All Riders') + '</button>').join('') +
+      '</div>' +
+    '</div>' +
+    '<div class="sector-card"><div class="speed-canvas-container" id="' + p + '-speed-container">' +
+      '<canvas id="chart-' + p + '-speed"></canvas>' +
+      '<div class="speed-empty-msg" id="' + p + '-speed-empty" style="display:none;"></div>' +
+    '</div></div>';
+}
+
+function speedRangeSetActive(p, mode) {
+  ['favs', 'top10', 'all'].forEach(m => {
+    const b = document.getElementById(p + '-speed-btn-' + m);
+    if (b) b.classList.toggle('active', m === mode);
+  });
+}
+
+const speedRangeLabelsPlugin = {
+  id: 'speedRangeLabels',
+  afterDatasetsDraw: (chart) => {
+    const items = chart.customSpeedItems;
+    if (!items) return;
+    const ctx = chart.ctx, meta = chart.getDatasetMeta(0), xs = chart.scales && chart.scales.x, area = chart.chartArea;
+    if (!meta || !meta.data) return;
+    ctx.save();
+    ctx.textBaseline = 'middle';
+    meta.data.forEach((bar, idx) => {
+      const it = items[idx];
+      if (!it) return;
+      if (xs && area) {
+        const minX = xs.getPixelForValue(it.minSpeed);
+        if (minX - area.left >= 34) {
+          ctx.font = '600 9.5px Inter, sans-serif'; ctx.fillStyle = '#9ca3af'; ctx.textAlign = 'right';
+          ctx.fillText(it.minSpeed.toFixed(1), minX - 6, bar.y);
+        }
+      }
+      if (xs && it.avgSpeed >= xs.min && it.avgSpeed <= xs.max) {
+        const ax = xs.getPixelForValue(it.avgSpeed);
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(15, 16, 22, 0.85)'; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.moveTo(ax, bar.y - 9); ctx.lineTo(ax, bar.y + 9); ctx.stroke();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(ax, bar.y - 9); ctx.lineTo(ax, bar.y + 9); ctx.stroke();
+      }
+      ctx.font = '700 10.5px Inter, sans-serif'; ctx.fillStyle = '#f0f6fc'; ctx.textAlign = 'left';
+      ctx.fillText(it.maxSpeed.toFixed(1) + ' km/h (avg ' + it.avgSpeed.toFixed(1) + ')', bar.x + 8, bar.y);
+    });
+    ctx.restore();
+  }
+};
+
+// all = [{ n: riderName, st: speedRangeStats(...) }]; favList = riders shown in "Favorites" mode.
+// Returns the new Chart instance (or null when the empty message is shown).
+function speedRangeDraw(p, prevInst, all, mode, favList) {
+  const cvs = document.getElementById('chart-' + p + '-speed');
+  const box = document.getElementById(p + '-speed-container');
+  const emptyEl = document.getElementById(p + '-speed-empty');
+  if (prevInst) { try { prevInst.destroy(); } catch (e) {} }
+  if (!cvs || !box) return null;
+  const showEmpty = (msg) => { box.style.height = '90px'; cvs.style.display = 'none'; if (emptyEl) { emptyEl.innerHTML = msg; emptyEl.style.display = 'flex'; } return null; };
+  if (!all.length) return showEmpty('Speed trap readings are not available for this session yet.');
+  let pick;
+  if (mode === 'favs') {
+    const want = new Set((favList || []).map(normalizeFp1RiderKey));
+    pick = all.filter(x => want.has(normalizeFp1RiderKey(x.n)));
+  } else if (mode === 'top10') {
+    pick = all.slice().sort((a, b) => b.st.maxSpeed - a.st.maxSpeed).slice(0, 10);
+  } else pick = all;
+  if (!pick.length) return showEmpty('No speed readings for the selected riders.');
+  const items = pick.map((x, i) => {
+    const style = getFp1RiderStyle(x.n, i);
+    return Object.assign({ name: x.n, code: getRiderCode(x.n), color: style.color || '#3498db' }, x.st);
+  }).sort((a, b) => b.maxSpeed - a.maxSpeed || b.avgSpeed - a.avgSpeed);
+  if (emptyEl) emptyEl.style.display = 'none';
+  cvs.style.display = 'block';
+  box.style.height = Math.max(150, items.length * 28 + 56) + 'px';
+  // Axis ends on multiples of 5 so the end ticks do not overlap the regular ones
+  const xMin = Math.floor((Math.min(...items.map(x => x.minSpeed)) - 3) / 5) * 5;
+  const xMax = Math.ceil((Math.max(...items.map(x => x.maxSpeed)) + 3) / 5) * 5;
+  const fmt = (typeof formatName === 'function') ? formatName : (n => n);
+  const inst = new Chart(cvs.getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: items.map(it => it.code + ' · ' + fmt(it.name)),
+      datasets: [{
+        data: items.map(it => [it.minSpeed === it.maxSpeed ? +(it.minSpeed - 0.3).toFixed(1) : it.minSpeed, it.maxSpeed]),
+        backgroundColor: items.map(it => it.color + 'cc'), borderColor: items.map(it => it.color),
+        borderWidth: 1.5, borderSkipped: false, borderRadius: 4, barThickness: 16
+      }]
+    },
+    plugins: (typeof watermarkPlugin !== 'undefined' ? [watermarkPlugin] : []).concat([speedRangeLabelsPlugin]),
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
+      layout: { padding: { right: 148 } },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#1b1c24', titleColor: '#fff', bodyColor: '#ddd', borderColor: '#2e2f3d', borderWidth: 1, padding: 10,
+          callbacks: {
+            title: (l) => { const it = items[l[0].dataIndex]; return it ? it.name + ' (' + it.code + ')' : ''; },
+            label: (c) => {
+              const it = items[c.dataIndex];
+              if (!it) return '';
+              return [
+                ' Peak Top Speed: ' + it.maxSpeed.toFixed(1) + ' km/h',
+                ' ' + (it.topCount < 5 ? 'Top ' + it.topCount + '/5' : 'Top 5') + ' Avg Speed: ' + it.avgSpeed.toFixed(1) + ' km/h',
+                ' Min Recorded Speed: ' + it.minSpeed.toFixed(1) + ' km/h',
+                ' Range (Max - Min): ' + (it.maxSpeed - it.minSpeed).toFixed(1) + ' km/h',
+                ' Delta to Fastest: ' + (it.maxSpeed - items[0].maxSpeed).toFixed(1) + ' km/h',
+                ' Readings: ' + it.readings + ' laps'
+              ];
+            }
+          }
+        }
+      },
+      scales: {
+        x: { min: xMin, max: xMax, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#888', font: { family: 'Inter', size: 10, weight: '600' }, callback: v => v + ' km/h' } },
+        y: { grid: { display: false }, ticks: { color: '#ddd', font: { family: 'Inter', size: 11, weight: '600' } } }
+      }
+    }
+  });
+  inst.customSpeedItems = items;
+  inst.update('none');
+  return inst;
+}
+
+// ---- Sprint / Race top speed (placeholders #spr-speed and #rac-speed in the event pages) ----
+// Lap 1 is left out: the speed trap comes right after a standing start, so it is not a top-speed reading.
+const RACE_SPEED_STATE = { SPR: { mode: 'favs', inst: null }, RAC: { mode: 'favs', inst: null } };
+
+function raceSpeedLaps(sessionKey, gpShort) {
+  const root = sessionKey === 'SPR'
+    ? (typeof EVENT_SPR_LAPS_DATA !== 'undefined' ? EVENT_SPR_LAPS_DATA : null)
+    : (typeof EVENT_LAPS_DATA !== 'undefined' ? EVENT_LAPS_DATA : null);
+  return (root && root[gpShort]) || null;
+}
+
+function raceSpeedFavorites(gpShort, sessionKey, names) {
+  const favs = names.filter(n => typeof isRiderFavorite === 'function' && isRiderFavorite(n));
+  if (favs.length) return favs;
+  const list = (typeof STATIC_EVENT_DATA !== 'undefined' && STATIC_EVENT_DATA[gpShort] && STATIC_EVENT_DATA[gpShort][sessionKey === 'SPR' ? 'sprint' : 'race']) || [];
+  const picked = [];
+  for (const item of list) {
+    const rName = item && (typeof item.rider === 'string' ? item.rider : (item.rider && item.rider.full_name));
+    const m = rName && names.find(k => normalizeFp1RiderKey(k) === normalizeFp1RiderKey(rName));
+    if (m && !picked.includes(m)) picked.push(m);
+    if (picked.length >= 3) break;
+  }
+  return picked;
+}
+
+function renderRaceSpeedCard(gpShort, sessionKey) {
+  const p = sessionKey === 'SPR' ? 'spr' : 'rac';
+  const host = document.getElementById(p + '-speed');
+  if (!host) return;
+  gpShort = gpShort || window.CURRENT_EVENT_SHORT;
+  const st = RACE_SPEED_STATE[sessionKey];
+  const laps = gpShort ? raceSpeedLaps(sessionKey, gpShort) : null;
+  const all = laps ? Object.keys(laps).map(n => ({ n, st: speedRangeStats([(laps[n] || []).filter(l => l && l.lap !== 1)]) })).filter(x => x.st) : [];
+  if (!all.length) {
+    if (st.inst) { try { st.inst.destroy(); } catch (e) {} st.inst = null; }
+    host.innerHTML = '';
+    return;
+  }
+  if (!document.getElementById(p + '-speed-container')) {
+    host.innerHTML = speedRangeBlockHtml(p, st.mode, 'setRaceSpeedMode' + sessionKey, 'Min &ndash; Max Range &middot; Avg on Top 5 Laps &middot; Excludes Lap 1',
+      'Lap 1 (standing start) and readings under 85% of the rider\'s best (crashes, slow laps) are left out');
+  }
+  st.inst = speedRangeDraw(p, st.inst, all, st.mode, raceSpeedFavorites(gpShort, sessionKey, all.map(x => x.n)));
+}
+
+function setRaceSpeedMode(sessionKey, mode) {
+  RACE_SPEED_STATE[sessionKey].mode = mode;
+  speedRangeSetActive(sessionKey === 'SPR' ? 'spr' : 'rac', mode);
+  renderRaceSpeedCard(window.CURRENT_EVENT_SHORT || (typeof gp !== 'undefined' && gp ? gp.short : null), sessionKey);
+}
+function setRaceSpeedModeSPR(m) { return setRaceSpeedMode('SPR', m); }
+function setRaceSpeedModeRAC(m) { return setRaceSpeedMode('RAC', m); }
