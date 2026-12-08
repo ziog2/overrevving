@@ -1675,6 +1675,7 @@
       if (typeof updateFavoriteHints === 'function') updateFavoriteHints(currentGpShort);
       if (typeof renderRaceInsights === 'function') renderRaceInsights(currentGpShort);
       if (typeof renderManufacturersCard === 'function') renderManufacturersCard(currentGpShort, 'RAC');
+      if (typeof renderRaceSpeedCard === 'function') renderRaceSpeedCard(currentGpShort, 'RAC');
       if (!currentGpShort) return;
 
       const sessionLapData = (typeof EVENT_LAP_CHARTS_DATA !== 'undefined' && EVENT_LAP_CHARTS_DATA['RAC']) ? EVENT_LAP_CHARTS_DATA['RAC'][currentGpShort] : null;
@@ -2612,6 +2613,8 @@
               </div>
             </div>
           </div>
+          <!-- TOP SPEED (js/fp1_analysis.js renderRaceSpeedCard) -->
+          <div class="speed-block" id="rac-speed"></div>
           <!-- MANUFACTURERS (js/event_stats.js) -->
           <div class="ins-man-block" id="rac-manufacturers"></div>
         </div>

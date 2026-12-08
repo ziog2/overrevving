@@ -523,3 +523,4 @@ body .round-nav-bar { justify-content: center; }
 .speed-canvas-container { position: relative; height: 220px; width: 100%; min-width: 0; }
 .speed-empty-msg { position: absolute; inset: 0; align-items: center; justify-content: center; color: var(--text-sub); font-size: 12px; }
 .sector-section.minimized .speed-block { display: none; }
+.speed-block:empty { display: none; }

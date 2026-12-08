@@ -3859,6 +3859,7 @@
       if (typeof updateFavoriteHints === 'function') updateFavoriteHints(currentGpShort);
       if (typeof renderRaceInsights === 'function') renderRaceInsights(currentGpShort);
       if (typeof renderManufacturersCard === 'function') renderManufacturersCard(currentGpShort, 'SPR');
+      if (typeof renderRaceSpeedCard === 'function') renderRaceSpeedCard(currentGpShort, 'SPR');
 
       const sectionEl = document.getElementById('spr-progression-section');
 
@@ -3952,6 +3953,7 @@
       if (typeof updateFavoriteHints === 'function') updateFavoriteHints(currentGpShort);
       if (typeof renderRaceInsights === 'function') renderRaceInsights(currentGpShort);
       if (typeof renderManufacturersCard === 'function') renderManufacturersCard(currentGpShort, 'RAC');
+      if (typeof renderRaceSpeedCard === 'function') renderRaceSpeedCard(currentGpShort, 'RAC');
 
       const sectionEl = document.getElementById('rac-progression-section');
 
@@ -8679,6 +8681,9 @@
 
           </div>
 
+          <!-- TOP SPEED (js/fp1_analysis.js renderRaceSpeedCard) -->
+          <div class="speed-block" id="spr-speed"></div>
+
           <!-- MANUFACTURERS (js/event_stats.js) -->
           <div class="ins-man-block" id="spr-manufacturers"></div>
 
@@ -8879,6 +8884,9 @@
             </div>
 
           </div>
+
+          <!-- TOP SPEED (js/fp1_analysis.js renderRaceSpeedCard) -->
+          <div class="speed-block" id="rac-speed"></div>
 
           <!-- MANUFACTURERS (js/event_stats.js) -->
           <div class="ins-man-block" id="rac-manufacturers"></div>
