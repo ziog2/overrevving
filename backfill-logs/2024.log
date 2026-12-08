@@ -377,12 +377,16 @@ MotoGP Automated Results & Analysis Update Engine
 Controllo evento QAT (GRAND PRIX OF QATAR) [Status: FINISHED]
 ✓ Aggiornato blocco QAT in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per QAT in SESSION_WEATHER_DATA!
+  + 2 piloti aggiunti dalla seconda lettura: Alex Rins, Augusto Fernandez
   ✓ Inserito LapChart Sprint QAT (11 giri)!
   Estrazione Settori Sprint per QAT...
-  ✓ Inseriti Settori Sprint QAT (20 piloti)!
+  + 2 piloti aggiunti dalla seconda lettura: Alex Rins, Augusto Fernandez
+  ✓ Inseriti Settori Sprint QAT (22 piloti)!
+  + 2 piloti aggiunti dalla seconda lettura: Aleix Espargaro, Alex Rins
   ✓ Inserito LapChart Gara QAT (21 giri)!
   Estrazione Settori Gara per QAT...
-  ✓ Inseriti Settori Gara QAT (20 piloti)!
+  + 2 piloti aggiunti dalla seconda lettura: Aleix Espargaro, Alex Rins
+  ✓ Inseriti Settori Gara QAT (22 piloti)!
 
 ==========================================
 Controllo evento POR (GRANDE PRÉMIO DE PORTUGAL) [Status: FINISHED]
@@ -391,130 +395,176 @@ Controllo evento POR (GRANDE PRÉMIO DE PORTUGAL) [Status: FINISHED]
   ✓ Inserito LapChart Sprint POR (12 giri)!
   Estrazione Settori Sprint per POR...
   ✓ Inseriti Settori Sprint POR (22 piloti)!
+  + 2 piloti aggiunti dalla seconda lettura: Alex Rins, Alex Marquez
   ✓ Inserito LapChart Gara POR (25 giri)!
   Estrazione Settori Gara per POR...
-  ✓ Inseriti Settori Gara POR (20 piloti)!
+  + 2 piloti aggiunti dalla seconda lettura: Alex Rins, Alex Marquez
+  ✓ Inseriti Settori Gara POR (22 piloti)!
 
 ==========================================
 Controllo evento AME (GRAND PRIX OF THE AMERICAS) [Status: FINISHED]
 ✓ Aggiornato blocco AME in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per AME in SESSION_WEATHER_DATA!
+  + 1 piloti aggiunti dalla seconda lettura: Aleix Espargaro
   ✓ Inserito LapChart Sprint AME (10 giri)!
   Estrazione Settori Sprint per AME...
-  ✓ Inseriti Settori Sprint AME (18 piloti)!
+  + 1 piloti aggiunti dalla seconda lettura: Aleix Espargaro
+  ✓ Inseriti Settori Sprint AME (19 piloti)!
+  + 1 piloti aggiunti dalla seconda lettura: Aleix Espargaro
   ✓ Inserito LapChart Gara AME (20 giri)!
   Estrazione Settori Gara per AME...
-  ✓ Inseriti Settori Gara AME (21 piloti)!
+  + 1 piloti aggiunti dalla seconda lettura: Aleix Espargaro
+  ✓ Inseriti Settori Gara AME (22 piloti)!
 
 ==========================================
 Controllo evento SPA (GRAN PREMIO DE ESPAÑA) [Status: FINISHED]
 ✓ Aggiornato blocco SPA in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per SPA in SESSION_WEATHER_DATA!
+  + 1 piloti aggiunti dalla seconda lettura: Stefan Bradl
   ✓ Inserito LapChart Sprint SPA (12 giri)!
   Estrazione Settori Sprint per SPA...
-  ✓ Inseriti Settori Sprint SPA (23 piloti)!
+  + 1 piloti aggiunti dalla seconda lettura: Stefan Bradl
+  ✓ Inseriti Settori Sprint SPA (24 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Rins, Stefan Bradl, Augusto Fernandez
   ✓ Inserito LapChart Gara SPA (25 giri)!
   Estrazione Settori Gara per SPA...
-  ✓ Inseriti Settori Gara SPA (22 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Rins, Stefan Bradl, Augusto Fernandez
+  ✓ Inseriti Settori Gara SPA (25 piloti)!
 
 ==========================================
 Controllo evento FRA (GRAND PRIX DE FRANCE) [Status: FINISHED]
 ✓ Aggiornato blocco FRA in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per FRA in SESSION_WEATHER_DATA!
+  + 2 piloti aggiunti dalla seconda lettura: Aleix Espargaro, Augusto Fernandez
   ✓ Inserito LapChart Sprint FRA (13 giri)!
   Estrazione Settori Sprint per FRA...
-  ✓ Inseriti Settori Sprint FRA (20 piloti)!
+  + 2 piloti aggiunti dalla seconda lettura: Aleix Espargaro, Augusto Fernandez
+  ✓ Inseriti Settori Sprint FRA (22 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Aleix Espargaro, Alex Marquez, Augusto Fernandez
   ✓ Inserito LapChart Gara FRA (27 giri)!
   Estrazione Settori Gara per FRA...
-  ✓ Inseriti Settori Gara FRA (19 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Aleix Espargaro, Alex Marquez, Augusto Fernandez
+  ✓ Inseriti Settori Gara FRA (22 piloti)!
 
 ==========================================
 Controllo evento CAT (GRAN PREMI DE CATALUNYA) [Status: FINISHED]
 ✓ Aggiornato blocco CAT in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per CAT in SESSION_WEATHER_DATA!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Rins, Augusto Fernandez, Stefan Bradl
   ✓ Inserito LapChart Sprint CAT (12 giri)!
   Estrazione Settori Sprint per CAT...
-  ✓ Inseriti Settori Sprint CAT (20 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Rins, Augusto Fernandez, Stefan Bradl
+  ✓ Inseriti Settori Sprint CAT (23 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Marquez, Stefan Bradl, Augusto Fernandez
   ✓ Inserito LapChart Gara CAT (24 giri)!
   Estrazione Settori Gara per CAT...
-  ✓ Inseriti Settori Gara CAT (20 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Marquez, Stefan Bradl, Augusto Fernandez
+  ✓ Inseriti Settori Gara CAT (23 piloti)!
 
 ==========================================
 Controllo evento ITA (GRAN PREMIO D'ITALIA) [Status: FINISHED]
 ✓ Aggiornato blocco ITA in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per ITA in SESSION_WEATHER_DATA!
+  + 1 piloti aggiunti dalla seconda lettura: Augusto Fernandez
   ✓ Inserito LapChart Sprint ITA (11 giri)!
   Estrazione Settori Sprint per ITA...
-  ✓ Inseriti Settori Sprint ITA (23 piloti)!
+  + 1 piloti aggiunti dalla seconda lettura: Augusto Fernandez
+  ✓ Inseriti Settori Sprint ITA (24 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Aleix Espargaro, Alex Rins, Augusto Fernandez
   ✓ Inserito LapChart Gara ITA (23 giri)!
   Estrazione Settori Gara per ITA...
-  ✓ Inseriti Settori Gara ITA (21 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Aleix Espargaro, Alex Rins, Augusto Fernandez
+  ✓ Inseriti Settori Gara ITA (24 piloti)!
 
 ==========================================
 Controllo evento NED (TT ASSEN) [Status: FINISHED]
 ✓ Aggiornato blocco NED in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per NED in SESSION_WEATHER_DATA!
+  + 1 piloti aggiunti dalla seconda lettura: Augusto Fernandez
   ✓ Inserito LapChart Sprint NED (13 giri)!
   Estrazione Settori Sprint per NED...
-  ✓ Inseriti Settori Sprint NED (22 piloti)!
+  + 1 piloti aggiunti dalla seconda lettura: Augusto Fernandez
+  ✓ Inseriti Settori Sprint NED (23 piloti)!
+  + 1 piloti aggiunti dalla seconda lettura: Augusto Fernandez
   ✓ Inserito LapChart Gara NED (26 giri)!
   Estrazione Settori Gara per NED...
-  ✓ Inseriti Settori Gara NED (19 piloti)!
+  + 1 piloti aggiunti dalla seconda lettura: Augusto Fernandez
+  ✓ Inseriti Settori Gara NED (20 piloti)!
 
 ==========================================
 Controllo evento GER (MOTORRAD GRAND PRIX DEUTSCHLAND) [Status: FINISHED]
 ✓ Aggiornato blocco GER in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per GER in SESSION_WEATHER_DATA!
+  + 3 piloti aggiunti dalla seconda lettura: Francesco Bagnaia, Stefan Bradl, Remy Gardner
   ✓ Inserito LapChart Sprint GER (15 giri)!
   Estrazione Settori Sprint per GER...
-  ✓ Inseriti Settori Sprint GER (19 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Francesco Bagnaia, Stefan Bradl, Remy Gardner
+  ✓ Inseriti Settori Sprint GER (22 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Marquez, Stefan Bradl, Remy Gardner
   ✓ Inserito LapChart Gara GER (30 giri)!
   Estrazione Settori Gara per GER...
-  ✓ Inseriti Settori Gara GER (19 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Marquez, Stefan Bradl, Remy Gardner
+  ✓ Inseriti Settori Gara GER (22 piloti)!
 
 ==========================================
 Controllo evento GBR (BRITISH GRAND PRIX) [Status: FINISHED]
 ✓ Aggiornato blocco GBR in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per GBR in SESSION_WEATHER_DATA!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Marquez, Augusto Fernandez, Remy Gardner
   ✓ Inserito LapChart Sprint GBR (10 giri)!
   Estrazione Settori Sprint per GBR...
-  ✓ Inseriti Settori Sprint GBR (17 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Marquez, Augusto Fernandez, Remy Gardner
+  ✓ Inseriti Settori Sprint GBR (20 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Marquez, Augusto Fernandez, Remy Gardner
   ✓ Inserito LapChart Gara GBR (20 giri)!
   Estrazione Settori Gara per GBR...
-  ✓ Inseriti Settori Gara GBR (16 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Marquez, Augusto Fernandez, Remy Gardner
+  ✓ Inseriti Settori Gara GBR (19 piloti)!
 
 ==========================================
 Controllo evento AUT (MOTORRAD GRAND PRIX VON ÖSTERREICH) [Status: FINISHED]
 ✓ Aggiornato blocco AUT in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per AUT in SESSION_WEATHER_DATA!
+  + 4 piloti aggiunti dalla seconda lettura: Alex Marquez, Augusto Fernandez, Alex Rins, Stefan Bradl
   ✓ Inserito LapChart Sprint AUT (14 giri)!
   Estrazione Settori Sprint per AUT...
-  ✓ Inseriti Settori Sprint AUT (20 piloti)!
+  + 4 piloti aggiunti dalla seconda lettura: Alex Marquez, Augusto Fernandez, Alex Rins, Stefan Bradl
+  ✓ Inseriti Settori Sprint AUT (24 piloti)!
+  + 4 piloti aggiunti dalla seconda lettura: Aleix Espargaro, Alex Marquez, Alex Rins, Stefan Bradl
   ✓ Inserito LapChart Gara AUT (28 giri)!
   Estrazione Settori Gara per AUT...
-  ✓ Inseriti Settori Gara AUT (20 piloti)!
+  + 4 piloti aggiunti dalla seconda lettura: Aleix Espargaro, Alex Marquez, Alex Rins, Stefan Bradl
+  ✓ Inseriti Settori Gara AUT (24 piloti)!
 
 ==========================================
 Controllo evento ARA (GRAN PREMIO DE ARAGÓN) [Status: FINISHED]
 ✓ Aggiornato blocco ARA in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per ARA in SESSION_WEATHER_DATA!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Marquez, Augusto Fernandez, Alex Rins
   ✓ Inserito LapChart Sprint ARA (11 giri)!
   Estrazione Settori Sprint per ARA...
-  ✓ Inseriti Settori Sprint ARA (18 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Marquez, Augusto Fernandez, Alex Rins
+  ✓ Inseriti Settori Sprint ARA (21 piloti)!
+  + 2 piloti aggiunti dalla seconda lettura: Aleix Espargaro, Alex Marquez
   ✓ Inserito LapChart Gara ARA (23 giri)!
   Estrazione Settori Gara per ARA...
-  ✓ Inseriti Settori Gara ARA (19 piloti)!
+  + 2 piloti aggiunti dalla seconda lettura: Aleix Espargaro, Alex Marquez
+  ✓ Inseriti Settori Gara ARA (21 piloti)!
 
 ==========================================
 Controllo evento RSM (GRAN PREMIO DI SAN MARINO E DELLA RIVIERA DI RIMINI) [Status: FINISHED]
 ✓ Aggiornato blocco RSM in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per RSM in SESSION_WEATHER_DATA!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Marquez, Augusto Fernandez, Stefan Bradl
   ✓ Inserito LapChart Sprint RSM (13 giri)!
   Estrazione Settori Sprint per RSM...
-  ✓ Inseriti Settori Sprint RSM (20 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Marquez, Augusto Fernandez, Stefan Bradl
+  ✓ Inseriti Settori Sprint RSM (23 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Marquez, Stefan Bradl, Alex Rins
   ✓ Inserito LapChart Gara RSM (27 giri)!
   Estrazione Settori Gara per RSM...
-  ✓ Inseriti Settori Gara RSM (19 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Marquez, Stefan Bradl, Alex Rins
+  ✓ Inseriti Settori Gara RSM (22 piloti)!
 
 ==========================================
 Controllo evento EMI (GRAN PREMIO DELL'EMILIA-ROMAGNA) [Status: FINISHED]
@@ -523,17 +573,21 @@ Controllo evento EMI (GRAN PREMIO DELL'EMILIA-ROMAGNA) [Status: FINISHED]
   ✓ Inserito LapChart Sprint EMI (13 giri)!
   Estrazione Settori Sprint per EMI...
   ✓ Inseriti Settori Sprint EMI (21 piloti)!
+  + 1 piloti aggiunti dalla seconda lettura: Alex Marquez
   ✓ Inserito LapChart Gara EMI (27 giri)!
   Estrazione Settori Gara per EMI...
-  ✓ Inseriti Settori Gara EMI (20 piloti)!
+  + 1 piloti aggiunti dalla seconda lettura: Alex Marquez
+  ✓ Inseriti Settori Gara EMI (21 piloti)!
 
 ==========================================
 Controllo evento INA (GRAND PRIX OF INDONESIA) [Status: FINISHED]
 ✓ Aggiornato blocco INA in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per INA in SESSION_WEATHER_DATA!
+  + 2 piloti aggiunti dalla seconda lettura: Alex Rins, Aleix Espargaro
   ✓ Inserito LapChart Sprint INA (13 giri)!
   Estrazione Settori Sprint per INA...
-  ✓ Inseriti Settori Sprint INA (19 piloti)!
+  + 2 piloti aggiunti dalla seconda lettura: Alex Rins, Aleix Espargaro
+  ✓ Inseriti Settori Sprint INA (21 piloti)!
   ✓ Inserito LapChart Gara INA (27 giri)!
   Estrazione Settori Gara per INA...
   ✓ Inseriti Settori Gara INA (17 piloti)!
@@ -542,56 +596,76 @@ Controllo evento INA (GRAND PRIX OF INDONESIA) [Status: FINISHED]
 Controllo evento JPN (GRAND PRIX OF JAPAN) [Status: FINISHED]
 ✓ Aggiornato blocco JPN in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per JPN in SESSION_WEATHER_DATA!
+  + 2 piloti aggiunti dalla seconda lettura: Alex Rins, Remy Gardner
   ✓ Inserito LapChart Sprint JPN (12 giri)!
   Estrazione Settori Sprint per JPN...
-  ✓ Inseriti Settori Sprint JPN (21 piloti)!
+  + 2 piloti aggiunti dalla seconda lettura: Alex Rins, Remy Gardner
+  ✓ Inseriti Settori Sprint JPN (23 piloti)!
+  + 1 piloti aggiunti dalla seconda lettura: Remy Gardner
   ✓ Inserito LapChart Gara JPN (24 giri)!
   Estrazione Settori Gara per JPN...
-  ✓ Inseriti Settori Gara JPN (20 piloti)!
+  + 1 piloti aggiunti dalla seconda lettura: Remy Gardner
+  ✓ Inseriti Settori Gara JPN (21 piloti)!
 
 ==========================================
 Controllo evento AUS (AUSTRALIAN GRAND PRIX) [Status: FINISHED]
 ✓ Aggiornato blocco AUS in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per AUS in SESSION_WEATHER_DATA!
+  + 1 piloti aggiunti dalla seconda lettura: Augusto Fernandez
   ✓ Inserito LapChart Sprint AUS (13 giri)!
   Estrazione Settori Sprint per AUS...
-  ✓ Inseriti Settori Sprint AUS (21 piloti)!
+  + 1 piloti aggiunti dalla seconda lettura: Augusto Fernandez
+  ✓ Inseriti Settori Sprint AUS (22 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Rins, Aleix Espargaro, Augusto Fernandez
   ✓ Inserito LapChart Gara AUS (27 giri)!
   Estrazione Settori Gara per AUS...
-  ✓ Inseriti Settori Gara AUS (18 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alex Rins, Aleix Espargaro, Augusto Fernandez
+  ✓ Inseriti Settori Gara AUS (21 piloti)!
 
 ==========================================
 Controllo evento THA (THAILAND GRAND PRIX) [Status: FINISHED]
 ✓ Aggiornato blocco THA in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per THA in SESSION_WEATHER_DATA!
+  + 4 piloti aggiunti dalla seconda lettura: Alex Marquez, Aleix Espargaro, Augusto Fernandez, Alex Rins
   ✓ Inserito LapChart Sprint THA (13 giri)!
   Estrazione Settori Sprint per THA...
-  ✓ Inseriti Settori Sprint THA (18 piloti)!
+  + 4 piloti aggiunti dalla seconda lettura: Alex Marquez, Aleix Espargaro, Augusto Fernandez, Alex Rins
+  ✓ Inseriti Settori Sprint THA (22 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Aleix Espargaro, Alex Marquez, Augusto Fernandez
   ✓ Inserito LapChart Gara THA (26 giri)!
   Estrazione Settori Gara per THA...
-  ✓ Inseriti Settori Gara THA (19 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Aleix Espargaro, Alex Marquez, Augusto Fernandez
+  ✓ Inseriti Settori Gara THA (22 piloti)!
 
 ==========================================
 Controllo evento MAL (MALAYSIAN MOTORCYCLE GRAND PRIX) [Status: FINISHED]
 ✓ Aggiornato blocco MAL in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per MAL in SESSION_WEATHER_DATA!
+  + 5 piloti aggiunti dalla seconda lettura: Alex Marquez, Alex Rins, Aleix Espargaro, Augusto Fernandez, Andrea Iannone
   ✓ Inserito LapChart Sprint MAL (10 giri)!
   Estrazione Settori Sprint per MAL...
-  ✓ Inseriti Settori Sprint MAL (17 piloti)!
+  + 5 piloti aggiunti dalla seconda lettura: Alex Marquez, Alex Rins, Aleix Espargaro, Augusto Fernandez, Andrea Iannone
+  ✓ Inseriti Settori Sprint MAL (22 piloti)!
+  + 4 piloti aggiunti dalla seconda lettura: Alex Marquez, Alex Rins, Aleix Espargaro, Andrea Iannone
   ✓ Inserito LapChart Gara MAL (19 giri)!
   Estrazione Settori Gara per MAL...
-  ✓ Inseriti Settori Gara MAL (16 piloti)!
+  + 4 piloti aggiunti dalla seconda lettura: Alex Marquez, Alex Rins, Aleix Espargaro, Andrea Iannone
+  ✓ Inseriti Settori Gara MAL (20 piloti)!
 
 ==========================================
 Controllo evento SLD (SOLIDARITY GRAND PRIX OF BARCELONA) [Status: FINISHED]
 ✓ Aggiornato blocco SLD in STATIC_EVENT_DATA (Sunday race)!
 ✓ Aggiornato meteo per SLD in SESSION_WEATHER_DATA!
+  + 4 piloti aggiunti dalla seconda lettura: Aleix Espargaro, Alex Marquez, Alex Rins, Stefan Bradl
   ✓ Inserito LapChart Sprint SLD (12 giri)!
   Estrazione Settori Sprint per SLD...
-  ✓ Inseriti Settori Sprint SLD (19 piloti)!
+  + 4 piloti aggiunti dalla seconda lettura: Aleix Espargaro, Alex Marquez, Alex Rins, Stefan Bradl
+  ✓ Inseriti Settori Sprint SLD (23 piloti)!
+  + 2 piloti aggiunti dalla seconda lettura: Alex Rins, Stefan Bradl
   ✓ Inserito LapChart Gara SLD (24 giri)!
   Estrazione Settori Gara per SLD...
-  ✓ Inseriti Settori Gara SLD (21 piloti)!
+  + 2 piloti aggiunti dalla seconda lettura: Alex Rins, Stefan Bradl
+  ✓ Inseriti Settori Gara SLD (23 piloti)!
 
 ✓ js/motogp_event_data.js aggiornato e validato con successo!
 
@@ -662,47 +736,58 @@ Controllo evento SLD (SOLIDARITY GRAND PRIX OF BARCELONA) [Status: FINISHED]
 [Step 3/5] Updating Moto2 sessions, lap charts & FP1/PR/FP2 analysis...
 ✓ Aggiornato blocco QAT in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo QAT in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 QAT (24 piloti)!
+  + 5 piloti aggiunti dalla seconda lettura: Ai Ogura, Albert Arenas, Aron Canet, Alex Escrig, Ayumu Sasaki
+  ✓ Inseriti Settori Moto2 QAT (29 piloti)!
   ✓ Inserito LapChart Moto2 QAT!
 ✓ Aggiornato blocco POR in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo POR in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 POR (25 piloti)!
+  + 2 piloti aggiunti dalla seconda lettura: Albert Arenas, Xavi Cardelus
+  ✓ Inseriti Settori Moto2 POR (27 piloti)!
   ✓ Inserito LapChart Moto2 POR!
 ✓ Aggiornato blocco AME in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo AME in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 AME (26 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Alonso Lopez, Aron Canet, Jake Dixon
+  ✓ Inseriti Settori Moto2 AME (29 piloti)!
   ✓ Inserito LapChart Moto2 AME!
 ✓ Aggiornato blocco SPA in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo SPA in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 SPA (27 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Xavi Cardelus, Jake Dixon, Alonso Lopez
+  ✓ Inseriti Settori Moto2 SPA (30 piloti)!
   ✓ Inserito LapChart Moto2 SPA!
 ✓ Aggiornato blocco FRA in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo FRA in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 FRA (23 piloti)!
+  + 5 piloti aggiunti dalla seconda lettura: Alonso Lopez, Albert Arenas, Jake Dixon, Xavi Cardelus, Xavier Artigas
+  ✓ Inseriti Settori Moto2 FRA (28 piloti)!
   ✓ Inserito LapChart Moto2 FRA!
 ✓ Aggiornato blocco CAT in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo CAT in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 CAT (26 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Jake Dixon, Alonso Lopez, Xavi Cardelus
+  ✓ Inseriti Settori Moto2 CAT (29 piloti)!
   ✓ Inserito LapChart Moto2 CAT!
 ✓ Aggiornato blocco ITA in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo ITA in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 ITA (27 piloti)!
+  + 4 piloti aggiunti dalla seconda lettura: Ai Ogura, Aron Canet, Jake Dixon, Albert Arenas
+  ✓ Inseriti Settori Moto2 ITA (31 piloti)!
   ✓ Inserito LapChart Moto2 ITA!
 ✓ Aggiornato blocco NED in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo NED in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 NED (22 piloti)!
+  + 6 piloti aggiunti dalla seconda lettura: Jake Dixon, Alonso Lopez, Marcel Schrotte, Alex Escrig, Aron Canet, Albert Arenas
+  ✓ Inseriti Settori Moto2 NED (28 piloti)!
   ✓ Inserito LapChart Moto2 NED!
 ✓ Aggiornato blocco GER in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo GER in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 GER (25 piloti)!
+  + 5 piloti aggiunti dalla seconda lettura: Jake Dixon, Ai Ogura, Marcel Schrotte, Xavier Artigas, Aron Canet
+  ✓ Inseriti Settori Moto2 GER (30 piloti)!
   ✓ Inserito LapChart Moto2 GER!
 ✓ Aggiornato blocco GBR in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo GBR in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 GBR (25 piloti)!
+  + 6 piloti aggiunti dalla seconda lettura: Jake Dixon, Alonso Lopez, Ai Ogura, Marcel Schrotte, Alex Escrig, Xavi Cardelus
+  ✓ Inseriti Settori Moto2 GBR (31 piloti)!
   ✓ Inserito LapChart Moto2 GBR!
 ✓ Aggiornato blocco AUT in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo AUT in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 AUT (25 piloti)!
+  + 4 piloti aggiunti dalla seconda lettura: Jake Dixon, Aron Canet, Albert Arenas, Xavier Artigas
+  ✓ Inseriti Settori Moto2 AUT (29 piloti)!
   ✓ Inserito LapChart Moto2 AUT!
 ✓ Aggiornato blocco ARA in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo ARA in SESSION_WEATHER_DATA Moto2!
@@ -710,35 +795,43 @@ Controllo evento SLD (SOLIDARITY GRAND PRIX OF BARCELONA) [Status: FINISHED]
   ✓ Inserito LapChart Moto2 ARA!
 ✓ Aggiornato blocco RSM in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo RSM in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 RSM (28 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Jake Dixon, Albert Arenas, Xavier Artigas
+  ✓ Inseriti Settori Moto2 RSM (31 piloti)!
   ✓ Inserito LapChart Moto2 RSM!
 ✓ Aggiornato blocco EMI in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo EMI in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 EMI (24 piloti)!
+  + 6 piloti aggiunti dalla seconda lettura: Ai Ogura, Alonso Lopez, Albert Arenas, Ayumu Sasaki, Xavier Artigas, Jake Dixon
+  ✓ Inseriti Settori Moto2 EMI (30 piloti)!
   ✓ Inserito LapChart Moto2 EMI!
 ✓ Aggiornato blocco INA in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo INA in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 INA (24 piloti)!
+  + 2 piloti aggiunti dalla seconda lettura: Alonso Lopez, Jake Dixon
+  ✓ Inseriti Settori Moto2 INA (26 piloti)!
   ✓ Inserito LapChart Moto2 INA!
 ✓ Aggiornato blocco JPN in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo JPN in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 JPN (26 piloti)!
+  + 2 piloti aggiunti dalla seconda lettura: Xavier Artigas, Jake Dixon
+  ✓ Inseriti Settori Moto2 JPN (28 piloti)!
   ✓ Inserito LapChart Moto2 JPN!
 ✓ Aggiornato blocco AUS in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo AUS in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 AUS (20 piloti)!
+  + 5 piloti aggiunti dalla seconda lettura: Ai Ogura, Albert Arenas, Alex Escrig, Xavi Cardelus, Ayumu Sasaki
+  ✓ Inseriti Settori Moto2 AUS (25 piloti)!
   ✓ Inserito LapChart Moto2 AUS!
 ✓ Aggiornato blocco THA in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo THA in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 THA (24 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Jake Dixon, Albert Arenas, Alex Escrig
+  ✓ Inseriti Settori Moto2 THA (27 piloti)!
   ✓ Inserito LapChart Moto2 THA!
 ✓ Aggiornato blocco MAL in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo MAL in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 MAL (22 piloti)!
+  + 5 piloti aggiunti dalla seconda lettura: Jake Dixon, Alex Escrig, Xavi Cardelus, Xavier Artigas, Ai Ogura
+  ✓ Inseriti Settori Moto2 MAL (27 piloti)!
   ✓ Inserito LapChart Moto2 MAL!
 ✓ Aggiornato blocco SLD in STATIC_EVENT_DATA Moto2!
 ✓ Aggiornato meteo SLD in SESSION_WEATHER_DATA Moto2!
-  ✓ Inseriti Settori Moto2 SLD (24 piloti)!
+  + 5 piloti aggiunti dalla seconda lettura: Ai Ogura, Alonso Lopez, Xavi Cardelus, Xavier Artigas, Albert Arenas
+  ✓ Inseriti Settori Moto2 SLD (29 piloti)!
   ✓ Inserito LapChart Moto2 SLD!
 
 ✓ js/moto2_event_data.js aggiornato e validato con successo!
@@ -809,83 +902,103 @@ Controllo evento SLD (SOLIDARITY GRAND PRIX OF BARCELONA) [Status: FINISHED]
 [Step 4/5] Updating Moto3 sessions, lap charts & FP1/PR/FP2 analysis...
 ✓ Aggiornato blocco QAT in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo QAT in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 QAT (20 piloti)!
+  + 5 piloti aggiunti dalla seconda lettura: Scott Ogden, Joshua Whatley, Vicente Perez, Adrian Fernandez, Ryusei Yamanaka
+  ✓ Inseriti Settori Moto3 QAT (25 piloti)!
   ✓ Inserito LapChart Moto3 QAT!
 ✓ Aggiornato blocco POR in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo POR in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 POR (20 piloti)!
+  + 4 piloti aggiunti dalla seconda lettura: Adrian Fernandez, Vicente Perez, Scott Ogden, Joshua Whatley
+  ✓ Inseriti Settori Moto3 POR (24 piloti)!
   ✓ Inserito LapChart Moto3 POR!
 ✓ Aggiornato blocco AME in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo AME in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 AME (19 piloti)!
+  + 4 piloti aggiunti dalla seconda lettura: Ryusei Yamanaka, Adrian Fernandez, Joshua Whatley, Scott Ogden
+  ✓ Inseriti Settori Moto3 AME (23 piloti)!
   ✓ Inserito LapChart Moto3 AME!
 ✓ Aggiornato blocco SPA in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo SPA in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 SPA (21 piloti)!
+  + 5 piloti aggiunti dalla seconda lettura: Ryusei Yamanaka, Angel Piqueras, Vicente Perez, Scott Ogden, Joshua Whatley
+  ✓ Inseriti Settori Moto3 SPA (26 piloti)!
   ✓ Inserito LapChart Moto3 SPA!
 ✓ Aggiornato blocco FRA in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo FRA in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 FRA (23 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Ryusei Yamanaka, Joshua Whatley, Scott Ogden
+  ✓ Inseriti Settori Moto3 FRA (26 piloti)!
   ✓ Inserito LapChart Moto3 FRA!
 ✓ Aggiornato blocco CAT in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo CAT in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 CAT (22 piloti)!
+  + 5 piloti aggiunti dalla seconda lettura: Adrian Fernandez, Ryusei Yamanaka, Scott Ogden, Xabi Zurutuza, Joshua Whatley
+  ✓ Inseriti Settori Moto3 CAT (27 piloti)!
   ✓ Inserito LapChart Moto3 CAT!
 ✓ Aggiornato blocco ITA in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo ITA in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 ITA (20 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Ryusei Yamanaka, Scott Ogden, Joshua Whatley
+  ✓ Inseriti Settori Moto3 ITA (23 piloti)!
   ✓ Inserito LapChart Moto3 ITA!
 ✓ Aggiornato blocco NED in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo NED in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 NED (21 piloti)!
+  + 5 piloti aggiunti dalla seconda lettura: Angel Piqueras, Ryusei Yamanaka, Scott Ogden, Xabi Zurutuza, Joshua Whatley
+  ✓ Inseriti Settori Moto3 NED (26 piloti)!
   ✓ Inserito LapChart Moto3 NED!
 ✓ Aggiornato blocco GER in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo GER in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 GER (21 piloti)!
+  + 5 piloti aggiunti dalla seconda lettura: Adrian Fernandez, Ryusei Yamanaka, Scott Ogden, Xabi Zurutuza, Joshua Whatley
+  ✓ Inseriti Settori Moto3 GER (26 piloti)!
   ✓ Inserito LapChart Moto3 GER!
 ✓ Aggiornato blocco GBR in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo GBR in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 GBR (20 piloti)!
+  + 5 piloti aggiunti dalla seconda lettura: Ryusei Yamanaka, Vicente Perez, Xabi Zurutuza, Angel Piqueras, Scott Ogden
+  ✓ Inseriti Settori Moto3 GBR (25 piloti)!
   ✓ Inserito LapChart Moto3 GBR!
 ✓ Aggiornato blocco AUT in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo AUT in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 AUT (22 piloti)!
+  + 5 piloti aggiunti dalla seconda lettura: Angel Piqueras, Ryusei Yamanaka, Xabi Zurutuza, Scott Ogden, Vicente Perez
+  ✓ Inseriti Settori Moto3 AUT (27 piloti)!
   ✓ Inserito LapChart Moto3 AUT!
 ✓ Aggiornato blocco ARA in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo ARA in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 ARA (21 piloti)!
+  + 4 piloti aggiunti dalla seconda lettura: Adrian Fernandez, Scott Ogden, Ryusei Yamanaka, Arbi Aditama
+  ✓ Inseriti Settori Moto3 ARA (25 piloti)!
   ✓ Inserito LapChart Moto3 ARA!
 ✓ Aggiornato blocco RSM in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo RSM in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 RSM (19 piloti)!
+  + 5 piloti aggiunti dalla seconda lettura: Adrian Fernandez, Scott Ogden, Ryusei Yamanaka, Xabi Zurutuza, Vicente Perez
+  ✓ Inseriti Settori Moto3 RSM (24 piloti)!
   ✓ Inserito LapChart Moto3 RSM!
 ✓ Aggiornato blocco EMI in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo EMI in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 EMI (21 piloti)!
+  + 4 piloti aggiunti dalla seconda lettura: Adrian Fernandez, Ryusei Yamanaka, Scott Ogden, Xabi Zurutuza
+  ✓ Inseriti Settori Moto3 EMI (25 piloti)!
   ✓ Inserito LapChart Moto3 EMI!
 ✓ Aggiornato blocco INA in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo INA in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 INA (23 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Angel Piqueras, Scott Ogden, Ryusei Yamanaka
+  ✓ Inseriti Settori Moto3 INA (26 piloti)!
   ✓ Inserito LapChart Moto3 INA!
 ✓ Aggiornato blocco JPN in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo JPN in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 JPN (22 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Ryusei Yamanaka, Scott Ogden, Angel Piqueras
+  ✓ Inseriti Settori Moto3 JPN (25 piloti)!
   ✓ Inserito LapChart Moto3 JPN!
 ✓ Aggiornato blocco AUS in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo AUS in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 AUS (21 piloti)!
+  + 5 piloti aggiunti dalla seconda lettura: Adrian Fernandez, Ryusei Yamanaka, Xabi Zurutuza, Eddie O'Shea, Scott Ogden
+  ✓ Inseriti Settori Moto3 AUS (26 piloti)!
   ✓ Inserito LapChart Moto3 AUS!
 ✓ Aggiornato blocco THA in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo THA in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 THA (23 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Scott Ogden, Ryusei Yamanaka, Eddie O'Shea
+  ✓ Inseriti Settori Moto3 THA (26 piloti)!
   ✓ Inserito LapChart Moto3 THA!
 ✓ Aggiornato blocco MAL in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo MAL in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 MAL (21 piloti)!
+  + 3 piloti aggiunti dalla seconda lettura: Ryusei Yamanaka, Eddie O'Shea, Scott Ogden
+  ✓ Inseriti Settori Moto3 MAL (24 piloti)!
   ✓ Inserito LapChart Moto3 MAL!
 ✓ Aggiornato blocco SLD in STATIC_EVENT_DATA Moto3!
 ✓ Aggiornato meteo SLD in SESSION_WEATHER_DATA Moto3!
-  ✓ Inseriti Settori Moto3 SLD (23 piloti)!
+  + 4 piloti aggiunti dalla seconda lettura: Ryusei Yamanaka, Scott Ogden, Alvaro Carpe, Eddie O'Shea
+  ✓ Inseriti Settori Moto3 SLD (27 piloti)!
   ✓ Inserito LapChart Moto3 SLD!
 
 ✓ js/moto3_event_data.js aggiornato e validato con successo!
@@ -952,21 +1065,21 @@ Controllo evento SLD (SOLIDARITY GRAND PRIX OF BARCELONA) [Status: FINISHED]
   ✓ Saved updated Moto3 FP2 stint and sector datasets.
 
 [Step 5/5] Refreshing exports and database...
-Updated /tmp/tmp.ZR35YP4Eq3/repo/data/motogp/2024.json
-Updated /tmp/tmp.ZR35YP4Eq3/repo/data/moto2/2024.json
-Updated /tmp/tmp.ZR35YP4Eq3/repo/data/moto3/2024.json
-Updated /tmp/tmp.ZR35YP4Eq3/repo/data/sbk/2024.json
-Updated /tmp/tmp.ZR35YP4Eq3/repo/data/f1/2024.json
-Updated /tmp/tmp.ZR35YP4Eq3/repo/data/mxgp/2024.json
-Updated /tmp/tmp.ZR35YP4Eq3/repo/data/mx2/2024.json
-Updated /tmp/tmp.ZR35YP4Eq3/repo/data/sx450/2024.json
-Updated /tmp/tmp.ZR35YP4Eq3/repo/data/sx250e/2024.json
-Updated /tmp/tmp.ZR35YP4Eq3/repo/data/sx250w/2024.json
-Wrote /tmp/tmp.ZR35YP4Eq3/repo/exports/csv/season_standings.csv
-Wrote /tmp/tmp.ZR35YP4Eq3/repo/exports/csv/calendar_events.csv
-Wrote /tmp/tmp.ZR35YP4Eq3/repo/exports/csv/race_results_points.csv
-Wrote /tmp/tmp.ZR35YP4Eq3/repo/exports/csv/motogp_fp1_stints.csv
-Generated /tmp/tmp.ZR35YP4Eq3/repo/exports/motorsport_database_2024.xlsx via openpyxl
+Updated /tmp/tmp.5OrYMK4WkW/repo/data/motogp/2024.json
+Updated /tmp/tmp.5OrYMK4WkW/repo/data/moto2/2024.json
+Updated /tmp/tmp.5OrYMK4WkW/repo/data/moto3/2024.json
+Updated /tmp/tmp.5OrYMK4WkW/repo/data/sbk/2024.json
+Updated /tmp/tmp.5OrYMK4WkW/repo/data/f1/2024.json
+Updated /tmp/tmp.5OrYMK4WkW/repo/data/mxgp/2024.json
+Updated /tmp/tmp.5OrYMK4WkW/repo/data/mx2/2024.json
+Updated /tmp/tmp.5OrYMK4WkW/repo/data/sx450/2024.json
+Updated /tmp/tmp.5OrYMK4WkW/repo/data/sx250e/2024.json
+Updated /tmp/tmp.5OrYMK4WkW/repo/data/sx250w/2024.json
+Wrote /tmp/tmp.5OrYMK4WkW/repo/exports/csv/season_standings.csv
+Wrote /tmp/tmp.5OrYMK4WkW/repo/exports/csv/calendar_events.csv
+Wrote /tmp/tmp.5OrYMK4WkW/repo/exports/csv/race_results_points.csv
+Wrote /tmp/tmp.5OrYMK4WkW/repo/exports/csv/motogp_fp1_stints.csv
+Generated /tmp/tmp.5OrYMK4WkW/repo/exports/motorsport_database_2024.xlsx via openpyxl
 
 ==================================================
 Update complete!
@@ -981,7 +1094,7 @@ Update complete!
   'Hamad Al Sahout': 'Hamad Al Sahouti'
 }
 ✓ moto3: 20 file per GP in data/rounds/2024/moto3
-60 file aggiornati.
+59 file aggiornati.
 = motogp results grid unchanged
 = moto2 results grid unchanged
 = moto3 results grid unchanged
