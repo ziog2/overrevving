@@ -1688,7 +1688,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 16,
@@ -6874,7 +6874,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 18,
@@ -8786,7 +8786,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 14,
@@ -10943,7 +10943,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 15,
@@ -14348,7 +14348,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 19,
@@ -16770,7 +16770,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 18,
@@ -20977,7 +20977,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 13,
@@ -24027,7 +24027,7 @@
     "Adrian Huertas": {
       "number": "99",
       "code": "AH99",
-      "totalLaps": 14,
+      "totalLaps": 15,
       "runs": [
         {
           "front": "",
@@ -24092,9 +24092,26 @@
         {
           "front": "",
           "rear": "",
-          "lapsCount": 6,
+          "lapsCount": 1,
           "startLap": 9,
-          "endLap": 14,
+          "endLap": 9,
+          "fastest": "2'16.498",
+          "fastestSec": 136.498,
+          "flying": [],
+          "laps": [
+            {
+              "time": "2'16.498",
+              "sec": 136.498,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 6,
+          "startLap": 10,
+          "endLap": 15,
           "fastest": "1'40.574",
           "fastestSec": 100.574,
           "flying": [
@@ -24266,7 +24283,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 18,
@@ -26951,7 +26968,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 15,
@@ -29433,7 +29450,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 14,
@@ -34142,7 +34159,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 12,
@@ -34882,7 +34899,7 @@
     "Xabi Zurutuza": {
       "number": "85",
       "code": "XZ85",
-      "totalLaps": 6,
+      "totalLaps": 8,
       "runs": [
         {
           "front": "",
@@ -34924,6 +34941,40 @@
               "sec": 83.636,
               "pit": false
             },
+            {
+              "time": "12'25.854",
+              "sec": 745.854,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 7,
+          "endLap": 7,
+          "fastest": "4'12.592",
+          "fastestSec": 252.592,
+          "flying": [],
+          "laps": [
+            {
+              "time": "4'12.592",
+              "sec": 252.592,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 8,
+          "endLap": 8,
+          "fastest": "4'03.069",
+          "fastestSec": 243.069,
+          "flying": [],
+          "laps": [
             {
               "time": "4'03.069",
               "sec": 243.069,
@@ -36776,7 +36827,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 15,
@@ -39587,7 +39638,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 16,
@@ -42673,7 +42724,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 5,
@@ -43547,7 +43598,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 15,
@@ -44968,7 +45019,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 14,
@@ -50156,7 +50207,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 15,
@@ -53089,7 +53140,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 3,
@@ -55206,7 +55257,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 12,
@@ -56986,14 +57037,31 @@
     "Alex Escrig": {
       "number": "11",
       "code": "AE11",
-      "totalLaps": 7,
+      "totalLaps": 8,
       "runs": [
         {
           "front": "",
           "rear": "",
-          "lapsCount": 4,
+          "lapsCount": 1,
           "startLap": 1,
-          "endLap": 4,
+          "endLap": 1,
+          "fastest": "2'43.962",
+          "fastestSec": 163.962,
+          "flying": [],
+          "laps": [
+            {
+              "time": "2'43.962",
+              "sec": 163.962,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 4,
+          "startLap": 2,
+          "endLap": 5,
           "fastest": "1'57.070",
           "fastestSec": 117.07,
           "flying": [
@@ -57027,8 +57095,8 @@
           "front": "",
           "rear": "",
           "lapsCount": 3,
-          "startLap": 5,
-          "endLap": 7,
+          "startLap": 6,
+          "endLap": 8,
           "fastest": "1'56.942",
           "fastestSec": 116.942,
           "flying": [
@@ -58324,7 +58392,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 13,
@@ -59102,14 +59170,31 @@
     "Luca Lunetta": {
       "number": "32",
       "code": "LL32",
-      "totalLaps": 4,
+      "totalLaps": 5,
       "runs": [
         {
           "front": "",
           "rear": "",
-          "lapsCount": 4,
+          "lapsCount": 1,
           "startLap": 1,
-          "endLap": 4,
+          "endLap": 1,
+          "fastest": "3'57.994",
+          "fastestSec": 237.994,
+          "flying": [],
+          "laps": [
+            {
+              "time": "3'57.994",
+              "sec": 237.994,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 4,
+          "startLap": 2,
+          "endLap": 5,
           "fastest": "2'08.238",
           "fastestSec": 128.238,
           "flying": [
@@ -59266,6 +59351,30 @@
               "time": "2'14.112",
               "sec": 134.112,
               "pit": false
+            }
+          ]
+        }
+      ]
+    },
+    "Manuel Gonzalez": {
+      "number": "18",
+      "code": "MG18",
+      "totalLaps": 1,
+      "runs": [
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 1,
+          "endLap": 1,
+          "fastest": "3'24.970",
+          "fastestSec": 204.97,
+          "flying": [],
+          "laps": [
+            {
+              "time": "3'24.970",
+              "sec": 204.97,
+              "pit": true
             }
           ]
         }
@@ -60822,7 +60931,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 16,

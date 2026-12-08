@@ -51657,7 +51657,7 @@
     "Ryusei Yamanaka": {
       "number": "6",
       "code": "RY6",
-      "totalLaps": 12,
+      "totalLaps": 13,
       "runs": [
         {
           "front": "",
@@ -51742,6 +51742,23 @@
           "lapsCount": 1,
           "startLap": 12,
           "endLap": 12,
+          "fastest": "10'40.044",
+          "fastestSec": 640.044,
+          "flying": [],
+          "laps": [
+            {
+              "time": "10'40.044",
+              "sec": 640.044,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 13,
+          "endLap": 13,
           "fastest": "5'20.642",
           "fastestSec": 320.642,
           "flying": [],

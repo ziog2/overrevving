@@ -1825,7 +1825,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 18,
@@ -7492,7 +7492,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 26,
@@ -10353,7 +10353,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 16,
@@ -13400,7 +13400,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 13,
@@ -17760,7 +17760,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 20,
@@ -18057,14 +18057,31 @@
     "Joe Roberts": {
       "number": "16",
       "code": "JR16",
-      "totalLaps": 10,
+      "totalLaps": 11,
       "runs": [
         {
           "front": "",
           "rear": "",
-          "lapsCount": 6,
+          "lapsCount": 1,
           "startLap": 1,
-          "endLap": 6,
+          "endLap": 1,
+          "fastest": "2'55.197",
+          "fastestSec": 175.197,
+          "flying": [],
+          "laps": [
+            {
+              "time": "2'55.197",
+              "sec": 175.197,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 6,
+          "startLap": 2,
+          "endLap": 7,
           "fastest": "1'36.890",
           "fastestSec": 96.89,
           "flying": [
@@ -18110,8 +18127,8 @@
           "front": "",
           "rear": "",
           "lapsCount": 4,
-          "startLap": 7,
-          "endLap": 10,
+          "startLap": 8,
+          "endLap": 11,
           "fastest": "1'35.579",
           "fastestSec": 95.579,
           "flying": [
@@ -19304,14 +19321,31 @@
     "Alex Escrig": {
       "number": "11",
       "code": "AE11",
-      "totalLaps": 12,
+      "totalLaps": 13,
       "runs": [
         {
           "front": "",
           "rear": "",
-          "lapsCount": 7,
+          "lapsCount": 1,
           "startLap": 1,
-          "endLap": 7,
+          "endLap": 1,
+          "fastest": "2'45.991",
+          "fastestSec": 165.991,
+          "flying": [],
+          "laps": [
+            {
+              "time": "2'45.991",
+              "sec": 165.991,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 7,
+          "startLap": 2,
+          "endLap": 8,
           "fastest": "1'36.607",
           "fastestSec": 96.607,
           "flying": [
@@ -19363,8 +19397,8 @@
           "front": "",
           "rear": "",
           "lapsCount": 5,
-          "startLap": 8,
-          "endLap": 12,
+          "startLap": 9,
+          "endLap": 13,
           "fastest": "1'36.049",
           "fastestSec": 96.049,
           "flying": [
@@ -19694,7 +19728,7 @@
     "Filip Salac": {
       "number": "12",
       "code": "FS12",
-      "totalLaps": 1,
+      "totalLaps": 3,
       "runs": [
         {
           "front": "",
@@ -19702,6 +19736,40 @@
           "lapsCount": 1,
           "startLap": 1,
           "endLap": 1,
+          "fastest": "2'58.138",
+          "fastestSec": 178.138,
+          "flying": [],
+          "laps": [
+            {
+              "time": "2'58.138",
+              "sec": 178.138,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 2,
+          "endLap": 2,
+          "fastest": "7'41.774",
+          "fastestSec": 461.774,
+          "flying": [],
+          "laps": [
+            {
+              "time": "7'41.774",
+              "sec": 461.774,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 3,
+          "endLap": 3,
           "fastest": "6'14.808",
           "fastestSec": 374.808,
           "flying": [],
@@ -21429,7 +21497,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 18,
@@ -25066,7 +25134,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 17,
@@ -26415,7 +26483,7 @@
     "Manuel Gonzalez": {
       "number": "18",
       "code": "MG18",
-      "totalLaps": 19,
+      "totalLaps": 20,
       "runs": [
         {
           "front": "",
@@ -26544,9 +26612,26 @@
         {
           "front": "",
           "rear": "",
-          "lapsCount": 2,
+          "lapsCount": 1,
           "startLap": 18,
-          "endLap": 19,
+          "endLap": 18,
+          "fastest": "6'19.977",
+          "fastestSec": 379.977,
+          "flying": [],
+          "laps": [
+            {
+              "time": "6'19.977",
+              "sec": 379.977,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 2,
+          "startLap": 19,
+          "endLap": 20,
           "fastest": "1'41.068",
           "fastestSec": 101.068,
           "flying": [
@@ -26571,7 +26656,7 @@
     "David Alonso": {
       "number": "80",
       "code": "DA80",
-      "totalLaps": 19,
+      "totalLaps": 20,
       "runs": [
         {
           "front": "",
@@ -26709,6 +26794,23 @@
           "lapsCount": 1,
           "startLap": 19,
           "endLap": 19,
+          "fastest": "6'27.019",
+          "fastestSec": 387.019,
+          "flying": [],
+          "laps": [
+            {
+              "time": "6'27.019",
+              "sec": 387.019,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 20,
+          "endLap": 20,
           "fastest": "1'41.325",
           "fastestSec": 101.325,
           "flying": [
@@ -26727,7 +26829,7 @@
     "Celestino Vietti": {
       "number": "13",
       "code": "CV13",
-      "totalLaps": 18,
+      "totalLaps": 19,
       "runs": [
         {
           "front": "",
@@ -26850,9 +26952,26 @@
         {
           "front": "",
           "rear": "",
-          "lapsCount": 2,
+          "lapsCount": 1,
           "startLap": 17,
-          "endLap": 18,
+          "endLap": 17,
+          "fastest": "7'12.136",
+          "fastestSec": 432.136,
+          "flying": [],
+          "laps": [
+            {
+              "time": "7'12.136",
+              "sec": 432.136,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 2,
+          "startLap": 18,
+          "endLap": 19,
           "fastest": "1'41.290",
           "fastestSec": 101.29,
           "flying": [
@@ -26877,7 +26996,7 @@
     "Filip Salac": {
       "number": "12",
       "code": "FS12",
-      "totalLaps": 19,
+      "totalLaps": 20,
       "runs": [
         {
           "front": "",
@@ -27015,6 +27134,23 @@
           "lapsCount": 1,
           "startLap": 19,
           "endLap": 19,
+          "fastest": "7'40.570",
+          "fastestSec": 460.57,
+          "flying": [],
+          "laps": [
+            {
+              "time": "7'40.570",
+              "sec": 460.57,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 20,
+          "endLap": 20,
           "fastest": "1'42.575",
           "fastestSec": 102.575,
           "flying": [
@@ -27033,7 +27169,7 @@
     "Alonso Lopez": {
       "number": "21",
       "code": "AL21",
-      "totalLaps": 17,
+      "totalLaps": 18,
       "runs": [
         {
           "front": "",
@@ -27151,9 +27287,26 @@
         {
           "front": "",
           "rear": "",
-          "lapsCount": 2,
+          "lapsCount": 1,
           "startLap": 16,
-          "endLap": 17,
+          "endLap": 16,
+          "fastest": "7'18.920",
+          "fastestSec": 438.92,
+          "flying": [],
+          "laps": [
+            {
+              "time": "7'18.920",
+              "sec": 438.92,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 2,
+          "startLap": 17,
+          "endLap": 18,
           "fastest": "1'41.347",
           "fastestSec": 101.347,
           "flying": [
@@ -27178,7 +27331,7 @@
     "Daniel Holgado": {
       "number": "96",
       "code": "DH96",
-      "totalLaps": 19,
+      "totalLaps": 20,
       "runs": [
         {
           "front": "",
@@ -27317,6 +27470,23 @@
           "lapsCount": 1,
           "startLap": 19,
           "endLap": 19,
+          "fastest": "7'42.262",
+          "fastestSec": 462.262,
+          "flying": [],
+          "laps": [
+            {
+              "time": "7'42.262",
+              "sec": 462.262,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 20,
+          "endLap": 20,
           "fastest": "1'42.287",
           "fastestSec": 102.287,
           "flying": [
@@ -27335,7 +27505,7 @@
     "Collin Veijer": {
       "number": "95",
       "code": "CV95",
-      "totalLaps": 19,
+      "totalLaps": 20,
       "runs": [
         {
           "front": "",
@@ -27473,6 +27643,23 @@
           "lapsCount": 1,
           "startLap": 19,
           "endLap": 19,
+          "fastest": "6'12.675",
+          "fastestSec": 372.675,
+          "flying": [],
+          "laps": [
+            {
+              "time": "6'12.675",
+              "sec": 372.675,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 20,
+          "endLap": 20,
           "fastest": "1'45.425",
           "fastestSec": 105.425,
           "flying": [
@@ -27491,7 +27678,7 @@
     "Zonta Vd Goorbergh": {
       "number": "84",
       "code": "ZG84",
-      "totalLaps": 18,
+      "totalLaps": 19,
       "runs": [
         {
           "front": "",
@@ -27623,6 +27810,23 @@
           "lapsCount": 1,
           "startLap": 18,
           "endLap": 18,
+          "fastest": "7'15.072",
+          "fastestSec": 435.072,
+          "flying": [],
+          "laps": [
+            {
+              "time": "7'15.072",
+              "sec": 435.072,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 19,
+          "endLap": 19,
           "fastest": "1'41.450",
           "fastestSec": 101.45,
           "flying": [
@@ -27966,7 +28170,7 @@
     "Barry Baltus": {
       "number": "7",
       "code": "BB7",
-      "totalLaps": 18,
+      "totalLaps": 19,
       "runs": [
         {
           "front": "",
@@ -28099,6 +28303,23 @@
           "lapsCount": 1,
           "startLap": 18,
           "endLap": 18,
+          "fastest": "7'22.099",
+          "fastestSec": 442.099,
+          "flying": [],
+          "laps": [
+            {
+              "time": "7'22.099",
+              "sec": 442.099,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 19,
+          "endLap": 19,
           "fastest": "1'43.349",
           "fastestSec": 103.349,
           "flying": [
@@ -28117,7 +28338,7 @@
     "Alberto Ferrandez": {
       "number": "54",
       "code": "AF54",
-      "totalLaps": 19,
+      "totalLaps": 20,
       "runs": [
         {
           "front": "",
@@ -28255,6 +28476,23 @@
           "lapsCount": 1,
           "startLap": 19,
           "endLap": 19,
+          "fastest": "6'28.422",
+          "fastestSec": 388.422,
+          "flying": [],
+          "laps": [
+            {
+              "time": "6'28.422",
+              "sec": 388.422,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 20,
+          "endLap": 20,
           "fastest": "1'42.451",
           "fastestSec": 102.451,
           "flying": [
@@ -28273,7 +28511,7 @@
     "Aron Canet": {
       "number": "44",
       "code": "AC44",
-      "totalLaps": 17,
+      "totalLaps": 18,
       "runs": [
         {
           "front": "",
@@ -28399,6 +28637,23 @@
           "lapsCount": 1,
           "startLap": 17,
           "endLap": 17,
+          "fastest": "6'25.260",
+          "fastestSec": 385.26,
+          "flying": [],
+          "laps": [
+            {
+              "time": "6'25.260",
+              "sec": 385.26,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 18,
+          "endLap": 18,
           "fastest": "1'42.286",
           "fastestSec": 102.286,
           "flying": [
@@ -28417,7 +28672,7 @@
     "Daniel Muñoz": {
       "number": "17",
       "code": "DM17",
-      "totalLaps": 17,
+      "totalLaps": 18,
       "runs": [
         {
           "front": "",
@@ -28534,9 +28789,26 @@
         {
           "front": "",
           "rear": "",
-          "lapsCount": 2,
+          "lapsCount": 1,
           "startLap": 16,
-          "endLap": 17,
+          "endLap": 16,
+          "fastest": "7'06.738",
+          "fastestSec": 426.738,
+          "flying": [],
+          "laps": [
+            {
+              "time": "7'06.738",
+              "sec": 426.738,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 2,
+          "startLap": 17,
+          "endLap": 18,
           "fastest": "1'42.083",
           "fastestSec": 102.083,
           "flying": [
@@ -28561,7 +28833,7 @@
     "Tony Arbolino": {
       "number": "14",
       "code": "TA14",
-      "totalLaps": 9,
+      "totalLaps": 10,
       "runs": [
         {
           "front": "",
@@ -28639,6 +28911,23 @@
           "lapsCount": 1,
           "startLap": 9,
           "endLap": 9,
+          "fastest": "6'48.470",
+          "fastestSec": 408.47,
+          "flying": [],
+          "laps": [
+            {
+              "time": "6'48.470",
+              "sec": 408.47,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 10,
+          "endLap": 10,
           "fastest": "1'42.560",
           "fastestSec": 102.56,
           "flying": [
@@ -28657,7 +28946,7 @@
     "Ivan Ortola": {
       "number": "4",
       "code": "IO4",
-      "totalLaps": 17,
+      "totalLaps": 18,
       "runs": [
         {
           "front": "",
@@ -28783,6 +29072,23 @@
           "lapsCount": 1,
           "startLap": 17,
           "endLap": 17,
+          "fastest": "7'07.572",
+          "fastestSec": 427.572,
+          "flying": [],
+          "laps": [
+            {
+              "time": "7'07.572",
+              "sec": 427.572,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 18,
+          "endLap": 18,
           "fastest": "1'42.025",
           "fastestSec": 102.025,
           "flying": [
@@ -28801,7 +29107,7 @@
     "Luca Lunetta": {
       "number": "32",
       "code": "LL32",
-      "totalLaps": 18,
+      "totalLaps": 19,
       "runs": [
         {
           "front": "",
@@ -28936,9 +29242,26 @@
         {
           "front": "",
           "rear": "",
-          "lapsCount": 2,
+          "lapsCount": 1,
           "startLap": 17,
-          "endLap": 18,
+          "endLap": 17,
+          "fastest": "7'02.226",
+          "fastestSec": 422.226,
+          "flying": [],
+          "laps": [
+            {
+              "time": "7'02.226",
+              "sec": 422.226,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 2,
+          "startLap": 18,
+          "endLap": 19,
           "fastest": "1'42.027",
           "fastestSec": 102.027,
           "flying": [
@@ -28963,7 +29286,7 @@
     "Jose Antonio Rueda": {
       "number": "98",
       "code": "JR98",
-      "totalLaps": 15,
+      "totalLaps": 16,
       "runs": [
         {
           "front": "",
@@ -29077,6 +29400,23 @@
           "lapsCount": 1,
           "startLap": 15,
           "endLap": 15,
+          "fastest": "8'05.062",
+          "fastestSec": 485.062,
+          "flying": [],
+          "laps": [
+            {
+              "time": "8'05.062",
+              "sec": 485.062,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 16,
+          "endLap": 16,
           "fastest": "1'42.137",
           "fastestSec": 102.137,
           "flying": [
@@ -29095,7 +29435,7 @@
     "Sergio Garcia": {
       "number": "3",
       "code": "SG3",
-      "totalLaps": 18,
+      "totalLaps": 19,
       "runs": [
         {
           "front": "",
@@ -29227,6 +29567,23 @@
           "lapsCount": 1,
           "startLap": 18,
           "endLap": 18,
+          "fastest": "6'59.504",
+          "fastestSec": 419.504,
+          "flying": [],
+          "laps": [
+            {
+              "time": "6'59.504",
+              "sec": 419.504,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 19,
+          "endLap": 19,
           "fastest": "1'42.200",
           "fastestSec": 102.2,
           "flying": [
@@ -29245,7 +29602,7 @@
     "Joe Roberts": {
       "number": "16",
       "code": "JR16",
-      "totalLaps": 16,
+      "totalLaps": 17,
       "runs": [
         {
           "front": "",
@@ -29365,6 +29722,23 @@
           "lapsCount": 1,
           "startLap": 16,
           "endLap": 16,
+          "fastest": "7'05.222",
+          "fastestSec": 425.222,
+          "flying": [],
+          "laps": [
+            {
+              "time": "7'05.222",
+              "sec": 425.222,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 17,
+          "endLap": 17,
           "fastest": "1'42.250",
           "fastestSec": 102.25,
           "flying": [
@@ -29380,10 +29754,10 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
-      "totalLaps": 19,
+      "totalLaps": 20,
       "runs": [
         {
           "front": "",
@@ -29521,6 +29895,23 @@
           "lapsCount": 1,
           "startLap": 19,
           "endLap": 19,
+          "fastest": "6'38.785",
+          "fastestSec": 398.785,
+          "flying": [],
+          "laps": [
+            {
+              "time": "6'38.785",
+              "sec": 398.785,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 20,
+          "endLap": 20,
           "fastest": "1'45.435",
           "fastestSec": 105.435,
           "flying": [
@@ -29669,7 +30060,7 @@
     "Adrian Huertas": {
       "number": "99",
       "code": "AH99",
-      "totalLaps": 18,
+      "totalLaps": 19,
       "runs": [
         {
           "front": "",
@@ -29801,6 +30192,23 @@
           "lapsCount": 1,
           "startLap": 18,
           "endLap": 18,
+          "fastest": "6'53.372",
+          "fastestSec": 413.372,
+          "flying": [],
+          "laps": [
+            {
+              "time": "6'53.372",
+              "sec": 413.372,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 19,
+          "endLap": 19,
           "fastest": "1'43.978",
           "fastestSec": 103.978,
           "flying": [
@@ -29819,7 +30227,7 @@
     "Xabi Zurutuza": {
       "number": "85",
       "code": "XZ85",
-      "totalLaps": 17,
+      "totalLaps": 18,
       "runs": [
         {
           "front": "",
@@ -29945,6 +30353,23 @@
           "lapsCount": 1,
           "startLap": 17,
           "endLap": 17,
+          "fastest": "7'46.325",
+          "fastestSec": 466.325,
+          "flying": [],
+          "laps": [
+            {
+              "time": "7'46.325",
+              "sec": 466.325,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 18,
+          "endLap": 18,
           "fastest": "1'43.344",
           "fastestSec": 103.344,
           "flying": [
@@ -29963,7 +30388,7 @@
     "Taiyo Furusato": {
       "number": "72",
       "code": "TF72",
-      "totalLaps": 18,
+      "totalLaps": 19,
       "runs": [
         {
           "front": "",
@@ -30095,6 +30520,23 @@
           "lapsCount": 1,
           "startLap": 18,
           "endLap": 18,
+          "fastest": "6'38.210",
+          "fastestSec": 398.21,
+          "flying": [],
+          "laps": [
+            {
+              "time": "6'38.210",
+              "sec": 398.21,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 19,
+          "endLap": 19,
           "fastest": "1'44.315",
           "fastestSec": 104.315,
           "flying": [
@@ -30113,7 +30555,7 @@
     "Angel Piqueras": {
       "number": "36",
       "code": "AP36",
-      "totalLaps": 12,
+      "totalLaps": 13,
       "runs": [
         {
           "front": "",
@@ -30221,6 +30663,23 @@
           "lapsCount": 1,
           "startLap": 12,
           "endLap": 12,
+          "fastest": "7'02.973",
+          "fastestSec": 422.973,
+          "flying": [],
+          "laps": [
+            {
+              "time": "7'02.973",
+              "sec": 422.973,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 13,
+          "endLap": 13,
           "fastest": "1'44.631",
           "fastestSec": 104.631,
           "flying": [
@@ -30239,7 +30698,7 @@
     "Jacob Roulstone": {
       "number": "22",
       "code": "JR22",
-      "totalLaps": 22,
+      "totalLaps": 23,
       "runs": [
         {
           "front": "",
@@ -30385,6 +30844,23 @@
           "lapsCount": 1,
           "startLap": 22,
           "endLap": 22,
+          "fastest": "7'04.363",
+          "fastestSec": 424.363,
+          "flying": [],
+          "laps": [
+            {
+              "time": "7'04.363",
+              "sec": 424.363,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 23,
+          "endLap": 23,
           "fastest": "1'44.034",
           "fastestSec": 104.034,
           "flying": [
@@ -30921,14 +31397,31 @@
     "Jose Antonio Rueda": {
       "number": "98",
       "code": "JR98",
-      "totalLaps": 15,
+      "totalLaps": 16,
       "runs": [
         {
           "front": "",
           "rear": "",
-          "lapsCount": 10,
+          "lapsCount": 1,
           "startLap": 1,
-          "endLap": 10,
+          "endLap": 1,
+          "fastest": "2'57.975",
+          "fastestSec": 177.975,
+          "flying": [],
+          "laps": [
+            {
+              "time": "2'57.975",
+              "sec": 177.975,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 10,
+          "startLap": 2,
+          "endLap": 11,
           "fastest": "1'59.652",
           "fastestSec": 119.652,
           "flying": [
@@ -30998,8 +31491,8 @@
           "front": "",
           "rear": "",
           "lapsCount": 5,
-          "startLap": 11,
-          "endLap": 15,
+          "startLap": 12,
+          "endLap": 16,
           "fastest": "1'59.127",
           "fastestSec": 119.127,
           "flying": [
@@ -32396,7 +32889,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 16,
@@ -36286,7 +36779,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 19,
@@ -38651,7 +39144,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 24,
@@ -39164,14 +39657,31 @@
     "Daniel Holgado": {
       "number": "96",
       "code": "DH96",
-      "totalLaps": 20,
+      "totalLaps": 21,
       "runs": [
         {
           "front": "",
           "rear": "",
-          "lapsCount": 17,
+          "lapsCount": 1,
           "startLap": 1,
-          "endLap": 17,
+          "endLap": 1,
+          "fastest": "1'59.824",
+          "fastestSec": 119.824,
+          "flying": [],
+          "laps": [
+            {
+              "time": "1'59.824",
+              "sec": 119.824,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 17,
+          "startLap": 2,
+          "endLap": 18,
           "fastest": "1'23.610",
           "fastestSec": 83.61,
           "flying": [
@@ -39283,8 +39793,8 @@
           "front": "",
           "rear": "",
           "lapsCount": 3,
-          "startLap": 18,
-          "endLap": 20,
+          "startLap": 19,
+          "endLap": 21,
           "fastest": "1'23.184",
           "fastestSec": 83.184,
           "flying": [
@@ -44665,7 +45175,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 15,
@@ -46860,7 +47370,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 17,
@@ -51108,7 +51618,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 18,
@@ -54214,7 +54724,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 20,
@@ -57640,7 +58150,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 18,
@@ -63950,7 +64460,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 19,
@@ -68195,7 +68705,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 20,
@@ -71224,7 +71734,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 16,
@@ -71573,6 +72083,64 @@
               "time": "2'07.806",
               "sec": 127.806,
               "pit": false
+            }
+          ]
+        }
+      ]
+    },
+    "Luca Lunetta": {
+      "number": "32",
+      "code": "LL32",
+      "totalLaps": 3,
+      "runs": [
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 1,
+          "endLap": 1,
+          "fastest": "2'53.758",
+          "fastestSec": 173.758,
+          "flying": [],
+          "laps": [
+            {
+              "time": "2'53.758",
+              "sec": 173.758,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 2,
+          "endLap": 2,
+          "fastest": "15'12.774",
+          "fastestSec": 912.774,
+          "flying": [],
+          "laps": [
+            {
+              "time": "15'12.774",
+              "sec": 912.774,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 1,
+          "startLap": 3,
+          "endLap": 3,
+          "fastest": "9'08.127",
+          "fastestSec": 548.127,
+          "flying": [],
+          "laps": [
+            {
+              "time": "9'08.127",
+              "sec": 548.127,
+              "pit": true
             }
           ]
         }
@@ -73115,7 +73683,7 @@
     "Filip Salac": {
       "number": "12",
       "code": "FS12",
-      "totalLaps": 14,
+      "totalLaps": 15,
       "runs": [
         {
           "front": "",
@@ -73185,9 +73753,26 @@
         {
           "front": "",
           "rear": "",
-          "lapsCount": 5,
+          "lapsCount": 1,
           "startLap": 10,
-          "endLap": 14,
+          "endLap": 10,
+          "fastest": "11'29.774",
+          "fastestSec": 689.774,
+          "flying": [],
+          "laps": [
+            {
+              "time": "11'29.774",
+              "sec": 689.774,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 5,
+          "startLap": 11,
+          "endLap": 15,
           "fastest": "1'57.729",
           "fastestSec": 117.729,
           "flying": [
@@ -73229,14 +73814,31 @@
     "Barry Baltus": {
       "number": "7",
       "code": "BB7",
-      "totalLaps": 16,
+      "totalLaps": 17,
       "runs": [
         {
           "front": "",
           "rear": "",
-          "lapsCount": 10,
+          "lapsCount": 1,
           "startLap": 1,
-          "endLap": 10,
+          "endLap": 1,
+          "fastest": "2'20.210",
+          "fastestSec": 140.21,
+          "flying": [],
+          "laps": [
+            {
+              "time": "2'20.210",
+              "sec": 140.21,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 10,
+          "startLap": 2,
+          "endLap": 11,
           "fastest": "1'58.536",
           "fastestSec": 118.536,
           "flying": [
@@ -73306,8 +73908,8 @@
           "front": "",
           "rear": "",
           "lapsCount": 6,
-          "startLap": 11,
-          "endLap": 16,
+          "startLap": 12,
+          "endLap": 17,
           "fastest": "1'57.739",
           "fastestSec": 117.739,
           "flying": [
@@ -74449,7 +75051,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 14,
@@ -76544,7 +77146,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 18,
@@ -77081,14 +77683,31 @@
     "Xabi Zurutuza": {
       "number": "85",
       "code": "XZ85",
-      "totalLaps": 15,
+      "totalLaps": 16,
       "runs": [
         {
           "front": "",
           "rear": "",
-          "lapsCount": 11,
+          "lapsCount": 1,
           "startLap": 1,
-          "endLap": 11,
+          "endLap": 1,
+          "fastest": "2'36.043",
+          "fastestSec": 156.043,
+          "flying": [],
+          "laps": [
+            {
+              "time": "2'36.043",
+              "sec": 156.043,
+              "pit": true
+            }
+          ]
+        },
+        {
+          "front": "",
+          "rear": "",
+          "lapsCount": 11,
+          "startLap": 2,
+          "endLap": 12,
           "fastest": "1'42.939",
           "fastestSec": 102.939,
           "flying": [
@@ -77164,8 +77783,8 @@
           "front": "",
           "rear": "",
           "lapsCount": 4,
-          "startLap": 12,
-          "endLap": 15,
+          "startLap": 13,
+          "endLap": 16,
           "fastest": "1'42.436",
           "fastestSec": 102.436,
           "flying": [
@@ -78843,7 +79462,7 @@
         }
       ]
     },
-    "Deniz öncü": {
+    "Deniz Öncü": {
       "number": "53",
       "code": "DÖ53",
       "totalLaps": 21,
