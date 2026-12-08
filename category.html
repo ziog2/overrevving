@@ -17,9 +17,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://overrevving.it/category.html">
 <meta name="twitter:card" content="summary_large_image">
-<title>Motorsport Standings 2026</title>
+<meta property="og:image:alt" content="Overrevving – motorsport standings, results and race analysis">
+<title>Championship Standings 2026 · Overrevving</title>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script src="js/seo.js"></script>
 <style>
     body { padding-bottom: 40px; }
   .layout {
@@ -413,6 +415,12 @@ async function init() {
   document.documentElement.style.setProperty('--series', meta.color);
 
   document.title = `${meta.label} · Motorsport Standings ${SEASON_YEAR}`;
+  const fullName = { motogp: 'MotoGP', moto2: 'Moto2', moto3: 'Moto3', sbk: 'WorldSBK' }[catId] || meta.label;
+  if (window.SEO) SEO.update({
+    title: `${fullName} ${SEASON_YEAR} standings: riders, teams & constructors · Overrevving`,
+    description: `${fullName} ${SEASON_YEAR} championship standings for riders, constructors and teams, points progression and race calendar, updated after every session.`,
+    breadcrumb: [['Overrevving', ''], [fullName, null]]
+  });
   document.getElementById('hero-title').textContent = meta.label;
   document.getElementById('hero-sub').textContent = `${SEASON_YEAR} Season · Riders, constructors & calendar`;
   document.getElementById('hero-band').style.background = meta.color;

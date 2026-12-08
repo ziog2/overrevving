@@ -21,11 +21,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://overrevving.it/event.html">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="Overrevving – motorsport standings, results and race analysis">
 
-  <title>Event Details · Overrevving</title>
+  <title>MotoGP Grand Prix results & analysis · Overrevving</title>
 
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script src="js/seo.js"></script>
 
   <script src="js/chart.min.js"></script>
   <script src="js/chart_legend.js"></script>
@@ -1991,6 +1993,12 @@
 
 
       document.title = `${year} ${gp.round} · ${gp.name} · Overrevving`;
+      if (window.SEO) SEO.update({
+        title: `MotoGP ${gp.name} ${year}: results & analysis · Overrevving`,
+        description: `MotoGP ${gp.name} ${year} at ${gp.circuit}: results, lap charts, sectors, race pace, stints and weather of every session.`,
+        event: { name: `MotoGP ${gp.name} ${year}`, circuit: gp.circuit, location: gp.location, country: (gp.countryCode || '').toUpperCase(), dateText: gp.date, superEvent: `MotoGP World Championship ${year}` },
+        breadcrumb: [['Overrevving', ''], ['MotoGP', 'motogp.html'], [gp.name, null]]
+      });
 
 
 
