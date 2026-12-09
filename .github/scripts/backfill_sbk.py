@@ -38,6 +38,10 @@ def write(path, obj, indent=2):
 
 def load_year(year):
     standings = {}
+    # Full reload: results already stored are fetched again
+    old = os.path.join(BASE_DIR, "data", "sbk", f"results_{year}.json")
+    if os.path.exists(old):
+        os.remove(old)
     cal = calendar_io.load_calendar(year)
     cal.setdefault("series", {})
     if not update_sbk_checked(standings, cal, year):
@@ -76,9 +80,11 @@ def load_year(year):
     print(f"✓ SBK {year}: {len(cal['series'].get('sbk', []))} rounds in the calendar, "
           f"{len(rounds)} with results ({len(incomplete)} incomplete: {', '.join(incomplete) or '-'}), "
           f"{len(riders)} riders, champion {riders[0]['name'] if riders else '-'} ({riders[0]['pts'] if riders else 0} pts)")
-    for r in riders[:5]:
-        mism = sum(r["history"]) != r["pts"]
-        print(f"   {r['name']:<28} {r['pts']:>4} pts  rounds sum {sum(r['history']):>4}{'  ⚠ differs' if mism else ''}")
+    # Points per round are worked out from the race results; the totals are the
+    # official ones. A difference means a penalty or a result changed later.
+    for r in riders:
+        if sum(r["history"]) != r["pts"]:
+            print(f"   ⚠ {r['name']}: official {r['pts']} pts, sum of the races {sum(r['history']):g}")
     return True
 
 
