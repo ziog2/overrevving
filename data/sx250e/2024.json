@@ -1,0 +1,318 @@
+{
+  "season": 2024,
+  "category": "sx250e",
+  "lastUpdated": "2024 final standings · 2026-12-09",
+  "calendar": [],
+  "riders": [
+    {
+      "name": "Tom Vialle",
+      "pts": 172,
+      "number": "16",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Haiden Deegan",
+      "pts": 168,
+      "number": "38",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Coty Schock",
+      "pts": 132,
+      "number": "69",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Pierce Brown",
+      "pts": 131,
+      "number": "39",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Max Anstie",
+      "pts": 125,
+      "number": "37",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Cameron Mcadoo",
+      "pts": 120,
+      "number": "63",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Jalek Swoll",
+      "pts": 116,
+      "number": "33",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Chance Hymas",
+      "pts": 116,
+      "number": "48",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Daxton Bennick",
+      "pts": 111,
+      "number": "59",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Seth Hammaker",
+      "pts": 95,
+      "number": "43",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Henry Miller",
+      "pts": 83,
+      "number": "65",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Marshal Weltin",
+      "pts": 70,
+      "number": "75",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Nicholas Romano",
+      "pts": 69,
+      "number": "511",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Jeremy Martin",
+      "pts": 42,
+      "number": "6",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Preston Boespflug",
+      "pts": 40,
+      "number": "128",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Gage Linville",
+      "pts": 39,
+      "number": "602",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Austin Forkner",
+      "pts": 27,
+      "number": "64",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Guillem Farres",
+      "pts": 27,
+      "number": "83",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Trevor Colip",
+      "pts": 23,
+      "number": "174",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Hardy Munoz",
+      "pts": 23,
+      "number": "90",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Ryder Floyd",
+      "pts": 23,
+      "number": "296",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Casey Cochran",
+      "pts": 20,
+      "number": "166",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Bryton Carroll",
+      "pts": 17,
+      "number": "483",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Luca Marsalisi",
+      "pts": 14,
+      "number": "86",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Bryce Shelly",
+      "pts": 11,
+      "number": "93",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Kyle Peters",
+      "pts": 10,
+      "number": "408",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Izaih Clark",
+      "pts": 10,
+      "number": "682",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Jace Kessler",
+      "pts": 8,
+      "number": "92",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Lorenzo Locurcio",
+      "pts": 8,
+      "number": "60",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Jeremy Hand",
+      "pts": 7,
+      "number": "56",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Brock Papi",
+      "pts": 6,
+      "number": "247",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Marcus Phelps",
+      "pts": 5,
+      "number": "435",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Logan Leitzel",
+      "pts": 5,
+      "number": "208",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Michael Hicks",
+      "pts": 4,
+      "number": "80",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Vinny Luhovey",
+      "pts": 4,
+      "number": "437",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Tyler Stepek",
+      "pts": 3,
+      "number": "177",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Cullin Park",
+      "pts": 2,
+      "number": "58",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Levi Kilbarger",
+      "pts": 2,
+      "number": "212",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Crockett Myers",
+      "pts": 2,
+      "number": "413",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Dominique Thury",
+      "pts": 2,
+      "number": "964",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Thomas Welch",
+      "pts": 1,
+      "number": "376",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Garrett Hoffman",
+      "pts": 1,
+      "number": "242",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Luke Neese",
+      "pts": 0,
+      "number": "89",
+      "bike": null,
+      "nat": null
+    },
+    {
+      "name": "Evan Ferry",
+      "pts": 0,
+      "number": "751",
+      "bike": null,
+      "nat": null
+    }
+  ],
+  "constructors": [],
+  "teams": []
+}
