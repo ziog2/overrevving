@@ -13,11 +13,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: SBK 2025 2024
+      - name: Raw samples
         run: |
-          mkdir -p backfill-logs
-          python3 .github/scripts/backfill_sbk.py 2025 2024 2>&1 | tee backfill-logs/sbk.log
-          curl -s "https://api.wsbk.pulselive.com/wsbk-events/v1/seasons/2024/rounds" | head -c 3000 > backfill-logs/sbk_rounds_2024_sample.json || true
+          mkdir -p backfill-logs/raw
+          A=https://api.wsbk.pulselive.com
+          for Y in 2024 2025; do
+            curl -s "$A/wsbk-results/v1/seasons/$Y/categories/SBK/riders/standings" > backfill-logs/raw/standings_$Y.json
+            for R in POR AUS JER CRE NED; do
+              curl -s "$A/wsbk-events/v1/seasons/$Y/rounds/$R/sessions" > backfill-logs/raw/sessions_${Y}_$R.json
+            done
+          done
+          python3 - <<'PY'
+          import json, urllib.request
+          A="https://api.wsbk.pulselive.com"
+          for y in (2024, 2025):
+              for r in ("POR","AUS","JER","CRE","NED"):
+                  d=json.load(open(f"backfill-logs/raw/sessions_{y}_{r}.json"))
+                  for s in d.get("data",[]):
+                      a=s["attributes"]
+                      if (s.get("relationships",{}).get("category",{}).get("data") or {}).get("id")=="SBK" and a.get("short_name") in ("RC1","RC2","SPRC"):
+                          u=f"{A}/wsbk-results/v1/seasons/{y}/categories/SBK/rounds/{r}/sessions/{a['source_id']}/results"
+                          open(f"backfill-logs/raw/res_{y}_{r}_{a['short_name']}.json","w").write(urllib.request.urlopen(u).read().decode())
+          PY
       - name: Commit
         run: |
           git config --global user.name 'github-actions[bot]'
