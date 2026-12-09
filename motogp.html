@@ -396,15 +396,15 @@ let SEASON_YEAR = '';
 let TEST_CALENDAR = [];
 let MOTOGP_ROUNDS = [];
 
-const FAV_KEY = 'overrevving_favorites';
-let favorites = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]'));
+// Favourites of the season shown (js/season.js: one list per season)
+let favorites = siteLoadFavs();
 let currentRiders = [];
 let currentMode = 'overall'; // 'overall', 'sprint', 'long'
 
 function toggleFav(key) {
   if (favorites.has(key)) favorites.delete(key);
   else favorites.add(key);
-  localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
+  siteSaveFavs(favorites, SEASON_YEAR);
   document.querySelectorAll(`[data-fav="${key}"]`).forEach(tr => {
     tr.classList.toggle('favorite', favorites.has(key));
     const btn = tr.querySelector('.fav-btn');
@@ -434,6 +434,7 @@ function switchStandingsMode(mode) {
 
 async function init() {
   SEASON_YEAR = await siteSeasonYear();
+  favorites = siteLoadFavs(SEASON_YEAR);
   showSeasonYear(SEASON_YEAR);
   renderSeasonPicker(document.getElementById('season-picker'), 'motogp', SEASON_YEAR);
   if (typeof getMotoGPRiderStyles === 'function') RIDER_STYLES = getMotoGPRiderStyles(SEASON_YEAR);

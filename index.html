@@ -30,6 +30,8 @@
   .page-body { display: block; padding: 24px 16px 40px; }
   /* Sidebar menu */
   #reset-order-btn { flex: none; width: 100%; margin-top: 4px; margin-bottom: 20px; }
+  .home-year-slot { margin-left: 8px; vertical-align: middle; }
+  .home-year-picker { font-size: var(--fs-h1); font-weight: 800; padding: 1px 6px; letter-spacing: 0.04em; vertical-align: baseline; }
   .grid-wrapper {
     overflow-x: auto;
     padding: 0 16px 12px;
@@ -395,7 +397,7 @@
   </div>
 </header>
 <main class="page-body">
-<h1 class="page-title">Motorsport Standings <span data-season-year>2026</span></h1>
+<h1 class="page-title">Motorsport Standings <span data-season-year>2026</span><span class="home-year-slot" id="home-year"></span></h1>
 <div class="page-updated" id="last-updated">Loading...</div>
 <div class="page-links"><a href="calendar.html" class="page-link">📅 Race calendar · every session in your time zone</a></div>
 <!-- Menu button -->
@@ -496,31 +498,86 @@
 <script src="js/news.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>
+// url: official standings of the season in progress; pastUrl: of a past season ({year})
 const CATEGORIES = [
   { id: 'motogp', label: 'MotoGP',      cls: 'motogp', url: 'https://www.motogp.com/en/world-standing/{year}/motogp/championship-standings' },
   { id: 'moto2',  label: 'Moto2',       cls: 'moto2',  url: 'https://www.motogp.com/en/world-standing/{year}/moto2/championship-standings' },
   { id: 'moto3',  label: 'Moto3',       cls: 'moto3',  url: 'https://www.motogp.com/en/world-standing/{year}/moto3/championship-standings' },
   { id: 'sbk',    label: 'SBK',         cls: 'sbk',    url: 'https://www.worldsbk.com/en/standings/riders/{year}/SBK' },
-  { id: 'mxgp',   label: 'MXGP',        cls: 'mxgp',   url: 'https://mxgpresults.com/mxgp/standings' },
-  { id: 'mx2',    label: 'MX2',         cls: 'mx2',    url: 'https://mxgpresults.com/mx2/standings' },
-  { id: 'sx450',  label: 'SX 450',      cls: 'sx450',  url: 'https://mxgpresults.com/sx/standings' },
-  { id: 'sx250e', label: 'SX 250 East', cls: 'sx250e', url: 'https://mxgpresults.com/sx/standings/250sxe' },
-  { id: 'sx250w', label: 'SX 250 West', cls: 'sx250w', url: 'https://mxgpresults.com/sx/standings/250sxw' },
-  { id: 'f1',     label: 'F1',          cls: 'f1',     url: 'https://www.mclaren.com/racing/formula-1/standings/' },
+  { id: 'mxgp',   label: 'MXGP',        cls: 'mxgp',   url: 'https://mxgpresults.com/mxgp/standings', pastUrl: 'https://mxgpresults.com/mxgp/{year}/standings' },
+  { id: 'mx2',    label: 'MX2',         cls: 'mx2',    url: 'https://mxgpresults.com/mx2/standings', pastUrl: 'https://mxgpresults.com/mx2/{year}/standings' },
+  { id: 'sx450',  label: 'SX 450',      cls: 'sx450',  url: 'https://mxgpresults.com/sx/standings', pastUrl: 'https://mxgpresults.com/sx/standings/#{year}' },
+  { id: 'sx250e', label: 'SX 250 East', cls: 'sx250e', url: 'https://mxgpresults.com/sx/standings/250sxe', pastUrl: 'https://mxgpresults.com/sx/standings/250sxe#{year}' },
+  { id: 'sx250w', label: 'SX 250 West', cls: 'sx250w', url: 'https://mxgpresults.com/sx/standings/250sxw', pastUrl: 'https://mxgpresults.com/sx/standings/250sxw#{year}' },
+  { id: 'f1',     label: 'F1',          cls: 'f1',     url: 'https://www.mclaren.com/racing/formula-1/standings/', pastUrl: 'https://www.formula1.com/en/results/{year}/drivers' },
 ];
+const SX_IDS = ['sx450', 'sx250e', 'sx250w'];
+
+// Season shown (year menu next to the title): link ?year= > season chosen
+// earlier on this browser > default season (js/season.js siteDefaultYear:
+// until 15 January the season just ended, then the new one).
+let YEAR = siteHomeYear();
+let CURRENT_SEASON = '';   // season in progress (data/season.json)
+let SEASON_INFO = {};
+
+function getJsonOrNull(url) {
+  return fetch(url, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+}
+
+// Standings of `year` in the layout of data/standings_latest.json.
+//   season in progress -> data/standings_latest.json
+//   past seasons       -> final standings in data/<category>/<year>.json
+// Supercross runs January-May, so its live standings (sx_season) can belong to a
+// different year than the rest: they are used only for their own season.
+async function standingsFor(year) {
+  const latest = await getJsonOrNull('data/standings_latest.json?t=' + Date.now());
+  if (!latest && year === CURRENT_SEASON) throw new Error('Failed to load standings data');
+  let rec;
+  if (year === CURRENT_SEASON) rec = { ...latest };
+  else rec = await loadSeasonRecord(year, CATEGORIES.map(c => c.id));
+  const sxLive = latest && String(latest.sx_season || CURRENT_SEASON) === year;
+  const sxPast = sxLive ? [] : await Promise.all(SX_IDS.map(id => getJsonOrNull(`data/${id}/${year}.json`)));
+  SX_IDS.forEach((id, i) => {
+    if (sxLive) { rec[id] = latest[id] || []; rec[id + '_constructors'] = latest[id + '_constructors'] || []; }
+    else if (year === CURRENT_SEASON) { rec[id] = (sxPast[i] && sxPast[i].riders) || []; }
+  });
+  if (year > CURRENT_SEASON) rec._updated = sxLive ? latest._updated : '';
+  return rec;
+}
+
+// Seasons in the menu: season in progress, past seasons with data, default season.
+function homeYears() {
+  const years = [CURRENT_SEASON, siteDefaultYear(), YEAR, ...Object.keys(SEASON_INFO.archive || {})]
+    .filter(y => /^\d{4}$/.test(String(y))).map(String);
+  return [...new Set(years)].sort().reverse();
+}
+
+function renderYearMenu() {
+  const slot = document.getElementById('home-year');
+  const years = homeYears();
+  if (years.length < 2) { slot.innerHTML = ''; return; }
+  slot.innerHTML = '<select class="season-picker home-year-picker" aria-label="Season">' +
+    years.map(y => `<option value="${y}"${y === YEAR ? ' selected' : ''}>${y}</option>`).join('') + '</select>';
+  document.querySelector('.page-title [data-season-year]').hidden = true;
+  slot.querySelector('select').addEventListener('change', e => {
+    YEAR = e.target.value;
+    siteRememberYear(YEAR);
+    // the choice is remembered: a ?year= left in the address would override it
+    const q = new URLSearchParams(location.search);
+    if (q.has('year')) { q.delete('year'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }
+    loadAndRender();
+  });
+}
 
 async function loadAndRender() {
   try {
-    const year = await siteSeasonYear();
-    showSeasonYear(year);
-    const [res, seasonCal] = await Promise.all([
-      fetch('data/standings_latest.json?t=' + Date.now()),
-      loadSeasonCalendar(year)
-    ]);
+    window.OVR_PAGE_YEAR = YEAR;
+    showSeasonYear(YEAR);
+    SEASON_INFO = await siteSeasonInfo();
+    CURRENT_SEASON = String(SEASON_INFO.year);
+    renderYearMenu();
+    const [all, seasonCal] = await Promise.all([standingsFor(YEAR), loadSeasonCalendar(YEAR)]);
     SEASON_CALENDARS = (seasonCal && seasonCal.series) || {};
-    CATEGORIES.forEach(c => { c.url = c.url.replace('{year}', year); });
-    if (!res.ok) throw new Error('Failed to load standings data');
-    const all = await res.json();
     renderAll(all);
   } catch(e) {
     document.getElementById('standings-grid').innerHTML =
@@ -532,6 +589,9 @@ async function loadAndRender() {
 let LAST_STANDINGS = {};
 function renderAll(all) {
   LAST_STANDINGS = all || {};
+  favorites = siteLoadFavs(YEAR);
+  const isPast = YEAR < CURRENT_SEASON;
+  const isFuture = YEAR > CURRENT_SEASON;
   const grid = document.getElementById('standings-grid');
   grid.innerHTML = '';
   CATEGORIES.forEach(cat => {
@@ -540,7 +600,7 @@ function renderAll(all) {
     col.className = 'column ' + cat.cls;
     let rows = '';
     if (riders.length === 0) {
-      rows = '<tr><td colspan="3" style="text-align:center;color:#555;padding:20px;font-size:12px;">No data available</td></tr>';
+      rows = `<tr><td colspan="4" style="text-align:center;color:#555;padding:20px;font-size:12px;">${isFuture ? YEAR + ' season not started yet' : 'No data available'}</td></tr>`;
     } else {
       const leader = riders[0].pts;
       riders.forEach((r, i) => {
@@ -557,11 +617,17 @@ function renderAll(all) {
         </tr>`;
       });
     }
-    const hasDetailPage = ['motogp', 'moto2', 'moto3', 'sbk', 'f1'].includes(cat.id);
-    const detailUrl = cat.id === 'motogp' ? 'motogp.html' : cat.id === 'f1' ? 'f1.html' : `category.html?cat=${cat.id}`;
+    // Detail pages of the season shown (past seasons: when they have data)
+    const pastPage = isPast && ((SEASON_INFO.archive || {})[YEAR] || []).includes(cat.id);
+    const hasDetailPage = ['motogp', 'moto2', 'moto3', 'sbk', 'f1'].includes(cat.id) && (!isPast || pastPage);
+    const yq = isPast ? 'year=' + YEAR : '';
+    const detailUrl = cat.id === 'motogp' ? 'motogp.html' + (yq ? '?' + yq : '')
+      : cat.id === 'f1' ? 'f1.html' + (yq ? '?' + yq : '')
+      : `category.html?cat=${cat.id}` + (yq ? '&' + yq : '');
+    const extUrl = ((isPast && cat.pastUrl) || cat.url).replace('{year}', YEAR);
     const headerLink = hasDetailPage
       ? `<a href="${detailUrl}" style="color:inherit;text-decoration:none;">${cat.label} <span style="font-size:11px;font-weight:normal;text-transform:none;opacity:0.6;margin-left:4px">(more stats)</span></a>`
-      : `<a href="${cat.url}" target="_blank" style="color:inherit;text-decoration:none;">${cat.label} ↗</a>`;
+      : `<a href="${extUrl}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">${cat.label} ↗</a>`;
     col.innerHTML =
       `<div class="col-header">
         ${headerLink}
@@ -571,9 +637,10 @@ function renderAll(all) {
     grid.appendChild(col);
   });
   const ts = all['_updated'];
-  document.getElementById('last-updated').textContent = ts ? 'Last updated: ' + ts : '';
+  document.getElementById('last-updated').textContent = isPast ? `Final ${YEAR} standings`
+    : ts ? 'Last updated: ' + ts : '';
   // Avvia countdown dopo che il DOM è pronto
-  loadCountdown();
+  loadCountdown(isPast);
   applyOrder();
   applyVisibility();
   initSortable();
@@ -719,9 +786,11 @@ function applyOrder() {
   });
 }
 
+let sortableReady = false;
 function initSortable() {
   const grid = document.getElementById('standings-grid');
-  if (!grid || !window.Sortable) return;
+  if (!grid || !window.Sortable || sortableReady) return;
+  sortableReady = true;
   if (window.innerWidth <= 700) return; // disabilita drag & drop su mobile
   Sortable.create(grid, {
     animation: 150,
@@ -741,14 +810,18 @@ function resetOrder() {
 
 buildSidebarList();
 
-let countdownStarted = false;
 // Race calendars of the season (Sunday race dates): data/calendars/<year>.json
 let SEASON_CALENDARS = {};
+let countdownTimers = [];
 
-function loadCountdown() {
-  if (countdownStarted) return;
-  countdownStarted = true;
+function loadCountdown(isPast) {
+  countdownTimers.forEach(clearInterval);
+  countdownTimers = [];
   const now = new Date();
+  if (isPast) {
+    document.querySelectorAll('.next-round').forEach(el => { el.textContent = `🏁 Final ${YEAR} standings`; });
+    return;
+  }
   // Start countdown for each category independently
   ['motogp', 'moto2', 'moto3', 'sbk', 'mxgp', 'mx2', 'sx450', 'sx250e', 'sx250w', 'f1'].forEach(catId => {
     const cal = SEASON_CALENDARS[catId];
@@ -762,12 +835,6 @@ function loadCountdown() {
     const el = document.getElementById('countdown-' + catId);
     if (!el) return;
     if (!next) { el.textContent = `🏁 Season concluded (${pct}%)`; return; }
-    // Supercross: standings of the finished season while the calendar is already the next one
-    const sxSeason = LAST_STANDINGS.sx_season;
-    if (catId.startsWith('sx') && sxSeason && completedCount === 0 && Number(next.date.slice(0, 4)) > sxSeason) {
-      startCategoryCountdown(el, new Date(next.date + 'T00:00:00'), next.name, ` · final ${sxSeason} standings`);
-      return;
-    }
     startCategoryCountdown(el, new Date(next.date + 'T00:00:00'), next.name, pctBadge);
   });
 }
@@ -782,14 +849,13 @@ function startCategoryCountdown(el, targetDate, name, pctBadge) {
     el.textContent = `🏁 → ${name}: ${days}d ${hours}h${pctBadge}`;
   }
   tick();
-  setInterval(tick, 60 * 1000);
+  countdownTimers.push(setInterval(tick, 60 * 1000));
 }
 
 
 
-// ---- Preferiti ----
-const FAV_KEY = 'overrevving_favorites';
-let favorites = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]'));
+// ---- Favourites: one list per season (js/season.js) ----
+let favorites = siteLoadFavs(YEAR);
 
 function toggleFav(key) {
   if (favorites.has(key)) {
@@ -797,7 +863,7 @@ function toggleFav(key) {
   } else {
     favorites.add(key);
   }
-  localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
+  siteSaveFavs(favorites, YEAR);
   document.querySelectorAll(`[data-fav="${key}"]`).forEach(tr => {
     tr.classList.toggle('favorite', favorites.has(key));
     const btn = tr.querySelector('.fav-btn');

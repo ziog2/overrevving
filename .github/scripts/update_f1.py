@@ -597,8 +597,11 @@ def team_colour(team_id, team_name, colours):
     return TEAM_COLOURS.get(team_id, "888888")
 
 
-def main():
-    year = int(calendar_io.load_season()["year"])
+def main(year=None):
+    """F1 season `year` (default: the season in progress). A past season
+    (backfill_series.py) also writes its final standings to data/f1/<year>.json."""
+    live = year is None
+    year = int(year or calendar_io.load_season()["year"])
     season_path = os.path.join(BASE_DIR, "data", "f1", f"{year}_season.json")
     old = read_json(season_path, {}) or {}
 
@@ -671,7 +674,49 @@ def main():
     else:
         log("= F1 season data unchanged")
 
-    update_standings_latest(season)
+    if live:
+        update_standings_latest(season)
+    else:
+        write_past_standings(season)
+
+
+def f1_rows(season):
+    """Drivers' and constructors' rows in the layout of data/standings_latest.json."""
+    st = season.get("standings") or {}
+    drivers = {d["id"]: d for d in season["drivers"]}
+    teams = {t["id"]: t for t in season["teams"]}
+    f1 = []
+    for r in st.get("drivers", []):
+        d = drivers.get(r["id"], {})
+        f1.append({
+            "name": f'{d.get("first", "")} {d.get("last", r["id"])}'.strip(),
+            "team": teams.get(d.get("team"), {}).get("name", ""), "number": d.get("num") or None, "nat": d.get("nat", ""),
+            "pts": r["pts"], "history": r["hist"],
+            "sprint_pts": sum(r["spr"]), "sprint_history": r["spr"],
+            "long_pts": sum(r["gp"]), "long_history": r["gp"],
+        })
+    cons = [{"name": teams.get(t["id"], {}).get("name", t["id"]), "pts": t["pts"], "history": t["hist"]}
+            for t in st.get("teams", [])]
+    return f1, cons
+
+
+def write_past_standings(season):
+    """data/f1/<year>.json: final standings of a past season (home page, season menu)."""
+    f1, cons = f1_rows(season)
+    if not f1:
+        return
+    year = season["season"]
+    doc = {
+        "season": year, "category": "f1", "lastUpdated": f"{year} final standings · {rome_now()[:10]}",
+        "calendar": [{"round": r["round"], "name": r["name"], "date": r["date"]} for r in season["rounds"]],
+        "riders": f1, "constructors": cons, "teams": [],
+    }
+    path = os.path.join(BASE_DIR, "data", "f1", f"{year}.json")
+    old = read_json(path, {}) or {}
+    if {k: v for k, v in old.items() if k != "lastUpdated"} != {k: v for k, v in doc.items() if k != "lastUpdated"}:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(doc, f, indent=2, ensure_ascii=False)
+        log(f"✓ data/f1/{year}.json written ({len(f1)} drivers)")
 
 
 def update_standings_latest(season):
@@ -681,19 +726,7 @@ def update_standings_latest(season):
     st = season.get("standings") or {}
     if record is None or not st.get("drivers"):
         return
-    drivers = {d["id"]: d for d in season["drivers"]}
-    teams = {t["id"]: t for t in season["teams"]}
-    f1 = []
-    for r in st["drivers"]:
-        d = drivers.get(r["id"], {})
-        f1.append({
-            "name": f'{d.get("first", "")} {d.get("last", r["id"])}'.strip(),
-            "pts": r["pts"], "history": r["hist"],
-            "sprint_pts": sum(r["spr"]), "sprint_history": r["spr"],
-            "long_pts": sum(r["gp"]), "long_history": r["gp"],
-        })
-    cons = [{"name": teams.get(t["id"], {}).get("name", t["id"]), "pts": t["pts"], "history": t["hist"]}
-            for t in st.get("teams", [])]
+    f1, cons = f1_rows(season)
     if record.get("f1") == f1 and record.get("f1_constructors") == cons:
         return
     record["f1"], record["f1_constructors"] = f1, cons

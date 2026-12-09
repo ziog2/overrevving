@@ -130,12 +130,9 @@
   };
 
   // ---------- Favourite drivers ----------
-  // Same store as the other pages (index, MotoGP, categories): localStorage
-  // "overrevving_favorites" with keys "<series>:<full name>", e.g. "f1:Lando Norris".
-  var FAV_KEY = 'overrevving_favorites';
-  function favSet() {
-    try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch (e) { return new Set(); }
-  }
+  // Same store as the other pages (js/season.js: one list per season, keys
+  // "<series>:<full name>", e.g. "f1:Lando Norris") for the season shown.
+  function favSet() { return window.siteLoadFavs(); }
   F1.favKey = function (season, driverId) {
     var d = season.driverById[driverId];
     return 'f1:' + (d ? d.first + ' ' + d.last : driverId);
@@ -145,7 +142,7 @@
   F1.toggleFav = function (key) {
     var s = favSet();
     if (s.has(key)) s.delete(key); else s.add(key);
-    try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(s))); } catch (e) { /* private mode */ }
+    window.siteSaveFavs(s);
     document.dispatchEvent(new CustomEvent('favoriteschange', { detail: key }));
   };
   F1.favButton = function (key) {

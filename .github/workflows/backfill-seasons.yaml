@@ -6,6 +6,8 @@ name: Carica stagioni passate
 #                       sectors, speeds and stints (backfill_season.sh, ~5 min a season)
 #   WorldSBK:           calendar, final standings, Race 1 / Superpole Race /
 #                       Race 2 results (backfill_sbk.py, under a minute)
+#   F1, MXGP, MX2, SX:  F1 season with every session (Jolpica + OpenF1), final
+#                       standings of MXGP/MX2/Supercross (backfill_series.py)
 on:
   workflow_dispatch:
     inputs:
@@ -18,7 +20,7 @@ on:
         required: true
         default: 'tutti'
         type: choice
-        options: ['tutti', 'motogp', 'sbk']
+        options: ['tutti', 'motogp', 'sbk', 'f1-mx-sx']
 
 concurrency:
   group: update-motorsport
@@ -46,7 +48,7 @@ jobs:
         run: pip install --quiet pypdf==6.21.2 openpyxl
 
       - name: Carica le stagioni MotoGP/Moto2/Moto3
-        if: github.event.inputs.series != 'sbk'
+        if: github.event.inputs.series == 'tutti' || github.event.inputs.series == 'motogp'
         run: |
           FAILED=""
           mkdir -p backfill-logs
@@ -57,11 +59,18 @@ jobs:
           if [ -n "$FAILED" ]; then echo "::warning::Stagioni non caricate:$FAILED"; fi
 
       - name: Carica le stagioni WorldSBK
-        if: github.event.inputs.series != 'motogp'
+        if: github.event.inputs.series == 'tutti' || github.event.inputs.series == 'sbk'
         run: |
           mkdir -p backfill-logs
           python3 .github/scripts/backfill_sbk.py ${{ github.event.inputs.years || '2025 2024' }} 2>&1 | tee backfill-logs/sbk.log \
             || echo "::warning::Stagioni WorldSBK non caricate (vedi log)"
+
+      - name: Carica le stagioni F1, MXGP, MX2 e Supercross
+        if: github.event.inputs.series == 'tutti' || github.event.inputs.series == 'f1-mx-sx'
+        run: |
+          mkdir -p backfill-logs
+          python3 .github/scripts/backfill_series.py ${{ github.event.inputs.years || '2025 2024' }} 2>&1 | tee backfill-logs/series.log \
+            || echo "::warning::Stagioni F1/MX/SX non caricate (vedi log)"
 
       - name: Commit dei dati
         run: |
