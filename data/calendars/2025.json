@@ -73,7 +73,20 @@
       {"round": 21, "name": "Portugal", "date": "2025-11-09", "weather": "RACE: Dry"},
       {"round": 22, "name": "Valencia", "date": "2025-11-16", "weather": "RACE: Dry"}
     ],
-    "sbk": [],
+    "sbk": [
+      {"round": 1, "name": "Phillip Island", "date": "2025-02-23", "code": "AUS", "circuit": "Phillip Island Grand Prix Circuit", "country": "AUS"},
+      {"round": 2, "name": "Portimao", "date": "2025-03-30", "code": "POR", "circuit": "Autódromo Internacional do Algarve", "country": "POR"},
+      {"round": 3, "name": "Assen", "date": "2025-04-13", "code": "NED", "circuit": "TT Circuit Assen", "country": "NED"},
+      {"round": 4, "name": "Cremona", "date": "2025-05-04", "code": "CRE", "circuit": "Cremona Circuit", "country": "ITA"},
+      {"round": 5, "name": "Most", "date": "2025-05-18", "code": "CZE", "circuit": "Autodrom Most", "country": "CZE"},
+      {"round": 6, "name": "Misano", "date": "2025-06-15", "code": "ITA", "circuit": "Misano Circuit Sic 58", "country": "ITA"},
+      {"round": 7, "name": "Donington", "date": "2025-07-13", "code": "GBR", "circuit": "Donington Park Circuit", "country": "GBR"},
+      {"round": 8, "name": "Balaton", "date": "2025-07-27", "code": "HUN", "circuit": "Balaton Park Circuit", "country": "HUN"},
+      {"round": 9, "name": "Magny-Cours", "date": "2025-09-07", "code": "FRA", "circuit": "Circuit de Nevers Magny-Cours", "country": "FRA"},
+      {"round": 10, "name": "Aragon", "date": "2025-09-28", "code": "ARA", "circuit": "MotorLand Aragon", "country": "ESP"},
+      {"round": 11, "name": "Estoril", "date": "2025-10-12", "code": "EST", "circuit": "Circuito Estoril", "country": "POR"},
+      {"round": 12, "name": "Jerez", "date": "2025-10-19", "code": "JER", "circuit": "Circuito de Jerez - Ángel Nieto", "country": "ESP"}
+    ],
     "mxgp": [],
     "mx2": [],
     "sx450": [],

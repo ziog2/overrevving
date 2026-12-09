@@ -37,6 +37,8 @@ SBK_API = "https://api.wsbk.pulselive.com"
 RACE_POINTS = [25, 20, 16, 13, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
 SPRINT_POINTS = [12, 9, 7, 6, 5, 4, 3, 2, 1]
 SBK_RACES = [("RC1", "race1"), ("SPRC", "superpole_race"), ("RC2", "race2")]
+# Bump when the way results are read changes: stored rounds are read again once.
+SBK_RESULTS_VERSION = 2
 
 
 def http(url, as_json=True, tries=3):
@@ -100,8 +102,10 @@ def rel_id(item, key):
     return ((item.get("relationships", {}).get(key) or {}).get("data") or {}).get("id")
 
 
-def update_sbk(standings, calendar_doc):
-    year = SEASON_YEAR
+def update_sbk(standings, calendar_doc, year=None):
+    """WorldSBK of `year` (default: the season in progress). Also used by
+    backfill_sbk.py to load past seasons."""
+    year = year or SEASON_YEAR
     rounds = http(f"{SBK_API}/wsbk-events/v1/seasons/{year}/rounds").get("data", [])
     rounds = sorted(rounds, key=lambda r: r["attributes"].get("sequence_order") or 0)
     if not rounds:
@@ -128,6 +132,10 @@ def update_sbk(standings, calendar_doc):
     # Per-race results (only rounds not stored yet as complete, or in progress)
     results_path = os.path.join(DATA_DIR, "sbk", f"results_{year}.json")
     results = load_json(results_path, {"season": year, "rounds": {}})
+    if results.get("version") != SBK_RESULTS_VERSION:
+        results = {"season": year, "version": SBK_RESULTS_VERSION, "rounds": results.get("rounds", {})}
+        for e in results["rounds"].values():
+            e["complete"] = False
     for r in rounds:
         a = r["attributes"]
         code = a.get("source_id")
@@ -145,8 +153,12 @@ def update_sbk(standings, calendar_doc):
                  "date": (a.get("end_date") or "")[:10], "races": {}, "complete": False}
         done = 0
         for short, key in SBK_RACES:
-            sess = next((s for s in sessions if rel_id(s, "category") == "SBK"
-                         and s["attributes"].get("short_name") == short), None)
+            # A race stopped and restarted has two sessions with the same short
+            # name ("003" first part, "103" restart): the restart is the result.
+            same = sorted((s for s in sessions if rel_id(s, "category") == "SBK"
+                           and s["attributes"].get("short_name") == short),
+                          key=lambda s: str(s["attributes"].get("source_id") or ""))
+            sess = same[-1] if same else None
             if not sess:
                 continue
             sa = sess["attributes"]
@@ -161,6 +173,13 @@ def update_sbk(standings, calendar_doc):
                 continue
             inc = included_map(doc)
             table = SPRINT_POINTS if short == "SPRC" else RACE_POINTS
+            # Race stopped and not restarted: half points under two thirds of
+            # the distance, none under three laps (WorldSBK regulations).
+            factor = 1
+            win_laps = next((d.get("attributes", {}).get("laps") for d in doc.get("data", [])
+                             if d.get("attributes", {}).get("position") == 1), None)
+            if win_laps and sa.get("laps") and win_laps < sa["laps"]:
+                factor = 0 if win_laps < 3 else (0.5 if win_laps * 3 < sa["laps"] * 2 else 1)
             rows = []
             for it in doc.get("data", []):
                 at = it.get("attributes", {})
@@ -168,7 +187,8 @@ def update_sbk(standings, calendar_doc):
                 team = inc.get(("team", rel_id(it, "team"))) or inc.get(("teams", rel_id(it, "team"))) or {}
                 pos = at.get("position")
                 classified = at.get("status") == "Classified"
-                pts = table[pos - 1] if (classified and pos and pos <= len(table)) else 0
+                pts = table[pos - 1] * factor if (classified and pos and pos <= len(table)) else 0
+                pts = int(pts) if pts == int(pts) else pts
                 rows.append({
                     "pos": pos if classified else None,
                     "number": at.get("number"),

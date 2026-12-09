@@ -1,9 +1,11 @@
-name: Carica stagioni passate MotoGP/Moto2/Moto3
+name: Carica stagioni passate
 
-# Loads past seasons (calendar, final standings, every session with laps,
-# sectors, speeds and stints) with the same scripts as the live updates:
-# .github/scripts/backfill_season.sh. Run it from the Actions tab when a
-# season has to be loaded again (e.g. after a parser fix).
+# Loads past seasons with the same scripts as the live updates. Run it from the
+# Actions tab when a season has to be loaded again (e.g. after a parser fix).
+#   MotoGP/Moto2/Moto3: calendar, final standings, every session with laps,
+#                       sectors, speeds and stints (backfill_season.sh, ~5 min a season)
+#   WorldSBK:           calendar, final standings, Race 1 / Superpole Race /
+#                       Race 2 results (backfill_sbk.py, under a minute)
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +13,12 @@ on:
         description: 'Stagioni da caricare (separate da spazio)'
         required: true
         default: '2025 2024'
+      series:
+        description: 'Campionati da caricare'
+        required: true
+        default: 'tutti'
+        type: choice
+        options: ['tutti', 'motogp', 'sbk']
 
 concurrency:
   group: update-motorsport
@@ -37,7 +45,8 @@ jobs:
       - name: Installa dipendenze
         run: pip install --quiet pypdf==6.21.2 openpyxl
 
-      - name: Carica le stagioni
+      - name: Carica le stagioni MotoGP/Moto2/Moto3
+        if: github.event.inputs.series != 'sbk'
         run: |
           FAILED=""
           mkdir -p backfill-logs
@@ -46,6 +55,13 @@ jobs:
           done
           # A season that fails does not stop the others; the ones loaded are committed.
           if [ -n "$FAILED" ]; then echo "::warning::Stagioni non caricate:$FAILED"; fi
+
+      - name: Carica le stagioni WorldSBK
+        if: github.event.inputs.series != 'motogp'
+        run: |
+          mkdir -p backfill-logs
+          python3 .github/scripts/backfill_sbk.py ${{ github.event.inputs.years || '2025 2024' }} 2>&1 | tee backfill-logs/sbk.log \
+            || echo "::warning::Stagioni WorldSBK non caricate (vedi log)"
 
       - name: Commit dei dati
         run: |
