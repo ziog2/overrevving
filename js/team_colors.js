@@ -1,5 +1,6 @@
 // Rider colours of a season worked out from the teams of that season.
-// Used for seasons without a hand-made colour table (2024, 2025, ...): every
+// Used for seasons without a hand-made colour table (2024, 2025, ...) and for
+// WorldSBK in every season: every
 // rider gets the livery colour of the team he raced for that year; team-mates
 // share the colour, the first in the standings with a solid line, the others
 // dashed. Teams without a known colour get one from a spare palette.
@@ -7,6 +8,12 @@
   'use strict';
   // First match wins: put the more specific names first.
   var TEAM_COLOURS = [
+    // WorldSBK (before the generic make names below)
+    ['aruba', '#e74c3c'], ['barni', '#f5b7b1'], ['bimota', '#d4145a'], ['kawasaki', '#66cc33'],
+    ['pata', '#0055ff'], ['gytr', '#3388ff'], ['grt', '#3388ff'], ['bmw', '#ffffff'],
+    ['goeleven', '#f1c40f'], ['motocorsa', '#e67e22'], ['mgm', '#9b59b6'], ['bonovo', '#9b59b6'],
+    ['superbike advocates', '#00cec9'], ['motoxracing', '#fd79a8'],
+    // Grand Prix
     ['pramac yamaha', '#3388ff'], ['yamaha pramac', '#3388ff'], ['pramac', '#a35bd1'],
     ['ducati lenovo', '#e74c3c'], ['gresini', '#9cb2e6'], ['vr46 master camp', '#0055ff'], ['vr46', '#d8ff00'],
     ['aprilia racing', '#a8b0bd'], ['trackhouse', '#8ec0e4'], ['ktm tech3', '#ff9f43'], ['gasgas', '#c8102e'],
