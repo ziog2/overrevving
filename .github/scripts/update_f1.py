@@ -74,7 +74,8 @@ def log(*a):
 def get_json(url, min_gap):
     """GET with per-host throttling and retries (429 / 5xx / network)."""
     host = url.split("/")[2]
-    for attempt in range(5):
+    tries = 8
+    for attempt in range(tries):
         wait = _last_call.get(host, 0) + min_gap - time.time()
         if wait > 0:
             time.sleep(wait)
@@ -89,7 +90,15 @@ def get_json(url, min_gap):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return []
-            if e.code in (429, 500, 502, 503, 504) and attempt < 4:
+            if e.code == 429 and attempt < tries - 1:
+                # OpenF1 also limits requests per minute: wait as asked, or up to a minute
+                try:
+                    retry = float(e.headers.get("Retry-After") or 0)
+                except (TypeError, ValueError):
+                    retry = 0
+                time.sleep(min(max(retry, 10 * (attempt + 1)), 65))
+                continue
+            if e.code in (500, 502, 503, 504) and attempt < 4:
                 time.sleep(2 + attempt * 3)
                 continue
             raise
