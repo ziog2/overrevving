@@ -37,6 +37,8 @@ SBK_API = "https://api.wsbk.pulselive.com"
 RACE_POINTS = [25, 20, 16, 13, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
 SPRINT_POINTS = [12, 9, 7, 6, 5, 4, 3, 2, 1]
 SBK_RACES = [("RC1", "race1"), ("SPRC", "superpole_race"), ("RC2", "race2")]
+# Bump when the way results are read changes: stored rounds are read again once.
+SBK_RESULTS_VERSION = 2
 
 
 def http(url, as_json=True, tries=3):
@@ -130,6 +132,10 @@ def update_sbk(standings, calendar_doc, year=None):
     # Per-race results (only rounds not stored yet as complete, or in progress)
     results_path = os.path.join(DATA_DIR, "sbk", f"results_{year}.json")
     results = load_json(results_path, {"season": year, "rounds": {}})
+    if results.get("version") != SBK_RESULTS_VERSION:
+        results = {"season": year, "version": SBK_RESULTS_VERSION, "rounds": results.get("rounds", {})}
+        for e in results["rounds"].values():
+            e["complete"] = False
     for r in rounds:
         a = r["attributes"]
         code = a.get("source_id")
