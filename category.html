@@ -426,9 +426,9 @@ async function init() {
   document.getElementById('hero-title').textContent = meta.label;
   document.getElementById('hero-sub').textContent = `${SEASON_YEAR} Season · Riders, constructors & calendar`;
   renderSeasonPicker(document.getElementById('season-picker'), catId, SEASON_YEAR);
-  // RIDER_STYLES holds the colours of the season in progress: past seasons
-  // get the colours of their own teams.
-  if (SEASON_YEAR !== await siteCurrentSeason()) await applySeasonRiderStyles(RIDER_STYLES, catId, SEASON_YEAR);
+  // RIDER_STYLES holds the GP colours of the season in progress: past seasons
+  // and WorldSBK get the colours of their own teams (js/team_colors.js).
+  if (catId === 'sbk' || SEASON_YEAR !== await siteCurrentSeason()) await applySeasonRiderStyles(RIDER_STYLES, catId, SEASON_YEAR);
   document.getElementById('hero-band').style.background = meta.color;
   document.getElementById('hero-band').style.color = '#fff';
 
