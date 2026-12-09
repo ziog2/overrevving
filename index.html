@@ -638,7 +638,7 @@ function renderAll(all) {
   });
   const ts = all['_updated'];
   document.getElementById('last-updated').textContent = isPast ? `Final ${YEAR} standings`
-    : ts ? 'Last updated: ' + ts : '';
+    : ts ? 'Last updated: ' + ts : isFuture ? `${YEAR} season not started yet` : '';
   // Avvia countdown dopo che il DOM è pronto
   loadCountdown(isPast);
   applyOrder();
@@ -825,7 +825,11 @@ function loadCountdown(isPast) {
   // Start countdown for each category independently
   ['motogp', 'moto2', 'moto3', 'sbk', 'mxgp', 'mx2', 'sx450', 'sx250e', 'sx250w', 'f1'].forEach(catId => {
     const cal = SEASON_CALENDARS[catId];
-    if (!cal || !cal.length) return;
+    if (!cal || !cal.length) {
+      const el = document.getElementById('countdown-' + catId);
+      if (el) el.textContent = '🏁 Calendar not published yet';
+      return;
+    }
 
     const completedCount = cal.filter(e => new Date(e.date + 'T18:00:00') < now).length;
     const pct = Math.round((completedCount / cal.length) * 100);
