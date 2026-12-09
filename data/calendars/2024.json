@@ -67,7 +67,20 @@
       {"round": 19, "name": "Malaysia", "date": "2024-11-03", "weather": "RACE: Dry"},
       {"round": 20, "name": "Solidarity", "date": "2024-11-17", "weather": "RACE: Dry"}
     ],
-    "sbk": [],
+    "sbk": [
+      {"round": 1, "name": "Phillip Island", "date": "2024-02-25", "code": "AUS", "circuit": "Phillip Island Grand Prix Circuit", "country": "AUS"},
+      {"round": 2, "name": "Barcelona", "date": "2024-03-24", "code": "CAT", "circuit": "Circuit de Barcelona-Catalunya", "country": "ESP"},
+      {"round": 3, "name": "Assen", "date": "2024-04-21", "code": "NED", "circuit": "TT Circuit Assen", "country": "NED"},
+      {"round": 4, "name": "Misano", "date": "2024-06-16", "code": "ITA", "circuit": "Misano Circuit Sic 58", "country": "ITA"},
+      {"round": 5, "name": "Donington", "date": "2024-07-14", "code": "GBR", "circuit": "Donington Park Circuit", "country": "GBR"},
+      {"round": 6, "name": "Most", "date": "2024-07-21", "code": "CZE", "circuit": "Autodrom Most", "country": "CZE"},
+      {"round": 7, "name": "Portimao", "date": "2024-08-11", "code": "POR", "circuit": "Autodromo Internacional do Algarve", "country": "POR"},
+      {"round": 8, "name": "Magny-Cours", "date": "2024-09-08", "code": "FRA", "circuit": "Circuit de Nevers Magny-Cours", "country": "FRA"},
+      {"round": 9, "name": "Cremona", "date": "2024-09-22", "code": "CRE", "circuit": "Cremona Circuit", "country": "ITA"},
+      {"round": 10, "name": "Aragon", "date": "2024-09-29", "code": "ARA", "circuit": "MotorLand Aragon", "country": "ESP"},
+      {"round": 11, "name": "Estoril", "date": "2024-10-13", "code": "EST", "circuit": "Circuito Estoril", "country": "POR"},
+      {"round": 12, "name": "Jerez", "date": "2024-10-20", "code": "JER", "circuit": "Circuito de Jerez - Angel Nieto", "country": "ESP"}
+    ],
     "mxgp": [],
     "mx2": [],
     "sx450": [],
