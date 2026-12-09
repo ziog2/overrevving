@@ -100,8 +100,10 @@ def rel_id(item, key):
     return ((item.get("relationships", {}).get(key) or {}).get("data") or {}).get("id")
 
 
-def update_sbk(standings, calendar_doc):
-    year = SEASON_YEAR
+def update_sbk(standings, calendar_doc, year=None):
+    """WorldSBK of `year` (default: the season in progress). Also used by
+    backfill_sbk.py to load past seasons."""
+    year = year or SEASON_YEAR
     rounds = http(f"{SBK_API}/wsbk-events/v1/seasons/{year}/rounds").get("data", [])
     rounds = sorted(rounds, key=lambda r: r["attributes"].get("sequence_order") or 0)
     if not rounds:

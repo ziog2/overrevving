@@ -1,0 +1,28 @@
+name: TEMP SBK backfill test (branch only)
+on:
+  push:
+    branches: [claude/project-thread-96nckr]
+    paths: ['.github/workflows/tmp-sbk-backfill.yaml']
+permissions:
+  contents: write
+jobs:
+  sbk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: SBK 2025 2024
+        run: |
+          mkdir -p backfill-logs
+          python3 .github/scripts/backfill_sbk.py 2025 2024 2>&1 | tee backfill-logs/sbk.log
+          curl -s "https://api.wsbk.pulselive.com/wsbk-events/v1/seasons/2024/rounds" | head -c 3000 > backfill-logs/sbk_rounds_2024_sample.json || true
+      - name: Commit
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add data/ backfill-logs/
+          git diff --staged --quiet && exit 0
+          git commit -m "TEMP: SBK 2024/2025 backfill test [skip ci]"
+          git push origin HEAD:${GITHUB_REF_NAME}
