@@ -92,7 +92,32 @@
     "sx450": [],
     "sx250e": [],
     "sx250w": [],
-    "f1": []
+    "f1": [
+      {"round": 1, "name": "Australia", "date": "2025-03-16"},
+      {"round": 2, "name": "China", "date": "2025-03-23"},
+      {"round": 3, "name": "Japan", "date": "2025-04-06"},
+      {"round": 4, "name": "Bahrain", "date": "2025-04-13"},
+      {"round": 5, "name": "Saudi Arabia", "date": "2025-04-20"},
+      {"round": 6, "name": "Miami", "date": "2025-05-04"},
+      {"round": 7, "name": "Imola", "date": "2025-05-18"},
+      {"round": 8, "name": "Monaco", "date": "2025-05-25"},
+      {"round": 9, "name": "Spain", "date": "2025-06-01"},
+      {"round": 10, "name": "Canada", "date": "2025-06-15"},
+      {"round": 11, "name": "Austria", "date": "2025-06-29"},
+      {"round": 12, "name": "Great Britain", "date": "2025-07-06"},
+      {"round": 13, "name": "Belgium", "date": "2025-07-27"},
+      {"round": 14, "name": "Hungary", "date": "2025-08-03"},
+      {"round": 15, "name": "Netherlands", "date": "2025-08-31"},
+      {"round": 16, "name": "Monza", "date": "2025-09-07"},
+      {"round": 17, "name": "Azerbaijan", "date": "2025-09-21"},
+      {"round": 18, "name": "Singapore", "date": "2025-10-05"},
+      {"round": 19, "name": "United States", "date": "2025-10-19"},
+      {"round": 20, "name": "Mexico", "date": "2025-10-26"},
+      {"round": 21, "name": "Brazil", "date": "2025-11-09"},
+      {"round": 22, "name": "Las Vegas", "date": "2025-11-23"},
+      {"round": 23, "name": "Qatar", "date": "2025-11-30"},
+      {"round": 24, "name": "Abu Dhabi", "date": "2025-12-07"}
+    ]
   },
   "motogp_rounds": [
     {"round": "R01", "short": "THA", "countryCode": "th", "name": "PT Grand Prix of Thailand", "circuit": "Chang International Circuit", "location": "Buriram", "date": "28 Feb - 02 Mar 2025"},

@@ -47,12 +47,15 @@ def main():
 
     # 2. Write category-specific JSON files
     for cat in CATEGORIES:
-        cat_file = os.path.join(DATA_DIR, cat, f"{SEASON_YEAR}.json")
+        # Supercross (January-May) can show a different season than the rest:
+        # its standings belong to the season of the standings page (sx_season).
+        year = int(record.get("sx_season") or SEASON_YEAR) if cat.startswith("sx") else SEASON_YEAR
+        cat_file = os.path.join(DATA_DIR, cat, f"{year}.json")
         cat_payload = {
-            "season": SEASON_YEAR,
+            "season": year,
             "category": cat,
             "lastUpdated": record.get("_updated", ""),
-            "calendar": CALENDARS.get(cat, []),
+            "calendar": CALENDARS.get(cat, []) if year == SEASON_YEAR else calendar_io.load_calendar(year).get("series", {}).get(cat, []),
             "riders": record.get(cat, []),
             "constructors": record.get(f"{cat}_constructors", []),
             "teams": record.get(f"{cat}_teams", [])

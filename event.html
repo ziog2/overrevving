@@ -6554,17 +6554,14 @@
 
 
 
-    const FAV_KEY = 'overrevving_favorites';
-
+    
 
 
     function getFavoritesSet() {
 
       try {
 
-        const list = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
-
-        return new Set(list);
+        return siteLoadFavs(); // favourites of the season shown (js/season.js)
 
       } catch(e) {
 
@@ -6642,7 +6639,7 @@
 
       
 
-      localStorage.setItem(FAV_KEY, JSON.stringify([...favs]));
+      siteSaveFavs(favs);
 
       
 

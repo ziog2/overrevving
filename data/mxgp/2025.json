@@ -1,0 +1,430 @@
+{
+  "season": 2025,
+  "category": "mxgp",
+  "lastUpdated": "2025 final standings · 2026-12-09",
+  "calendar": [],
+  "riders": [
+    {
+      "name": "Romain Febvre",
+      "pts": 956,
+      "number": "3",
+      "bike": "Kawasaki",
+      "nat": "FRA"
+    },
+    {
+      "name": "Lucas Coenen",
+      "pts": 917,
+      "number": "96",
+      "bike": "KTM",
+      "nat": "BEL"
+    },
+    {
+      "name": "Glenn Coldenhoff",
+      "pts": 678,
+      "number": "259",
+      "bike": "Fantic",
+      "nat": "NED"
+    },
+    {
+      "name": "Ruben Fernandez",
+      "pts": 620,
+      "number": "70",
+      "bike": "Honda",
+      "nat": "ESP"
+    },
+    {
+      "name": "Jeffrey Herlings",
+      "pts": 608,
+      "number": "84",
+      "bike": "KTM",
+      "nat": "NED"
+    },
+    {
+      "name": "Calvin Vlaanderen",
+      "pts": 582,
+      "number": "10",
+      "bike": "Yamaha",
+      "nat": "NED"
+    },
+    {
+      "name": "Maxime Renaux",
+      "pts": 527,
+      "number": "959",
+      "bike": "Yamaha",
+      "nat": "FRA"
+    },
+    {
+      "name": "Andrea Bonacorsi",
+      "pts": 518,
+      "number": "132",
+      "bike": "Fantic",
+      "nat": "ITA"
+    },
+    {
+      "name": "Tim Gajser",
+      "pts": 490,
+      "number": "243",
+      "bike": "Honda",
+      "nat": "SLO"
+    },
+    {
+      "name": "Jeremy Seewer",
+      "pts": 377,
+      "number": "91",
+      "bike": "Ducati",
+      "nat": "SUI"
+    },
+    {
+      "name": "Jan Pancar",
+      "pts": 321,
+      "number": "253",
+      "bike": "KTM",
+      "nat": "SLO"
+    },
+    {
+      "name": "Jago Geerts",
+      "pts": 300,
+      "number": "93",
+      "bike": "Yamaha",
+      "nat": "BEL"
+    },
+    {
+      "name": "Brian Bogers",
+      "pts": 300,
+      "number": "189",
+      "bike": "Fantic",
+      "nat": "NED"
+    },
+    {
+      "name": "Ben Watson",
+      "pts": 290,
+      "number": "919",
+      "bike": "Beta",
+      "nat": "GBR"
+    },
+    {
+      "name": "Pauls Jonass",
+      "pts": 274,
+      "number": "41",
+      "bike": "Kawasaki",
+      "nat": "LAT"
+    },
+    {
+      "name": "Isak Gifting",
+      "pts": 263,
+      "number": "517",
+      "bike": "Yamaha",
+      "nat": "SWE"
+    },
+    {
+      "name": "Mattia Guadagnini",
+      "pts": 247,
+      "number": "101",
+      "bike": "Ducati",
+      "nat": "ITA"
+    },
+    {
+      "name": "Kevin Horgmo",
+      "pts": 243,
+      "number": "24",
+      "bike": "Honda",
+      "nat": "NOR"
+    },
+    {
+      "name": "Brent Van doninck",
+      "pts": 191,
+      "number": "32",
+      "bike": "Honda",
+      "nat": "BEL"
+    },
+    {
+      "name": "Roan Van De Moosdijk",
+      "pts": 168,
+      "number": "39",
+      "bike": "KTM",
+      "nat": "NED"
+    },
+    {
+      "name": "Tom Koch",
+      "pts": 108,
+      "number": "226",
+      "bike": "Beta",
+      "nat": "GER"
+    },
+    {
+      "name": "Adam Sterry",
+      "pts": 104,
+      "number": "811",
+      "bike": "KTM",
+      "nat": "GBR"
+    },
+    {
+      "name": "Kevin Brumann",
+      "pts": 93,
+      "number": "87",
+      "bike": "Husqvarna",
+      "nat": "SUI"
+    },
+    {
+      "name": "Valentin Guillod",
+      "pts": 72,
+      "number": "92",
+      "bike": "Yamaha",
+      "nat": "SUI"
+    },
+    {
+      "name": "Alberto Forato",
+      "pts": 72,
+      "number": "303",
+      "bike": "Honda",
+      "nat": "ITA"
+    },
+    {
+      "name": "Maximilian Spies",
+      "pts": 47,
+      "number": "71",
+      "bike": "KTM",
+      "nat": "GER"
+    },
+    {
+      "name": "Quentin Marc Prugnieres",
+      "pts": 44,
+      "number": "319",
+      "bike": "Honda",
+      "nat": "FRA"
+    },
+    {
+      "name": "Hakon Fredriksen",
+      "pts": 41,
+      "number": "427",
+      "bike": "Yamaha",
+      "nat": "NOR"
+    },
+    {
+      "name": "Marcel Stauffer",
+      "pts": 38,
+      "number": "411",
+      "bike": "KTM",
+      "nat": "AUT"
+    },
+    {
+      "name": "Antonio Cairoli",
+      "pts": 37,
+      "number": "222",
+      "bike": "Ducati",
+      "nat": "ITA"
+    },
+    {
+      "name": "Josh Gilbert",
+      "pts": 27,
+      "number": "326",
+      "bike": "Honda",
+      "nat": "GBR"
+    },
+    {
+      "name": "Noah Ludwig",
+      "pts": 22,
+      "number": "300",
+      "bike": "KTM",
+      "nat": "GER"
+    },
+    {
+      "name": "Cornelius Toendel",
+      "pts": 20,
+      "number": "17",
+      "bike": "Honda",
+      "nat": "NOR"
+    },
+    {
+      "name": "Jorgen-Matthias Talviku",
+      "pts": 17,
+      "number": "261",
+      "bike": "Yamaha",
+      "nat": "EST"
+    },
+    {
+      "name": "Mairis Pumpurs",
+      "pts": 10,
+      "number": "610",
+      "bike": "Husqvarna",
+      "nat": "LAT"
+    },
+    {
+      "name": "Alessandro Lupino",
+      "pts": 9,
+      "number": "177",
+      "bike": "Ducati",
+      "nat": "ITA"
+    },
+    {
+      "name": "Mathys Boisrame",
+      "pts": 9,
+      "number": "12",
+      "bike": "KTM",
+      "nat": "FRA"
+    },
+    {
+      "name": "Arnaud Tonus",
+      "pts": 8,
+      "number": "4",
+      "bike": "Yamaha",
+      "nat": "SUI"
+    },
+    {
+      "name": "Pekka Nissinen",
+      "pts": 7,
+      "number": "29",
+      "bike": "GASGAS",
+      "nat": "FIN"
+    },
+    {
+      "name": "Ivo Monticelli",
+      "pts": 6,
+      "number": "128",
+      "bike": "Kawasaki",
+      "nat": "ITA"
+    },
+    {
+      "name": "Cato Nickel",
+      "pts": 6,
+      "number": "131",
+      "bike": "Husqvarna",
+      "nat": "GER"
+    },
+    {
+      "name": "Tom Guyon",
+      "pts": 5,
+      "number": "49",
+      "bike": "Triumph",
+      "nat": "FRA"
+    },
+    {
+      "name": "Fabio Aparecido dos Santos",
+      "pts": 5,
+      "number": "238",
+      "bike": "Yamaha",
+      "nat": "BRA"
+    },
+    {
+      "name": "Zac Watson",
+      "pts": 4,
+      "number": "48",
+      "bike": "Triumph",
+      "nat": "AUS"
+    },
+    {
+      "name": "Albin Gerhardsson",
+      "pts": 4,
+      "number": "52",
+      "bike": "Husqvarna",
+      "nat": "SWE"
+    },
+    {
+      "name": "Jakub Teresak",
+      "pts": 3,
+      "number": "224",
+      "bike": "Honda",
+      "nat": "CZE"
+    },
+    {
+      "name": "Todd Waters",
+      "pts": 3,
+      "number": "7",
+      "bike": "Husqvarna",
+      "nat": "AUS"
+    },
+    {
+      "name": "Boris Blanken",
+      "pts": 3,
+      "number": "521",
+      "bike": "KTM",
+      "nat": "NED"
+    },
+    {
+      "name": "John Adamson",
+      "pts": 3,
+      "number": "212",
+      "bike": "Honda",
+      "nat": "GBR"
+    },
+    {
+      "name": "Romain Pape",
+      "pts": 3,
+      "number": "53",
+      "bike": "Yamaha",
+      "nat": "FRA"
+    },
+    {
+      "name": "Victor Alonso",
+      "pts": 2,
+      "number": "196",
+      "bike": "Honda",
+      "nat": "ESP"
+    },
+    {
+      "name": "Kasper Kangasniemi",
+      "pts": 2,
+      "number": "40",
+      "bike": "KTM",
+      "nat": "FIN"
+    },
+    {
+      "name": "Levi Rogers",
+      "pts": 2,
+      "number": "34",
+      "bike": "Yamaha",
+      "nat": "AUS"
+    },
+    {
+      "name": "James Carpenter",
+      "pts": 2,
+      "number": "484",
+      "bike": "Honda",
+      "nat": "GBR"
+    },
+    {
+      "name": "Miro Varjonen",
+      "pts": 1,
+      "number": "248",
+      "bike": "KTM",
+      "nat": "FIN"
+    },
+    {
+      "name": "Mitchell Evans",
+      "pts": 1,
+      "number": "43",
+      "bike": "Honda",
+      "nat": "AUS"
+    },
+    {
+      "name": "Mark Scheu",
+      "pts": 1,
+      "number": "991",
+      "bike": "Husqvarna",
+      "nat": "GER"
+    },
+    {
+      "name": "Yuzhang Li",
+      "pts": 1,
+      "number": "599",
+      "bike": "Yamaha",
+      "nat": "CHN"
+    },
+    {
+      "name": "Alvin Östlund",
+      "pts": 1,
+      "number": "161",
+      "bike": "Triumph",
+      "nat": "SWE"
+    },
+    {
+      "name": "Jere Haavisto",
+      "pts": 1,
+      "number": "142",
+      "bike": "KTM",
+      "nat": "FIN"
+    }
+  ],
+  "constructors": [],
+  "teams": []
+}

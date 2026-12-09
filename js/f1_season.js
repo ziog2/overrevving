@@ -344,6 +344,7 @@
     bind();
     siteSeasonYear().then(function (y) {
       YEAR = y; showSeasonYear(y);
+      renderSeasonPicker(document.getElementById('season-picker'), 'f1', y);
       return load();
     }).catch(function (e) {
       console.error(e);

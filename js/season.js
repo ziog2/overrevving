@@ -21,22 +21,90 @@
     if (!seasonPromise) {
       seasonPromise = getJson('data/season.json')
         .catch(function () { return { year: new Date().getFullYear() }; })
-        .then(function (s) { window.OVR_SEASON_YEAR = String(s.year); return s; });
+        .then(function (s) {
+          window.OVR_SEASON_YEAR = String(s.year);
+          try { localStorage.setItem('overrevving_season_year', String(s.year)); } catch (e) { /* private mode */ }
+          return s;
+        });
     }
     return seasonPromise;
   }
+  window.siteSeasonInfo = seasonInfo;
   window.siteCurrentSeason = function () {
     return seasonInfo().then(function (s) { return String(s.year); });
   };
 
   // Year requested in the link (?year=2026) or the season in progress.
   window.siteSeasonYear = function () {
-    var fromUrl = new URLSearchParams(window.location.search).get('year');
-    if (fromUrl && /^\d{4}$/.test(fromUrl)) {
+    var fromUrl = urlYear();
+    if (fromUrl) {
       seasonInfo();
+      window.OVR_PAGE_YEAR = fromUrl;
       return Promise.resolve(fromUrl);
     }
-    return window.siteCurrentSeason();
+    return window.siteCurrentSeason().then(function (y) { window.OVR_PAGE_YEAR = y; return y; });
+  };
+
+  function urlYear() {
+    var y = new URLSearchParams(window.location.search).get('year');
+    return y && /^\d{4}$/.test(y) ? y : null;
+  }
+
+  // Season a first-time visitor lands on (home page): the season of the past
+  // year until 15 January, the new year from then on (e.g. 2026 until
+  // 14 Jan 2027, 2027 from 15 Jan 2027).
+  window.siteDefaultYear = function (now) {
+    var d = now || new Date();
+    var y = d.getFullYear();
+    return String(d.getMonth() === 0 && d.getDate() < 15 ? y - 1 : y);
+  };
+
+  // Season chosen with a season menu, remembered on this browser until the
+  // default season moves on (then visitors start again from the new season).
+  var CHOICE_KEY = 'overrevving_year_choice';
+  window.siteRememberYear = function (year) {
+    try {
+      localStorage.setItem(CHOICE_KEY, JSON.stringify({ year: String(year), base: window.siteDefaultYear() }));
+    } catch (e) { /* private mode */ }
+  };
+  window.siteChosenYear = function () {
+    try {
+      var c = JSON.parse(localStorage.getItem(CHOICE_KEY) || 'null');
+      if (c && c.base === window.siteDefaultYear() && /^\d{4}$/.test(c.year)) return c.year;
+    } catch (e) { /* ignore */ }
+    return null;
+  };
+
+  // Year of the home page: link (?year=) > season chosen earlier > default season.
+  window.siteHomeYear = function () {
+    var y = urlYear() || window.siteChosenYear() || window.siteDefaultYear();
+    seasonInfo();
+    window.OVR_PAGE_YEAR = y;
+    return y;
+  };
+
+  // ---- Favourite riders/drivers, saved per season ----
+  // localStorage "overrevving_favorites_<year>" = ["<series>:<full name>", ...].
+  // The old single list "overrevving_favorites" (before seasons had their own
+  // list) becomes the list of the 2026 season the first time it is read.
+  var FAV_PREFIX = 'overrevving_favorites';
+  var LEGACY_FAV_YEAR = '2026';
+  window.siteFavYear = function () {
+    var y = urlYear() || window.OVR_PAGE_YEAR || window.OVR_SEASON_YEAR;
+    if (!y) { try { y = localStorage.getItem('overrevving_season_year'); } catch (e) { /* ignore */ } }
+    return String(y || new Date().getFullYear());
+  };
+  window.siteLoadFavs = function (year) {
+    var y = String(year || window.siteFavYear());
+    try {
+      var raw = localStorage.getItem(FAV_PREFIX + '_' + y);
+      if (raw === null && y === LEGACY_FAV_YEAR) raw = localStorage.getItem(FAV_PREFIX);
+      return new Set(JSON.parse(raw || '[]'));
+    } catch (e) { return new Set(); }
+  };
+  window.siteSaveFavs = function (favs, year) {
+    var y = String(year || window.siteFavYear());
+    try { localStorage.setItem(FAV_PREFIX + '_' + y, JSON.stringify(Array.from(favs))); } catch (e) { /* private mode */ }
   };
 
   // Seasons that can be shown for a championship, newest first.
@@ -88,6 +156,7 @@
       el.querySelector('select').addEventListener('change', function (e) {
         var q = new URLSearchParams(location.search);
         q.set('year', e.target.value);
+        window.siteRememberYear(e.target.value);
         q.delete('round');
         location.search = q.toString();
       });

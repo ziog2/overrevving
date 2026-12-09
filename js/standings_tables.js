@@ -46,7 +46,7 @@
     var rows = riders.map(function (r) { return { r: r, pts: num(opts.pts ? opts.pts(r, mode) : r.pts) }; });
     rows.sort(function (a, b) { return b.pts - a.pts; });
     var favs;
-    try { favs = new Set(JSON.parse(localStorage.getItem('overrevving_favorites') || '[]')); } catch (e) { favs = new Set(); }
+    favs = window.siteLoadFavs ? window.siteLoadFavs() : new Set(); // favourites of the season shown (js/season.js)
     var wins = opts.wins || {};
     var showWins = mode !== 'sprint';
     var lead = rows[0].pts;

@@ -175,13 +175,17 @@ def main():
 
     st = load(os.path.join(DATA, "standings_latest.json"), {})
     cal = (calendar_io.load_calendar(SEASON).get("series") or {})
+    # Supercross live standings belong to their own season (sx_season)
+    live_year = {sid: (int(st.get("sx_season") or SEASON) if sid.startswith("sx") else SEASON) for sid in SERIES}
     for sid in SERIES:
-        add_standings(SEASON, sid, st.get(sid) or [], st.get(sid + "_constructors"), st.get(sid + "_teams"), cal.get(sid, []))
+        y = live_year[sid]
+        add_standings(y, sid, st.get(sid) or [], st.get(sid + "_constructors"), st.get(sid + "_teams"),
+                      cal.get(sid, []) if y == SEASON else (calendar_io.load_calendar(y).get("series") or {}).get(sid, []))
     for sid in SERIES:
         for path in sorted(glob.glob(os.path.join(DATA, sid, "[0-9][0-9][0-9][0-9].json"))):
             doc = load(path, {}) or {}
             y = doc.get("season")
-            if not y or int(y) == SEASON or not doc.get("riders"):
+            if not y or int(y) == live_year[sid] or not doc.get("riders"):
                 continue
             past_cal = (calendar_io.load_calendar(y).get("series") or {}).get(sid) or doc.get("calendar") or []
             add_standings(int(y), sid, doc.get("riders") or [], doc.get("constructors"), doc.get("teams"), past_cal)

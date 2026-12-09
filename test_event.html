@@ -25,6 +25,7 @@
   <script src="js/chart.min.js"></script>
   <script src="js/chart_legend.js"></script>
   <script src="js/motogp_rider_styles.js"></script>
+  <script src="js/season.js"></script>
   <script src="js/motogp_tests_data.js"></script>
   <script src="js/motogp_tests_laps.js"></script>
   <script src="js/motogp_tests_stints.js"></script>
@@ -934,14 +935,12 @@
       { cls: 's6-header', color: '#00b894' }
     ];
 
-    const FAV_KEY = 'overrevving_favorites';
-    let currentSessionDefs = [];
+        let currentSessionDefs = [];
     let visibleSessions = new Set();
 
     function getFavoritesSet() {
       try {
-        const list = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
-        return new Set(list);
+        return siteLoadFavs(); // favourites of the season shown (js/season.js)
       } catch (e) {
         return new Set();
       }
@@ -978,7 +977,7 @@
         isFavNow = true;
       }
 
-      localStorage.setItem(FAV_KEY, JSON.stringify([...favs]));
+      siteSaveFavs(favs);
 
       document.querySelectorAll('.standings-table tbody tr').forEach(tr => {
         if (tr.dataset.riderName && tr.dataset.riderName.toLowerCase() === nameTrim.toLowerCase()) {
@@ -1327,6 +1326,7 @@
       const { ev, prevEv, nextEv, year } = resolveTestEvent();
       window.currentTestEventObj = ev;
       window.currentDisplayYear = Number(year) || 2026;
+      window.OVR_PAGE_YEAR = String(window.currentDisplayYear); // favourites of this season
       const specs = CIRCUIT_SPECS[ev.short] || { length: '—', corners: '—', straight: '—' };
       const flagHtml = `<img src="https://flagcdn.com/w20/${ev.countryCode}.png" srcset="https://flagcdn.com/w40/${ev.countryCode}.png 2x" class="flag-img" alt="${ev.location}">`;
 

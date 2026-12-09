@@ -25,7 +25,7 @@
     });
     h += '<th class="rg-pts">Pts</th></tr></thead><tbody>';
     var favs;
-    try { favs = new Set(JSON.parse(localStorage.getItem('overrevving_favorites') || '[]')); } catch (e) { favs = new Set(); }
+    favs = window.siteLoadFavs ? window.siteLoadFavs() : new Set(); // favourites of the season shown (js/season.js)
     model.riders.forEach(function (rd) {
       var fav = model.cat && favs.has(model.cat + ':' + rd.name);
       h += '<tr><td class="rg-sticky' + (fav ? ' rg-fav' : '') + '">' + (fav ? '<span class="rg-star">★</span>' : '') + '<span class="rg-bar"' + (rd.col ? ' style="background:' + esc(rd.col) + '"' : '') + '></span>' +

@@ -86,7 +86,32 @@
     "sx450": [],
     "sx250e": [],
     "sx250w": [],
-    "f1": []
+    "f1": [
+      {"round": 1, "name": "Bahrain", "date": "2024-03-02"},
+      {"round": 2, "name": "Saudi Arabia", "date": "2024-03-09"},
+      {"round": 3, "name": "Australia", "date": "2024-03-24"},
+      {"round": 4, "name": "Japan", "date": "2024-04-07"},
+      {"round": 5, "name": "China", "date": "2024-04-21"},
+      {"round": 6, "name": "Miami", "date": "2024-05-05"},
+      {"round": 7, "name": "Imola", "date": "2024-05-19"},
+      {"round": 8, "name": "Monaco", "date": "2024-05-26"},
+      {"round": 9, "name": "Canada", "date": "2024-06-09"},
+      {"round": 10, "name": "Spain", "date": "2024-06-23"},
+      {"round": 11, "name": "Austria", "date": "2024-06-30"},
+      {"round": 12, "name": "Great Britain", "date": "2024-07-07"},
+      {"round": 13, "name": "Hungary", "date": "2024-07-21"},
+      {"round": 14, "name": "Belgium", "date": "2024-07-28"},
+      {"round": 15, "name": "Netherlands", "date": "2024-08-25"},
+      {"round": 16, "name": "Monza", "date": "2024-09-01"},
+      {"round": 17, "name": "Azerbaijan", "date": "2024-09-15"},
+      {"round": 18, "name": "Singapore", "date": "2024-09-22"},
+      {"round": 19, "name": "United States", "date": "2024-10-20"},
+      {"round": 20, "name": "Mexico", "date": "2024-10-27"},
+      {"round": 21, "name": "Brazil", "date": "2024-11-03"},
+      {"round": 22, "name": "Las Vegas", "date": "2024-11-23"},
+      {"round": 23, "name": "Qatar", "date": "2024-12-01"},
+      {"round": 24, "name": "Abu Dhabi", "date": "2024-12-08"}
+    ]
   },
   "motogp_rounds": [
     {"round": "R01", "short": "QAT", "countryCode": "qa", "name": "Qatar Airways Grand Prix of Qatar", "circuit": "Lusail International Circuit", "location": "Doha", "date": "08 Mar - 10 Mar 2024"},

@@ -1778,12 +1778,10 @@
     function renderRacLapChart(cur) { renderRacProgression(cur); }
     function renderRacGapChart(cur) { renderRacProgression(cur); }
 
-    const FAV_KEY = 'overrevving_favorites';
-
+    
     function getFavoritesSet() {
       try {
-        const list = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
-        return new Set(list);
+        return siteLoadFavs(); // favourites of the season shown (js/season.js)
       } catch(e) {
         return new Set();
       }
@@ -1822,7 +1820,7 @@
       }
 
       try {
-        localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(favs)));
+        siteSaveFavs(favs);
       } catch(e) {}
 
       document.querySelectorAll(`tr[data-rider-name]`).forEach(tr => {

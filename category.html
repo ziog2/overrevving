@@ -381,14 +381,14 @@ function getCatId() {
   return params.get('cat') || 'motogp';
 }
 
-const FAV_KEY = 'overrevving_favorites';
-let favorites = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]'));
+// Favourites of the season shown (js/season.js: one list per season)
+let favorites = siteLoadFavs();
 let currentRiders = [];
 
 function toggleFav(key) {
   if (favorites.has(key)) favorites.delete(key);
   else favorites.add(key);
-  localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
+  siteSaveFavs(favorites, SEASON_YEAR);
   document.querySelectorAll(`[data-fav="${key}"]`).forEach(tr => {
     tr.classList.toggle('favorite', favorites.has(key));
     const btn = tr.querySelector('.fav-btn');
@@ -411,6 +411,7 @@ async function init() {
   const meta = CATEGORY_META[catId] || CATEGORY_META.motogp;
 
   SEASON_YEAR = await siteSeasonYear();
+  favorites = siteLoadFavs(SEASON_YEAR);
   const seasonCal = await loadSeasonCalendar(SEASON_YEAR);
   CALENDARS = (seasonCal && seasonCal.series) || {};
   MOTOGP_ROUNDS = (seasonCal && seasonCal.motogp_rounds) || [];
