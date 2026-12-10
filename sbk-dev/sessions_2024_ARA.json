@@ -1,0 +1,929 @@
+{
+ "data": [
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SBK-001",
+   "attributes": {
+    "short_name": "RC1",
+    "description": "Race 1",
+    "brief_description": "Race 1",
+    "source_id": "001",
+    "circuit_date": "2024-09-28",
+    "start_date_utc": "2024-09-28T12:00:00+00:00",
+    "end_date_utc": null,
+    "effective_start_date_utc": "2024-09-28T12:19:03+00:00",
+    "effective_end_date_utc": "2024-09-28T12:53:39+00:00",
+    "start_date_circuit": "2024-09-28T14:00:00+00:00",
+    "end_date_circuit": null,
+    "effective_start_date_circuit": "2024-09-28T14:19:03+00:00",
+    "effective_end_date_circuit": "2024-09-28T14:53:39+00:00",
+    "status": "FINISHED",
+    "duration": null,
+    "laps": 17,
+    "incremental_id": 5
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SBK"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SBK-002",
+   "attributes": {
+    "short_name": "SPRC",
+    "description": "Tissot Superpole Race",
+    "brief_description": "Superpole Race",
+    "source_id": "002",
+    "circuit_date": "2024-09-29",
+    "start_date_utc": "2024-09-29T09:00:00+00:00",
+    "end_date_utc": null,
+    "effective_start_date_utc": "2024-09-29T09:00:24+00:00",
+    "effective_end_date_utc": "2024-09-29T09:22:02+00:00",
+    "start_date_circuit": "2024-09-29T11:00:00+00:00",
+    "end_date_circuit": null,
+    "effective_start_date_circuit": "2024-09-29T11:00:24+00:00",
+    "effective_end_date_circuit": "2024-09-29T11:22:02+00:00",
+    "status": "FINISHED",
+    "duration": null,
+    "laps": 10,
+    "incremental_id": 7
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SBK"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SBK-003",
+   "attributes": {
+    "short_name": "RC2",
+    "description": "Race 2",
+    "brief_description": "Race 2",
+    "source_id": "003",
+    "circuit_date": "2024-09-29",
+    "start_date_utc": "2024-09-29T12:00:00+00:00",
+    "end_date_utc": null,
+    "effective_start_date_utc": "2024-09-29T12:05:28+00:00",
+    "effective_end_date_utc": "2024-09-29T12:41:05+00:00",
+    "start_date_circuit": "2024-09-29T14:00:00+00:00",
+    "end_date_circuit": null,
+    "effective_start_date_circuit": "2024-09-29T14:05:28+00:00",
+    "effective_end_date_circuit": "2024-09-29T14:41:05+00:00",
+    "status": "FINISHED",
+    "duration": null,
+    "laps": 18,
+    "incremental_id": 8
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SBK"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SBK-L1A",
+   "attributes": {
+    "short_name": "FP1",
+    "description": "Free Practice 1st Session",
+    "brief_description": "Free Practice 1",
+    "source_id": "L1A",
+    "circuit_date": "2024-09-27",
+    "start_date_utc": "2024-09-27T08:20:00+00:00",
+    "end_date_utc": "2024-09-27T09:05:00+00:00",
+    "effective_start_date_utc": "2024-09-27T08:20:00+00:00",
+    "effective_end_date_utc": "2024-09-27T09:07:58+00:00",
+    "start_date_circuit": "2024-09-27T10:20:00+00:00",
+    "end_date_circuit": "2024-09-27T11:05:00+00:00",
+    "effective_start_date_circuit": "2024-09-27T10:20:00+00:00",
+    "effective_end_date_circuit": "2024-09-27T11:07:58+00:00",
+    "status": "FINISHED",
+    "duration": 45,
+    "laps": null,
+    "incremental_id": 1
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SBK"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SBK-L2A",
+   "attributes": {
+    "short_name": "FP2",
+    "description": "Free Practice 2nd Session",
+    "brief_description": "Free Practice 2",
+    "source_id": "L2A",
+    "circuit_date": "2024-09-27",
+    "start_date_utc": "2024-09-27T13:00:00+00:00",
+    "end_date_utc": "2024-09-27T13:45:00+00:00",
+    "effective_start_date_utc": "2024-09-27T13:00:00+00:00",
+    "effective_end_date_utc": "2024-09-27T13:56:00+00:00",
+    "start_date_circuit": "2024-09-27T15:00:00+00:00",
+    "end_date_circuit": "2024-09-27T15:45:00+00:00",
+    "effective_start_date_circuit": "2024-09-27T15:00:00+00:00",
+    "effective_end_date_circuit": "2024-09-27T15:56:00+00:00",
+    "status": "FINISHED",
+    "duration": 45,
+    "laps": null,
+    "incremental_id": 2
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SBK"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SBK-L3A",
+   "attributes": {
+    "short_name": "FP3",
+    "description": "Free Practice 3rd Session",
+    "brief_description": "Free Practice 3",
+    "source_id": "L3A",
+    "circuit_date": "2024-09-28",
+    "start_date_utc": "2024-09-28T07:00:00+00:00",
+    "end_date_utc": "2024-09-28T07:20:00+00:00",
+    "effective_start_date_utc": "2024-09-28T07:00:00+00:00",
+    "effective_end_date_utc": "2024-09-28T07:30:31+00:00",
+    "start_date_circuit": "2024-09-28T09:00:00+00:00",
+    "end_date_circuit": "2024-09-28T09:20:00+00:00",
+    "effective_start_date_circuit": "2024-09-28T09:00:00+00:00",
+    "effective_end_date_circuit": "2024-09-28T09:30:31+00:00",
+    "status": "FINISHED",
+    "duration": 20,
+    "laps": null,
+    "incremental_id": 3
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SBK"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SBK-Q1A",
+   "attributes": {
+    "short_name": "SP",
+    "description": "Tissot Superpole",
+    "brief_description": "Superpole",
+    "source_id": "Q1A",
+    "circuit_date": "2024-09-28",
+    "start_date_utc": "2024-09-28T09:00:00+00:00",
+    "end_date_utc": "2024-09-28T09:15:00+00:00",
+    "effective_start_date_utc": "2024-09-28T09:00:00+00:00",
+    "effective_end_date_utc": "2024-09-28T09:19:50+00:00",
+    "start_date_circuit": "2024-09-28T11:00:00+00:00",
+    "end_date_circuit": "2024-09-28T11:15:00+00:00",
+    "effective_start_date_circuit": "2024-09-28T11:00:00+00:00",
+    "effective_end_date_circuit": "2024-09-28T11:19:50+00:00",
+    "status": "FINISHED",
+    "duration": 15,
+    "laps": null,
+    "incremental_id": 4
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SBK"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SBK-W1A",
+   "attributes": {
+    "short_name": "WUP",
+    "description": "Warm Up",
+    "brief_description": "Warm Up",
+    "source_id": "W1A",
+    "circuit_date": "2024-09-29",
+    "start_date_utc": "2024-09-29T07:00:00+00:00",
+    "end_date_utc": "2024-09-29T07:10:00+00:00",
+    "effective_start_date_utc": "2024-09-29T07:00:00+00:00",
+    "effective_end_date_utc": "2024-09-29T07:12:13+00:00",
+    "start_date_circuit": "2024-09-29T09:00:00+00:00",
+    "end_date_circuit": "2024-09-29T09:10:00+00:00",
+    "effective_start_date_circuit": "2024-09-29T09:00:00+00:00",
+    "effective_end_date_circuit": "2024-09-29T09:12:13+00:00",
+    "status": "FINISHED",
+    "duration": 10,
+    "laps": null,
+    "incremental_id": 6
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SBK"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SSP-001",
+   "attributes": {
+    "short_name": "RC1",
+    "description": "Race 1",
+    "brief_description": "Race 1",
+    "source_id": "001",
+    "circuit_date": "2024-09-28",
+    "start_date_utc": "2024-09-28T13:15:00+00:00",
+    "end_date_utc": null,
+    "effective_start_date_utc": "2024-09-28T13:30:49+00:00",
+    "effective_end_date_utc": "2024-09-28T14:02:30+00:00",
+    "start_date_circuit": "2024-09-28T15:15:00+00:00",
+    "end_date_circuit": null,
+    "effective_start_date_circuit": "2024-09-28T15:30:49+00:00",
+    "effective_end_date_circuit": "2024-09-28T16:02:30+00:00",
+    "status": "FINISHED",
+    "duration": null,
+    "laps": 15,
+    "incremental_id": 4
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SSP"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SSP-002",
+   "attributes": {
+    "short_name": "RC2",
+    "description": "Race 2",
+    "brief_description": "Race 2",
+    "source_id": "002",
+    "circuit_date": "2024-09-29",
+    "start_date_utc": "2024-09-29T13:15:00+00:00",
+    "end_date_utc": null,
+    "effective_start_date_utc": "2024-09-29T13:15:35+00:00",
+    "effective_end_date_utc": "2024-09-29T13:47:00+00:00",
+    "start_date_circuit": "2024-09-29T15:15:00+00:00",
+    "end_date_circuit": null,
+    "effective_start_date_circuit": "2024-09-29T15:15:35+00:00",
+    "effective_end_date_circuit": "2024-09-29T15:47:00+00:00",
+    "status": "FINISHED",
+    "duration": null,
+    "laps": 15,
+    "incremental_id": 6
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SSP"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SSP-L1A",
+   "attributes": {
+    "short_name": "FP",
+    "description": "Free Practice ",
+    "brief_description": "Free Practice",
+    "source_id": "L1A",
+    "circuit_date": "2024-09-27",
+    "start_date_utc": "2024-09-27T09:20:00+00:00",
+    "end_date_utc": "2024-09-27T10:00:00+00:00",
+    "effective_start_date_utc": "2024-09-27T09:20:00+00:00",
+    "effective_end_date_utc": "2024-09-27T10:03:00+00:00",
+    "start_date_circuit": "2024-09-27T11:20:00+00:00",
+    "end_date_circuit": "2024-09-27T12:00:00+00:00",
+    "effective_start_date_circuit": "2024-09-27T11:20:00+00:00",
+    "effective_end_date_circuit": "2024-09-27T12:03:00+00:00",
+    "status": "FINISHED",
+    "duration": 40,
+    "laps": null,
+    "incremental_id": 1
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SSP"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SSP-Q1A",
+   "attributes": {
+    "short_name": "SP",
+    "description": "Tissot Superpole",
+    "brief_description": "Superpole     ",
+    "source_id": "Q1A",
+    "circuit_date": "2024-09-27",
+    "start_date_utc": "2024-09-27T14:00:00+00:00",
+    "end_date_utc": "2024-09-27T14:40:00+00:00",
+    "effective_start_date_utc": "2024-09-27T14:05:00+00:00",
+    "effective_end_date_utc": "2024-09-27T14:48:15+00:00",
+    "start_date_circuit": "2024-09-27T16:00:00+00:00",
+    "end_date_circuit": "2024-09-27T16:40:00+00:00",
+    "effective_start_date_circuit": "2024-09-27T16:05:00+00:00",
+    "effective_end_date_circuit": "2024-09-27T16:48:15+00:00",
+    "status": "FINISHED",
+    "duration": 40,
+    "laps": null,
+    "incremental_id": 2
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SSP"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SSP-W1A",
+   "attributes": {
+    "short_name": "WUP1",
+    "description": "Warm Up 1",
+    "brief_description": "Warm Up 1",
+    "source_id": "W1A",
+    "circuit_date": "2024-09-28",
+    "start_date_utc": "2024-09-28T07:50:00+00:00",
+    "end_date_utc": "2024-09-28T08:00:00+00:00",
+    "effective_start_date_utc": "2024-09-28T08:00:00+00:00",
+    "effective_end_date_utc": "2024-09-28T08:12:56+00:00",
+    "start_date_circuit": "2024-09-28T09:50:00+00:00",
+    "end_date_circuit": "2024-09-28T10:00:00+00:00",
+    "effective_start_date_circuit": "2024-09-28T10:00:00+00:00",
+    "effective_end_date_circuit": "2024-09-28T10:12:56+00:00",
+    "status": "FINISHED",
+    "duration": 10,
+    "laps": null,
+    "incremental_id": 3
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SSP"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SSP-W2A",
+   "attributes": {
+    "short_name": "WUP2",
+    "description": "Warm Up 2",
+    "brief_description": "Warm Up 2",
+    "source_id": "W2A",
+    "circuit_date": "2024-09-29",
+    "start_date_utc": "2024-09-29T07:40:00+00:00",
+    "end_date_utc": "2024-09-29T07:50:00+00:00",
+    "effective_start_date_utc": "2024-09-29T07:45:00+00:00",
+    "effective_end_date_utc": "2024-09-29T07:59:23+00:00",
+    "start_date_circuit": "2024-09-29T09:40:00+00:00",
+    "end_date_circuit": "2024-09-29T09:50:00+00:00",
+    "effective_start_date_circuit": "2024-09-29T09:45:00+00:00",
+    "effective_end_date_circuit": "2024-09-29T09:59:23+00:00",
+    "status": "FINISHED",
+    "duration": 10,
+    "laps": null,
+    "incremental_id": 5
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SSP"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SSP300-001",
+   "attributes": {
+    "short_name": "RC1",
+    "description": "Race 1",
+    "brief_description": "Race 1",
+    "source_id": "001",
+    "circuit_date": "2024-09-28",
+    "start_date_utc": "2024-09-28T10:45:00+00:00",
+    "end_date_utc": null,
+    "effective_start_date_utc": "2024-09-28T10:46:05+00:00",
+    "effective_end_date_utc": "2024-09-28T11:12:00+00:00",
+    "start_date_circuit": "2024-09-28T12:45:00+00:00",
+    "end_date_circuit": null,
+    "effective_start_date_circuit": "2024-09-28T12:46:05+00:00",
+    "effective_end_date_circuit": "2024-09-28T13:12:00+00:00",
+    "status": "FINISHED",
+    "duration": null,
+    "laps": 11,
+    "incremental_id": 4
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SSP300"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SSP300-002",
+   "attributes": {
+    "short_name": "RC2",
+    "description": "Race 2 - Red Flag ",
+    "brief_description": "Race 2 - Red Flag ",
+    "source_id": "002",
+    "circuit_date": "2024-09-29",
+    "start_date_utc": "2024-09-29T10:45:00+00:00",
+    "end_date_utc": null,
+    "effective_start_date_utc": "2024-09-29T10:46:05+00:00",
+    "effective_end_date_utc": "2024-09-29T10:52:48+00:00",
+    "start_date_circuit": "2024-09-29T12:45:00+00:00",
+    "end_date_circuit": null,
+    "effective_start_date_circuit": "2024-09-29T12:46:05+00:00",
+    "effective_end_date_circuit": "2024-09-29T12:52:48+00:00",
+    "status": "FINISHED",
+    "duration": null,
+    "laps": 11,
+    "incremental_id": 6
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SSP300"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SSP300-102",
+   "attributes": {
+    "short_name": "RC2",
+    "description": "Race 2",
+    "brief_description": "Race 2",
+    "source_id": "102",
+    "circuit_date": "2024-09-29",
+    "start_date_utc": "2024-09-29T11:10:00+00:00",
+    "end_date_utc": null,
+    "effective_start_date_utc": "2024-09-29T11:14:26+00:00",
+    "effective_end_date_utc": "2024-09-29T11:32:00+00:00",
+    "start_date_circuit": "2024-09-29T13:10:00+00:00",
+    "end_date_circuit": null,
+    "effective_start_date_circuit": "2024-09-29T13:14:26+00:00",
+    "effective_end_date_circuit": "2024-09-29T13:32:00+00:00",
+    "status": "FINISHED",
+    "duration": null,
+    "laps": 7,
+    "incremental_id": 7
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SSP300"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SSP300-L1A",
+   "attributes": {
+    "short_name": "FP",
+    "description": "Free Practice ",
+    "brief_description": "Free Practice",
+    "source_id": "L1A",
+    "circuit_date": "2024-09-27",
+    "start_date_utc": "2024-09-27T07:40:00+00:00",
+    "end_date_utc": "2024-09-27T08:05:00+00:00",
+    "effective_start_date_utc": "2024-09-27T07:40:00+00:00",
+    "effective_end_date_utc": "2024-09-27T08:09:36+00:00",
+    "start_date_circuit": "2024-09-27T09:40:00+00:00",
+    "end_date_circuit": "2024-09-27T10:05:00+00:00",
+    "effective_start_date_circuit": "2024-09-27T09:40:00+00:00",
+    "effective_end_date_circuit": "2024-09-27T10:09:36+00:00",
+    "status": "FINISHED",
+    "duration": 25,
+    "laps": null,
+    "incremental_id": 1
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SSP300"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SSP300-Q1A",
+   "attributes": {
+    "short_name": "SP",
+    "description": "Tissot Superpole",
+    "brief_description": "Superpole         ",
+    "source_id": "Q1A",
+    "circuit_date": "2024-09-27",
+    "start_date_utc": "2024-09-27T12:10:00+00:00",
+    "end_date_utc": "2024-09-27T12:35:00+00:00",
+    "effective_start_date_utc": "2024-09-27T12:10:00+00:00",
+    "effective_end_date_utc": "2024-09-27T12:39:00+00:00",
+    "start_date_circuit": "2024-09-27T14:10:00+00:00",
+    "end_date_circuit": "2024-09-27T14:35:00+00:00",
+    "effective_start_date_circuit": "2024-09-27T14:10:00+00:00",
+    "effective_end_date_circuit": "2024-09-27T14:39:00+00:00",
+    "status": "FINISHED",
+    "duration": 25,
+    "laps": null,
+    "incremental_id": 2
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SSP300"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SSP300-W1A",
+   "attributes": {
+    "short_name": "WUP1",
+    "description": "Warm Up 1",
+    "brief_description": "Warm Up 1",
+    "source_id": "W1A",
+    "circuit_date": "2024-09-28",
+    "start_date_utc": "2024-09-28T07:30:00+00:00",
+    "end_date_utc": "2024-09-28T07:40:00+00:00",
+    "effective_start_date_utc": "2024-09-28T07:40:00+00:00",
+    "effective_end_date_utc": "2024-09-28T07:53:22+00:00",
+    "start_date_circuit": "2024-09-28T09:30:00+00:00",
+    "end_date_circuit": "2024-09-28T09:40:00+00:00",
+    "effective_start_date_circuit": "2024-09-28T09:40:00+00:00",
+    "effective_end_date_circuit": "2024-09-28T09:53:22+00:00",
+    "status": "FINISHED",
+    "duration": 10,
+    "laps": null,
+    "incremental_id": 3
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SSP300"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-SSP300-W2A",
+   "attributes": {
+    "short_name": "WUP2",
+    "description": "Warm Up 2",
+    "brief_description": "Warm Up 2",
+    "source_id": "W2A",
+    "circuit_date": "2024-09-29",
+    "start_date_utc": "2024-09-29T07:20:00+00:00",
+    "end_date_utc": "2024-09-29T07:30:00+00:00",
+    "effective_start_date_utc": "2024-09-29T07:20:00+00:00",
+    "effective_end_date_utc": "2024-09-29T07:38:05+00:00",
+    "start_date_circuit": "2024-09-29T09:20:00+00:00",
+    "end_date_circuit": "2024-09-29T09:30:00+00:00",
+    "effective_start_date_circuit": "2024-09-29T09:20:00+00:00",
+    "effective_end_date_circuit": "2024-09-29T09:38:05+00:00",
+    "status": "FINISHED",
+    "duration": 10,
+    "laps": null,
+    "incremental_id": 5
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "SSP300"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-YR3EC-001",
+   "attributes": {
+    "short_name": "RC1",
+    "description": "Race 1",
+    "brief_description": "Race 1",
+    "source_id": "001",
+    "circuit_date": "2024-09-28",
+    "start_date_utc": "2024-09-28T09:50:00+00:00",
+    "end_date_utc": null,
+    "effective_start_date_utc": "2024-09-28T09:51:13+00:00",
+    "effective_end_date_utc": "2024-09-28T10:14:22+00:00",
+    "start_date_circuit": "2024-09-28T11:50:00+00:00",
+    "end_date_circuit": null,
+    "effective_start_date_circuit": "2024-09-28T11:51:13+00:00",
+    "effective_end_date_circuit": "2024-09-28T12:14:22+00:00",
+    "status": "FINISHED",
+    "duration": null,
+    "laps": 9,
+    "incremental_id": 3
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "YR3EC"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-YR3EC-002",
+   "attributes": {
+    "short_name": "RC2",
+    "description": "Race 2",
+    "brief_description": "Race 2",
+    "source_id": "002",
+    "circuit_date": "2024-09-29",
+    "start_date_utc": "2024-09-29T09:50:00+00:00",
+    "end_date_utc": null,
+    "effective_start_date_utc": "2024-09-29T09:51:04+00:00",
+    "effective_end_date_utc": "2024-09-29T10:13:49+00:00",
+    "start_date_circuit": "2024-09-29T11:50:00+00:00",
+    "end_date_circuit": null,
+    "effective_start_date_circuit": "2024-09-29T11:51:04+00:00",
+    "effective_end_date_circuit": "2024-09-29T12:13:49+00:00",
+    "status": "FINISHED",
+    "duration": null,
+    "laps": 9,
+    "incremental_id": 4
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "YR3EC"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-YR3EC-L1A",
+   "attributes": {
+    "short_name": "FP",
+    "description": "Free Practice",
+    "brief_description": "Free Practice",
+    "source_id": "L1A",
+    "circuit_date": "2024-09-27",
+    "start_date_utc": "2024-09-27T07:00:00+00:00",
+    "end_date_utc": "2024-09-27T07:25:00+00:00",
+    "effective_start_date_utc": "2024-09-27T07:00:00+00:00",
+    "effective_end_date_utc": "2024-09-27T07:27:14+00:00",
+    "start_date_circuit": "2024-09-27T09:00:00+00:00",
+    "end_date_circuit": "2024-09-27T09:25:00+00:00",
+    "effective_start_date_circuit": "2024-09-27T09:00:00+00:00",
+    "effective_end_date_circuit": "2024-09-27T09:27:14+00:00",
+    "status": "FINISHED",
+    "duration": 25,
+    "laps": null,
+    "incremental_id": 1
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "YR3EC"
+     }
+    }
+   }
+  },
+  {
+   "type": "sessions",
+   "id": "2024-ARA-YR3EC-Q1A",
+   "attributes": {
+    "short_name": "SP",
+    "description": "Superpole",
+    "brief_description": "Superpole            ",
+    "source_id": "Q1A",
+    "circuit_date": "2024-09-27",
+    "start_date_utc": "2024-09-27T11:30:00+00:00",
+    "end_date_utc": "2024-09-27T11:55:00+00:00",
+    "effective_start_date_utc": "2024-09-27T11:30:00+00:00",
+    "effective_end_date_utc": "2024-09-27T11:57:22+00:00",
+    "start_date_circuit": "2024-09-27T13:30:00+00:00",
+    "end_date_circuit": "2024-09-27T13:55:00+00:00",
+    "effective_start_date_circuit": "2024-09-27T13:30:00+00:00",
+    "effective_end_date_circuit": "2024-09-27T13:57:22+00:00",
+    "status": "FINISHED",
+    "duration": 25,
+    "laps": null,
+    "incremental_id": 2
+   },
+   "relationships": {
+    "round": {
+     "data": {
+      "type": "rounds",
+      "id": "2024-ARA"
+     }
+    },
+    "category": {
+     "data": {
+      "type": "categories",
+      "id": "YR3EC"
+     }
+    }
+   }
+  }
+ ]
+}
