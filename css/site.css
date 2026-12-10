@@ -535,3 +535,34 @@ body .round-nav-bar { justify-content: center; }
 }
 .season-picker option { color: #111; }
 @media (max-width: 768px) { .season-picker-slot { top: 14px; right: 14px; } }
+
+/* ---------- Static results pages (results/, built by build_results_pages.py) ---------- */
+.res-wrap { max-width: 1100px; margin: 0 auto; padding: 16px 20px 32px; display: flex; flex-direction: column; gap: 16px; }
+.res-crumbs { font-size: var(--fs-sm); color: var(--text-sub); }
+.res-crumbs a { color: var(--text-sub); text-decoration: none; }
+.res-crumbs a:hover { color: var(--text-strong); }
+.res-intro { font-size: var(--fs-lg); line-height: 1.6; color: var(--text-main); }
+.res-card { background: var(--panel-bg); border: 1px solid #2e2e34; border-radius: var(--radius); overflow: hidden; }
+.res-card h2 { font-size: var(--fs-h2); padding: 12px 14px; background: var(--panel-head-bg); border-bottom: 1px solid #2e2e34; }
+.res-card h2 a { color: inherit; text-decoration: none; }
+.res-scroll { overflow-x: auto; }
+.res-table { width: 100%; border-collapse: collapse; font-size: var(--fs-md); }
+.res-table th { padding: 8px 10px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: #777; text-align: left; border-bottom: 1px solid #2e2e34; white-space: nowrap; }
+.res-table td { padding: 7px 10px; border-bottom: 1px solid #28282e; white-space: nowrap; }
+.res-table tr:last-child td { border-bottom: none; }
+.res-table .num { text-align: right; width: 1%; color: var(--text-sub); }
+.res-table .name { font-weight: 600; color: var(--text-strong); }
+.res-table .team, .res-table .time { color: var(--text-sub); font-variant-numeric: tabular-nums; }
+.res-table a { color: var(--text-strong); }
+.res-table.pos tbody tr:nth-child(-n+3) td.num:first-child { color: var(--gold); font-weight: 700; }
+.res-note { font-size: var(--fs-md); color: var(--text-sub); padding: 0 2px; }
+.res-note b { color: var(--text-main); }
+.res-list { padding: 10px 14px; font-size: var(--fs-md); line-height: 1.8; color: var(--text-sub); }
+.res-list a { color: var(--text-main); }
+.res-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.res-pager { justify-content: space-between; }
+
+/* ---------- Site-wide links (every page, crawlable) ---------- */
+.site-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; padding: 22px 16px 28px; border-top: 1px solid #2a2a30; margin-top: 24px; font-size: var(--fs-sm); }
+.site-links a { color: var(--text-sub); text-decoration: none; }
+.site-links a:hover { color: var(--text-strong); }

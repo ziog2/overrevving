@@ -7,6 +7,7 @@ Lists the main pages and every event page that really has data:
   WorldSBK            event_sbk.html?year=<y>&round=<code> rounds of data/rounds/<y>/sbk with results
   MotoGP tests        test_event.html?year=<y>&test=<Tnn> tests of the current season already started
   Formula 1           f1_event.html?year=<y>&round=<n>     rounds of data/f1/<y>_season.json with data
+Also: standings of past seasons and the static results pages (results/).
 Every season found in data/calendars/ (up to the current one) is included, so past seasons added
 later appear on their own. <lastmod> = the "updated" date of the round file (or the race date),
 so the file only changes when the data changes. Run as the last data step of the workflow.
@@ -75,6 +76,17 @@ def build():
         for r in f1.get("rounds", []):
             if r.get("data") and os.path.exists(os.path.join(BASE_DIR, "data", "rounds", str(year), "f1", f"{int(r['round']):02d}.json")):
                 urls.append((f"f1_event.html?year={year}&round={r['round']}", day(r.get("date"))))
+
+    # standings of past seasons (the current one is listed above without ?year)
+    for year in seasons():
+        if year != SEASON_YEAR:
+            urls += [(f"motogp.html?year={year}", None), (f"category.html?cat=moto2&year={year}", None),
+                     (f"category.html?cat=moto3&year={year}", None), (f"category.html?cat=sbk&year={year}", None),
+                     (f"f1.html?year={year}", None)]
+    # static results pages (build_results_pages.py): lastmod = date of their last change in content
+    for p in sorted(glob.glob(os.path.join(BASE_DIR, "results", "**", "*.html"), recursive=True)):
+        rel = os.path.relpath(p, BASE_DIR).replace(os.sep, "/")
+        urls.append((rel[:-len("index.html")] if rel.endswith("index.html") else rel, None))
 
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
