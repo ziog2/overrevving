@@ -208,7 +208,7 @@ function raceSectionHtml(r) {
     '<div class="sector-header"><div><div class="sector-title"><span>&#x1F4CA; ' + r.label + ' - Progression, Gap to Leader, Lap Times &amp; Sectors</span></div>' +
     '<div class="sector-subtitle">Comparing favorite riders (&#x2605;) &middot; Lap Chart, Gap to Leader, Lap Times &amp; Best Sectors &middot; Positions from the official crossing times</div></div>' +
     '<button class="win-btn" onclick="toggleSbkRace(\'' + p + '\')" title="Minimize / Expand"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" id="' + p + '-race-min-icon"><path d="M2 6H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>' +
-    '<div class="progression-grid-unified">' +
+    '<div class="progression-grid-unified sbk-race-grid">' +
       '<div class="sector-card"><div class="sector-card-title"><span>Position Progression (Lap Chart)</span></div><div class="progression-canvas-container"><canvas id="chart-' + p + '-lapchart"></canvas></div></div>' +
       '<div class="sector-card"><div class="sector-card-title"><span>Gap to Leader</span><span class="sector-card-badge">Seconds &middot; End of Each Lap</span></div><div class="progression-canvas-container"><canvas id="chart-' + p + '-gap"></canvas></div></div>' +
       '<div class="sector-card"><div class="sector-card-title"><span>Lap Times</span><span class="sector-card-badge">Excludes Lap 1 &amp; Pit Laps</span></div><div class="progression-canvas-container"><canvas id="chart-' + p + '-laps"></canvas></div></div>' +
@@ -477,7 +477,7 @@ function renderPage() {
       eventNavHtml(SBK_ROUNDS.map(function (r) { return { round: r.code, name: r.name, text: 'R' + String(r.round).padStart(2, '0') + ' · ' + r.name }; }), gp.code,
         function (r) { return 'event_sbk.html?year=' + year + '&round=' + r.round; }) +
       '<div class="hero-top"><div>' +
-        '<span class="cat-badge">WORLDSBK</span><span class="round-badge">R' + gp.round + ' &middot; ' + year + '</span>' +
+        '<span class="cat-badge">WORLDSBK</span><span class="round-badge">R' + String(gp.round).padStart(2, '0') + ' &middot; ' + year + '</span>' +
         '<h1 class="event-title">' + esc(info.name || gp.name) + '</h1>' +
         '<div class="event-meta"><span class="meta-item">' + flag + ' ' + esc(info.circuit || gp.circuit || '') + '</span>' +
         '<span class="meta-item">📅 ' + esc(days) + '</span>' +
@@ -531,7 +531,7 @@ async function initSbkEventPage() {
   await loadEventRoundData('sbk', year, gp.code);
   await applySeasonRiderStyles(RIDER_STYLES, 'sbk', year);
   var name = (roundData('EVENT_SBK_INFO').name) || gp.name;
-  document.title = year + ' WorldSBK R' + gp.round + ' · ' + name + ' · Overrevving';
+  document.title = year + ' WorldSBK R' + String(gp.round).padStart(2, '0') + ' · ' + name + ' · Overrevving';
   if (window.SEO) SEO.update({
     title: 'WorldSBK ' + name + ' ' + year + ': results & analysis · Overrevving',
     description: 'WorldSBK ' + name + ' ' + year + ' at ' + (gp.circuit || '') + ': results, lap charts, sectors, race pace, stints and top speed of every session.',
