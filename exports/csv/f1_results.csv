@@ -3228,28 +3228,28 @@ Season,Round,Event,Datetime,Session,Position,Position_Text,Driver_Code,Driver_Na
 2026,22,Qatar,2026-11-29T16:00:00Z,Race,20,R,ALO,Fernando Alonso,Aston Martin,19,34,Retired,0,,19,89.309,,,
 2026,22,Qatar,2026-11-29T16:00:00Z,Race,21,R,STR,Lance Stroll,Aston Martin,20,25,Retired,0,,20,90.214,,,
 2026,22,Qatar,2026-11-29T16:00:00Z,Race,22,R,LIN,Arvid Lindblad,RB F1 Team,8,12,Retired,0,,21,90.561,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,1,1,RUS,George Russell,Mercedes,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,2,2,ANT,Andrea Kimi Antonelli,Mercedes,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,3,3,NOR,Lando Norris,McLaren,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,4,4,PIA,Oscar Piastri,McLaren,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,5,5,HAD,Isack Hadjar,Red Bull,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,6,6,VER,Max Verstappen,Red Bull,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,7,7,LEC,Charles Leclerc,Ferrari,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,8,8,LIN,Arvid Lindblad,RB F1 Team,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,9,9,HAM,Lewis Hamilton,Ferrari,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,10,10,LAW,Liam Lawson,RB F1 Team,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,11,11,BEA,Oliver Bearman,Haas F1 Team,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,12,12,GAS,Pierre Gasly,Alpine F1 Team,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,13,13,BOR,Gabriel Bortoleto,Audi,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,14,14,COL,Franco Colapinto,Alpine F1 Team,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,15,15,CAM,Rafael Camara,Haas F1 Team,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,16,16,HUL,Nico Hülkenberg,Audi,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,17,17,SAI,Carlos Sainz,Williams,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,18,18,ALB,Alexander Albon,Williams,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,19,19,ALO,Fernando Alonso,Aston Martin,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,20,20,STR,Lance Stroll,Aston Martin,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,21,21,BOT,Valtteri Bottas,Cadillac F1 Team,,,,,,,,,,
-2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,22,22,PER,Sergio Pérez,Cadillac F1 Team,,,,,,,,,,
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,1,1,RUS,George Russell,Mercedes,,,,,,,,82.557,82.079,81.695
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,2,2,ANT,Andrea Kimi Antonelli,Mercedes,,,,,,,,82.708,82.373,81.823
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,3,3,NOR,Lando Norris,McLaren,,,,,,,,82.993,82.54,82.175
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,4,4,PIA,Oscar Piastri,McLaren,,,,,,,,83.165,82.615,82.245
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,5,5,HAD,Isack Hadjar,Red Bull,,,,,,,,82.858,82.344,82.291
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,6,6,VER,Max Verstappen,Red Bull,,,,,,,,82.833,82.435,82.332
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,7,7,LEC,Charles Leclerc,Ferrari,,,,,,,,83.369,83.005,82.955
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,8,8,LIN,Arvid Lindblad,RB F1 Team,,,,,,,,83.438,83.071,83.032
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,9,9,HAM,Lewis Hamilton,Ferrari,,,,,,,,83.55,83.118,83.108
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,10,10,LAW,Liam Lawson,RB F1 Team,,,,,,,,84.1,83.127,83.134
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,11,11,BEA,Oliver Bearman,Haas F1 Team,,,,,,,,83.819,83.367,
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,12,12,GAS,Pierre Gasly,Alpine F1 Team,,,,,,,,83.675,83.568,
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,13,13,BOR,Gabriel Bortoleto,Audi,,,,,,,,83.985,83.654,
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,14,14,COL,Franco Colapinto,Alpine F1 Team,,,,,,,,84.274,83.659,
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,15,15,CAM,Rafael Camara,Haas F1 Team,,,,,,,,84.026,83.863,
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,16,16,HUL,Nico Hülkenberg,Audi,,,,,,,,83.867,83.899,
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,17,17,SAI,Carlos Sainz,Williams,,,,,,,,84.37,,
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,18,18,ALB,Alexander Albon,Williams,,,,,,,,84.552,,
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,19,19,ALO,Fernando Alonso,Aston Martin,,,,,,,,84.71,,
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,20,20,STR,Lance Stroll,Aston Martin,,,,,,,,85.25,,
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,21,21,BOT,Valtteri Bottas,Cadillac F1 Team,,,,,,,,85.363,,
+2026,22,Qatar,2026-11-28T18:00:00Z,Qualifying,22,22,PER,Sergio Pérez,Cadillac F1 Team,,,,,,,,85.799,,
 2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Race,1,1,VER,Max Verstappen,Red Bull,4,58,Finished,25.0,1:27:36.635,1,87.335,,,
 2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Race,2,2,PIA,Oscar Piastri,McLaren,5,58,Finished,18.0,+1.672,6,88.07,,,
 2026,23,Abu Dhabi,2026-12-06T13:00:00Z,Race,3,3,ANT,Andrea Kimi Antonelli,Mercedes,2,58,Finished,15.0,+2.315,8,88.226,,,
