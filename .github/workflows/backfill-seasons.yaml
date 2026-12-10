@@ -5,7 +5,8 @@ name: Carica stagioni passate
 #   MotoGP/Moto2/Moto3: calendar, final standings, every session with laps,
 #                       sectors, speeds and stints (backfill_season.sh, ~5 min a season)
 #   WorldSBK:           calendar, final standings, Race 1 / Superpole Race /
-#                       Race 2 results (backfill_sbk.py, under a minute)
+#                       Race 2 results (backfill_sbk.py, under a minute) and the
+#                       event pages with every session lap by lap (update_sbk_events.py)
 #   F1, MXGP, MX2, SX:  F1 season with every session (Jolpica + OpenF1), final
 #                       standings of MXGP/MX2/Supercross (backfill_series.py)
 on:
@@ -64,6 +65,8 @@ jobs:
           mkdir -p backfill-logs
           python3 .github/scripts/backfill_sbk.py ${{ github.event.inputs.years || '2025 2024' }} 2>&1 | tee backfill-logs/sbk.log \
             || echo "::warning::Stagioni WorldSBK non caricate (vedi log)"
+          python3 .github/scripts/update_sbk_events.py ${{ github.event.inputs.years || '2025 2024' }} 2>&1 | tee backfill-logs/sbk-events.log \
+            || echo "::warning::Pagine evento WorldSBK non caricate (vedi log)"
 
       - name: Carica le stagioni F1, MXGP, MX2 e Supercross
         if: github.event.inputs.series == 'tutti' || github.event.inputs.series == 'f1-mx-sx'

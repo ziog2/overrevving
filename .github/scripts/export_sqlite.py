@@ -43,7 +43,7 @@ CREATE TABLE session_results (season INT, series TEXT, gp TEXT, session TEXT, po
 CREATE TABLE session_weather (season INT, series TEXT, gp TEXT, session TEXT, track_condition TEXT, air_c REAL, track_c REAL);
 CREATE TABLE race_laps (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, lap INT, lap_time TEXT, lap_s REAL,
   s1 REAL, s2 REAL, s3 REAL, s4 REAL, top_speed REAL);
-CREATE TABLE race_positions (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, lap INT, position INT);
+CREATE TABLE race_positions (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, lap INT, position INT, gap_s REAL);
 CREATE TABLE practice_stints (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, number TEXT, run INT,
   front_tyre TEXT, rear_tyre TEXT, laps INT, start_lap INT, end_lap INT, fastest_s REAL, stint_type TEXT);
 CREATE TABLE practice_laps (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, run INT, front_tyre TEXT,
@@ -190,7 +190,7 @@ def main():
             past_cal = (calendar_io.load_calendar(y).get("series") or {}).get(sid) or doc.get("calendar") or []
             add_standings(int(y), sid, doc.get("riders") or [], doc.get("constructors"), doc.get("teams"), past_cal)
 
-    # MotoGP / Moto2 / Moto3: one file per GP, every season
+    # MotoGP / Moto2 / Moto3 / WorldSBK: one file per GP (round), every season
     for path in sorted(glob.glob(os.path.join(DATA, "rounds", "*", "*", "*.json"))):
         if os.path.basename(path) == "index.json":
             continue
@@ -219,9 +219,18 @@ def main():
         charts = g.get("EVENT_LAP_CHARTS_DATA") or {}
         for key, sess in (("RAC", "race"), ("SPR", "sprint")):
             ch = (charts.get(key) or {}).get(gp) or {}
-            ins("race_positions", [(y, cls, gp, sess, rider, i + 1, p)
+            ins("race_positions", [(y, cls, gp, sess, rider, i + 1, p, None)
                                    for rider, pos in (ch.get("riders") or {}).items() for i, p in enumerate(pos)])
-        for sess in ("FP1", "PR", "FP2"):
+        # WorldSBK (update_sbk_events.py): Race 1, Superpole Race, Race 2 with laps, positions and gap to the leader
+        for sess, laps_by in ((g.get("EVENT_RACE_LAPS_DATA") or {}).get(gp) or {}).items():
+            ins("race_laps", [(y, cls, gp, sess, rider, num(lp.get("lap")), lp.get("time"), lp.get("sec"),
+                               lp.get("t1"), lp.get("t2"), lp.get("t3"), lp.get("t4"), lp.get("speed"))
+                              for rider, laps in laps_by.items() for lp in laps])
+        for sess, ch in ((g.get("EVENT_RACE_CHART_DATA") or {}).get(gp) or {}).items():
+            gaps = ch.get("gaps") or {}
+            ins("race_positions", [(y, cls, gp, sess, rider, i + 1, p, (gaps.get(rider) or [])[i] if i < len(gaps.get(rider) or []) else None)
+                                   for rider, pos in (ch.get("riders") or {}).items() for i, p in enumerate(pos)])
+        for sess in ("FP1", "PR", "FP2", "FP3", "SP"):
             stints = (g.get(f"EVENT_{sess}_STINTS_DATA") or {}).get(gp) or {}
             rows = []
             for rider, d in stints.items():

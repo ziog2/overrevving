@@ -38,7 +38,7 @@ RACE_POINTS = [25, 20, 16, 13, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
 SPRINT_POINTS = [12, 9, 7, 6, 5, 4, 3, 2, 1]
 SBK_RACES = [("RC1", "race1"), ("SPRC", "superpole_race"), ("RC2", "race2")]
 # Bump when the way results are read changes: stored rounds are read again once.
-SBK_RESULTS_VERSION = 2
+SBK_RESULTS_VERSION = 3
 
 
 def http(url, as_json=True, tries=3):
@@ -78,6 +78,16 @@ def write_json_if_changed(path, obj, indent=None):
 def title_name(name, surname):
     surname = " ".join(w.capitalize() if w.isupper() and len(w) > 1 else w for w in (surname or "").split())
     return f"{(name or '').strip()} {surname}".strip()
+
+
+def sbk_clock(v):
+    """WorldSBK API times are the clock digits as one number (138155 =
+    1'38.155, 3256372 = 32'56.372), not milliseconds. Returns milliseconds."""
+    if not v:
+        return None
+    v = int(v)
+    minutes, rest = divmod(v, 100000)
+    return minutes * 60000 + rest
 
 
 def ms_to_time(ms):
@@ -196,11 +206,11 @@ def update_sbk(standings, calendar_doc, year=None):
                     "nat": rider.get("country_iso"),
                     "team": team.get("name"),
                     "laps": at.get("laps"),
-                    "time": ms_to_time(at.get("time")) if pos == 1 else None,
-                    "time_ms": at.get("time"),
+                    "time": ms_to_time(sbk_clock(at.get("time"))) if pos == 1 else None,
+                    "time_ms": sbk_clock(at.get("time")),
                     "status": at.get("status"),
-                    "best_lap": ms_to_time(at.get("fastest_lap_time")),
-                    "best_lap_ms": at.get("fastest_lap_time") or None,
+                    "best_lap": ms_to_time(sbk_clock(at.get("fastest_lap_time"))),
+                    "best_lap_ms": sbk_clock(at.get("fastest_lap_time")),
                     "top_speed": at.get("speed"),
                     "pts": pts,
                 })

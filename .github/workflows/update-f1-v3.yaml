@@ -66,6 +66,11 @@ jobs:
         run: |
           python3 .github/scripts/update_series.py
 
+      - name: Pagine evento WorldSBK (tutte le sessioni, giri, settori e velocita' dai PDF ufficiali)
+        continue-on-error: true
+        run: |
+          python3 .github/scripts/update_sbk_events.py
+
       - name: Calendario sessioni (data/schedule.json), file .ics e feed risultati
         run: |
           python3 .github/scripts/build_schedule.py

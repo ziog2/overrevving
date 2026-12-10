@@ -355,7 +355,6 @@
 <div class="page-updated" id="last-updated"></div>
 
 <div class="edit-bar">
-  <button class="edit-btn pdf-main-btn" onclick="fetchSBKFromRepo()">📂 Import SBK PDF</button>
   <button class="edit-btn" style="background:#27ae60;color:#fff;" onclick="exportStandingsJson()" title="Download the updated standings_latest.json to save in the data/ folder">💾 Export Git JSON</button>
   <button class="edit-btn" onclick="openSecurity()">🔐 Access</button>
   <button class="edit-btn" onclick="logoutAdmin()">🚪 Log out</button>
@@ -821,90 +820,6 @@ function showGlobalStatus(cls, msg) {
 
 // ---- PDF multi-upload ----
 const FILE_MAP = { 'sbk':'sbk' };
-
-// ---- Importa PDF SBK direttamente dalla cartella data/ del repository ----
-async function fetchSBKFromRepo() {
-  const statusDiv = document.getElementById('global-status');
-  statusDiv.innerHTML = '<div class="gstatus load" id="gs-sbk">⏳ Reading data/SBK.pdf…</div>';
-  const setTag = (cls, msg) => {
-    const el = document.getElementById('gs-sbk');
-    if (el) { el.className = 'gstatus ' + cls; el.textContent = msg; }
-  };
-  try {
-    // Cache-busting per evitare che il browser mostri una versione vecchia del file
-    const res = await fetch('data/SBK.pdf?t=' + Date.now());
-    if (!res.ok) throw new Error('File not found (HTTP ' + res.status + ')');
-    const buf = await res.arrayBuffer();
-    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-    
-    let ridersPage = null, ridersTokens = null;
-    let constPage = null, constTokens = null;
-    const teamPages = [];
-
-    for (let p = 1; p <= pdf.numPages; p++) {
-      const page = await pdf.getPage(p);
-      const content = await page.getTextContent();
-      const fullText = content.items.map(it => it.str).join(' ');
-      const lowerText = fullText.toLowerCase();
-      
-      const hasRiders = lowerText.includes('riders') && lowerText.includes('standings') && !lowerText.includes('independent');
-      const hasConst = lowerText.includes('manufacturer') && lowerText.includes('standings');
-      const hasTeams = lowerText.includes('teams') && lowerText.includes('standings') && !lowerText.includes('referent') && !lowerText.includes('independent');
-
-      if (hasRiders) {
-        ridersPage = page;
-        ridersTokens = content;
-      } else if (hasConst) {
-        constPage = page;
-        constTokens = content;
-      } else if (hasTeams) {
-        teamPages.push({ page, content });
-      }
-    }
-
-    if (!ridersPage) throw new Error('Riders Standings page not found in the PDF');
-    
-    // Parse Riders
-    const pageH_riders = ridersPage.getViewport({ scale: 1 }).height;
-    const tokens_riders = ridersTokens.items
-      .filter(it => it.str && it.str.trim())
-      .map(it => ({ text: it.str.trim(), x: it.transform[4], y: pageH_riders - it.transform[5] }));
-    const riders = parseSBK(tokens_riders);
-    if (riders.length === 0) throw new Error('No riders found in the PDF');
-    currentData['sbk'] = riders;
-
-    // Parse Constructors
-    let constructors = [];
-    if (constPage) {
-      const pageH_const = constPage.getViewport({ scale: 1 }).height;
-      const tokens_const = constTokens.items
-        .filter(it => it.str && it.str.trim())
-        .map(it => ({ text: it.str.trim(), x: it.transform[4], y: pageH_const - it.transform[5] }));
-      constructors = parseSBKConstructors(tokens_const);
-      currentData['sbk_constructors'] = constructors;
-    }
-
-    // Parse Teams
-    let teams = [];
-    if (teamPages.length > 0) {
-      for (const tp of teamPages) {
-        const pageH_team = tp.page.getViewport({ scale: 1 }).height;
-        const pageTokens = tp.content.items
-          .filter(it => it.str && it.str.trim())
-          .map(it => ({ text: it.str.trim(), x: it.transform[4], y: pageH_team - it.transform[5] }));
-        const pageTeams = parseSBKTeams(pageTokens);
-        teams.push(...pageTeams);
-      }
-      currentData['sbk_teams'] = teams;
-    }
-
-    await saveToBin();
-    renderAll();
-    setTag('ok', `✓ SBK — ${riders.length} riders, ${constructors.length} manufacturers, ${teams.length} teams imported from data/SBK.pdf`);
-  } catch (err) {
-    setTag('err', '⚠ Error: ' + err.message);
-  }
-}
 
 async function handleMultiPDF(e) {
   const files = [...e.target.files];
