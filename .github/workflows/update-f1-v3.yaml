@@ -46,7 +46,7 @@ jobs:
       - name: Installa dipendenze
         run: |
           npm install --quiet pdfjs-dist@3.11.174
-          pip install --quiet pypdf==6.21.2 openpyxl
+          pip install --quiet pypdf==6.21.2 openpyxl pillow
 
       - name: Controlla se è iniziata una nuova stagione (cambio anno automatico)
         run: |
@@ -101,6 +101,10 @@ jobs:
         run: |
           python3 .github/scripts/export_f1.py
 
+      - name: Pagine risultati statiche per i motori di ricerca (results/) e immagini di anteprima (img/og/)
+        run: |
+          python3 .github/scripts/build_results_pages.py
+
       - name: Sitemap per i motori di ricerca (sitemap.xml, solo pagine con dati)
         run: |
           python3 .github/scripts/build_sitemap.py
@@ -110,7 +114,7 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add event.html event_moto2.html event_moto3.html category.html motogp.html sitemap.xml data/ exports/ js/
+          git add event.html event_moto2.html event_moto3.html category.html motogp.html sitemap.xml results/ img/og/ data/ exports/ js/
           # Commit solo se cambiano dati veri: un run senza novità non deve
           # creare commit né far ripartire il deploy di GitHub Pages.
           if git diff --staged --quiet -- . ':(exclude)exports/*.xlsx'; then
