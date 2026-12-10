@@ -11605,6 +11605,9 @@
   "f1": [
     {
       "name": "Andrea Kimi Antonelli",
+      "team": "Mercedes",
+      "number": 12,
+      "nat": "Italian",
       "pts": 442,
       "history": [
         18,
@@ -11686,6 +11689,9 @@
     },
     {
       "name": "Max Verstappen",
+      "team": "Red Bull",
+      "number": 3,
+      "nat": "Dutch",
       "pts": 341,
       "history": [
         8,
@@ -11767,6 +11773,9 @@
     },
     {
       "name": "George Russell",
+      "team": "Mercedes",
+      "number": 63,
+      "nat": "British",
       "pts": 294,
       "history": [
         25,
@@ -11848,6 +11857,9 @@
     },
     {
       "name": "Lando Norris",
+      "team": "McLaren",
+      "number": 1,
+      "nat": "British",
       "pts": 284,
       "history": [
         10,
@@ -11929,6 +11941,9 @@
     },
     {
       "name": "Lewis Hamilton",
+      "team": "Ferrari",
+      "number": 44,
+      "nat": "British",
       "pts": 283,
       "history": [
         12,
@@ -12010,6 +12025,9 @@
     },
     {
       "name": "Charles Leclerc",
+      "team": "Ferrari",
+      "number": 16,
+      "nat": "Monegasque",
       "pts": 262,
       "history": [
         15,
@@ -12091,6 +12109,9 @@
     },
     {
       "name": "Oscar Piastri",
+      "team": "McLaren",
+      "number": 81,
+      "nat": "Australian",
       "pts": 200,
       "history": [
         0,
@@ -12172,6 +12193,9 @@
     },
     {
       "name": "Isack Hadjar",
+      "team": "Red Bull",
+      "number": 6,
+      "nat": "French",
       "pts": 130,
       "history": [
         0,
@@ -12253,6 +12277,9 @@
     },
     {
       "name": "Liam Lawson",
+      "team": "RB F1 Team",
+      "number": 30,
+      "nat": "New Zealander",
       "pts": 91,
       "history": [
         0,
@@ -12334,6 +12361,9 @@
     },
     {
       "name": "Pierre Gasly",
+      "team": "Alpine F1 Team",
+      "number": 10,
+      "nat": "French",
       "pts": 54,
       "history": [
         1,
@@ -12415,6 +12445,9 @@
     },
     {
       "name": "Arvid Lindblad",
+      "team": "RB F1 Team",
+      "number": 41,
+      "nat": "British",
       "pts": 38,
       "history": [
         4,
@@ -12496,6 +12529,9 @@
     },
     {
       "name": "Franco Colapinto",
+      "team": "Alpine F1 Team",
+      "number": 43,
+      "nat": "Argentine",
       "pts": 35,
       "history": [
         0,
@@ -12577,6 +12613,9 @@
     },
     {
       "name": "Oliver Bearman",
+      "team": "Haas F1 Team",
+      "number": 87,
+      "nat": "British",
       "pts": 24,
       "history": [
         6,
@@ -12658,6 +12697,9 @@
     },
     {
       "name": "Gabriel Bortoleto",
+      "team": "Audi",
+      "number": 5,
+      "nat": "Brazilian",
       "pts": 15,
       "history": [
         2,
@@ -12739,6 +12781,9 @@
     },
     {
       "name": "Nico Hülkenberg",
+      "team": "Audi",
+      "number": 27,
+      "nat": "German",
       "pts": 14,
       "history": [
         0,
@@ -12820,6 +12865,9 @@
     },
     {
       "name": "Carlos Sainz",
+      "team": "Williams",
+      "number": 55,
+      "nat": "Spanish",
       "pts": 11,
       "history": [
         0,
@@ -12901,6 +12949,9 @@
     },
     {
       "name": "Esteban Ocon",
+      "team": "Haas F1 Team",
+      "number": 31,
+      "nat": "French",
       "pts": 7,
       "history": [
         0,
@@ -12982,6 +13033,9 @@
     },
     {
       "name": "Fernando Alonso",
+      "team": "Aston Martin",
+      "number": 14,
+      "nat": "Spanish",
       "pts": 7,
       "history": [
         0,
@@ -13063,6 +13117,9 @@
     },
     {
       "name": "Alexander Albon",
+      "team": "Williams",
+      "number": 23,
+      "nat": "Thai",
       "pts": 5,
       "history": [
         0,
@@ -13144,6 +13201,9 @@
     },
     {
       "name": "Yuki Tsunoda",
+      "team": "RB F1 Team",
+      "number": 22,
+      "nat": "Japanese",
       "pts": 1,
       "history": [
         0,
@@ -13225,6 +13285,9 @@
     },
     {
       "name": "Ryo Hirakawa",
+      "team": "Haas F1 Team",
+      "number": 50,
+      "nat": "Japanese",
       "pts": 1,
       "history": [
         0,
@@ -13306,6 +13369,9 @@
     },
     {
       "name": "Lance Stroll",
+      "team": "Aston Martin",
+      "number": 18,
+      "nat": "Canadian",
       "pts": 0,
       "history": [
         0,
@@ -13387,6 +13453,9 @@
     },
     {
       "name": "Valtteri Bottas",
+      "team": "Cadillac F1 Team",
+      "number": 77,
+      "nat": "Finnish",
       "pts": 0,
       "history": [
         0,
@@ -13468,6 +13537,9 @@
     },
     {
       "name": "Sergio Pérez",
+      "team": "Cadillac F1 Team",
+      "number": 11,
+      "nat": "Mexican",
       "pts": 0,
       "history": [
         0,
@@ -13549,6 +13621,9 @@
     },
     {
       "name": "Rafael Camara",
+      "team": "Haas F1 Team",
+      "number": 51,
+      "nat": "Brazilian",
       "pts": 0,
       "history": [
         0,
@@ -13951,7 +14026,7 @@
     }
   ],
   "_season": 2026,
-  "_updated": "2026-12-09 20:24:38 · Auto-update",
+  "_updated": "2026-12-10 12:03:08 · Auto-update",
   "mxgp_constructors": [
     {
       "name": "HONDA",

@@ -1,4 +1,1736 @@
 Season,Round,Event,Session,Session_Start,Driver_Number,Driver_Code,Driver_Name,Team,Lap,Pit_Lane_s,Stationary_s
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,1,36.6,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,20,24.7,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,41,24.3,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,9,25.2,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,28,25.0,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,18,STR,Lance Stroll,Aston Martin,9,24.4,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,18,STR,Lance Stroll,Aston Martin,27,24.5,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,31,OCO,Esteban Ocon,Alpine,10,24.8,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,31,OCO,Esteban Ocon,Alpine,30,25.1,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,2,SAR,Logan Sargeant,Williams,10,35.7,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,2,SAR,Logan Sargeant,Williams,28,25.0,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,2,SAR,Logan Sargeant,Williams,40,25.3,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,63,RUS,George Russell,Mercedes,11,24.7,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,63,RUS,George Russell,Mercedes,31,24.8,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,11,24.0,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,34,24.1,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,11,25.9,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,32,24.4,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,11,PER,Sergio Perez,Red Bull Racing,12,24.5,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,11,PER,Sergio Perez,Red Bull Racing,36,24.5,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,81,PIA,Oscar Piastri,McLaren,12,25.4,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,81,PIA,Oscar Piastri,McLaren,34,24.8,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,44,HAM,Lewis Hamilton,Mercedes,12,25.0,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,44,HAM,Lewis Hamilton,Mercedes,33,24.0,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,10,GAS,Pierre Gasly,Alpine,12,29.9,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,10,GAS,Pierre Gasly,Alpine,31,26.4,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,10,GAS,Pierre Gasly,Alpine,43,25.2,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,12,26.4,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,30,74.7,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,4,NOR,Lando Norris,McLaren,13,24.2,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,4,NOR,Lando Norris,McLaren,33,24.7,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,3,RIC,Daniel Ricciardo,RB,13,24.9,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,3,RIC,Daniel Ricciardo,RB,35,24.8,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,55,SAI,Carlos Sainz,Ferrari,14,24.4,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,55,SAI,Carlos Sainz,Ferrari,35,23.8,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,22,TSU,Yuki Tsunoda,RB,14,24.7,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,22,TSU,Yuki Tsunoda,RB,34,24.3,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,15,24.7,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,41,25.1,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,23,ALB,Alexander Albon,Williams,15,24.6,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,23,ALB,Alexander Albon,Williams,36,24.6,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,1,VER,Max Verstappen,Red Bull Racing,17,25.0,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,1,VER,Max Verstappen,Red Bull Racing,37,24.2,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,1,VER,Max Verstappen,Red Bull Racing,7,20.6,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,11,PER,Sergio Perez,Red Bull Racing,7,22.1,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,16,LEC,Charles Leclerc,Ferrari,7,23.4,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,81,PIA,Oscar Piastri,McLaren,7,21.4,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,14,ALO,Fernando Alonso,Aston Martin,7,22.1,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,63,RUS,George Russell,Mercedes,7,21.0,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,22,TSU,Yuki Tsunoda,RB,7,21.6,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,38,BEA,Oliver Bearman,Ferrari,7,22.4,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,7,21.4,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,23,ALB,Alexander Albon,Williams,7,21.7,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,31,OCO,Esteban Ocon,Alpine,7,22.5,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,7,22.7,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,35,23.2,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,2,SAR,Logan Sargeant,Williams,7,23.6,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,3,RIC,Daniel Ricciardo,RB,7,63.3,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,33,21.0,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,44,HAM,Lewis Hamilton,Mercedes,36,20.1,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,4,NOR,Lando Norris,McLaren,37,22.2,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,41,46.3,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,3,RIC,Daniel Ricciardo,RB,5,18.2,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,3,RIC,Daniel Ricciardo,RB,29,17.7,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,23,ALB,Alexander Albon,Williams,6,17.7,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,23,ALB,Alexander Albon,Williams,27,17.7,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,6,19.0,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,35,36.8,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,44,HAM,Lewis Hamilton,Mercedes,7,17.5,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,7,18.3,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,33,18.1,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,63,RUS,George Russell,Mercedes,8,18.0,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,63,RUS,George Russell,Mercedes,45,17.9,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,18,STR,Lance Stroll,Aston Martin,8,17.9,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,18,STR,Lance Stroll,Aston Martin,37,17.9,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,8,46.9,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,36,18.9,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,16,LEC,Charles Leclerc,Ferrari,9,17.4,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,16,LEC,Charles Leclerc,Ferrari,34,17.3,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,81,PIA,Oscar Piastri,McLaren,9,17.5,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,81,PIA,Oscar Piastri,McLaren,39,18.5,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,22,TSU,Yuki Tsunoda,RB,9,18.5,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,22,TSU,Yuki Tsunoda,RB,36,17.5,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,31,OCO,Esteban Ocon,Alpine,9,18.2,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,31,OCO,Esteban Ocon,Alpine,16,30.6,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,31,OCO,Esteban Ocon,Alpine,42,18.0,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,4,NOR,Lando Norris,McLaren,14,17.7,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,4,NOR,Lando Norris,McLaren,40,17.6,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,11,PER,Sergio Perez,Red Bull Racing,14,18.1,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,11,PER,Sergio Perez,Red Bull Racing,35,17.2,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,55,SAI,Carlos Sainz,Ferrari,16,17.5,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,55,SAI,Carlos Sainz,Ferrari,41,17.7,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,14,ALO,Fernando Alonso,Aston Martin,17,18.1,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,14,ALO,Fernando Alonso,Aston Martin,41,17.9,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,17,18.3,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,35,18.1,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,10,GAS,Pierre Gasly,Alpine,17,20.3,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,10,GAS,Pierre Gasly,Alpine,41,17.6,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,1,VER,Max Verstappen,Red Bull Racing,1,1575.6,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,1,VER,Max Verstappen,Red Bull Racing,16,23.1,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,1,VER,Max Verstappen,Red Bull Racing,34,23.2,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,11,PER,Sergio Perez,Red Bull Racing,1,1577.6,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,11,PER,Sergio Perez,Red Bull Racing,15,22.9,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,11,PER,Sergio Perez,Red Bull Racing,33,22.9,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,4,NOR,Lando Norris,McLaren,1,1580.1,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,4,NOR,Lando Norris,McLaren,11,23.0,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,4,NOR,Lando Norris,McLaren,26,23.2,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,55,SAI,Carlos Sainz,Ferrari,1,1580.0,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,55,SAI,Carlos Sainz,Ferrari,15,23.1,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,55,SAI,Carlos Sainz,Ferrari,36,23.5,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,14,ALO,Fernando Alonso,Aston Martin,1,1580.9,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,14,ALO,Fernando Alonso,Aston Martin,13,22.9,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,14,ALO,Fernando Alonso,Aston Martin,33,23.1,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,81,PIA,Oscar Piastri,McLaren,1,1580.2,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,81,PIA,Oscar Piastri,McLaren,12,23.4,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,81,PIA,Oscar Piastri,McLaren,32,22.8,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,44,HAM,Lewis Hamilton,Mercedes,1,1580.6,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,44,HAM,Lewis Hamilton,Mercedes,23,23.3,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,44,HAM,Lewis Hamilton,Mercedes,39,23.9,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,1583.3,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,16,LEC,Charles Leclerc,Ferrari,26,23.2,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,63,RUS,George Russell,Mercedes,1,1581.2,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,63,RUS,George Russell,Mercedes,22,23.5,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,63,RUS,George Russell,Mercedes,37,22.9,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,1,1580.8,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,5,23.6,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,33,23.9,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,1,1582.5,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,6,24.8,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,22,25.9,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,22,TSU,Yuki Tsunoda,RB,1,1584.5,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,22,TSU,Yuki Tsunoda,RB,7,23.3,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,22,TSU,Yuki Tsunoda,RB,22,23.4,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,31,OCO,Esteban Ocon,Alpine,1,1586.0,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,31,OCO,Esteban Ocon,Alpine,19,23.3,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,31,OCO,Esteban Ocon,Alpine,33,24.1,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,10,GAS,Pierre Gasly,Alpine,1,1586.7,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,10,GAS,Pierre Gasly,Alpine,16,23.8,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,10,GAS,Pierre Gasly,Alpine,32,23.1,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,18,STR,Lance Stroll,Aston Martin,1,1585.9,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,18,STR,Lance Stroll,Aston Martin,12,23.3,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,18,STR,Lance Stroll,Aston Martin,22,23.2,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,18,STR,Lance Stroll,Aston Martin,34,22.9,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,1,1584.6,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,22,26.1,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,2,SAR,Logan Sargeant,Williams,1,1585.2,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,2,SAR,Logan Sargeant,Williams,22,25.5,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,2,SAR,Logan Sargeant,Williams,34,24.2,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,2,SAR,Logan Sargeant,Williams,41,23.2,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,1,1582.9,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,7,23.9,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,11,26.6,
+2024,5,China,Sprint,2024-04-20T03:00:00Z,14,ALO,Fernando Alonso,Aston Martin,16,23.3,
+2024,5,China,Race,2024-04-21T07:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,8,23.0,
+2024,5,China,Race,2024-04-21T07:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,23,23.3,
+2024,5,China,Race,2024-04-21T07:00:00Z,22,TSU,Yuki Tsunoda,RB,8,23.1,
+2024,5,China,Race,2024-04-21T07:00:00Z,22,TSU,Yuki Tsunoda,RB,23,22.3,
+2024,5,China,Race,2024-04-21T07:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,8,23.3,
+2024,5,China,Race,2024-04-21T07:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,23,25.6,
+2024,5,China,Race,2024-04-21T07:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,40,23.2,
+2024,5,China,Race,2024-04-21T07:00:00Z,18,STR,Lance Stroll,Aston Martin,9,23.8,
+2024,5,China,Race,2024-04-21T07:00:00Z,18,STR,Lance Stroll,Aston Martin,21,22.9,
+2024,5,China,Race,2024-04-21T07:00:00Z,18,STR,Lance Stroll,Aston Martin,26,93.2,
+2024,5,China,Race,2024-04-21T07:00:00Z,18,STR,Lance Stroll,Aston Martin,35,34.7,
+2024,5,China,Race,2024-04-21T07:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,9,22.9,
+2024,5,China,Race,2024-04-21T07:00:00Z,31,OCO,Esteban Ocon,Alpine,9,23.1,
+2024,5,China,Race,2024-04-21T07:00:00Z,31,OCO,Esteban Ocon,Alpine,23,23.2,
+2024,5,China,Race,2024-04-21T07:00:00Z,23,ALB,Alexander Albon,Williams,9,23.2,
+2024,5,China,Race,2024-04-21T07:00:00Z,23,ALB,Alexander Albon,Williams,23,23.6,
+2024,5,China,Race,2024-04-21T07:00:00Z,44,HAM,Lewis Hamilton,Mercedes,9,22.5,
+2024,5,China,Race,2024-04-21T07:00:00Z,44,HAM,Lewis Hamilton,Mercedes,21,22.6,
+2024,5,China,Race,2024-04-21T07:00:00Z,14,ALO,Fernando Alonso,Aston Martin,11,23.0,
+2024,5,China,Race,2024-04-21T07:00:00Z,14,ALO,Fernando Alonso,Aston Martin,23,22.6,
+2024,5,China,Race,2024-04-21T07:00:00Z,14,ALO,Fernando Alonso,Aston Martin,43,23.1,
+2024,5,China,Race,2024-04-21T07:00:00Z,63,RUS,George Russell,Mercedes,11,22.4,
+2024,5,China,Race,2024-04-21T07:00:00Z,63,RUS,George Russell,Mercedes,23,22.7,
+2024,5,China,Race,2024-04-21T07:00:00Z,10,GAS,Pierre Gasly,Alpine,11,39.7,
+2024,5,China,Race,2024-04-21T07:00:00Z,10,GAS,Pierre Gasly,Alpine,23,23.9,
+2024,5,China,Race,2024-04-21T07:00:00Z,10,GAS,Pierre Gasly,Alpine,38,22.8,
+2024,5,China,Race,2024-04-21T07:00:00Z,2,SAR,Logan Sargeant,Williams,12,23.2,
+2024,5,China,Race,2024-04-21T07:00:00Z,2,SAR,Logan Sargeant,Williams,24,22.6,
+2024,5,China,Race,2024-04-21T07:00:00Z,1,VER,Max Verstappen,Red Bull Racing,13,22.4,
+2024,5,China,Race,2024-04-21T07:00:00Z,1,VER,Max Verstappen,Red Bull Racing,23,22.2,
+2024,5,China,Race,2024-04-21T07:00:00Z,11,PER,Sergio Perez,Red Bull Racing,13,22.0,
+2024,5,China,Race,2024-04-21T07:00:00Z,11,PER,Sergio Perez,Red Bull Racing,23,22.3,
+2024,5,China,Race,2024-04-21T07:00:00Z,3,RIC,Daniel Ricciardo,RB,14,22.5,
+2024,5,China,Race,2024-04-21T07:00:00Z,81,PIA,Oscar Piastri,McLaren,16,22.6,
+2024,5,China,Race,2024-04-21T07:00:00Z,81,PIA,Oscar Piastri,McLaren,24,22.2,
+2024,5,China,Race,2024-04-21T07:00:00Z,55,SAI,Carlos Sainz,Ferrari,17,22.6,
+2024,5,China,Race,2024-04-21T07:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,17,22.9,
+2024,5,China,Race,2024-04-21T07:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,27,25.7,
+2024,5,China,Race,2024-04-21T07:00:00Z,16,LEC,Charles Leclerc,Ferrari,21,22.3,
+2024,5,China,Race,2024-04-21T07:00:00Z,4,NOR,Lando Norris,McLaren,22,22.1,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,1,VER,Max Verstappen,Red Bull Racing,1,19.5,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,1,VER,Max Verstappen,Red Bull Racing,2,17.6,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,19.0,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,16,LEC,Charles Leclerc,Ferrari,2,18.1,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,3,RIC,Daniel Ricciardo,RB,1,21.2,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,3,RIC,Daniel Ricciardo,RB,2,19.2,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,11,PER,Sergio Perez,Red Bull Racing,1,21.2,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,11,PER,Sergio Perez,Red Bull Racing,2,19.6,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,55,SAI,Carlos Sainz,Ferrari,1,21.3,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,55,SAI,Carlos Sainz,Ferrari,2,19.7,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,81,PIA,Oscar Piastri,McLaren,1,21.9,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,81,PIA,Oscar Piastri,McLaren,2,19.0,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,1,22.0,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,2,19.4,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,1,21.8,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,2,19.3,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,44,HAM,Lewis Hamilton,Mercedes,1,23.3,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,44,HAM,Lewis Hamilton,Mercedes,2,23.8,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,22,TSU,Yuki Tsunoda,RB,1,21.2,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,22,TSU,Yuki Tsunoda,RB,2,23.3,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,10,GAS,Pierre Gasly,Alpine,1,21.0,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,10,GAS,Pierre Gasly,Alpine,2,23.7,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,2,SAR,Logan Sargeant,Williams,1,21.6,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,2,SAR,Logan Sargeant,Williams,2,23.8,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,1,20.9,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,2,23.8,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,63,RUS,George Russell,Mercedes,1,22.9,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,63,RUS,George Russell,Mercedes,2,24.6,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,1,23.2,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,2,23.8,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,23,ALB,Alexander Albon,Williams,1,22.2,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,23,ALB,Alexander Albon,Williams,2,24.0,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,31,OCO,Esteban Ocon,Alpine,1,40.3,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,31,OCO,Esteban Ocon,Alpine,2,23.9,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,14,ALO,Fernando Alonso,Aston Martin,1,35.3,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,14,ALO,Fernando Alonso,Aston Martin,2,22.8,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,14,ALO,Fernando Alonso,Aston Martin,18,20.8,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,23,ALB,Alexander Albon,Williams,10,22.8,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,23,ALB,Alexander Albon,Williams,53,22.5,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,18,STR,Lance Stroll,Aston Martin,11,23.0,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,18,STR,Lance Stroll,Aston Martin,28,22.6,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,2,SAR,Logan Sargeant,Williams,11,22.6,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,11,23.7,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,29,22.7,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,12,23.0,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,28,22.4,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,10,GAS,Pierre Gasly,Alpine,12,22.4,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,11,PER,Sergio Perez,Red Bull Racing,17,21.6,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,11,PER,Sergio Perez,Red Bull Racing,28,22.3,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,16,LEC,Charles Leclerc,Ferrari,19,21.8,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,31,OCO,Esteban Ocon,Alpine,22,22.6,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,14,ALO,Fernando Alonso,Aston Martin,22,22.3,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,22,23.2,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,28,29.7,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,31,30.7,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,1,VER,Max Verstappen,Red Bull Racing,23,22.1,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,63,RUS,George Russell,Mercedes,24,22.8,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,44,HAM,Lewis Hamilton,Mercedes,26,22.1,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,81,PIA,Oscar Piastri,McLaren,27,22.2,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,81,PIA,Oscar Piastri,McLaren,40,30.4,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,55,SAI,Carlos Sainz,Ferrari,27,22.8,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,22,TSU,Yuki Tsunoda,RB,28,22.1,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,28,23.0,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,3,RIC,Daniel Ricciardo,RB,28,22.5,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,4,NOR,Lando Norris,McLaren,29,22.0,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,7,31.3,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,40,30.4,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,59,29.9,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,23,ALB,Alexander Albon,Williams,8,30.0,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,23,ALB,Alexander Albon,Williams,9,33.1,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,23,ALB,Alexander Albon,Williams,23,38.4,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,23,ALB,Alexander Albon,Williams,28,31.1,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,10,GAS,Pierre Gasly,Alpine,8,30.0,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,10,GAS,Pierre Gasly,Alpine,30,30.6,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,8,30.2,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,3,RIC,Daniel Ricciardo,RB,11,30.0,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,22,TSU,Yuki Tsunoda,RB,12,29.6,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,13,29.7,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,63,RUS,George Russell,Mercedes,21,29.6,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,63,RUS,George Russell,Mercedes,52,29.6,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,4,NOR,Lando Norris,McLaren,22,29.9,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,81,PIA,Oscar Piastri,McLaren,23,29.7,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,24,30.4,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,25,30.1,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,31,OCO,Esteban Ocon,Alpine,25,30.6,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,55,SAI,Carlos Sainz,Ferrari,27,30.5,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,44,HAM,Lewis Hamilton,Mercedes,27,29.5,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,2,SAR,Logan Sargeant,Williams,31,31.0,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,33,30.2,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,11,PER,Sergio Perez,Red Bull Racing,37,29.6,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,18,STR,Lance Stroll,Aston Martin,37,29.9,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,37,31.3,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,2358.0,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,81,PIA,Oscar Piastri,McLaren,1,2357.6,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,55,SAI,Carlos Sainz,Ferrari,1,2327.0,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,4,NOR,Lando Norris,McLaren,1,2365.5,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,63,RUS,George Russell,Mercedes,1,2369.3,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,1,2372.6,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,52,23.8,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,44,HAM,Lewis Hamilton,Mercedes,1,2375.3,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,44,HAM,Lewis Hamilton,Mercedes,51,24.2,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,22,TSU,Yuki Tsunoda,RB,1,2377.5,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,23,ALB,Alexander Albon,Williams,1,2381.3,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,10,GAS,Pierre Gasly,Alpine,1,2381.8,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,18,STR,Lance Stroll,Aston Martin,1,2383.5,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,18,STR,Lance Stroll,Aston Martin,42,24.1,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,18,STR,Lance Stroll,Aston Martin,48,28.2,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,3,RIC,Daniel Ricciardo,RB,1,2385.8,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,1,2389.4,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,2,SAR,Logan Sargeant,Williams,1,2391.6,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,2,SAR,Logan Sargeant,Williams,57,24.3,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,1,2394.0,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,15,24.2,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,1,2386.4,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,70,24.3,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,7,30.4,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,25,26.7,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,41,24.8,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,54,26.8,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,12,24.2,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,25,24.6,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,44,24.7,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,24,25.5,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,44,65.5,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,52,28.3,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,1,VER,Max Verstappen,Red Bull Racing,25,24.3,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,1,VER,Max Verstappen,Red Bull Racing,45,24.2,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,63,RUS,George Russell,Mercedes,25,24.0,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,63,RUS,George Russell,Mercedes,45,25.4,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,63,RUS,George Russell,Mercedes,54,28.1,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,81,PIA,Oscar Piastri,McLaren,25,23.9,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,81,PIA,Oscar Piastri,McLaren,44,23.4,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,44,HAM,Lewis Hamilton,Mercedes,25,23.7,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,44,HAM,Lewis Hamilton,Mercedes,43,24.2,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,44,HAM,Lewis Hamilton,Mercedes,54,28.8,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,14,ALO,Fernando Alonso,Aston Martin,25,25.7,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,14,ALO,Fernando Alonso,Aston Martin,44,24.3,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,18,STR,Lance Stroll,Aston Martin,25,24.2,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,18,STR,Lance Stroll,Aston Martin,44,25.0,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,23,ALB,Alexander Albon,Williams,25,24.7,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,23,ALB,Alexander Albon,Williams,44,24.8,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,16,LEC,Charles Leclerc,Ferrari,25,24.0,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,16,LEC,Charles Leclerc,Ferrari,28,47.1,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,16,LEC,Charles Leclerc,Ferrari,31,24.6,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,55,SAI,Carlos Sainz,Ferrari,25,27.6,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,55,SAI,Carlos Sainz,Ferrari,43,24.1,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,10,GAS,Pierre Gasly,Alpine,25,24.9,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,10,GAS,Pierre Gasly,Alpine,40,24.4,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,11,PER,Sergio Perez,Red Bull Racing,25,33.7,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,11,PER,Sergio Perez,Red Bull Racing,43,24.4,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,4,NOR,Lando Norris,McLaren,26,23.4,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,4,NOR,Lando Norris,McLaren,47,23.9,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,3,RIC,Daniel Ricciardo,RB,26,30.2,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,3,RIC,Daniel Ricciardo,RB,43,23.8,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,42,24.9,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,22,TSU,Yuki Tsunoda,RB,44,25.5,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,31,OCO,Esteban Ocon,Alpine,44,24.4,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,9,22.5,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,41,24.2,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,22,TSU,Yuki Tsunoda,RB,9,22.0,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,22,TSU,Yuki Tsunoda,RB,27,22.0,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,22,TSU,Yuki Tsunoda,RB,44,22.5,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,10,23.3,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,29,28.9,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,11,22.7,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,28,22.9,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,12,22.7,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,38,22.5,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,31,OCO,Esteban Ocon,Alpine,13,21.8,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,31,OCO,Esteban Ocon,Alpine,37,21.9,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,11,PER,Sergio Perez,Red Bull Racing,13,22.1,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,11,PER,Sergio Perez,Red Bull Racing,31,21.4,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,11,PER,Sergio Perez,Red Bull Racing,49,21.4,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,10,GAS,Pierre Gasly,Alpine,14,26.0,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,10,GAS,Pierre Gasly,Alpine,38,21.6,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,2,SAR,Logan Sargeant,Williams,14,22.4,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,2,SAR,Logan Sargeant,Williams,34,22.5,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,63,RUS,George Russell,Mercedes,15,25.0,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,63,RUS,George Russell,Mercedes,36,22.7,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,55,SAI,Carlos Sainz,Ferrari,15,22.1,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,55,SAI,Carlos Sainz,Ferrari,36,22.2,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,44,HAM,Lewis Hamilton,Mercedes,16,21.8,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,44,HAM,Lewis Hamilton,Mercedes,43,21.6,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,3,RIC,Daniel Ricciardo,RB,16,22.3,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,3,RIC,Daniel Ricciardo,RB,42,22.1,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,17,21.5,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,44,22.3,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,18,STR,Lance Stroll,Aston Martin,17,21.8,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,18,STR,Lance Stroll,Aston Martin,37,23.3,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,23,ALB,Alexander Albon,Williams,18,23.2,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,23,ALB,Alexander Albon,Williams,43,21.8,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,19,21.9,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,45,22.5,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,81,PIA,Oscar Piastri,McLaren,21,22.2,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,81,PIA,Oscar Piastri,McLaren,46,22.4,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,4,NOR,Lando Norris,McLaren,23,21.6,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,4,NOR,Lando Norris,McLaren,47,22.6,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,24,22.2,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,47,21.6,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,1,31.9,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,16,21.6,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,33,22.2,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,51,20.9,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,2,SAR,Logan Sargeant,Williams,1,31.7,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,2,SAR,Logan Sargeant,Williams,20,22.5,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,2,SAR,Logan Sargeant,Williams,49,22.0,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,10,21.5,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,38,21.8,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,3,RIC,Daniel Ricciardo,RB,10,21.5,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,3,RIC,Daniel Ricciardo,RB,37,21.0,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,11,22.3,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,39,21.8,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,11,21.4,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,35,33.9,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,68,22.4,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,23,ALB,Alexander Albon,Williams,12,21.8,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,23,ALB,Alexander Albon,Williams,39,21.6,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,31,OCO,Esteban Ocon,Alpine,19,22.2,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,31,OCO,Esteban Ocon,Alpine,43,21.2,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,19,21.9,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,42,21.9,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,10,GAS,Pierre Gasly,Alpine,20,21.4,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,10,GAS,Pierre Gasly,Alpine,42,22.0,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,18,STR,Lance Stroll,Aston Martin,20,21.3,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,18,STR,Lance Stroll,Aston Martin,43,21.3,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,44,HAM,Lewis Hamilton,Mercedes,21,21.5,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,44,HAM,Lewis Hamilton,Mercedes,53,27.2,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,11,PER,Sergio Perez,Red Bull Racing,21,21.2,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,11,PER,Sergio Perez,Red Bull Racing,51,27.5,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,22,TSU,Yuki Tsunoda,RB,21,21.2,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,22,TSU,Yuki Tsunoda,RB,44,23.4,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,63,RUS,George Russell,Mercedes,22,21.6,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,63,RUS,George Russell,Mercedes,46,21.2,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,55,SAI,Carlos Sainz,Ferrari,22,21.2,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,55,SAI,Carlos Sainz,Ferrari,47,21.2,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,23,21.8,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,51,25.8,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,64,22.7,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,4,NOR,Lando Norris,McLaren,23,21.6,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,4,NOR,Lando Norris,McLaren,51,21.4,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,81,PIA,Oscar Piastri,McLaren,25,20.9,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,81,PIA,Oscar Piastri,McLaren,51,20.7,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,28,23.1,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,51,21.5,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,12,29.1,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,19,29.8,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,26,29.1,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,37,33.0,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,19,28.4,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,27,29.2,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,37,29.1,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,11,PER,Sergio Perez,Red Bull Racing,19,28.3,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,11,PER,Sergio Perez,Red Bull Racing,28,32.3,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,11,PER,Sergio Perez,Red Bull Racing,37,29.3,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,11,PER,Sergio Perez,Red Bull Racing,47,28.8,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,31,OCO,Esteban Ocon,Alpine,19,28.4,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,31,OCO,Esteban Ocon,Alpine,21,28.2,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,31,OCO,Esteban Ocon,Alpine,26,29.2,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,31,OCO,Esteban Ocon,Alpine,38,29.0,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,1,VER,Max Verstappen,Red Bull Racing,26,28.3,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,1,VER,Max Verstappen,Red Bull Racing,38,29.0,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,55,SAI,Carlos Sainz,Ferrari,26,29.1,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,55,SAI,Carlos Sainz,Ferrari,39,29.0,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,55,SAI,Carlos Sainz,Ferrari,50,28.7,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,26,29.4,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,39,30.2,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,18,STR,Lance Stroll,Aston Martin,26,29.0,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,18,STR,Lance Stroll,Aston Martin,39,29.4,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,3,RIC,Daniel Ricciardo,RB,26,28.8,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,3,RIC,Daniel Ricciardo,RB,37,29.8,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,26,30.6,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,37,31.5,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,4,NOR,Lando Norris,McLaren,27,28.6,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,4,NOR,Lando Norris,McLaren,39,30.3,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,44,HAM,Lewis Hamilton,Mercedes,27,28.9,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,44,HAM,Lewis Hamilton,Mercedes,38,30.0,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,63,RUS,George Russell,Mercedes,27,32.0,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,27,29.3,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,38,29.6,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,22,TSU,Yuki Tsunoda,RB,27,30.0,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,22,TSU,Yuki Tsunoda,RB,38,29.6,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,23,ALB,Alexander Albon,Williams,27,34.7,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,23,ALB,Alexander Albon,Williams,38,29.4,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,27,30.3,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,37,29.8,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,2,SAR,Logan Sargeant,Williams,27,32.8,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,2,SAR,Logan Sargeant,Williams,38,29.4,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,81,PIA,Oscar Piastri,McLaren,28,29.5,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,81,PIA,Oscar Piastri,McLaren,38,29.2,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,2,22.2,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,29,22.4,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,23,ALB,Alexander Albon,Williams,6,22.0,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,23,ALB,Alexander Albon,Williams,29,23.4,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,6,21.8,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,34,22.5,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,31,OCO,Esteban Ocon,Alpine,6,21.8,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,31,OCO,Esteban Ocon,Alpine,30,21.4,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,31,OCO,Esteban Ocon,Alpine,64,21.3,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,7,22.5,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,37,21.8,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,3,RIC,Daniel Ricciardo,RB,7,21.0,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,3,RIC,Daniel Ricciardo,RB,28,21.3,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,7,21.9,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,36,22.1,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,2,SAR,Logan Sargeant,Williams,8,21.7,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,2,SAR,Logan Sargeant,Williams,33,21.3,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,2,SAR,Logan Sargeant,Williams,63,21.9,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,18,STR,Lance Stroll,Aston Martin,14,23.2,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,18,STR,Lance Stroll,Aston Martin,45,22.2,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,44,HAM,Lewis Hamilton,Mercedes,16,21.3,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,44,HAM,Lewis Hamilton,Mercedes,40,21.9,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,16,22.1,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,45,21.9,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,4,NOR,Lando Norris,McLaren,17,21.8,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,4,NOR,Lando Norris,McLaren,45,21.2,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,81,PIA,Oscar Piastri,McLaren,18,21.6,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,81,PIA,Oscar Piastri,McLaren,47,21.8,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,21,22.1,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,49,21.3,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,55,SAI,Carlos Sainz,Ferrari,21,21.6,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,55,SAI,Carlos Sainz,Ferrari,47,21.4,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,23,21.8,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,40,21.7,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,11,PER,Sergio Perez,Red Bull Racing,28,21.3,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,11,PER,Sergio Perez,Red Bull Racing,47,21.0,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,10,GAS,Pierre Gasly,Alpine,28,21.4,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,22,TSU,Yuki Tsunoda,RB,29,21.4,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,63,RUS,George Russell,Mercedes,33,21.3,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,63,RUS,George Russell,Mercedes,53,21.3,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,7,23.5,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,20,23.2,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,23,ALB,Alexander Albon,Williams,8,23.6,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,23,ALB,Alexander Albon,Williams,23,23.1,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,3,RIC,Daniel Ricciardo,RB,8,22.6,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,3,RIC,Daniel Ricciardo,RB,21,22.3,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,2,SAR,Logan Sargeant,Williams,8,23.3,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,2,SAR,Logan Sargeant,Williams,24,23.6,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,10,GAS,Pierre Gasly,Alpine,9,22.9,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,10,GAS,Pierre Gasly,Alpine,28,22.8,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,63,RUS,George Russell,Mercedes,10,22.6,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,10,23.2,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,28,22.9,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,44,HAM,Lewis Hamilton,Mercedes,11,23.1,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,44,HAM,Lewis Hamilton,Mercedes,26,22.7,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,11,PER,Sergio Perez,Red Bull Racing,11,22.6,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,11,PER,Sergio Perez,Red Bull Racing,21,22.6,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,11,PER,Sergio Perez,Red Bull Racing,42,22.6,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,81,PIA,Oscar Piastri,McLaren,11,22.6,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,81,PIA,Oscar Piastri,McLaren,30,24.1,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,11,23.1,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,35,22.9,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,12,22.9,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,25,23.3,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,31,OCO,Esteban Ocon,Alpine,12,23.3,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,31,OCO,Esteban Ocon,Alpine,30,23.5,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,18,STR,Lance Stroll,Aston Martin,12,23.0,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,13,23.0,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,4,NOR,Lando Norris,McLaren,15,22.6,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,4,NOR,Lando Norris,McLaren,29,22.6,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,22,TSU,Yuki Tsunoda,RB,15,23.4,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,17,23.6,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,55,SAI,Carlos Sainz,Ferrari,20,23.0,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,55,SAI,Carlos Sainz,Ferrari,28,23.0,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,23,ALB,Alexander Albon,Williams,12,21.2,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,23,ALB,Alexander Albon,Williams,54,21.0,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,14,21.6,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,22,TSU,Yuki Tsunoda,RB,14,21.2,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,22,TSU,Yuki Tsunoda,RB,32,20.8,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,15,21.0,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,43,21.2,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,18,21.2,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,51,22.0,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,2,SAR,Logan Sargeant,Williams,22,22.0,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,44,HAM,Lewis Hamilton,Mercedes,23,21.1,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,44,HAM,Lewis Hamilton,Mercedes,48,21.0,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,24,20.8,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,63,RUS,George Russell,Mercedes,25,21.8,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,63,RUS,George Russell,Mercedes,54,21.1,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,27,20.7,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,4,NOR,Lando Norris,McLaren,28,21.5,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,11,PER,Sergio Perez,Red Bull Racing,29,22.9,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,3,RIC,Daniel Ricciardo,RB,29,20.9,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,55,SAI,Carlos Sainz,Ferrari,30,20.8,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,18,STR,Lance Stroll,Aston Martin,30,21.3,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,31,OCO,Esteban Ocon,Alpine,30,21.0,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,31,21.3,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,10,GAS,Pierre Gasly,Alpine,32,22.6,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,81,PIA,Oscar Piastri,McLaren,33,20.9,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,40,21.4,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,5,38.8,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,32,36.5,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,10,GAS,Pierre Gasly,Alpine,10,24.3,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,10,GAS,Pierre Gasly,Alpine,30,24.2,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,63,RUS,George Russell,Mercedes,11,32.6,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,63,RUS,George Russell,Mercedes,33,26.2,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,3,RIC,Daniel Ricciardo,RB,11,30.3,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,12,24.8,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,35,24.5,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,4,NOR,Lando Norris,McLaren,14,24.1,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,4,NOR,Lando Norris,McLaren,32,24.8,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,14,25.6,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,15,24.5,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,44,HAM,Lewis Hamilton,Mercedes,15,24.4,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,44,HAM,Lewis Hamilton,Mercedes,37,24.1,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,15,27.1,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,81,PIA,Oscar Piastri,McLaren,16,23.7,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,81,PIA,Oscar Piastri,McLaren,38,24.6,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,43,COL,Franco Colapinto,Williams,16,25.1,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,23,ALB,Alexander Albon,Williams,17,24.8,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,55,SAI,Carlos Sainz,Ferrari,19,24.3,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,18,STR,Lance Stroll,Aston Martin,19,24.9,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,18,STR,Lance Stroll,Aston Martin,36,24.2,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,18,STR,Lance Stroll,Aston Martin,50,25.2,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,22,28.1,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,41,24.1,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,11,PER,Sergio Perez,Red Bull Racing,23,24.7,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,11,PER,Sergio Perez,Red Bull Racing,35,24.0,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,31,OCO,Esteban Ocon,Alpine,31,24.1,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,33,24.4,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,18,STR,Lance Stroll,Aston Martin,1,21.1,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,18,STR,Lance Stroll,Aston Martin,22,20.2,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,43,COL,Franco Colapinto,Williams,10,20.5,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,14,ALO,Fernando Alonso,Aston Martin,11,20.0,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,11,20.0,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,1,VER,Max Verstappen,Red Bull Racing,12,21.1,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,1,VER,Max Verstappen,Red Bull Racing,49,20.7,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,63,RUS,George Russell,Mercedes,12,19.9,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,44,HAM,Lewis Hamilton,Mercedes,12,21.2,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,22,TSU,Yuki Tsunoda,RB,12,20.9,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,11,PER,Sergio Perez,Red Bull Racing,13,20.6,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,50,BEA,Oliver Bearman,Haas F1 Team,14,21.2,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,81,PIA,Oscar Piastri,McLaren,15,20.1,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,15,21.6,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,16,LEC,Charles Leclerc,Ferrari,16,20.6,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,55,SAI,Carlos Sainz,Ferrari,17,21.4,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,23,ALB,Alexander Albon,Williams,31,20.2,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,34,20.5,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,4,NOR,Lando Norris,McLaren,37,19.7,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,3,RIC,Daniel Ricciardo,RB,49,21.9,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,31,OCO,Esteban Ocon,Alpine,49,20.6,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,10,GAS,Pierre Gasly,Alpine,50,20.2,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,3,RIC,Daniel Ricciardo,RB,10,30.3,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,3,RIC,Daniel Ricciardo,RB,46,29.0,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,3,RIC,Daniel Ricciardo,RB,58,29.6,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,23,ALB,Alexander Albon,Williams,11,29.1,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,55,SAI,Carlos Sainz,Ferrari,13,29.3,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,44,HAM,Lewis Hamilton,Mercedes,17,29.2,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,14,ALO,Fernando Alonso,Aston Martin,25,29.2,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,18,STR,Lance Stroll,Aston Martin,26,29.8,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,63,RUS,George Russell,Mercedes,27,28.7,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,11,PER,Sergio Perez,Red Bull Racing,28,28.9,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,28,29.7,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,49,31.2,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,1,VER,Max Verstappen,Red Bull Racing,29,29.6,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,29,29.8,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,43,COL,Franco Colapinto,Williams,29,29.7,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,31,OCO,Esteban Ocon,Alpine,29,29.6,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,4,NOR,Lando Norris,McLaren,30,29.0,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,22,TSU,Yuki Tsunoda,RB,33,29.6,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,33,30.4,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,34,29.3,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,16,LEC,Charles Leclerc,Ferrari,36,29.0,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,10,GAS,Pierre Gasly,Alpine,37,31.5,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,81,PIA,Oscar Piastri,McLaren,38,29.1,
+2024,19,United States,Race,2024-10-20T19:00:00Z,23,ALB,Alexander Albon,Williams,3,35.0,12.5
+2024,19,United States,Race,2024-10-20T19:00:00Z,23,ALB,Alexander Albon,Williams,33,24.4,3.0
+2024,19,United States,Race,2024-10-20T19:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,13,24.4,2.8
+2024,19,United States,Race,2024-10-20T19:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,35,24.9,3.0
+2024,19,United States,Race,2024-10-20T19:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,15,24.4,2.9
+2024,19,United States,Race,2024-10-20T19:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,17,24.0,2.6
+2024,19,United States,Race,2024-10-20T19:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,38,24.1,3.0
+2024,19,United States,Race,2024-10-20T19:00:00Z,10,GAS,Pierre Gasly,Alpine,18,28.2,6.9
+2024,19,United States,Race,2024-10-20T19:00:00Z,22,TSU,Yuki Tsunoda,RB,18,24.2,2.6
+2024,19,United States,Race,2024-10-20T19:00:00Z,55,SAI,Carlos Sainz,Ferrari,21,24.0,2.6
+2024,19,United States,Race,2024-10-20T19:00:00Z,1,VER,Max Verstappen,Red Bull Racing,25,24.2,2.7
+2024,19,United States,Race,2024-10-20T19:00:00Z,16,LEC,Charles Leclerc,Ferrari,26,23.8,2.5
+2024,19,United States,Race,2024-10-20T19:00:00Z,11,PER,Sergio Perez,Red Bull Racing,26,23.6,2.3
+2024,19,United States,Race,2024-10-20T19:00:00Z,14,ALO,Fernando Alonso,Aston Martin,26,24.2,2.7
+2024,19,United States,Race,2024-10-20T19:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,27,24.5,3.0
+2024,19,United States,Race,2024-10-20T19:00:00Z,18,STR,Lance Stroll,Aston Martin,27,26.4,4.7
+2024,19,United States,Race,2024-10-20T19:00:00Z,4,NOR,Lando Norris,McLaren,31,23.7,2.2
+2024,19,United States,Race,2024-10-20T19:00:00Z,31,OCO,Esteban Ocon,Alpine,31,24.2,2.5
+2024,19,United States,Race,2024-10-20T19:00:00Z,31,OCO,Esteban Ocon,Alpine,51,26.2,4.6
+2024,19,United States,Race,2024-10-20T19:00:00Z,81,PIA,Oscar Piastri,McLaren,32,24.1,2.6
+2024,19,United States,Race,2024-10-20T19:00:00Z,30,LAW,Liam Lawson,RB,36,23.8,2.5
+2024,19,United States,Race,2024-10-20T19:00:00Z,43,COL,Franco Colapinto,Williams,39,24.0,3.3
+2024,19,United States,Race,2024-10-20T19:00:00Z,63,RUS,George Russell,Mercedes,40,29.3,8.0
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,11,PER,Sergio Perez,Red Bull Racing,20,27.7,8.1
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,11,PER,Sergio Perez,Red Bull Racing,43,22.2,2.6
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,11,PER,Sergio Perez,Red Bull Racing,68,21.9,2.1
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,1,VER,Max Verstappen,Red Bull Racing,26,43.7,24.0
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,18,STR,Lance Stroll,Aston Martin,26,22.6,2.5
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,44,HAM,Lewis Hamilton,Mercedes,28,22.5,3.1
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,10,GAS,Pierre Gasly,Alpine,28,23.2,3.5
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,29,23.1,3.2
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,4,NOR,Lando Norris,McLaren,30,22.1,2.3
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,30,23.3,3.8
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,16,LEC,Charles Leclerc,Ferrari,31,22.9,3.1
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,16,LEC,Charles Leclerc,Ferrari,69,22.7,2.8
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,63,RUS,George Russell,Mercedes,31,22.5,2.8
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,55,SAI,Carlos Sainz,Ferrari,32,22.2,2.7
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,81,PIA,Oscar Piastri,McLaren,39,21.8,2.0
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,30,LAW,Liam Lawson,RB,39,22.6,2.9
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,30,LAW,Liam Lawson,RB,65,30.3,10.4
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,43,22.9,2.9
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,43,COL,Franco Colapinto,Williams,47,23.9,4.4
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,31,OCO,Esteban Ocon,Alpine,48,23.2,3.2
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,49,22.5,2.5
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,16,LEC,Charles Leclerc,Ferrari,24,24.6,2.6
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,16,LEC,Charles Leclerc,Ferrari,32,1420.2,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,25,25.4,2.9
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,27,59.0,36.0
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,29,28.6,6.1
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,43,COL,Franco Colapinto,Williams,26,25.3,3.5
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,43,COL,Franco Colapinto,Williams,30,25.2,3.3
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,81,PIA,Oscar Piastri,McLaren,27,26.1,2.7
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,81,PIA,Oscar Piastri,McLaren,32,1420.2,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,14,ALO,Fernando Alonso,Aston Martin,27,25.1,2.6
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,14,ALO,Fernando Alonso,Aston Martin,32,1422.8,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,44,HAM,Lewis Hamilton,Mercedes,27,25.2,2.7
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,44,HAM,Lewis Hamilton,Mercedes,32,1425.7,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,55,SAI,Carlos Sainz,Ferrari,27,25.9,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,55,SAI,Carlos Sainz,Ferrari,32,1424.6,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,50,BEA,Oliver Bearman,Haas F1 Team,27,35.7,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,50,BEA,Oliver Bearman,Haas F1 Team,32,1424.7,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,11,PER,Sergio Perez,Red Bull Racing,27,26.6,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,11,PER,Sergio Perez,Red Bull Racing,32,1425.2,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,27,25.2,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,28,27.1,3.7
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,31,1283.1,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,32,68.5,38.3
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,63,RUS,George Russell,Mercedes,28,25.6,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,63,RUS,George Russell,Mercedes,32,1415.8,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,4,NOR,Lando Norris,McLaren,28,24.7,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,4,NOR,Lando Norris,McLaren,32,1415.3,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,22,TSU,Yuki Tsunoda,RB,28,25.4,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,22,TSU,Yuki Tsunoda,RB,32,1419.0,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,30,LAW,Liam Lawson,RB,28,28.2,5.4
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,30,LAW,Liam Lawson,RB,32,1422.7,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,31,OCO,Esteban Ocon,Alpine,32,1408.6,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,1,VER,Max Verstappen,Red Bull Racing,32,1409.3,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,10,GAS,Pierre Gasly,Alpine,32,1407.5,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,77,BOT,Valtteri Bottas,Kick Sauber,32,1422.0,
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,14,ALO,Fernando Alonso,Aston Martin,4,21.4,2.6
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,14,ALO,Fernando Alonso,Aston Martin,24,21.4,2.9
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,16,LEC,Charles Leclerc,Ferrari,9,21.3,2.5
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,16,LEC,Charles Leclerc,Ferrari,31,21.6,2.9
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,4,NOR,Lando Norris,McLaren,9,21.2,2.5
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,4,NOR,Lando Norris,McLaren,30,20.7,2.1
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,4,NOR,Lando Norris,McLaren,48,21.1,2.5
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,23,ALB,Alexander Albon,Williams,9,22.0,3.3
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,18,STR,Lance Stroll,Aston Martin,9,34.9,14.6
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,18,STR,Lance Stroll,Aston Martin,28,21.6,2.6
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,55,SAI,Carlos Sainz,Ferrari,10,21.0,2.3
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,55,SAI,Carlos Sainz,Ferrari,28,20.9,2.2
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,22,TSU,Yuki Tsunoda,RB,10,21.2,2.3
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,22,TSU,Yuki Tsunoda,RB,29,21.2,2.5
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,10,GAS,Pierre Gasly,Alpine,10,22.2,3.3
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,81,PIA,Oscar Piastri,McLaren,10,27.7,8.9
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,81,PIA,Oscar Piastri,McLaren,25,21.1,2.4
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,1,VER,Max Verstappen,Red Bull Racing,11,20.7,2.0
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,1,VER,Max Verstappen,Red Bull Racing,27,22.3,3.4
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,31,OCO,Esteban Ocon,Alpine,11,15.7,
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,31,OCO,Esteban Ocon,Alpine,12,21.1,2.4
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,31,OCO,Esteban Ocon,Alpine,45,21.9,2.9
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,11,23.0,3.9
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,34,21.8,2.8
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,30,LAW,Liam Lawson,RB,11,21.0,2.5
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,30,LAW,Liam Lawson,RB,38,20.6,2.3
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,63,RUS,George Russell,Mercedes,12,21.1,2.4
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,63,RUS,George Russell,Mercedes,32,21.0,2.4
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,44,HAM,Lewis Hamilton,Mercedes,13,21.1,2.7
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,44,HAM,Lewis Hamilton,Mercedes,27,21.4,2.6
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,14,21.5,2.6
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,33,21.7,2.8
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,43,COL,Franco Colapinto,Williams,16,21.2,2.7
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,43,COL,Franco Colapinto,Williams,26,21.2,2.7
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,11,PER,Sergio Perez,Red Bull Racing,17,21.3,2.4
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,11,PER,Sergio Perez,Red Bull Racing,32,21.0,2.4
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,17,22.0,2.6
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,17,21.6,2.7
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,35,22.8,3.9
+2024,23,Qatar,Sprint,2024-11-30T14:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,10,28.4,2.5
+2024,23,Qatar,Sprint,2024-11-30T14:00:00Z,11,PER,Sergio Perez,Red Bull Racing,14,38.3,11.1
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,18,STR,Lance Stroll,Aston Martin,1,29.8,3.4
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,18,STR,Lance Stroll,Aston Martin,7,41.7,15.2
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,1,33.0,6.3
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,31,28.3,2.6
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,36,23.8,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,37,37.6,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,63,RUS,George Russell,Mercedes,23,32.3,7.0
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,63,RUS,George Russell,Mercedes,35,27.9,2.6
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,63,RUS,George Russell,Mercedes,36,22.7,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,63,RUS,George Russell,Mercedes,37,34.0,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,24,29.0,2.4
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,35,29.0,3.2
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,36,28.1,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,27,28.5,2.9
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,36,22.6,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,37,33.3,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,81,PIA,Oscar Piastri,McLaren,34,27.8,3.3
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,81,PIA,Oscar Piastri,McLaren,36,22.8,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,81,PIA,Oscar Piastri,McLaren,37,29.3,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,55,SAI,Carlos Sainz,Ferrari,34,36.1,9.8
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,55,SAI,Carlos Sainz,Ferrari,36,22.7,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,55,SAI,Carlos Sainz,Ferrari,37,34.3,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,1,VER,Max Verstappen,Red Bull Racing,35,28.3,2.5
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,1,VER,Max Verstappen,Red Bull Racing,36,23.8,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,1,VER,Max Verstappen,Red Bull Racing,37,22.7,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,44,HAM,Lewis Hamilton,Mercedes,34,37.9,10.4
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,44,HAM,Lewis Hamilton,Mercedes,35,23.4,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,44,HAM,Lewis Hamilton,Mercedes,36,26.8,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,44,HAM,Lewis Hamilton,Mercedes,47,22.7,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,4,NOR,Lando Norris,McLaren,35,28.0,3.3
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,4,NOR,Lando Norris,McLaren,36,25.5,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,4,NOR,Lando Norris,McLaren,37,28.7,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,4,NOR,Lando Norris,McLaren,45,36.1,10.8
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,16,LEC,Charles Leclerc,Ferrari,35,28.5,2.7
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,16,LEC,Charles Leclerc,Ferrari,36,25.6,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,16,LEC,Charles Leclerc,Ferrari,37,28.9,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,11,PER,Sergio Perez,Red Bull Racing,35,28.1,2.2
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,11,PER,Sergio Perez,Red Bull Racing,36,22.7,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,11,PER,Sergio Perez,Red Bull Racing,37,29.4,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,10,GAS,Pierre Gasly,Alpine,35,28.8,3.2
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,10,GAS,Pierre Gasly,Alpine,36,22.7,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,10,GAS,Pierre Gasly,Alpine,37,30.4,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,14,ALO,Fernando Alonso,Aston Martin,35,28.6,2.7
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,14,ALO,Fernando Alonso,Aston Martin,36,28.6,2.6
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,14,ALO,Fernando Alonso,Aston Martin,37,32.8,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,35,29.1,3.0
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,36,23.2,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,37,34.8,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,22,TSU,Yuki Tsunoda,RB,35,29.0,3.1
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,22,TSU,Yuki Tsunoda,RB,36,22.7,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,22,TSU,Yuki Tsunoda,RB,37,35.8,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,22,TSU,Yuki Tsunoda,RB,40,29.3,3.4
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,23,ALB,Alexander Albon,Williams,35,29.2,3.8
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,23,ALB,Alexander Albon,Williams,36,22.7,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,23,ALB,Alexander Albon,Williams,37,36.5,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,23,ALB,Alexander Albon,Williams,55,39.7,14.2
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,30,LAW,Liam Lawson,RB,35,45.0,14.0
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,30,LAW,Liam Lawson,RB,36,22.7,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,30,LAW,Liam Lawson,RB,37,26.7,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,30,LAW,Liam Lawson,RB,40,34.7,3.5
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,43,COL,Franco Colapinto,Williams,3,24.9,4.9
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,81,PIA,Oscar Piastri,McLaren,4,23.6,4.4
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,81,PIA,Oscar Piastri,McLaren,32,32.8,13.4
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,77,BOT,Valtteri Bottas,Kick Sauber,6,41.1,21.5
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,18,STR,Lance Stroll,Aston Martin,11,23.3,4.0
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,18,STR,Lance Stroll,Aston Martin,32,22.1,2.6
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,12,26.4,7.2
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,29,21.7,2.6
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,30,22.8,2.9
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,20,MAG,Kevin Magnussen,Haas F1 Team,55,22.1,2.8
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,12,23.0,3.5
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,24,ZHO,Guanyu Zhou,Kick Sauber,39,28.8,9.2
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,23,ALB,Alexander Albon,Williams,12,22.1,3.3
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,27,HUL,Nico Hulkenberg,Haas F1 Team,13,21.5,2.5
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,13,23.3,4.3
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,37,22.4,3.4
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,10,GAS,Pierre Gasly,Alpine,14,22.1,2.6
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,20,21.9,2.7
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,22,TSU,Yuki Tsunoda,RB,22,21.9,2.4
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,61,DOO,Jack Doohan,Alpine,22,22.1,2.6
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,30,LAW,Liam Lawson,RB,23,23.4,4.2
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,30,LAW,Liam Lawson,RB,24,22.6,3.5
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,30,LAW,Liam Lawson,RB,29,32.3,12.2
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,55,SAI,Carlos Sainz,Ferrari,25,21.3,2.2
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,4,NOR,Lando Norris,McLaren,26,21.3,2.0
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,63,RUS,George Russell,Mercedes,26,21.7,2.4
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,29,32.7,13.5
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,44,HAM,Lewis Hamilton,Mercedes,34,21.7,2.5
+2025,1,Australia,Race,2025-03-16T04:00:00Z,4,NOR,Lando Norris,McLaren,2,13.3,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,4,NOR,Lando Norris,McLaren,3,12.9,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,4,NOR,Lando Norris,McLaren,4,12.8,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,4,NOR,Lando Norris,McLaren,34,18.5,2.7
+2025,1,Australia,Race,2025-03-16T04:00:00Z,4,NOR,Lando Norris,McLaren,44,18.0,3.1
+2025,1,Australia,Race,2025-03-16T04:00:00Z,1,VER,Max Verstappen,Red Bull Racing,2,13.4,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,1,VER,Max Verstappen,Red Bull Racing,3,13.7,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,1,VER,Max Verstappen,Red Bull Racing,4,12.9,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,1,VER,Max Verstappen,Red Bull Racing,34,18.7,2.7
+2025,1,Australia,Race,2025-03-16T04:00:00Z,1,VER,Max Verstappen,Red Bull Racing,46,18.7,2.5
+2025,1,Australia,Race,2025-03-16T04:00:00Z,81,PIA,Oscar Piastri,McLaren,2,13.0,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,81,PIA,Oscar Piastri,McLaren,3,13.8,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,81,PIA,Oscar Piastri,McLaren,4,12.8,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,81,PIA,Oscar Piastri,McLaren,34,19.7,3.8
+2025,1,Australia,Race,2025-03-16T04:00:00Z,81,PIA,Oscar Piastri,McLaren,44,19.9,4.1
+2025,1,Australia,Race,2025-03-16T04:00:00Z,63,RUS,George Russell,Mercedes,2,13.6,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,63,RUS,George Russell,Mercedes,3,14.1,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,63,RUS,George Russell,Mercedes,4,13.6,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,63,RUS,George Russell,Mercedes,34,19.1,2.6
+2025,1,Australia,Race,2025-03-16T04:00:00Z,63,RUS,George Russell,Mercedes,44,19.4,2.7
+2025,1,Australia,Race,2025-03-16T04:00:00Z,16,LEC,Charles Leclerc,Ferrari,2,14.1,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,16,LEC,Charles Leclerc,Ferrari,3,14.6,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,16,LEC,Charles Leclerc,Ferrari,4,14.1,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,16,LEC,Charles Leclerc,Ferrari,34,18.2,2.3
+2025,1,Australia,Race,2025-03-16T04:00:00Z,16,LEC,Charles Leclerc,Ferrari,47,24.5,3.2
+2025,1,Australia,Race,2025-03-16T04:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,2,14.9,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,3,15.2,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,4,13.6,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,33,19.0,2.6
+2025,1,Australia,Race,2025-03-16T04:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,47,19.3,2.4
+2025,1,Australia,Race,2025-03-16T04:00:00Z,23,ALB,Alexander Albon,Williams,2,15.0,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,23,ALB,Alexander Albon,Williams,3,16.9,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,23,ALB,Alexander Albon,Williams,4,14.2,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,23,ALB,Alexander Albon,Williams,33,18.6,2.7
+2025,1,Australia,Race,2025-03-16T04:00:00Z,23,ALB,Alexander Albon,Williams,44,19.0,3.5
+2025,1,Australia,Race,2025-03-16T04:00:00Z,44,HAM,Lewis Hamilton,Ferrari,2,15.0,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,44,HAM,Lewis Hamilton,Ferrari,3,16.1,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,44,HAM,Lewis Hamilton,Ferrari,4,14.7,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,44,HAM,Lewis Hamilton,Ferrari,33,18.5,2.4
+2025,1,Australia,Race,2025-03-16T04:00:00Z,44,HAM,Lewis Hamilton,Ferrari,47,20.8,2.4
+2025,1,Australia,Race,2025-03-16T04:00:00Z,10,GAS,Pierre Gasly,Alpine,2,15.1,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,10,GAS,Pierre Gasly,Alpine,3,15.7,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,10,GAS,Pierre Gasly,Alpine,4,14.7,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,10,GAS,Pierre Gasly,Alpine,33,19.6,3.6
+2025,1,Australia,Race,2025-03-16T04:00:00Z,10,GAS,Pierre Gasly,Alpine,46,19.5,3.3
+2025,1,Australia,Race,2025-03-16T04:00:00Z,14,ALO,Fernando Alonso,Aston Martin,2,15.5,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,14,ALO,Fernando Alonso,Aston Martin,3,16.2,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,14,ALO,Fernando Alonso,Aston Martin,4,15.0,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,18,STR,Lance Stroll,Aston Martin,2,15.5,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,18,STR,Lance Stroll,Aston Martin,3,16.0,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,18,STR,Lance Stroll,Aston Martin,4,14.4,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,18,STR,Lance Stroll,Aston Martin,33,18.8,2.8
+2025,1,Australia,Race,2025-03-16T04:00:00Z,18,STR,Lance Stroll,Aston Martin,44,18.9,2.8
+2025,1,Australia,Race,2025-03-16T04:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,2,15.1,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,3,15.9,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,4,14.1,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,33,21.1,5.1
+2025,1,Australia,Race,2025-03-16T04:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,44,20.2,4.0
+2025,1,Australia,Race,2025-03-16T04:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,14.6,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,12,ANT,Kimi Antonelli,Mercedes,3,16.3,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,12,ANT,Kimi Antonelli,Mercedes,4,13.9,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,12,ANT,Kimi Antonelli,Mercedes,33,18.9,2.7
+2025,1,Australia,Race,2025-03-16T04:00:00Z,12,ANT,Kimi Antonelli,Mercedes,44,21.9,3.0
+2025,1,Australia,Race,2025-03-16T04:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,2,14.4,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,3,16.3,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,4,14.2,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,33,24.1,5.6
+2025,1,Australia,Race,2025-03-16T04:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,44,26.2,9.3
+2025,1,Australia,Race,2025-03-16T04:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,14.3,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,3,16.4,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,4,19.6,2.5
+2025,1,Australia,Race,2025-03-16T04:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,39,18.8,2.8
+2025,1,Australia,Race,2025-03-16T04:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,46,19.9,2.6
+2025,1,Australia,Race,2025-03-16T04:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,2,14.7,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,3,16.3,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,4,18.9,2.5
+2025,1,Australia,Race,2025-03-16T04:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,33,20.1,2.9
+2025,1,Australia,Race,2025-03-16T04:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,2,14.6,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,3,16.3,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,4,22.5,2.4
+2025,1,Australia,Race,2025-03-16T04:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,39,22.4,4.9
+2025,1,Australia,Race,2025-03-16T04:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,44,19.4,2.8
+2025,2,China,Sprint,2025-03-22T03:00:00Z,55,SAI,Carlos Sainz,Williams,11,22.4,2.4
+2025,2,China,Race,2025-03-23T07:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,1,23.4,3.3
+2025,2,China,Race,2025-03-23T07:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,26,22.8,2.6
+2025,2,China,Race,2025-03-23T07:00:00Z,10,GAS,Pierre Gasly,Alpine,10,23.1,3.1
+2025,2,China,Race,2025-03-23T07:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,11,22.5,2.1
+2025,2,China,Race,2025-03-23T07:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,35,22.6,2.3
+2025,2,China,Race,2025-03-23T07:00:00Z,22,TSU,Yuki Tsunoda,Racing Bulls,46,38.1,17.6
+2025,2,China,Race,2025-03-23T07:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,11,23.1,2.8
+2025,2,China,Race,2025-03-23T07:00:00Z,7,DOO,Jack Doohan,Alpine,11,22.8,2.7
+2025,2,China,Race,2025-03-23T07:00:00Z,12,ANT,Kimi Antonelli,Mercedes,12,22.7,2.7
+2025,2,China,Race,2025-03-23T07:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,12,22.9,3.0
+2025,2,China,Race,2025-03-23T07:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,33,22.2,2.5
+2025,2,China,Race,2025-03-23T07:00:00Z,44,HAM,Lewis Hamilton,Ferrari,13,22.4,2.4
+2025,2,China,Race,2025-03-23T07:00:00Z,44,HAM,Lewis Hamilton,Ferrari,37,22.4,2.3
+2025,2,China,Race,2025-03-23T07:00:00Z,1,VER,Max Verstappen,Red Bull Racing,13,22.5,2.2
+2025,2,China,Race,2025-03-23T07:00:00Z,81,PIA,Oscar Piastri,McLaren,14,23.9,3.8
+2025,2,China,Race,2025-03-23T07:00:00Z,63,RUS,George Russell,Mercedes,14,22.3,2.4
+2025,2,China,Race,2025-03-23T07:00:00Z,4,NOR,Lando Norris,McLaren,15,22.2,2.2
+2025,2,China,Race,2025-03-23T07:00:00Z,16,LEC,Charles Leclerc,Ferrari,15,22.1,
+2025,2,China,Race,2025-03-23T07:00:00Z,55,SAI,Carlos Sainz,Williams,17,22.7,2.7
+2025,2,China,Race,2025-03-23T07:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,18,22.5,2.5
+2025,2,China,Race,2025-03-23T07:00:00Z,30,LAW,Liam Lawson,Red Bull Racing,30,22.4,2.5
+2025,2,China,Race,2025-03-23T07:00:00Z,23,ALB,Alexander Albon,Williams,20,23.4,3.3
+2025,2,China,Race,2025-03-23T07:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,20,23.0,2.7
+2025,2,China,Race,2025-03-23T07:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,26,22.8,2.9
+2025,2,China,Race,2025-03-23T07:00:00Z,18,STR,Lance Stroll,Aston Martin,36,23.0,3.2
+2025,3,Japan,Race,2025-04-06T05:00:00Z,18,STR,Lance Stroll,Aston Martin,9,23.7,2.6
+2025,3,Japan,Race,2025-04-06T05:00:00Z,18,STR,Lance Stroll,Aston Martin,30,23.6,2.7
+2025,3,Japan,Race,2025-04-06T05:00:00Z,7,DOO,Jack Doohan,Alpine,15,23.4,2.5
+2025,3,Japan,Race,2025-04-06T05:00:00Z,63,RUS,George Russell,Mercedes,19,23.2,2.3
+2025,3,Japan,Race,2025-04-06T05:00:00Z,81,PIA,Oscar Piastri,McLaren,20,23.0,2.1
+2025,3,Japan,Race,2025-04-06T05:00:00Z,1,VER,Max Verstappen,Red Bull Racing,21,24.4,3.3
+2025,3,Japan,Race,2025-04-06T05:00:00Z,4,NOR,Lando Norris,McLaren,21,23.2,2.3
+2025,3,Japan,Race,2025-04-06T05:00:00Z,16,LEC,Charles Leclerc,Ferrari,21,23.3,2.4
+2025,3,Japan,Race,2025-04-06T05:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,22,23.5,2.6
+2025,3,Japan,Race,2025-04-06T05:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,23,24.8,3.9
+2025,3,Japan,Race,2025-04-06T05:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,23,24.2,2.9
+2025,3,Japan,Race,2025-04-06T05:00:00Z,23,ALB,Alexander Albon,Williams,24,23.1,2.6
+2025,3,Japan,Race,2025-04-06T05:00:00Z,14,ALO,Fernando Alonso,Aston Martin,24,25.7,4.7
+2025,3,Japan,Race,2025-04-06T05:00:00Z,10,GAS,Pierre Gasly,Alpine,24,26.0,4.8
+2025,3,Japan,Race,2025-04-06T05:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,25,23.3,2.4
+2025,3,Japan,Race,2025-04-06T05:00:00Z,44,HAM,Lewis Hamilton,Ferrari,30,22.9,2.2
+2025,3,Japan,Race,2025-04-06T05:00:00Z,12,ANT,Kimi Antonelli,Mercedes,31,24.4,3.1
+2025,3,Japan,Race,2025-04-06T05:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,31,23.4,2.6
+2025,3,Japan,Race,2025-04-06T05:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,32,24.5,3.5
+2025,3,Japan,Race,2025-04-06T05:00:00Z,30,LAW,Liam Lawson,Racing Bulls,33,23.7,2.9
+2025,3,Japan,Race,2025-04-06T05:00:00Z,55,SAI,Carlos Sainz,Williams,33,23.3,2.6
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,5,24.2,
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,27,24.2,
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,6,25.3,3.5
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,28,24.6,2.9
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,8,24.9,2.6
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,27,24.8,2.7
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,7,DOO,Jack Doohan,Alpine,9,24.8,2.8
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,7,DOO,Jack Doohan,Alpine,28,25.1,3.1
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,4,NOR,Lando Norris,McLaren,10,29.8,7.7
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,4,NOR,Lando Norris,McLaren,32,24.0,2.3
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,10,GAS,Pierre Gasly,Alpine,10,25.0,2.8
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,10,GAS,Pierre Gasly,Alpine,28,25.0,2.8
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,1,VER,Max Verstappen,Red Bull Racing,10,26.5,4.7
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,1,VER,Max Verstappen,Red Bull Racing,26,28.1,6.2
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,11,26.5,4.2
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,32,24.8,2.4
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,12,24.8,2.5
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,27,24.5,2.8
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,12,ANT,Kimi Antonelli,Mercedes,32,24.7,2.9
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,18,STR,Lance Stroll,Aston Martin,12,24.6,2.4
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,18,STR,Lance Stroll,Aston Martin,32,24.6,2.8
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,63,RUS,George Russell,Mercedes,13,24.0,2.2
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,63,RUS,George Russell,Mercedes,32,24.1,2.4
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,13,24.1,2.2
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,32,25.4,3.3
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,81,PIA,Oscar Piastri,McLaren,14,24.5,2.3
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,81,PIA,Oscar Piastri,McLaren,32,24.9,2.9
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,55,SAI,Carlos Sainz,Williams,14,24.6,2.9
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,55,SAI,Carlos Sainz,Williams,32,24.3,2.6
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,55,SAI,Carlos Sainz,Williams,44,37.1,15.1
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,14,24.6,2.9
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,32,24.9,3.5
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,30,LAW,Liam Lawson,Racing Bulls,14,25.2,3.1
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,30,LAW,Liam Lawson,Racing Bulls,32,24.2,2.3
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,23,ALB,Alexander Albon,Williams,16,25.4,3.6
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,23,ALB,Alexander Albon,Williams,32,26.0,2.6
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,16,24.8,2.7
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,14,ALO,Fernando Alonso,Aston Martin,32,24.8,2.6
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,17,24.8,2.6
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,16,LEC,Charles Leclerc,Ferrari,32,24.2,2.4
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,17,24.3,2.3
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,44,HAM,Lewis Hamilton,Ferrari,32,24.4,2.1
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,7,DOO,Jack Doohan,Alpine,1,20.6,2.5
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,7,DOO,Jack Doohan,Alpine,32,21.5,3.6
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,21.5,3.1
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,1,21.9,3.4
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,18,22.1,4.2
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,81,PIA,Oscar Piastri,McLaren,19,21.4,3.4
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,12,ANT,Kimi Antonelli,Mercedes,19,20.4,2.3
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,14,ALO,Fernando Alonso,Aston Martin,19,21.9,3.9
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,63,RUS,George Russell,Mercedes,20,20.3,2.4
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,30,LAW,Liam Lawson,Racing Bulls,20,20.5,2.5
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,1,VER,Max Verstappen,Red Bull Racing,21,26.0,8.3
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,55,SAI,Carlos Sainz,Williams,21,24.1,6.4
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,23,ALB,Alexander Albon,Williams,22,22.1,5.0
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,44,HAM,Lewis Hamilton,Ferrari,23,20.1,2.1
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,16,LEC,Charles Leclerc,Ferrari,29,20.1,2.0
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,33,20.4,2.3
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,4,NOR,Lando Norris,McLaren,34,20.4,2.6
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,34,20.8,3.1
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,18,STR,Lance Stroll,Aston Martin,39,20.5,2.5
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,10,22.6,2.3
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,44,HAM,Lewis Hamilton,Ferrari,11,22.4,2.0
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,18,STR,Lance Stroll,Aston Martin,11,22.8,2.5
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,55,SAI,Carlos Sainz,Williams,11,22.3,2.9
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,12,ANT,Kimi Antonelli,Mercedes,12,18.4,
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,12,ANT,Kimi Antonelli,Mercedes,13,24.0,3.5
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,1,VER,Max Verstappen,Red Bull Racing,12,25.8,5.4
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,23,ALB,Alexander Albon,Williams,12,22.9,2.5
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,30,LAW,Liam Lawson,Racing Bulls,12,23.2,2.8
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,12,22.5,2.6
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,10,GAS,Pierre Gasly,Alpine,12,23.2,2.8
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,12,24.6,3.6
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,12,25.8,3.2
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,7,DOO,Jack Doohan,Alpine,12,31.8,7.8
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,81,PIA,Oscar Piastri,McLaren,13,22.2,
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,63,RUS,George Russell,Mercedes,13,22.9,3.1
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,14,ALO,Fernando Alonso,Aston Martin,13,23.5,2.9
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,13,22.9,2.8
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,13,22.7,2.5
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,4,NOR,Lando Norris,McLaren,14,23.4,3.7
+2025,6,Miami,Race,2025-05-04T20:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,19,22.2,2.2
+2025,6,Miami,Race,2025-05-04T20:00:00Z,18,STR,Lance Stroll,Aston Martin,20,22.3,2.5
+2025,6,Miami,Race,2025-05-04T20:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,22,22.1,2.3
+2025,6,Miami,Race,2025-05-04T20:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,23,23.2,3.0
+2025,6,Miami,Race,2025-05-04T20:00:00Z,12,ANT,Kimi Antonelli,Mercedes,25,24.4,4.4
+2025,6,Miami,Race,2025-05-04T20:00:00Z,55,SAI,Carlos Sainz,Williams,25,22.4,2.9
+2025,6,Miami,Race,2025-05-04T20:00:00Z,1,VER,Max Verstappen,Red Bull Racing,26,22.5,2.7
+2025,6,Miami,Race,2025-05-04T20:00:00Z,23,ALB,Alexander Albon,Williams,26,21.9,2.5
+2025,6,Miami,Race,2025-05-04T20:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,27,22.6,2.3
+2025,6,Miami,Race,2025-05-04T20:00:00Z,44,HAM,Lewis Hamilton,Ferrari,28,23.1,3.4
+2025,6,Miami,Race,2025-05-04T20:00:00Z,14,ALO,Fernando Alonso,Aston Martin,28,23.6,3.6
+2025,6,Miami,Race,2025-05-04T20:00:00Z,30,LAW,Liam Lawson,Racing Bulls,28,22.4,2.5
+2025,6,Miami,Race,2025-05-04T20:00:00Z,81,PIA,Oscar Piastri,McLaren,29,22.1,2.2
+2025,6,Miami,Race,2025-05-04T20:00:00Z,4,NOR,Lando Norris,McLaren,29,22.0,2.3
+2025,6,Miami,Race,2025-05-04T20:00:00Z,63,RUS,George Russell,Mercedes,29,24.3,4.5
+2025,6,Miami,Race,2025-05-04T20:00:00Z,16,LEC,Charles Leclerc,Ferrari,29,22.2,2.3
+2025,6,Miami,Race,2025-05-04T20:00:00Z,10,GAS,Pierre Gasly,Alpine,32,22.1,2.3
+2025,6,Miami,Race,2025-05-04T20:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,36,22.1,2.5
+2025,7,Imola,Race,2025-05-18T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,30.5,2.6
+2025,7,Imola,Race,2025-05-18T13:00:00Z,10,GAS,Pierre Gasly,Alpine,9,31.5,3.7
+2025,7,Imola,Race,2025-05-18T13:00:00Z,10,GAS,Pierre Gasly,Alpine,29,32.0,3.2
+2025,7,Imola,Race,2025-05-18T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,10,29.6,2.0
+2025,7,Imola,Race,2025-05-18T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,29,31.9,2.8
+2025,7,Imola,Race,2025-05-18T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,10,29.7,2.2
+2025,7,Imola,Race,2025-05-18T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,29,30.3,2.3
+2025,7,Imola,Race,2025-05-18T13:00:00Z,63,RUS,George Russell,Mercedes,11,29.8,2.4
+2025,7,Imola,Race,2025-05-18T13:00:00Z,63,RUS,George Russell,Mercedes,29,30.8,2.7
+2025,7,Imola,Race,2025-05-18T13:00:00Z,55,SAI,Carlos Sainz,Williams,11,30.1,3.4
+2025,7,Imola,Race,2025-05-18T13:00:00Z,55,SAI,Carlos Sainz,Williams,29,30.6,3.0
+2025,7,Imola,Race,2025-05-18T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,12,30.2,2.6
+2025,7,Imola,Race,2025-05-18T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,46,30.9,3.1
+2025,7,Imola,Race,2025-05-18T13:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,12,30.9,3.4
+2025,7,Imola,Race,2025-05-18T13:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,29,30.6,3.1
+2025,7,Imola,Race,2025-05-18T13:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,46,29.9,2.3
+2025,7,Imola,Race,2025-05-18T13:00:00Z,81,PIA,Oscar Piastri,McLaren,13,31.0,3.6
+2025,7,Imola,Race,2025-05-18T13:00:00Z,81,PIA,Oscar Piastri,McLaren,30,30.6,3.3
+2025,7,Imola,Race,2025-05-18T13:00:00Z,18,STR,Lance Stroll,Aston Martin,14,31.2,3.6
+2025,7,Imola,Race,2025-05-18T13:00:00Z,18,STR,Lance Stroll,Aston Martin,46,34.5,4.1
+2025,7,Imola,Race,2025-05-18T13:00:00Z,43,COL,Franco Colapinto,Alpine,22,30.3,2.8
+2025,7,Imola,Race,2025-05-18T13:00:00Z,43,COL,Franco Colapinto,Alpine,46,31.1,3.2
+2025,7,Imola,Race,2025-05-18T13:00:00Z,4,NOR,Lando Norris,McLaren,28,29.5,2.1
+2025,7,Imola,Race,2025-05-18T13:00:00Z,4,NOR,Lando Norris,McLaren,46,31.7,4.4
+2025,7,Imola,Race,2025-05-18T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,29,30.0,2.3
+2025,7,Imola,Race,2025-05-18T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,46,29.7,2.1
+2025,7,Imola,Race,2025-05-18T13:00:00Z,23,ALB,Alexander Albon,Williams,29,30.5,2.9
+2025,7,Imola,Race,2025-05-18T13:00:00Z,23,ALB,Alexander Albon,Williams,47,29.8,2.5
+2025,7,Imola,Race,2025-05-18T13:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,29,30.1,2.5
+2025,7,Imola,Race,2025-05-18T13:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,46,30.1,2.6
+2025,7,Imola,Race,2025-05-18T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,29,30.1,2.5
+2025,7,Imola,Race,2025-05-18T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,29,29.9,2.3
+2025,7,Imola,Race,2025-05-18T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,46,29.9,2.1
+2025,7,Imola,Race,2025-05-18T13:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,29,30.2,2.6
+2025,7,Imola,Race,2025-05-18T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,29,31.4,2.9
+2025,7,Imola,Race,2025-05-18T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,31,56.8,29.0
+2025,7,Imola,Race,2025-05-18T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,29,29.8,2.2
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,1,24.5,2.6
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,73,24.1,2.4
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,10,GAS,Pierre Gasly,Alpine,1,24.4,2.4
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,1,50.2,28.5
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,17,24.6,3.2
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,1,37.2,14.6
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,26,24.5,2.7
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,35,24.2,2.4
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,12,24.1,2.4
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,44,24.4,3.0
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,43,COL,Franco Colapinto,Alpine,13,24.4,2.5
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,43,COL,Franco Colapinto,Alpine,26,24.5,2.7
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,14,24.3,2.7
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,19,24.0,2.5
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,16,25.4,2.6
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,16,25.6,3.1
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,28,24.8,2.8
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,18,STR,Lance Stroll,Aston Martin,17,24.0,2.5
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,18,STR,Lance Stroll,Aston Martin,64,25.9,4.2
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,18,23.6,2.1
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,56,24.3,2.5
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,4,NOR,Lando Norris,McLaren,19,24.5,2.7
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,4,NOR,Lando Norris,McLaren,50,23.7,2.2
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,81,PIA,Oscar Piastri,McLaren,20,25.8,3.8
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,81,PIA,Oscar Piastri,McLaren,48,23.9,2.3
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,22,23.6,2.0
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,49,23.7,2.2
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,28,24.1,2.3
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,77,23.9,2.2
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,31,24.2,2.6
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,40,24.3,2.5
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,23,ALB,Alexander Albon,Williams,32,23.9,2.4
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,23,ALB,Alexander Albon,Williams,40,24.2,2.3
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,55,SAI,Carlos Sainz,Williams,48,24.5,3.1
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,55,SAI,Carlos Sainz,Williams,53,24.0,2.7
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,63,RUS,George Russell,Mercedes,53,19.4,
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,63,RUS,George Russell,Mercedes,62,25.1,3.7
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,63,RUS,George Russell,Mercedes,68,24.0,2.5
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,69,24.5,2.4
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,71,24.8,2.3
+2025,9,Spain,Race,2025-06-01T13:00:00Z,23,ALB,Alexander Albon,Williams,6,30.8,11.4
+2025,9,Spain,Race,2025-06-01T13:00:00Z,23,ALB,Alexander Albon,Williams,26,37.7,16.9
+2025,9,Spain,Race,2025-06-01T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,8,22.0,2.6
+2025,9,Spain,Race,2025-06-01T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,35,22.3,2.9
+2025,9,Spain,Race,2025-06-01T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,54,22.8,3.4
+2025,9,Spain,Race,2025-06-01T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,8,21.9,2.3
+2025,9,Spain,Race,2025-06-01T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,24,22.1,2.4
+2025,9,Spain,Race,2025-06-01T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,44,21.8,2.4
+2025,9,Spain,Race,2025-06-01T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,54,22.3,2.5
+2025,9,Spain,Race,2025-06-01T13:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,9,22.2,2.7
+2025,9,Spain,Race,2025-06-01T13:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,45,21.8,2.5
+2025,9,Spain,Race,2025-06-01T13:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,56,21.9,2.7
+2025,9,Spain,Race,2025-06-01T13:00:00Z,55,SAI,Carlos Sainz,Williams,9,30.5,10.8
+2025,9,Spain,Race,2025-06-01T13:00:00Z,55,SAI,Carlos Sainz,Williams,34,22.3,3.0
+2025,9,Spain,Race,2025-06-01T13:00:00Z,55,SAI,Carlos Sainz,Williams,55,22.0,2.8
+2025,9,Spain,Race,2025-06-01T13:00:00Z,10,GAS,Pierre Gasly,Alpine,10,22.2,2.4
+2025,9,Spain,Race,2025-06-01T13:00:00Z,10,GAS,Pierre Gasly,Alpine,31,22.0,2.1
+2025,9,Spain,Race,2025-06-01T13:00:00Z,10,GAS,Pierre Gasly,Alpine,55,22.8,3.0
+2025,9,Spain,Race,2025-06-01T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,13,21.9,2.5
+2025,9,Spain,Race,2025-06-01T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,29,21.9,2.3
+2025,9,Spain,Race,2025-06-01T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,47,21.8,2.4
+2025,9,Spain,Race,2025-06-01T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,55,22.2,2.4
+2025,9,Spain,Race,2025-06-01T13:00:00Z,43,COL,Franco Colapinto,Alpine,14,22.5,2.8
+2025,9,Spain,Race,2025-06-01T13:00:00Z,43,COL,Franco Colapinto,Alpine,39,22.1,2.4
+2025,9,Spain,Race,2025-06-01T13:00:00Z,43,COL,Franco Colapinto,Alpine,54,21.9,2.1
+2025,9,Spain,Race,2025-06-01T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,15,22.8,3.1
+2025,9,Spain,Race,2025-06-01T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,42,22.2,2.8
+2025,9,Spain,Race,2025-06-01T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,54,22.2,2.6
+2025,9,Spain,Race,2025-06-01T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,16,22.0,2.2
+2025,9,Spain,Race,2025-06-01T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,46,24.4,4.9
+2025,9,Spain,Race,2025-06-01T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,55,22.8,2.7
+2025,9,Spain,Race,2025-06-01T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,17,21.9,2.1
+2025,9,Spain,Race,2025-06-01T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,40,21.9,2.3
+2025,9,Spain,Race,2025-06-01T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,55,22.4,2.8
+2025,9,Spain,Race,2025-06-01T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,18,22.0,2.5
+2025,9,Spain,Race,2025-06-01T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,44,22.1,2.3
+2025,9,Spain,Race,2025-06-01T13:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,19,21.8,2.5
+2025,9,Spain,Race,2025-06-01T13:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,48,22.0,2.4
+2025,9,Spain,Race,2025-06-01T13:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,55,21.8,2.5
+2025,9,Spain,Race,2025-06-01T13:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,19,22.0,2.1
+2025,9,Spain,Race,2025-06-01T13:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,49,23.0,3.4
+2025,9,Spain,Race,2025-06-01T13:00:00Z,63,RUS,George Russell,Mercedes,20,21.7,2.2
+2025,9,Spain,Race,2025-06-01T13:00:00Z,63,RUS,George Russell,Mercedes,41,21.8,2.3
+2025,9,Spain,Race,2025-06-01T13:00:00Z,63,RUS,George Russell,Mercedes,55,23.2,3.5
+2025,9,Spain,Race,2025-06-01T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,20,22.6,2.8
+2025,9,Spain,Race,2025-06-01T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,43,22.5,2.7
+2025,9,Spain,Race,2025-06-01T13:00:00Z,4,NOR,Lando Norris,McLaren,21,22.5,3.0
+2025,9,Spain,Race,2025-06-01T13:00:00Z,4,NOR,Lando Norris,McLaren,48,21.9,2.3
+2025,9,Spain,Race,2025-06-01T13:00:00Z,4,NOR,Lando Norris,McLaren,55,23.6,3.9
+2025,9,Spain,Race,2025-06-01T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,21,22.2,2.5
+2025,9,Spain,Race,2025-06-01T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,49,23.5,3.8
+2025,9,Spain,Race,2025-06-01T13:00:00Z,81,PIA,Oscar Piastri,McLaren,22,21.9,2.2
+2025,9,Spain,Race,2025-06-01T13:00:00Z,81,PIA,Oscar Piastri,McLaren,49,21.8,2.2
+2025,9,Spain,Race,2025-06-01T13:00:00Z,81,PIA,Oscar Piastri,McLaren,55,22.7,3.3
+2025,10,Canada,Race,2025-06-15T18:00:00Z,1,VER,Max Verstappen,Red Bull Racing,12,23.6,2.6
+2025,10,Canada,Race,2025-06-15T18:00:00Z,1,VER,Max Verstappen,Red Bull Racing,37,23.1,2.2
+2025,10,Canada,Race,2025-06-15T18:00:00Z,1,VER,Max Verstappen,Red Bull Racing,67,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,1,VER,Max Verstappen,Red Bull Racing,68,19.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,1,VER,Max Verstappen,Red Bull Racing,69,18.3,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,63,RUS,George Russell,Mercedes,13,23.2,2.5
+2025,10,Canada,Race,2025-06-15T18:00:00Z,63,RUS,George Russell,Mercedes,42,24.3,3.3
+2025,10,Canada,Race,2025-06-15T18:00:00Z,63,RUS,George Russell,Mercedes,67,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,63,RUS,George Russell,Mercedes,68,19.4,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,63,RUS,George Russell,Mercedes,69,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,13,24.1,3.1
+2025,10,Canada,Race,2025-06-15T18:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,66,23.7,2.8
+2025,10,Canada,Race,2025-06-15T18:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,67,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,68,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,12,ANT,Kimi Antonelli,Mercedes,14,23.3,2.4
+2025,10,Canada,Race,2025-06-15T18:00:00Z,12,ANT,Kimi Antonelli,Mercedes,38,23.4,2.2
+2025,10,Canada,Race,2025-06-15T18:00:00Z,12,ANT,Kimi Antonelli,Mercedes,67,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,12,ANT,Kimi Antonelli,Mercedes,68,18.9,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,12,ANT,Kimi Antonelli,Mercedes,69,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,43,COL,Franco Colapinto,Alpine,14,24.7,3.4
+2025,10,Canada,Race,2025-06-15T18:00:00Z,43,COL,Franco Colapinto,Alpine,66,18.1,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,43,COL,Franco Colapinto,Alpine,67,18.1,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,43,COL,Franco Colapinto,Alpine,68,18.1,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,44,HAM,Lewis Hamilton,Ferrari,15,23.6,2.3
+2025,10,Canada,Race,2025-06-15T18:00:00Z,44,HAM,Lewis Hamilton,Ferrari,45,23.3,2.0
+2025,10,Canada,Race,2025-06-15T18:00:00Z,44,HAM,Lewis Hamilton,Ferrari,67,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,44,HAM,Lewis Hamilton,Ferrari,68,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,44,HAM,Lewis Hamilton,Ferrari,69,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,14,ALO,Fernando Alonso,Aston Martin,15,24.0,3.2
+2025,10,Canada,Race,2025-06-15T18:00:00Z,14,ALO,Fernando Alonso,Aston Martin,50,23.4,2.6
+2025,10,Canada,Race,2025-06-15T18:00:00Z,14,ALO,Fernando Alonso,Aston Martin,66,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,14,ALO,Fernando Alonso,Aston Martin,67,18.1,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,14,ALO,Fernando Alonso,Aston Martin,68,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,14,ALO,Fernando Alonso,Aston Martin,69,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,81,PIA,Oscar Piastri,McLaren,16,23.2,2.1
+2025,10,Canada,Race,2025-06-15T18:00:00Z,81,PIA,Oscar Piastri,McLaren,45,23.2,2.2
+2025,10,Canada,Race,2025-06-15T18:00:00Z,81,PIA,Oscar Piastri,McLaren,67,26.4,4.0
+2025,10,Canada,Race,2025-06-15T18:00:00Z,81,PIA,Oscar Piastri,McLaren,68,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,81,PIA,Oscar Piastri,McLaren,69,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,18,23.6,2.8
+2025,10,Canada,Race,2025-06-15T18:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,66,28.0,7.2
+2025,10,Canada,Race,2025-06-15T18:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,67,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,68,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,19,23.5,2.4
+2025,10,Canada,Race,2025-06-15T18:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,66,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,67,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,68,18.3,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,69,18.3,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,23,ALB,Alexander Albon,Williams,23,23.9,3.0
+2025,10,Canada,Race,2025-06-15T18:00:00Z,18,STR,Lance Stroll,Aston Martin,24,23.7,2.6
+2025,10,Canada,Race,2025-06-15T18:00:00Z,18,STR,Lance Stroll,Aston Martin,51,34.7,13.3
+2025,10,Canada,Race,2025-06-15T18:00:00Z,18,STR,Lance Stroll,Aston Martin,66,23.8,2.6
+2025,10,Canada,Race,2025-06-15T18:00:00Z,18,STR,Lance Stroll,Aston Martin,67,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,18,STR,Lance Stroll,Aston Martin,68,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,16,LEC,Charles Leclerc,Ferrari,28,23.4,2.2
+2025,10,Canada,Race,2025-06-15T18:00:00Z,16,LEC,Charles Leclerc,Ferrari,53,23.9,2.1
+2025,10,Canada,Race,2025-06-15T18:00:00Z,16,LEC,Charles Leclerc,Ferrari,67,18.3,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,16,LEC,Charles Leclerc,Ferrari,68,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,16,LEC,Charles Leclerc,Ferrari,69,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,4,NOR,Lando Norris,McLaren,29,23.2,2.2
+2025,10,Canada,Race,2025-06-15T18:00:00Z,4,NOR,Lando Norris,McLaren,47,23.5,2.4
+2025,10,Canada,Race,2025-06-15T18:00:00Z,30,LAW,Liam Lawson,Racing Bulls,38,23.3,2.1
+2025,10,Canada,Race,2025-06-15T18:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,49,23.7,2.4
+2025,10,Canada,Race,2025-06-15T18:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,66,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,67,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,68,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,10,GAS,Pierre Gasly,Alpine,53,24.0,2.9
+2025,10,Canada,Race,2025-06-15T18:00:00Z,10,GAS,Pierre Gasly,Alpine,66,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,10,GAS,Pierre Gasly,Alpine,67,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,10,GAS,Pierre Gasly,Alpine,68,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,56,25.2,3.7
+2025,10,Canada,Race,2025-06-15T18:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,66,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,67,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,68,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,57,24.5,3.0
+2025,10,Canada,Race,2025-06-15T18:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,66,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,67,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,68,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,55,SAI,Carlos Sainz,Williams,57,23.3,2.6
+2025,10,Canada,Race,2025-06-15T18:00:00Z,55,SAI,Carlos Sainz,Williams,66,18.2,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,55,SAI,Carlos Sainz,Williams,67,18.1,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,55,SAI,Carlos Sainz,Williams,68,18.1,
+2025,11,Austria,Race,2025-06-29T13:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,2,21.3,2.2
+2025,11,Austria,Race,2025-06-29T13:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,28,21.7,2.7
+2025,11,Austria,Race,2025-06-29T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,11,21.9,3.1
+2025,11,Austria,Race,2025-06-29T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,39,21.8,3.0
+2025,11,Austria,Race,2025-06-29T13:00:00Z,10,GAS,Pierre Gasly,Alpine,12,22.0,3.0
+2025,11,Austria,Race,2025-06-29T13:00:00Z,10,GAS,Pierre Gasly,Alpine,38,22.1,2.7
+2025,11,Austria,Race,2025-06-29T13:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,12,21.2,2.3
+2025,11,Austria,Race,2025-06-29T13:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,42,21.0,2.3
+2025,11,Austria,Race,2025-06-29T13:00:00Z,23,ALB,Alexander Albon,Williams,13,21.2,2.5
+2025,11,Austria,Race,2025-06-29T13:00:00Z,43,COL,Franco Colapinto,Alpine,13,23.0,3.9
+2025,11,Austria,Race,2025-06-29T13:00:00Z,43,COL,Franco Colapinto,Alpine,39,21.1,2.2
+2025,11,Austria,Race,2025-06-29T13:00:00Z,63,RUS,George Russell,Mercedes,18,21.3,2.4
+2025,11,Austria,Race,2025-06-29T13:00:00Z,63,RUS,George Russell,Mercedes,45,21.9,2.9
+2025,11,Austria,Race,2025-06-29T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,18,21.5,2.4
+2025,11,Austria,Race,2025-06-29T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,30,30.0,10.6
+2025,11,Austria,Race,2025-06-29T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,60,32.6,13.6
+2025,11,Austria,Race,2025-06-29T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,19,23.2,3.9
+2025,11,Austria,Race,2025-06-29T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,50,22.3,3.0
+2025,11,Austria,Race,2025-06-29T13:00:00Z,4,NOR,Lando Norris,McLaren,20,22.1,3.1
+2025,11,Austria,Race,2025-06-29T13:00:00Z,4,NOR,Lando Norris,McLaren,52,21.4,2.5
+2025,11,Austria,Race,2025-06-29T13:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,21,21.7,2.4
+2025,11,Austria,Race,2025-06-29T13:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,49,21.3,2.2
+2025,11,Austria,Race,2025-06-29T13:00:00Z,81,PIA,Oscar Piastri,McLaren,24,22.6,3.4
+2025,11,Austria,Race,2025-06-29T13:00:00Z,81,PIA,Oscar Piastri,McLaren,53,21.0,2.0
+2025,11,Austria,Race,2025-06-29T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,25,21.3,2.3
+2025,11,Austria,Race,2025-06-29T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,49,21.5,2.4
+2025,11,Austria,Race,2025-06-29T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,26,21.3,2.2
+2025,11,Austria,Race,2025-06-29T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,50,21.2,2.2
+2025,11,Austria,Race,2025-06-29T13:00:00Z,18,STR,Lance Stroll,Aston Martin,26,22.9,3.6
+2025,11,Austria,Race,2025-06-29T13:00:00Z,18,STR,Lance Stroll,Aston Martin,53,21.8,2.5
+2025,11,Austria,Race,2025-06-29T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,32,21.4,2.2
+2025,11,Austria,Race,2025-06-29T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,33,21.9,2.8
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,28.7,2.3
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,9,28.7,2.2
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,20,29.7,3.1
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,18,STR,Lance Stroll,Aston Martin,6,29.1,2.7
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,18,STR,Lance Stroll,Aston Martin,10,28.9,2.6
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,18,STR,Lance Stroll,Aston Martin,41,28.5,
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,9,29.7,3.7
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,42,30.0,4.6
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,63,RUS,George Russell,Mercedes,10,28.6,2.4
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,63,RUS,George Russell,Mercedes,38,28.2,2.3
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,10,29.1,2.8
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,42,28.8,2.6
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,10,28.5,2.5
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,10,29.2,2.8
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,41,29.0,
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,81,PIA,Oscar Piastri,McLaren,11,29.5,3.1
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,81,PIA,Oscar Piastri,McLaren,43,40.3,14.6
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,1,VER,Max Verstappen,Red Bull Racing,11,28.2,2.2
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,1,VER,Max Verstappen,Red Bull Racing,41,29.6,
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,4,NOR,Lando Norris,McLaren,11,30.6,5.1
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,4,NOR,Lando Norris,McLaren,44,28.2,2.4
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,11,28.9,2.3
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,41,29.1,3.1
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,10,GAS,Pierre Gasly,Alpine,11,28.9,2.4
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,10,GAS,Pierre Gasly,Alpine,41,28.4,
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,11,28.7,2.8
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,37,28.5,2.5
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,55,SAI,Carlos Sainz,Williams,11,29.6,3.2
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,55,SAI,Carlos Sainz,Williams,41,28.6,
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,11,28.5,2.1
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,41,40.1,
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,23,ALB,Alexander Albon,Williams,12,29.3,2.5
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,23,ALB,Alexander Albon,Williams,42,29.2,
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,18,29.6,2.7
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,42,28.6,2.5
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,11,23.3,2.2
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,11,23.6,2.9
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,32,23.9,3.4
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,10,GAS,Pierre Gasly,Alpine,11,26.8,3.9
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,11,23.4,2.5
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,29,23.7,3.3
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,81,PIA,Oscar Piastri,McLaren,12,23.8,2.8
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,12,23.8,2.5
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,12,25.9,4.8
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,63,RUS,George Russell,Mercedes,12,23.6,2.8
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,23,ALB,Alexander Albon,Williams,12,24.0,2.7
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,12,23.3,2.3
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,12,23.3,2.2
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,12,24.1,3.2
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,43,COL,Franco Colapinto,Alpine,12,23.7,2.6
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,43,COL,Franco Colapinto,Alpine,28,23.4,2.9
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,12,23.6,2.4
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,30,23.1,2.3
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,18,STR,Lance Stroll,Aston Martin,12,23.8,2.7
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,55,SAI,Carlos Sainz,Williams,12,27.5,6.2
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,55,SAI,Carlos Sainz,Williams,26,23.8,3.1
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,4,NOR,Lando Norris,McLaren,13,24.4,3.5
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,13,23.3,2.2
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,13,23.6,2.8
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,20,23.4,2.8
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,13,23.8,2.6
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,5,21.5,
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,41,28.7,
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,43,COL,Franco Colapinto,Alpine,13,30.2,11.1
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,43,COL,Franco Colapinto,Alpine,35,26.3,7.2
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,23,ALB,Alexander Albon,Williams,14,21.3,2.6
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,23,ALB,Alexander Albon,Williams,38,22.7,3.8
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,14,22.4,3.1
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,55,SAI,Carlos Sainz,Williams,15,21.7,2.7
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,55,SAI,Carlos Sainz,Williams,51,21.4,2.6
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,17,21.4,2.3
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,48,21.3,2.2
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,81,PIA,Oscar Piastri,McLaren,18,21.1,2.1
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,81,PIA,Oscar Piastri,McLaren,45,20.9,1.9
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,19,21.1,2.0
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,40,21.1,2.0
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,63,RUS,George Russell,Mercedes,19,21.7,2.9
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,63,RUS,George Russell,Mercedes,43,21.4,2.9
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,20,21.3,2.1
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,37,21.5,2.4
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,21,22.3,3.2
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,30,21.8,2.8
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,4,NOR,Lando Norris,McLaren,31,20.9,1.9
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,10,GAS,Pierre Gasly,Alpine,32,21.7,2.6
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,33,21.1,2.2
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,18,STR,Lance Stroll,Aston Martin,36,21.5,2.4
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,39,22.2,2.9
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,40,21.8,2.6
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,40,22.1,3.0
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,42,21.1,2.3
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,18,STR,Lance Stroll,Aston Martin,8,17.6,2.4
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,18,STR,Lance Stroll,Aston Martin,52,17.6,2.6
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,18,17.4,2.5
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,40,17.9,3.3
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,19,18.3,3.2
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,53,18.1,2.9
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,43,COL,Franco Colapinto,Alpine,19,18.0,2.8
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,43,COL,Franco Colapinto,Alpine,53,17.6,2.7
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,43,COL,Franco Colapinto,Alpine,65,18.1,3.1
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,19,17.6,2.6
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,53,17.9,3.5
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,22,17.1,2.0
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,52,17.0,2.1
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,22,17.9,2.8
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,60,17.5,2.2
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,81,PIA,Oscar Piastri,McLaren,23,17.4,2.6
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,81,PIA,Oscar Piastri,McLaren,53,18.6,3.8
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,4,NOR,Lando Norris,McLaren,23,20.0,4.5
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,4,NOR,Lando Norris,McLaren,53,22.6,4.8
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,23,18.7,3.4
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,53,18.3,3.3
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,23,17.4,2.8
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,53,18.5,4.3
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,63,RUS,George Russell,Mercedes,23,18.8,3.4
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,63,RUS,George Russell,Mercedes,53,17.3,2.4
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,23,17.5,2.2
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,27,22.2,6.7
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,52,18.6,2.7
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,55,SAI,Carlos Sainz,Williams,23,17.7,2.7
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,55,SAI,Carlos Sainz,Williams,27,29.4,13.2
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,55,SAI,Carlos Sainz,Williams,51,30.3,15.3
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,55,SAI,Carlos Sainz,Williams,65,18.0,3.9
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,23,ALB,Alexander Albon,Williams,23,19.7,4.1
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,23,ALB,Alexander Albon,Williams,53,17.8,3.2
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,23,17.5,2.5
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,51,17.4,2.5
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,53,21.3,
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,10,GAS,Pierre Gasly,Alpine,23,19.2,4.2
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,52,18.3,2.8
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,53,18.6,3.6
+2025,16,Monza,Race,2025-09-07T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,9,24.2,2.2
+2025,16,Monza,Race,2025-09-07T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,18,25.4,3.3
+2025,16,Monza,Race,2025-09-07T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,19,24.4,2.3
+2025,16,Monza,Race,2025-09-07T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,20,25.2,3.2
+2025,16,Monza,Race,2025-09-07T13:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,20,26.1,4.0
+2025,16,Monza,Race,2025-09-07T13:00:00Z,63,RUS,George Russell,Mercedes,27,25.0,2.9
+2025,16,Monza,Race,2025-09-07T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,28,24.9,2.9
+2025,16,Monza,Race,2025-09-07T13:00:00Z,55,SAI,Carlos Sainz,Williams,30,24.6,3.0
+2025,16,Monza,Race,2025-09-07T13:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,32,24.3,2.2
+2025,16,Monza,Race,2025-09-07T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,33,24.2,2.0
+2025,16,Monza,Race,2025-09-07T13:00:00Z,43,COL,Franco Colapinto,Alpine,33,25.0,2.8
+2025,16,Monza,Race,2025-09-07T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,37,24.5,2.3
+2025,16,Monza,Race,2025-09-07T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,38,24.0,2.1
+2025,16,Monza,Race,2025-09-07T13:00:00Z,23,ALB,Alexander Albon,Williams,41,24.7,3.1
+2025,16,Monza,Race,2025-09-07T13:00:00Z,81,PIA,Oscar Piastri,McLaren,45,23.6,1.9
+2025,16,Monza,Race,2025-09-07T13:00:00Z,4,NOR,Lando Norris,McLaren,46,27.5,5.9
+2025,16,Monza,Race,2025-09-07T13:00:00Z,10,GAS,Pierre Gasly,Alpine,49,25.0,2.9
+2025,16,Monza,Race,2025-09-07T13:00:00Z,18,STR,Lance Stroll,Aston Martin,49,38.4,16.2
+2025,16,Monza,Race,2025-09-07T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,51,30.8,8.6
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,1,20.7,2.5
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,2,20.8,2.5
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,23,ALB,Alexander Albon,Williams,1,20.8,2.6
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,23,ALB,Alexander Albon,Williams,15,20.5,2.4
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,43,COL,Franco Colapinto,Alpine,16,21.1,2.8
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,12,ANT,Kimi Antonelli,Mercedes,18,20.7,2.7
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,16,LEC,Charles Leclerc,Ferrari,19,20.5,
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,30,LAW,Liam Lawson,Racing Bulls,20,20.3,2.3
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,14,ALO,Fernando Alonso,Aston Martin,21,25.8,8.2
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,26,20.8,2.4
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,55,SAI,Carlos Sainz,Williams,27,20.5,2.6
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,28,21.2,3.4
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,29,20.3,2.2
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,10,GAS,Pierre Gasly,Alpine,35,21.5,3.3
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,44,HAM,Lewis Hamilton,Ferrari,36,20.1,2.2
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,36,20.0,2.3
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,4,NOR,Lando Norris,McLaren,37,22.0,4.1
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,18,STR,Lance Stroll,Aston Martin,37,21.8,4.0
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,38,20.3,2.2
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,63,RUS,George Russell,Mercedes,39,19.8,2.3
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,1,VER,Max Verstappen,Red Bull Racing,40,20.2,2.4
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,13,24.6,2.1
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,13,32.9,11.2
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,43,COL,Franco Colapinto,Alpine,14,24.0,2.7
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,1,VER,Max Verstappen,Red Bull Racing,19,24.0,3.0
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,20,23.8,2.4
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,16,LEC,Charles Leclerc,Ferrari,21,23.6,2.3
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,23,24.0,2.8
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,44,HAM,Lewis Hamilton,Ferrari,24,24.8,3.5
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,44,HAM,Lewis Hamilton,Ferrari,46,23.3,2.3
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,10,GAS,Pierre Gasly,Alpine,24,25.6,4.1
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,10,GAS,Pierre Gasly,Alpine,51,25.2,3.8
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,63,RUS,George Russell,Mercedes,25,24.0,2.5
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,12,ANT,Kimi Antonelli,Mercedes,25,23.8,2.4
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,25,24.1,
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,44,31.8,
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,4,NOR,Lando Norris,McLaren,26,23.3,2.1
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,81,PIA,Oscar Piastri,McLaren,27,26.6,5.2
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,14,ALO,Fernando Alonso,Aston Martin,27,30.7,9.2
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,30,25.1,3.2
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,18,STR,Lance Stroll,Aston Martin,38,24.0,2.6
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,23,ALB,Alexander Albon,Williams,42,25.7,4.3
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,30,LAW,Liam Lawson,Racing Bulls,48,24.0,2.5
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,55,SAI,Carlos Sainz,Williams,50,24.1,2.9
+2025,19,United States,Sprint,2025-10-18T17:00:00Z,18,STR,Lance Stroll,Aston Martin,1,33.9,12.5
+2025,19,United States,Sprint,2025-10-18T17:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,1,31.3,9.5
+2025,19,United States,Sprint,2025-10-18T17:00:00Z,43,COL,Franco Colapinto,Alpine,1,29.4,6.1
+2025,19,United States,Race,2025-10-19T19:00:00Z,23,ALB,Alexander Albon,Williams,7,23.8,2.4
+2025,19,United States,Race,2025-10-19T19:00:00Z,23,ALB,Alexander Albon,Williams,36,24.6,3.3
+2025,19,United States,Race,2025-10-19T19:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,14,25.6,4.2
+2025,19,United States,Race,2025-10-19T19:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,36,24.0,2.6
+2025,19,United States,Race,2025-10-19T19:00:00Z,16,LEC,Charles Leclerc,Ferrari,22,23.7,2.3
+2025,19,United States,Race,2025-10-19T19:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,24,25.1,3.1
+2025,19,United States,Race,2025-10-19T19:00:00Z,10,GAS,Pierre Gasly,Alpine,27,26.6,5.3
+2025,19,United States,Race,2025-10-19T19:00:00Z,18,STR,Lance Stroll,Aston Martin,28,24.2,2.8
+2025,19,United States,Race,2025-10-19T19:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,28,23.8,2.4
+2025,19,United States,Race,2025-10-19T19:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,29,24.5,3.4
+2025,19,United States,Race,2025-10-19T19:00:00Z,81,PIA,Oscar Piastri,McLaren,30,23.5,2.3
+2025,19,United States,Race,2025-10-19T19:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,30,24.1,2.7
+2025,19,United States,Race,2025-10-19T19:00:00Z,14,ALO,Fernando Alonso,Aston Martin,30,24.1,2.6
+2025,19,United States,Race,2025-10-19T19:00:00Z,30,LAW,Liam Lawson,Racing Bulls,30,23.7,2.2
+2025,19,United States,Race,2025-10-19T19:00:00Z,44,HAM,Lewis Hamilton,Ferrari,31,23.9,2.6
+2025,19,United States,Race,2025-10-19T19:00:00Z,12,ANT,Kimi Antonelli,Mercedes,31,23.9,2.6
+2025,19,United States,Race,2025-10-19T19:00:00Z,4,NOR,Lando Norris,McLaren,32,24.6,3.8
+2025,19,United States,Race,2025-10-19T19:00:00Z,43,COL,Franco Colapinto,Alpine,32,24.0,2.5
+2025,19,United States,Race,2025-10-19T19:00:00Z,1,VER,Max Verstappen,Red Bull Racing,33,24.0,2.6
+2025,19,United States,Race,2025-10-19T19:00:00Z,63,RUS,George Russell,Mercedes,33,23.6,2.3
+2025,19,United States,Race,2025-10-19T19:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,33,23.8,2.4
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,30,LAW,Liam Lawson,Racing Bulls,2,34.2,13.9
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,55,SAI,Carlos Sainz,Williams,17,22.5,5.1
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,55,SAI,Carlos Sainz,Williams,46,30.5,
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,55,SAI,Carlos Sainz,Williams,56,17.9,
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,14,ALO,Fernando Alonso,Aston Martin,20,26.8,7.1
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,12,ANT,Kimi Antonelli,Mercedes,22,22.5,2.5
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,12,ANT,Kimi Antonelli,Mercedes,47,24.5,4.6
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,44,HAM,Lewis Hamilton,Ferrari,23,33.3,13.5
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,44,HAM,Lewis Hamilton,Ferrari,47,23.3,3.5
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,24,22.6,2.7
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,48,22.2,2.3
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,81,PIA,Oscar Piastri,McLaren,24,23.2,3.6
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,81,PIA,Oscar Piastri,McLaren,47,22.2,2.1
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,63,RUS,George Russell,Mercedes,25,22.3,2.7
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,63,RUS,George Russell,Mercedes,48,22.5,3.2
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,18,STR,Lance Stroll,Aston Martin,26,22.1,2.6
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,18,STR,Lance Stroll,Aston Martin,43,23.7,4.2
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,27,23.2,3.0
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,16,LEC,Charles Leclerc,Ferrari,31,22.2,2.2
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,10,GAS,Pierre Gasly,Alpine,33,22.8,2.8
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,4,NOR,Lando Norris,McLaren,34,22.6,2.6
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,34,22.2,2.4
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,36,31.6,12.0
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,1,VER,Max Verstappen,Red Bull Racing,37,22.8,2.9
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,37,22.4,2.3
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,23,ALB,Alexander Albon,Williams,41,22.0,2.3
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,43,COL,Franco Colapinto,Alpine,48,22.8,2.8
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,6,1245.3,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,7,103.0,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,4,NOR,Lando Norris,McLaren,7,1329.1,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,12,ANT,Kimi Antonelli,Mercedes,7,1329.0,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,63,RUS,George Russell,Mercedes,7,1330.6,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,1,VER,Max Verstappen,Red Bull Racing,7,1331.4,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,14,ALO,Fernando Alonso,Aston Martin,7,1326.9,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,16,LEC,Charles Leclerc,Ferrari,7,1329.1,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,44,HAM,Lewis Hamilton,Ferrari,7,1329.5,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,18,STR,Lance Stroll,Aston Martin,7,1331.4,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,10,GAS,Pierre Gasly,Alpine,7,1329.9,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,23,ALB,Alexander Albon,Williams,7,1331.1,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,7,1332.7,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,7,1333.4,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,30,LAW,Liam Lawson,Racing Bulls,7,1334.4,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,7,1335.7,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,7,1335.9,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,7,1337.1,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,55,SAI,Carlos Sainz,Williams,7,1342.0,
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,2,23.0,2.0
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,24,34.2,13.3
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,47,33.8,13.0
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,44,HAM,Lewis Hamilton,Ferrari,2,40.1,18.5
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,44,HAM,Lewis Hamilton,Ferrari,14,23.4,2.4
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,44,HAM,Lewis Hamilton,Ferrari,32,30.8,9.8
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,1,VER,Max Verstappen,Red Bull Racing,7,23.2,2.2
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,1,VER,Max Verstappen,Red Bull Racing,34,23.1,2.3
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,1,VER,Max Verstappen,Red Bull Racing,54,23.3,2.5
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,8,24.2,2.9
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,47,24.2,2.9
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,17,23.7,3.0
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,42,24.7,3.9
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,55,SAI,Carlos Sainz,Williams,17,26.1,5.2
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,55,SAI,Carlos Sainz,Williams,38,23.2,2.5
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,18,23.7,2.4
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,37,23.5,2.4
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,10,GAS,Pierre Gasly,Alpine,18,23.7,2.8
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,10,GAS,Pierre Gasly,Alpine,39,23.6,2.8
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,30,LAW,Liam Lawson,Racing Bulls,19,22.9,2.0
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,12,ANT,Kimi Antonelli,Mercedes,21,23.4,2.2
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,12,ANT,Kimi Antonelli,Mercedes,47,23.4,2.2
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,14,ALO,Fernando Alonso,Aston Martin,28,23.9,3.2
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,14,ALO,Fernando Alonso,Aston Martin,46,23.6,2.7
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,43,COL,Franco Colapinto,Alpine,29,23.7,2.6
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,43,COL,Franco Colapinto,Alpine,43,26.1,5.4
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,18,STR,Lance Stroll,Aston Martin,29,23.8,2.9
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,18,STR,Lance Stroll,Aston Martin,54,23.0,2.4
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,4,NOR,Lando Norris,McLaren,30,23.5,2.2
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,4,NOR,Lando Norris,McLaren,50,23.2,2.2
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,63,RUS,George Russell,Mercedes,34,23.4,2.4
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,63,RUS,George Russell,Mercedes,48,23.1,2.3
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,23,ALB,Alexander Albon,Williams,35,23.1,2.4
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,23,ALB,Alexander Albon,Williams,55,23.1,2.3
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,36,23.0,
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,81,PIA,Oscar Piastri,McLaren,38,34.6,13.5
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,81,PIA,Oscar Piastri,McLaren,51,23.1,2.2
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,1,21.4,2.5
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,27,20.7,2.2
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,1,33.2,14.2
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,12,ANT,Kimi Antonelli,Mercedes,2,22.0,3.1
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,10,GAS,Pierre Gasly,Alpine,2,23.9,5.2
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,30,LAW,Liam Lawson,Racing Bulls,2,32.7,13.1
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,30,LAW,Liam Lawson,Racing Bulls,28,21.3,2.4
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,23,ALB,Alexander Albon,Williams,13,23.4,3.9
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,23,ALB,Alexander Albon,Williams,14,30.1,11.3
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,23,ALB,Alexander Albon,Williams,34,29.3,9.9
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,14,ALO,Fernando Alonso,Aston Martin,16,21.1,2.5
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,63,RUS,George Russell,Mercedes,17,20.9,2.2
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,17,21.5,3.1
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,20,21.3,2.9
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,81,PIA,Oscar Piastri,McLaren,21,21.4,2.7
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,4,NOR,Lando Norris,McLaren,22,21.0,2.5
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,55,SAI,Carlos Sainz,Williams,22,21.2,2.6
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,16,LEC,Charles Leclerc,Ferrari,24,21.4,2.7
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,1,VER,Max Verstappen,Red Bull Racing,25,21.7,3.0
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,43,COL,Franco Colapinto,Alpine,25,22.8,4.0
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,27,22.4,3.2
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,44,HAM,Lewis Hamilton,Ferrari,29,21.6,3.1
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,30,22.3,
+2025,23,Qatar,Sprint,2025-11-29T14:00:00Z,18,STR,Lance Stroll,Aston Martin,13,30.9,4.9
+2025,23,Qatar,Sprint,2025-11-29T14:00:00Z,10,GAS,Pierre Gasly,Alpine,17,28.9,2.9
+2025,23,Qatar,Sprint,2025-11-29T14:00:00Z,43,COL,Franco Colapinto,Alpine,17,31.3,4.0
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,1,VER,Max Verstappen,Red Bull Racing,7,30.0,4.1
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,1,VER,Max Verstappen,Red Bull Racing,32,28.2,2.5
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,55,SAI,Carlos Sainz,Williams,7,28.6,2.9
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,55,SAI,Carlos Sainz,Williams,32,28.2,2.6
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,12,ANT,Kimi Antonelli,Mercedes,7,32.0,6.3
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,12,ANT,Kimi Antonelli,Mercedes,32,28.5,2.6
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,14,ALO,Fernando Alonso,Aston Martin,7,28.3,2.5
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,14,ALO,Fernando Alonso,Aston Martin,32,28.9,3.0
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,7,28.8,3.2
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,32,27.9,2.2
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,63,RUS,George Russell,Mercedes,7,33.2,7.2
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,63,RUS,George Russell,Mercedes,32,29.1,3.0
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,16,LEC,Charles Leclerc,Ferrari,7,30.4,4.7
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,16,LEC,Charles Leclerc,Ferrari,32,29.0,3.2
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,7,28.8,3.8
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,32,45.2,16.3
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,40,37.5,11.8
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,30,LAW,Liam Lawson,Racing Bulls,7,29.0,3.2
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,30,LAW,Liam Lawson,Racing Bulls,32,28.1,2.3
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,7,29.2,3.6
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,32,28.3,2.9
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,23,ALB,Alexander Albon,Williams,7,28.9,3.1
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,23,ALB,Alexander Albon,Williams,32,29.5,3.7
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,44,HAM,Lewis Hamilton,Ferrari,7,32.2,3.2
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,44,HAM,Lewis Hamilton,Ferrari,32,28.5,2.7
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,7,28.5,2.5
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,32,28.2,2.2
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,18,STR,Lance Stroll,Aston Martin,7,28.1,2.7
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,18,STR,Lance Stroll,Aston Martin,24,28.1,2.5
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,18,STR,Lance Stroll,Aston Martin,49,35.7,10.1
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,43,COL,Franco Colapinto,Alpine,7,29.5,3.1
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,43,COL,Franco Colapinto,Alpine,32,28.9,3.2
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,10,GAS,Pierre Gasly,Alpine,7,31.3,3.8
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,10,GAS,Pierre Gasly,Alpine,32,30.6,3.7
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,8,34.0,8.3
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,9,34.5,8.6
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,34,30.5,4.6
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,81,PIA,Oscar Piastri,McLaren,24,29.0,3.1
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,81,PIA,Oscar Piastri,McLaren,42,27.9,1.8
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,4,NOR,Lando Norris,McLaren,25,27.9,2.2
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,4,NOR,Lando Norris,McLaren,44,28.2,2.7
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,7,21.6,
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,27,HUL,Nico Hulkenberg,Kick Sauber,42,21.5,2.4
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,8,21.6,2.4
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,44,HAM,Lewis Hamilton,Ferrari,31,21.4,2.1
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,23,ALB,Alexander Albon,Williams,8,21.6,2.1
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,23,ALB,Alexander Albon,Williams,33,21.5,2.4
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,10,GAS,Pierre Gasly,Alpine,13,22.6,3.0
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,10,GAS,Pierre Gasly,Alpine,40,22.2,3.0
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,63,RUS,George Russell,Mercedes,14,22.0,2.3
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,6,HAD,Isack Hadjar,Racing Bulls,14,21.9,2.6
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,87,BEA,Oliver Bearman,Haas F1 Team,14,22.3,3.0
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,5,BOR,Gabriel Bortoleto,Kick Sauber,15,22.1,2.5
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,43,COL,Franco Colapinto,Alpine,15,22.0,2.7
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,43,COL,Franco Colapinto,Alpine,40,23.0,3.6
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,4,NOR,Lando Norris,McLaren,16,21.3,2.1
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,4,NOR,Lando Norris,McLaren,40,21.4,2.4
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,16,21.7,2.5
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,16,LEC,Charles Leclerc,Ferrari,39,20.9,2.0
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,14,ALO,Fernando Alonso,Aston Martin,16,23.3,4.1
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,55,SAI,Carlos Sainz,Williams,18,21.8,2.7
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,31,OCO,Esteban Ocon,Haas F1 Team,19,22.3,2.7
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,30,LAW,Liam Lawson,Racing Bulls,21,28.4,8.9
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,1,VER,Max Verstappen,Red Bull Racing,23,21.7,2.3
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,22,TSU,Yuki Tsunoda,Red Bull Racing,32,27.0,7.9
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,12,ANT,Kimi Antonelli,Mercedes,32,22.2,2.6
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,81,PIA,Oscar Piastri,McLaren,41,21.6,2.2
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,18,STR,Lance Stroll,Aston Martin,42,21.5,2.3
 2026,1,Australia,Race,2026-03-08T04:00:00Z,43,COL,Franco Colapinto,Alpine,46,18.6,2.9
 2026,1,Australia,Race,2026-03-08T04:00:00Z,1,NOR,Lando Norris,McLaren,46,18.3,2.9
 2026,1,Australia,Race,2026-03-08T04:00:00Z,10,GAS,Pierre Gasly,Alpine,46,18.7,3.1

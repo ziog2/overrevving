@@ -153,7 +153,7 @@ DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:WorldSBK · Australian Round
 LOCATION:Phillip Island Gran Prix Circuit\, AUS
-URL:https://overrevving.it/category.html?cat=sbk
+URL:https://overrevving.it/event_sbk.html?year=2027&round=AUS
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250e-2027-02-20-3-day@overrevving.it
@@ -289,7 +289,7 @@ DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:WorldSBK · Portuguese Round
 LOCATION:Autòdromo Internacional do Algarve\, POR
-URL:https://overrevving.it/category.html?cat=sbk
+URL:https://overrevving.it/event_sbk.html?year=2027&round=POR
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250w-2027-03-20-7-day@overrevving.it
@@ -332,7 +332,7 @@ DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270403
 SUMMARY:WorldSBK · Valencian Round
 LOCATION:Circuit Ricardo Tormo\, ESP
-URL:https://overrevving.it/category.html?cat=sbk
+URL:https://overrevving.it/event_sbk.html?year=2027&round=VAL
 END:VEVENT
 BEGIN:VEVENT
 UID:motogp-2027-04-02-BRA-day@overrevving.it
@@ -409,7 +409,7 @@ DTSTART;VALUE=DATE:20270416
 DTEND;VALUE=DATE:20270417
 SUMMARY:WorldSBK · Dutch Round
 LOCATION:TT Circuit Assen\, NED
-URL:https://overrevving.it/category.html?cat=sbk
+URL:https://overrevving.it/event_sbk.html?year=2027&round=NED
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250e-2027-04-17-8-day@overrevving.it
@@ -579,7 +579,7 @@ DTSTART;VALUE=DATE:20270521
 DTEND;VALUE=DATE:20270522
 SUMMARY:WorldSBK · Aragon Round
 LOCATION:MotorLand Aragon\, ESP
-URL:https://overrevving.it/category.html?cat=sbk
+URL:https://overrevving.it/event_sbk.html?year=2027&round=ARA
 END:VEVENT
 BEGIN:VEVENT
 UID:mx2-2027-05-23-8-day@overrevving.it
@@ -633,7 +633,7 @@ DTSTART;VALUE=DATE:20270604
 DTEND;VALUE=DATE:20270605
 SUMMARY:WorldSBK · Czech Round
 LOCATION:Autodrom Most\, CZE
-URL:https://overrevving.it/category.html?cat=sbk
+URL:https://overrevving.it/event_sbk.html?year=2027&round=CZE
 END:VEVENT
 BEGIN:VEVENT
 UID:motogp-2027-06-11-CAT-day@overrevving.it
@@ -669,7 +669,7 @@ DTSTART;VALUE=DATE:20270618
 DTEND;VALUE=DATE:20270619
 SUMMARY:WorldSBK · Emilia-Romagna Round
 LOCATION:Misano Circuit Sic 58\, ITA
-URL:https://overrevving.it/category.html?cat=sbk
+URL:https://overrevving.it/event_sbk.html?year=2027&round=ITA
 END:VEVENT
 BEGIN:VEVENT
 UID:mx2-2027-06-20-11-day@overrevving.it
@@ -723,7 +723,7 @@ DTSTART;VALUE=DATE:20270709
 DTEND;VALUE=DATE:20270710
 SUMMARY:WorldSBK · UK Round
 LOCATION:Donington Park Circuit\, GBR
-URL:https://overrevving.it/category.html?cat=sbk
+URL:https://overrevving.it/event_sbk.html?year=2027&round=GBR
 END:VEVENT
 BEGIN:VEVENT
 UID:motogp-2027-07-09-GER-day@overrevving.it
@@ -840,7 +840,7 @@ DTSTART;VALUE=DATE:20270903
 DTEND;VALUE=DATE:20270904
 SUMMARY:WorldSBK · French Round
 LOCATION:Circuit de Nevers Magny-Cours\, FRA
-URL:https://overrevving.it/category.html?cat=sbk
+URL:https://overrevving.it/event_sbk.html?year=2027&round=FRA
 END:VEVENT
 BEGIN:VEVENT
 UID:mx2-2027-09-05-17-day@overrevving.it
@@ -921,7 +921,7 @@ DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270925
 SUMMARY:WorldSBK · Italian Round
 LOCATION:Cremona Circuit\, ITA
-URL:https://overrevving.it/category.html?cat=sbk
+URL:https://overrevving.it/event_sbk.html?year=2027&round=CRE
 END:VEVENT
 BEGIN:VEVENT
 UID:motogp-2027-10-01-POR-day@overrevving.it
@@ -966,7 +966,7 @@ DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
 SUMMARY:WorldSBK · Estoril Round
 LOCATION:Circuito Estoril\, POR
-URL:https://overrevving.it/category.html?cat=sbk
+URL:https://overrevving.it/event_sbk.html?year=2027&round=EST
 END:VEVENT
 BEGIN:VEVENT
 UID:motogp-2027-10-22-MAL-day@overrevving.it
@@ -993,7 +993,7 @@ DTSTART;VALUE=DATE:20271029
 DTEND;VALUE=DATE:20271030
 SUMMARY:WorldSBK · Chinese Round
 LOCATION:Shanghai International Circuit\, CHN
-URL:https://overrevving.it/category.html?cat=sbk
+URL:https://overrevving.it/event_sbk.html?year=2027&round=SHA
 END:VEVENT
 BEGIN:VEVENT
 UID:motogp-2027-11-11-AUS-day@overrevving.it
