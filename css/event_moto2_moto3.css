@@ -241,6 +241,14 @@
     .q2-header   { background: #6c5ce7; color: #fff; }
     .grid-header { background: #2980b9; color: #fff; }
     .race-header { background: #c0392b; color: #fff; }
+    /* WorldSBK (event_sbk.html) */
+    .fp3-header  { background: #2c7a7b; color: #fff; }
+    .sp-header   { background: #2980b9; color: #fff; }
+    .race1-header, .race2-header { background: #c0392b; color: #fff; }
+    .spr-header  { background: #d35400; color: #fff; }
+    .sbk-sector-table { padding-top: 4px; }
+    .sbk-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+    .sbk-note { font-size: 11px; color: var(--text-muted); margin-top: 8px; }
 
     .laps-cell {
       text-align: center !important;

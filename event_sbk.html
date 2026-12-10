@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Results, lap charts, sectors, stints and top speed of every WorldSBK session.">
+<meta name="theme-color" content="#18181c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overrevving">
+<meta property="og:title" content="Overrevving · WorldSBK round analysis">
+<meta property="og:description" content="Results, lap charts, sectors, stints and top speed of every WorldSBK session.">
+<meta property="og:image" content="https://overrevving.it/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://overrevving.it/event_sbk.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="Overrevving – motorsport standings, results and race analysis">
+  <title>WorldSBK round results & analysis · Overrevving</title>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/seo.js"></script>
+  <script src="js/chart.min.js"></script>
+  <script src="js/chart_legend.js"></script>
+  <script src="js/event_nav.js"></script>
+  <script src="js/season.js"></script>
+  <script src="js/team_colors.js"></script>
+  <script src="js/event_round_data.js"></script>
+  <script src="js/stint_classifier.js"></script>
+  <script src="js/fp1_analysis.js"></script>
+  <link rel="stylesheet" href="css/event_moto2_moto3.css">
+  <style>
+    :root {
+      --class-accent: #2980b9;
+      --class-accent-soft: rgba(41, 128, 185, 0.2);
+      --class-accent-text: #5dade2;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="category.html?cat=sbk" class="back-btn">
+        ← Back to Standings
+      </a>
+      <a href="index.html" class="header-logo-link" title="Overrevving Home">
+        <img src="logo.png" alt="Overrevving Logo" class="header-logo-img">
+      </a>
+      <div class="nav-spacer"></div>
+    </div>
+  </header>
+
+  <main id="event-main">
+    <div class="loading-spinner">Loading WorldSBK round details...</div>
+  </main>
+
+  <script src="js/event_sbk.js"></script>
+<script src="js/site_tools.js" defer></script>
+<script src="js/stats.js" defer></script>
+</body>
+</html>

@@ -178,14 +178,15 @@ def sbk_events(year, feed):
                 if sa.get("short_name") in ("RC1", "RC2", "SPRC") and sa.get("status") == "FINISHED" and in_window(st):
                     feed.append({"id": f"{year}-sbk-{code}-{sa.get('short_name')}", "series": "sbk",
                                  "title": f"WorldSBK {a.get('brief_description')}: {sa.get('description')} results",
-                                 "time": iso_utc(sa.get("effective_end_date_utc")) or st, "url": "category.html?cat=sbk"})
+                                 "time": iso_utc(sa.get("effective_end_date_utc")) or st,
+                                 "url": f"event_sbk.html?year={year}&round={code}"})
         except Exception as e:  # noqa: BLE001
             print("SBK sessioni", code, e)
         sessions.sort(key=lambda s: s["start"] or "")
         out.append({"series": "sbk", "kind": "race", "name": a.get("description") or a.get("brief_description"),
                     "short": code, "circuit": a.get("name"), "country": a.get("country_iso"),
                     "start": (sessions[0]["start"] if sessions and sessions[0]["start"] else f"{(a.get('start_date') or '')[:10]}T00:00:00Z"),
-                    "end": end, "sessions": sessions, "url": "category.html?cat=sbk"})
+                    "end": end, "sessions": sessions, "url": f"event_sbk.html?year={year}&round={code}"})
     return out
 
 

@@ -6,13 +6,13 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  // rounds: [{ round, name }], href(round) -> url
+  // rounds: [{ round, name, text? }], href(round) -> url (text: option label, default "<round> · <label or name>")
   window.eventNavHtml = function (rounds, current, href) {
     var i = rounds.findIndex(function (r) { return r.round === current; });
     var prev = i > 0 ? rounds[i - 1] : null, next = i >= 0 && i < rounds.length - 1 ? rounds[i + 1] : null;
     var opts = rounds.map(function (r) {
       return '<option value="' + esc(href(r)) + '"' + (r.round === current ? ' selected' : '') + '>' +
-        esc(r.round + ' · ' + (r.label || r.name)) + '</option>';
+        esc(r.text || (r.round + ' · ' + (r.label || r.name))) + '</option>';
     }).join('');
     return '<div class="event-nav">' +
       (prev ? '<a href="' + esc(href(prev)) + '" title="Previous: ' + esc(prev.name) + '">←</a>' : '<a class="disabled">←</a>') +
