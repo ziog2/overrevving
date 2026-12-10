@@ -9,8 +9,8 @@ Sources (both free, no key):
                             session: every lap of every rider with the four
                             sector times, the speed trap and the crossing time
                             (files/results/<year>/<ROUND>/SBK/<session>/LAP/
-                            ChronologicalAnalysis.pdf, session = L1A, L2A, L3A,
-                            Q1A, W1A, 001, 002, 003)
+                            ChronologicalAnalysis.pdf or Analysis.pdf, session =
+                            L1A, L2A, L3A, Q1A, W1A, 001, 002, 003)
 
     python3 .github/scripts/update_sbk_events.py            season in progress
     python3 .github/scripts/update_sbk_events.py 2025 2024  past seasons
@@ -362,6 +362,9 @@ def build_round(year, rnd, old):
     sessions = pick_sessions(http(f"{SBK_API}/wsbk-events/v1/seasons/{year}/rounds/{code}/sessions").get("data", []))
     g = old.get("globals") if old else None
     done = set((old or {}).get("sessionsRead", [])) if old and old.get("version") == SBK_EVENTS_VERSION else set()
+    # Read during the weekend and now final: every session once more (penalties, corrected results).
+    if old and old.get("roundStatus") != "FINISHED" and a.get("status") == "FINISHED":
+        done = set()
     if not g or old.get("version") != SBK_EVENTS_VERSION:
         g = {"STATIC_EVENT_DATA": {code: {}}, "SESSION_INFO_DATA": {code: {}}, "SESSION_WEATHER_DATA": {code: {}},
              "EVENT_RACE_LAPS_DATA": {code: {}}, "EVENT_RACE_CHART_DATA": {code: {}}, "EVENT_STATS_DATA": {code: {}},
@@ -379,7 +382,8 @@ def build_round(year, rnd, old):
         sa = sessions.get(key)
         if not sa:
             continue
-        g["SESSION_INFO_DATA"][code][key] = {"start": local_start(sa), "status": sa.get("status"), "sid": sa.get("source_id")}
+        g["SESSION_INFO_DATA"][code].setdefault(key, {}).update(
+            {"start": local_start(sa), "status": sa.get("status"), "sid": sa.get("source_id")})
         if sa.get("status") != "FINISHED" or key in done:
             continue
         sid = sa.get("source_id")
@@ -392,11 +396,18 @@ def build_round(year, rnd, old):
             continue
         static[key] = results
         changed = True
-        try:
-            pdf = get_bytes(f"{PDF_BASE}/{year}/{code}/SBK/{sid}/LAP/ChronologicalAnalysis.pdf")
-            parsed, length_km = parse_chrono(pdf)
-        except Exception as e:  # noqa: BLE001
-            print(f"SBK {year} {code} {key}: PDF giri non letto ({e})")
+        parsed, length_km, err = None, None, None
+        # Same document, two names: ChronologicalAnalysis.pdf (most rounds), Analysis.pdf (e.g. 2026 HUN, CZE)
+        for fname in ("ChronologicalAnalysis.pdf", "Analysis.pdf"):
+            try:
+                parsed, length_km = parse_chrono(get_bytes(f"{PDF_BASE}/{year}/{code}/SBK/{sid}/LAP/{fname}"))
+                if parsed:
+                    g["SESSION_INFO_DATA"][code][key]["pdf"] = fname
+                    break
+            except Exception as e:  # noqa: BLE001
+                err = e
+        if not parsed:
+            print(f"SBK {year} {code} {key}: PDF giri non letto ({err})")
             continue  # results stored; the laps are tried again on the next run
         if length_km:
             info["lengthKm"] = length_km
@@ -434,7 +445,7 @@ def build_round(year, rnd, old):
     _ = spr_grid
     all_keys = [k for _, k in SESSIONS if k in sessions]
     complete = a.get("status") == "FINISHED" and bool(all_keys) and all(k in done for k in all_keys)
-    return {"year": year, "cls": "sbk", "short": code, "version": SBK_EVENTS_VERSION,
+    return {"year": year, "cls": "sbk", "short": code, "version": SBK_EVENTS_VERSION, "roundStatus": a.get("status"),
             "sessionsRead": sorted(done), "complete": complete, "globals": g}, changed
 
 

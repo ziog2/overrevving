@@ -15,7 +15,6 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install --quiet pypdf==6.21.2 openpyxl
-      - run: python3 .github/scripts/backfill_sbk.py 2025 2024
       - run: python3 .github/scripts/update_sbk_events.py 2026 2025 2024 2>&1 | tee sbk-events.log
       - run: python3 .github/scripts/build_sitemap.py
       - run: |

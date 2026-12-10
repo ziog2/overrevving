@@ -466,7 +466,7 @@ function renderPage() {
   var pdfLinks = SBK_RACES.filter(function (r) { return sess[r.key] && sess[r.key].sid; }).map(function (r) {
     var b = pdfBase + sess[r.key].sid;
     return '<a href="' + b + '/CLA/Results.pdf" target="_blank" rel="noopener" class="pdf-btn">📊 ' + r.title + ' Results</a>' +
-      '<a href="' + b + '/LAP/ChronologicalAnalysis.pdf" target="_blank" rel="noopener" class="pdf-btn">⏱️ ' + r.title + ' Analysis</a>';
+      '<a href="' + b + '/LAP/' + (sess[r.key].pdf || 'ChronologicalAnalysis.pdf') + '" target="_blank" rel="noopener" class="pdf-btn">⏱️ ' + r.title + ' Analysis</a>';
   }).join('');
   var last = SBK_RACES.slice().reverse().find(function (r) { return sess[r.key] && sess[r.key].sid && sess[r.key].status === 'FINISHED'; });
   if (last) pdfLinks += '<a href="' + pdfBase + sess[last.key].sid + '/STD/ChampionshipStandings.pdf" target="_blank" rel="noopener" class="pdf-btn">🏆 Standings</a>';
