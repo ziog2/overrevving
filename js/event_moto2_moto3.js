@@ -1745,6 +1745,7 @@
       });
 
       renderSingleLapChart('RAC', 'chart-rac-lapchart', currentGpShort, activeFavRiders);
+      if (typeof renderRaceLapTimesBlock === 'function') renderRaceLapTimesBlock('rac', rawLapsData, activeFavRiders);
       renderSingleGapChart('RAC', 'chart-rac-gapchart', currentGpShort, activeFavRiders);
       renderPaceSection('RAC', currentGpShort, activeFavRiders);
       renderDensitySection('RAC', currentGpShort, activeFavRiders);
@@ -2616,6 +2617,7 @@
             </div>
           </div>
           <!-- TOP SPEED (js/fp1_analysis.js renderRaceSpeedCard) -->
+          <div class="laptimes-block" id="rac-laptimes"></div>
           <div class="speed-block" id="rac-speed"></div>
           <!-- MANUFACTURERS (js/event_stats.js) -->
           <div class="ins-man-block" id="rac-manufacturers"></div>
