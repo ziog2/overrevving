@@ -39,6 +39,7 @@
   <script src="js/event_round_data.js"></script>
   <script src="js/stint_classifier.js"></script>
   <script src="js/fp1_analysis.js"></script>
+  <script src="js/race_laptimes.js"></script>
   <script src="js/event_stats.js"></script>
   <style>
     body { display: flex; flex-direction: column; }
@@ -3952,6 +3953,7 @@
 
 
       renderSingleLapChart('SPR', 'chart-spr-lapchart', currentGpShort, activeFavRiders);
+      if (typeof renderRaceLapTimesBlock === 'function') renderRaceLapTimesBlock('spr', rawLapsData, activeFavRiders);
 
       renderSingleGapChart('SPR', 'chart-spr-gapchart', currentGpShort, activeFavRiders);
 
@@ -4046,6 +4048,7 @@
 
 
       renderSingleLapChart('RAC', 'chart-rac-lapchart', currentGpShort, activeFavRiders);
+      if (typeof renderRaceLapTimesBlock === 'function') renderRaceLapTimesBlock('rac', rawLapsData, activeFavRiders);
 
       renderSingleGapChart('RAC', 'chart-rac-gapchart', currentGpShort, activeFavRiders);
 
@@ -8697,6 +8700,10 @@
           </div>
 
           <!-- TOP SPEED (js/fp1_analysis.js renderRaceSpeedCard) -->
+          <!-- LAP TIMES (js/race_laptimes.js) -->
+          <div class="laptimes-block" id="spr-laptimes"></div>
+
+          <!-- TOP SPEED -->
           <div class="speed-block" id="spr-speed"></div>
 
           <!-- MANUFACTURERS (js/event_stats.js) -->
@@ -8901,6 +8908,10 @@
           </div>
 
           <!-- TOP SPEED (js/fp1_analysis.js renderRaceSpeedCard) -->
+          <!-- LAP TIMES (js/race_laptimes.js) -->
+          <div class="laptimes-block" id="rac-laptimes"></div>
+
+          <!-- TOP SPEED -->
           <div class="speed-block" id="rac-speed"></div>
 
           <!-- MANUFACTURERS (js/event_stats.js) -->
