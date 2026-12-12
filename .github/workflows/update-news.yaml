@@ -21,6 +21,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Ultima versione di main (non quella di quando il run è entrato in coda)
+          ref: main
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -47,8 +50,12 @@ jobs:
             echo "Nessuna nuova notizia da inviare."
           else
             git commit -m "Aggiornamento notizie e statistiche visite [skip ci]"
-            for i in 1 2 3; do
-              git pull --rebase origin main && git push origin main && exit 0
+            # In caso di conflitto vince la versione appena scaricata (-X theirs);
+            # un rebase fallito viene annullato prima di riprovare.
+            for i in 1 2 3 4 5; do
+              git fetch -q origin main
+              git rebase -X theirs origin/main && git push origin HEAD:main && exit 0
+              git rebase --abort 2>/dev/null || true
               sleep $((i * 5))
             done
             exit 1
