@@ -398,18 +398,12 @@ async function main() {
     return;
   }
 
-  // 6. Unisci con il bin esistente e salva
-  const keysToKeep = [
-    "motogp", "motogp_constructors", "motogp_teams",
-    "moto2", "moto2_constructors", "moto2_teams",
-    "moto3", "moto3_constructors", "moto3_teams",
-    "sbk", "sbk_constructors", "sbk_teams",
-    "mxgp", "mx2", "sx450", "sx250e", "sx250w", "f1", "f1_constructors", "_season", "_updated"
-  ];
-  const cleanCurrent = {};
-  for (const k of keysToKeep) {
-    if (current[k] !== undefined) cleanCurrent[k] = current[k];
-  }
+  // 6. Unisci con il file esistente e salva.
+  //    Si tengono TUTTE le chiavi esistenti (anche quelle scritte dopo da
+  //    update_series.py / update_f1.py, es. mxgp_constructors, sx_season):
+  //    toglierle faceva sembrare "cambiate" le classifiche a ogni run, il
+  //    timestamp si spostava e ogni 5 minuti partivano commit e deploy inutili.
+  const cleanCurrent = { ...current };
   Object.assign(cleanCurrent, results);
   cleanCurrent['_season'] = SEASON_YEAR;
 

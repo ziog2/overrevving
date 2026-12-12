@@ -32,6 +32,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          # L'ultima versione di main, non quella di quando il run è stato
+          # messo in coda: un run in attesa dietro un altro partirebbe da dati
+          # vecchi e poi andrebbe in conflitto al momento del push.
+          ref: main
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -117,16 +122,23 @@ jobs:
           git add event.html event_moto2.html event_moto3.html category.html motogp.html sitemap.xml results/ img/og/ data/ exports/ js/
           # Commit solo se cambiano dati veri: un run senza novità non deve
           # creare commit né far ripartire il deploy di GitHub Pages.
-          if git diff --staged --quiet -- . ':(exclude)exports/*.xlsx'; then
+          # -I: le righe che cambiano solo l'ora di aggiornamento non contano.
+          if git diff --staged --quiet -I'"(lastUpdated|_updated)":' -- . ':(exclude)exports/*.xlsx'; then
             git reset -q
             echo "Nessun dato nuovo: niente commit."
           else
             git commit -m "Auto-update motorsport database, standings, CSV and Excel [skip ci]"
-            for i in 1 2 3; do
-              if git pull --rebase origin main && git push origin main; then
+            # Se nel frattempo main è andato avanti (es. un aggiornamento
+            # notizie), si riallinea. I file sono rigenerati da zero a ogni run,
+            # quindi in caso di conflitto vince la versione appena calcolata
+            # (-X theirs), invece di lasciare il rebase a metà e fallire.
+            for i in 1 2 3 4 5; do
+              git fetch -q origin main
+              if git rebase -X theirs origin/main && git push origin HEAD:main; then
                 echo "changed=true" >> "$GITHUB_OUTPUT"
                 exit 0
               fi
+              git rebase --abort 2>/dev/null || true
               sleep $((i * 5))
             done
             exit 1
