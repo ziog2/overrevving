@@ -52,11 +52,74 @@ LOCATION:Circuito de Jerez - Ángel Nieto\, ES
 URL:https://overrevving.it
 END:VEVENT
 BEGIN:VEVENT
-UID:motogp-2027-03-05-THA-day@overrevving.it
+UID:motogp-2027-03-05-THA-FP1@overrevving.it
 DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20270305
-DTEND;VALUE=DATE:20270306
-SUMMARY:MotoGP · Grand Prix of Thailand
+DTSTART:20270305T050000Z
+DTEND:20270305T054500Z
+SUMMARY:MotoGP Free Practice 1 · Grand Prix of Thailand
+LOCATION:Chang International Circuit\, TH
+URL:https://overrevving.it
+END:VEVENT
+BEGIN:VEVENT
+UID:motogp-2027-03-05-THA-FP2@overrevving.it
+DTSTAMP:20260101T000000Z
+DTSTART:20270305T081500Z
+DTEND:20270305T084500Z
+SUMMARY:MotoGP Free Practice 2 · Grand Prix of Thailand
+LOCATION:Chang International Circuit\, TH
+URL:https://overrevving.it
+END:VEVENT
+BEGIN:VEVENT
+UID:motogp-2027-03-05-THA-SPQ@overrevving.it
+DTSTAMP:20260101T000000Z
+DTSTART:20270305T090000Z
+DTEND:20270305T091500Z
+SUMMARY:MotoGP Sprint Qualifying · Grand Prix of Thailand
+LOCATION:Chang International Circuit\, TH
+URL:https://overrevving.it
+END:VEVENT
+BEGIN:VEVENT
+UID:motogp-2027-03-05-THA-FP3@overrevving.it
+DTSTAMP:20260101T000000Z
+DTSTART:20270306T043000Z
+DTEND:20270306T045000Z
+SUMMARY:MotoGP Free Practice 3 · Grand Prix of Thailand
+LOCATION:Chang International Circuit\, TH
+URL:https://overrevving.it
+END:VEVENT
+BEGIN:VEVENT
+UID:motogp-2027-03-05-THA-Q1@overrevving.it
+DTSTAMP:20260101T000000Z
+DTSTART:20270306T050000Z
+DTEND:20270306T051500Z
+SUMMARY:MotoGP Qualifying 1 · Grand Prix of Thailand
+LOCATION:Chang International Circuit\, TH
+URL:https://overrevving.it
+END:VEVENT
+BEGIN:VEVENT
+UID:motogp-2027-03-05-THA-Q2@overrevving.it
+DTSTAMP:20260101T000000Z
+DTSTART:20270306T052500Z
+DTEND:20270306T054000Z
+SUMMARY:MotoGP Qualifying 2 · Grand Prix of Thailand
+LOCATION:Chang International Circuit\, TH
+URL:https://overrevving.it
+END:VEVENT
+BEGIN:VEVENT
+UID:motogp-2027-03-05-THA-SPR@overrevving.it
+DTSTAMP:20260101T000000Z
+DTSTART:20270306T090000Z
+DTEND:20270306T094500Z
+SUMMARY:MotoGP Tissot Sprint · Grand Prix of Thailand
+LOCATION:Chang International Circuit\, TH
+URL:https://overrevving.it
+END:VEVENT
+BEGIN:VEVENT
+UID:motogp-2027-03-05-THA-RAC@overrevving.it
+DTSTAMP:20260101T000000Z
+DTSTART:20270307T080000Z
+DTEND:20270307T084500Z
+SUMMARY:MotoGP Grand Prix · Grand Prix of Thailand
 LOCATION:Chang International Circuit\, TH
 URL:https://overrevving.it
 END:VEVENT
