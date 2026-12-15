@@ -474,7 +474,29 @@
       SESSION = b.dataset.s;
       history.replaceState(null, '', '?year=' + YEAR + '&round=' + ROUND + '&session=' + SESSION);
       renderSessionBar(); renderSession();
+      var a = $('session-bar').querySelector('.active');
+      if (a && a.scrollIntoView) a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
     });
+    // Phone: swipe left / right on the session to open the next / previous one (as on the MotoGP and SBK pages)
+    var touch = null;
+    $('session').addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { touch = null; return; }
+      // Leave the gesture to boxes that scroll sideways themselves (wide tables, charts)
+      for (var el = e.target; el && el !== this; el = el.parentElement) {
+        if (el.scrollWidth > el.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(el).overflowX)) { touch = null; return; }
+      }
+      touch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+    $('session').addEventListener('touchend', function (e) {
+      if (!touch) return;
+      var dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;
+      touch = null;
+      if (Math.abs(dx) < 70 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+      var codes = Object.keys(EV.sessions), i = codes.indexOf(SESSION) + (dx < 0 ? 1 : -1);
+      if (i < 0 || i >= codes.length) return;
+      var b = $('session-bar').querySelector('[data-s="' + codes[i] + '"]');
+      if (b) b.click();
+    }, { passive: true });
     $('session').addEventListener('click', function (e) {
       var c = e.target.closest('#lap-chips .chip'); if (!c) return;
       var s = sessData(SESSION), n = c.dataset.n, list = CHOSEN[SESSION];
