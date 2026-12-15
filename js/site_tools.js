@@ -105,6 +105,7 @@
     if (!id) return;
     var tries = 0;
     (function look() {
+      if (window.sessionTabsOpen && document.querySelector('.st-bar') && window.sessionTabsOpen(id)) return;
       var col = document.querySelector('.col-card[data-session="' + id + '"]');
       if (!col) { if (++tries < 40) setTimeout(look, 250); return; }
       if (col.style.display === 'none') col.style.display = '';

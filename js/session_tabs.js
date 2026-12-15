@@ -1,0 +1,160 @@
+// Overrevving – session tabs on the MotoGP / Moto2 / Moto3 / WorldSBK event pages, like the F1 weekend page:
+// a bar of session buttons at the top and one session shown at a time (classification + its analysis).
+// On a phone the sessions are side by side in a horizontal scroll-snap track, so you can swipe between them.
+// The pages render as before; this script only regroups the session columns and sections they draw.
+(function () {
+  'use strict';
+
+  // Order of the tabs. cards = data-session of the classification columns, sections = ids of the analysis blocks.
+  var GROUPS = [
+    { id: 'fp1', label: 'FP1', cards: ['fp1'], sections: ['fp1-analysis-section'] },
+    { id: 'pr', label: 'Practice', cards: ['pr'], sections: ['pr-analysis-section'] },
+    { id: 'fp2', label: 'FP2', cards: ['fp2'], sections: ['fp2-analysis-section'] },
+    { id: 'fp3', label: 'FP3', cards: ['fp3'], sections: ['fp3-analysis-section'] },
+    { id: 'q', label: 'Qualifying', cards: ['q1', 'q2', 'grid'], sections: [] },
+    { id: 'sp', label: 'Superpole', cards: ['sp'], sections: ['sp-analysis-section'] },
+    { id: 'sprint', label: 'Sprint', cards: ['sprint'], sections: ['spr-progression-section'] },
+    { id: 'wup', label: 'Warm Up', cards: ['wup'], sections: [] },
+    { id: 'race1', label: 'Race 1', cards: ['race1'], sections: ['r1-race-section'] },
+    { id: 'spr', label: 'SP Race', cards: ['spr'], sections: ['spr-race-section'] },
+    { id: 'race2', label: 'Race 2', cards: ['race2'], sections: ['r2-race-section'] },
+    { id: 'race', label: 'Race', cards: ['race', 'gp'], sections: ['rac-progression-section', 'sector-section'] }
+  ];
+
+  var bar, track, panels = [], groups = [], active = -1, ro, observer, scrollTimer, building = false;
+
+  function groupOf(id) {
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].id === id || groups[i].cards.indexOf(id) >= 0) return i;
+    }
+    return -1;
+  }
+
+  function cardHasData(card) {
+    return Array.prototype.some.call(card.querySelectorAll('tbody tr'), function (tr) { return !tr.querySelector('td[colspan]'); });
+  }
+
+  function build() {
+    var wrapper = document.querySelector('.grid-wrapper-event');
+    if (!wrapper || building) return;
+    var main = wrapper.parentElement;
+    building = true;
+    if (bar) bar.remove();
+    if (track) track.remove();
+    panels = []; groups = [];
+
+    bar = document.createElement('div');
+    bar.className = 'toggle-bar session-bar st-bar';
+    bar.setAttribute('role', 'tablist');
+    track = document.createElement('div');
+    track.className = 'st-track';
+
+    GROUPS.forEach(function (g) {
+      var cards = g.cards.map(function (c) { return wrapper.querySelector('.col-card[data-session="' + c + '"]'); }).filter(Boolean);
+      var sections = g.sections.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+      if (!cards.length && !sections.length) return;
+      var panel = document.createElement('div');
+      panel.className = 'st-panel';
+      panel.setAttribute('role', 'tabpanel');
+      if (cards.length) {
+        var box = document.createElement('div');
+        box.className = 'st-cards';
+        cards.forEach(function (c) { box.appendChild(c); });
+        panel.appendChild(box);
+      }
+      sections.forEach(function (s) { if (!panel.contains(s)) panel.appendChild(s); });
+      g = Object.assign({}, g, { hasData: cards.some(cardHasData) });
+      groups.push(g);
+      panels.push(panel);
+      track.appendChild(panel);
+    });
+    if (!panels.length) { building = false; return; }
+
+    bar.innerHTML = groups.map(function (g, i) {
+      return '<button type="button" role="tab" class="toggle-btn' + (g.hasData ? '' : ' st-empty') + '" data-i="' + i + '">' + g.label + '</button>';
+    }).join('');
+    wrapper.style.display = 'none';
+    document.body.classList.add('has-session-tabs');
+    var anchor = document.getElementById('race-insights') || wrapper;
+    anchor.after(bar, track);
+
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('.toggle-btn'); if (!b) return;
+      select(+b.dataset.i, true, true);
+    });
+    track.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        var i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i !== active && i >= 0 && i < panels.length) select(i, false, false);
+      }, 90);
+    }, { passive: true });
+
+    if (!ro && window.ResizeObserver) ro = new ResizeObserver(fitHeight);
+    var want = new URLSearchParams(location.search).get('session');
+    var start = want ? groupOf(want) : -1;
+    if (start < 0) {
+      start = 0;
+      groups.forEach(function (g, i) { if (g.hasData) start = i; });
+    }
+    active = -1;
+    select(start, false, false, true);
+    building = false;
+  }
+
+  function fitHeight() {
+    if (track && panels[active]) track.style.height = panels[active].offsetHeight + 'px';
+  }
+
+  function select(i, scrollTrack, fromBar, instant) {
+    if (i < 0 || i >= panels.length) return;
+    if (ro && panels[active]) ro.unobserve(panels[active]);
+    active = i;
+    Array.prototype.forEach.call(bar.children, function (b, k) {
+      b.classList.toggle('active', k === i);
+      b.setAttribute('aria-selected', k === i ? 'true' : 'false');
+    });
+    panels.forEach(function (p, k) { p.classList.toggle('st-active', k === i); p.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    fitHeight();
+    if (ro) ro.observe(panels[i]);
+    if (scrollTrack || instant) track.scrollTo({ left: i * track.clientWidth, behavior: instant ? 'auto' : 'smooth' });
+    var btn = bar.children[i];
+    if (btn && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: btn.offsetLeft - (bar.clientWidth - btn.offsetWidth) / 2, behavior: instant ? 'auto' : 'smooth' });
+    if (!instant) {
+      var q = new URLSearchParams(location.search);
+      q.set('session', groups[i].id);
+      history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+      // Keep the bar in view when the new session starts above the current scroll position
+      var top = bar.getBoundingClientRect().top;
+      if (top < 0) window.scrollBy({ top: top - 80, behavior: fromBar ? 'smooth' : 'auto' });
+    }
+    // Charts drawn in a panel that was off screen pick up their size
+    window.dispatchEvent(new Event('resize'));
+  }
+
+  // Deep links (?session=race) and the 🔗 buttons of the columns
+  window.sessionTabsOpen = function (id) {
+    var i = groupOf(id);
+    if (i >= 0) { select(i, true, false); return true; }
+    return false;
+  };
+
+  window.addEventListener('resize', function () {
+    if (!track || active < 0) return;
+    track.scrollLeft = active * track.clientWidth;
+    fitHeight();
+  });
+
+  function watch() {
+    // The pages draw their content after loading the data (and may draw it again): regroup each time.
+    observer = new MutationObserver(function () {
+      var w = document.querySelector('.grid-wrapper-event');
+      if (w && w.style.display !== 'none' && !building) build();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    build();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
+  else watch();
+})();

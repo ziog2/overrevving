@@ -46,21 +46,6 @@ body { padding-bottom: 40px; --series: var(--accent-red); }
 }
 .loading, .empty { padding: 30px; text-align: center; font-size: var(--fs-md); color: #777; }
 
-/* ---------- Toggle bar (standings mode, sessions) ---------- */
-.toggle-bar {
-  display: flex; flex-wrap: wrap; background: #1e1e22; border-radius: 10px; padding: 4px;
-  margin: 12px 14px 4px; gap: 4px; border: 1px solid #2e2e34;
-}
-.toggle-btn {
-  flex: 1; background: transparent; border: none; color: #999; padding: 8px 10px; border-radius: 7px;
-  font: 600 var(--fs-sm) var(--font-body); cursor: pointer; text-align: center; white-space: nowrap;
-  transition: background 0.15s, color 0.15s;
-}
-.toggle-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
-.toggle-btn.active { background: var(--series); color: #fff; }
-.toggle-btn:disabled { opacity: 0.35; cursor: default; background: transparent; color: #999; }
-.toggle-btn small { display: block; font-size: 10px; font-weight: 500; opacity: 0.75; margin-top: 1px; }
-.session-bar { margin: 0 0 20px; }
 
 
 .icon-btn {
