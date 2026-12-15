@@ -474,8 +474,9 @@
       SESSION = b.dataset.s;
       history.replaceState(null, '', '?year=' + YEAR + '&round=' + ROUND + '&session=' + SESSION);
       renderSessionBar(); renderSession();
-      var a = $('session-bar').querySelector('.active');
-      if (a && a.scrollIntoView) a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      // Bring the active button into view inside the bar only (the page itself stays where it is)
+      var bar = $('session-bar'), a = bar.querySelector('.active');
+      if (a && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
     });
     // Phone: swipe left / right on the session to open the next / previous one (as on the MotoGP and SBK pages)
     var touch = null;

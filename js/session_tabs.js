@@ -124,9 +124,9 @@
       var q = new URLSearchParams(location.search);
       q.set('session', groups[i].id);
       history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
-      // Keep the bar in view when the new session starts above the current scroll position
+      // A swipe keeps the page where it is; only a tap on the bar (scrolled out of view) brings it back
       var top = bar.getBoundingClientRect().top;
-      if (top < 0) window.scrollBy({ top: top - 80, behavior: fromBar ? 'smooth' : 'auto' });
+      if (fromBar && top < 0) window.scrollBy({ top: top - 80, behavior: 'smooth' });
     }
     // Charts drawn in a panel that was off screen pick up their size
     window.dispatchEvent(new Event('resize'));

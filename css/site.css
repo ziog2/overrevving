@@ -581,7 +581,7 @@ body .round-nav-bar { justify-content: center; }
 .toggle-btn.active { background: var(--series, var(--accent-red)); color: #fff; }
 .toggle-btn:disabled { opacity: 0.35; cursor: default; background: transparent; color: #999; }
 .toggle-btn small { display: block; font-size: 10px; font-weight: 500; opacity: 0.75; margin-top: 1px; }
-.session-bar { margin: 0 0 20px; }
+.session-bar { margin: 0 0 20px; position: relative; }
 
 /* Session tabs on the event pages (js/session_tabs.js). On touch screens the sessions sit side by side and can be swiped. */
 .st-bar { margin: 0 0 20px; }
