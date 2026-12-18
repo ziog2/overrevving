@@ -1,7 +1,19 @@
 {
-  "lastUpdated": "2026-12-18 11:05:57",
+  "lastUpdated": "2026-12-18 11:11:04",
   "totalItems": 220,
   "items": [
+    {
+      "id": "87d823e7",
+      "title": "2027 MotoGP rider line-up as Raul Fernandez replaces Marc Marquez",
+      "link": "https://www.crash.net/motogp/feature/1084011/1/2027-motogp-rider-line-up",
+      "pubDate": "2026-12-18 10:10:00",
+      "pubDateISO": "2026-12-18T10:10:00+00:00",
+      "source": "Crash MotoGP",
+      "category": "MotoGP",
+      "image": "https://www.crash.net/sites/default/files/2026-12/raul-2028_1600x900.jpg?width=1200",
+      "aiSummary": "Marc Marquez's retirement opened up a key seat for the 2027 MotoGP World Championship, the debut season of 850cc engines and Pirelli tyres.",
+      "summaryLang": "en"
+    },
     {
       "id": "b9c8e26e",
       "title": "Marc Marquez’s six MotoGP team-mates: Who came closest?",
@@ -1227,18 +1239,6 @@
       "summaryLang": "en"
     },
     {
-      "id": "d3ad80d2",
-      "title": "MotoGP announces major schedule change for 2027",
-      "link": "https://www.crash.net/motogp/news/1112336/1/motogp-announces-major-schedule-change-2027",
-      "pubDate": "2026-12-11 10:26:20",
-      "pubDateISO": "2026-12-11T10:26:20+00:00",
-      "source": "Crash MotoGP",
-      "category": "MotoGP",
-      "image": "https://www.crash.net/sites/default/files/2026-12/gng_1364180_hires.jpg?width=1200",
-      "aiSummary": "MotoGP will introduce later Sprint and Grand Prix start times in 2027.",
-      "summaryLang": "en"
-    },
-    {
       "id": "ca98bc97",
       "title": "Franco Morbidelli brands Ducati Panigale “a racing bike” after first WorldSBK test",
       "link": "https://www.crash.net/wsbk/news/1112335/1/franco-morbidelli-brands-ducati-panigale-racing-bike-after-first-worldsbk-test",
@@ -1280,7 +1280,7 @@
       "link": "https://www.crash.net/wsbk/news/1112305/1/jack-miller-makes-surprise-admission-about-debut-worldsbk-test",
       "pubDate": "2026-12-10 09:07:07",
       "pubDateISO": "2026-12-10T09:07:07+00:00",
-      "source": "Crash MotoGP",
+      "source": "Crash WSBK",
       "category": "SBK",
       "image": "https://www.crash.net/sites/default/files/2026-12/gng_1369964_hires.jpg?width=1200",
       "aiSummary": "Jack Miller has spoken about his first day on the WorldSBK-spec Yamaha in Valencia",
