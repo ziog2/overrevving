@@ -1,7 +1,31 @@
 {
-  "lastUpdated": "2026-12-20 09:50:56",
+  "lastUpdated": "2026-12-20 10:05:58",
   "totalItems": 220,
   "items": [
+    {
+      "id": "1145d43b",
+      "title": "Lewis Hamilton pinpoints main area Ferrari must improve for F1 2027",
+      "link": "https://www.crash.net/f1/news/1112301/1/lewis-hamilton-pinpoints-main-area-ferrari-must-improve-f1-2027",
+      "pubDate": "2026-12-20 09:00:00",
+      "pubDateISO": "2026-12-20T09:00:00+00:00",
+      "source": "Crash F1",
+      "category": "F1",
+      "image": "https://www.crash.net/sites/default/files/2026-11/xpb_1457879_hires.jpg?width=1200",
+      "aiSummary": "Lewis Hamilton highlights key area of Ferrari improvement for F1 2027.",
+      "summaryLang": "en"
+    },
+    {
+      "id": "c5930896",
+      "title": "Which MotoGP riders are signed for 2028?",
+      "link": "https://www.crash.net/motogp/news/1112321/1/which-motogp-riders-are-signed-2028",
+      "pubDate": "2026-12-20 09:00:00",
+      "pubDateISO": "2026-12-20T09:00:00+00:00",
+      "source": "Crash MotoGP",
+      "category": "MotoGP",
+      "image": "https://www.crash.net/sites/default/files/2026-12/gng_1349759_hires_1600x900.jpg?width=1200",
+      "aiSummary": "Most riders start two-year MotoGP deals in 2027, but several riders are out of sync with the usual contract cycle.",
+      "summaryLang": "en"
+    },
     {
       "id": "5f1489f5",
       "title": "Which team produced the best (and worst) special livery design of 2026? | Debates and Polls",
@@ -711,18 +735,6 @@
       "summaryLang": "en"
     },
     {
-      "id": "a734c9e8",
-      "title": "Key Ferrari F1 engineer Matteo Togninalli departs Maranello",
-      "link": "https://www.motorsport.com/f1/news/key-ferrari-engineer-matteo-togninalli-departs-maranello/10883642/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=www",
-      "pubDate": "2026-12-18 09:16:42",
-      "pubDateISO": "2026-12-18T09:16:42+00:00",
-      "source": "Motorsport.com F1",
-      "category": "F1",
-      "image": "https://cdn-1.motorsport.com/images/amp/6lmdloK0/s6/matteo-togninalli-ferrari-head-2.jpg",
-      "aiSummary": "Ferrari's long-standing head of track engineering Matteo Togninalli has left the Formula 1 squad in what is the second major departure following the exit of team principal Fred Vasseur. Togninalli has been a key figure of Ferrari for decades, first joining the Scuderia straight out of university in 2003. Starting in vehicle dynamics, the 49-year-old grew into the roles of race performance ......",
-      "summaryLang": "en"
-    },
-    {
       "id": "fa99f639",
       "title": "Official: Ian Ampoorter calls time on his Motocross career",
       "link": "https://gatedrop.com/official-ian-ampoorter-calls-time-on-his-motocross-career/",
@@ -1215,18 +1227,6 @@
       "summaryLang": "en"
     },
     {
-      "id": "36732689",
-      "title": "New MotoGP rules “bring Yamaha closer” to rival manufacturers",
-      "link": "https://www.crash.net/motogp/news/1112370/1/new-motogp-rules-bring-yamaha-closer-rival-manufacturers",
-      "pubDate": "2026-12-13 09:00:00",
-      "pubDateISO": "2026-12-13T09:00:00+00:00",
-      "source": "Crash MotoGP",
-      "category": "MotoGP",
-      "image": "https://www.crash.net/sites/default/files/2026-12/gng_1369162_hires.jpg?width=1200",
-      "aiSummary": "Pramac team director Gino Borsoi sees encouraging signs for Yamaha after the first official test under the new MotoGP regulations.",
-      "summaryLang": "en"
-    },
-    {
       "id": "0114ac1a",
       "title": "Ducati WorldSBK star Iker Lecuona announces winter surgery plans",
       "link": "https://www.crash.net/wsbk/news/1112341/1/ducati-worldsbk-star-iker-lecuona-announces-winter-surgery-plans",
@@ -1316,7 +1316,7 @@
       "link": "https://www.crash.net/wsbk/news/1112295/1/first-look-jack-miller-brad-binder-franco-morbidelli-make-worldsbk-debuts",
       "pubDate": "2026-12-09 11:29:50",
       "pubDateISO": "2026-12-09T11:29:50+00:00",
-      "source": "Crash MotoGP",
+      "source": "Crash WSBK",
       "category": "SBK",
       "image": "https://www.crash.net/sites/default/files/2026-12/screenshot-2026-12-09-at-11.31.45.png?width=1200",
       "aiSummary": "Jack Miller, Brad Binder and Franco Morbidelli have made their WorldSBK debuts in Valencia",
