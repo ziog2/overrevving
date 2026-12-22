@@ -47,23 +47,29 @@
   .month-title { padding: 12px 16px; font-size: var(--fs-base); font-weight: 800; color: var(--text-strong); border-bottom: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: baseline; }
   .month-title small { font-size: var(--fs-xs); font-weight: 600; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.06em; }
   .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  /* One row per week: day cells in the background, event bars laid over them (one lane each) */
+  .week { row-gap: 3px; min-height: 96px; }
   .dow { padding: 8px 8px 6px; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-sub); border-bottom: 1px solid var(--card-border); }
   .dow.we { color: var(--text-main); }
-  .day { min-height: 96px; padding: 6px; border-right: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04); display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .day { grid-row: 1 / -1; padding: 6px; border-right: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04); min-width: 0; }
   .day:nth-child(7n) { border-right: 0; }
   .day.out { background: rgba(0,0,0,0.18); }
   .day.out .num { opacity: 0.35; }
   .day.we:not(.out) { background: rgba(255,255,255,0.015); }
-  .day.past .pill { opacity: 0.5; }
   .day.has { cursor: pointer; }
   .day.has:hover { background: var(--hover-bg); }
   .num { font-size: var(--fs-sm); font-weight: 700; color: var(--text-sub); font-variant-numeric: tabular-nums; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
   .day.today .num { background: var(--accent-red); color: #fff; }
-  .pill { display: block; padding: 2px 6px; border-radius: 4px; border-left: 3px solid var(--c); background: color-mix(in srgb, var(--c) 18%, transparent); font-size: var(--fs-xs); line-height: 1.35; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pill b { color: var(--text-strong); }
-  .pill.race { background: color-mix(in srgb, var(--c) 34%, transparent); font-weight: 700; }
-  .pill.live { box-shadow: 0 0 0 1px var(--c); }
-  .dots { display: none; }
+  /* Clicks go through the bar to the day underneath */
+  .bar { position: relative; pointer-events: none; margin: 0 6px; padding: 2px 6px; border-radius: 4px; border-left: 3px solid var(--c); background: color-mix(in srgb, var(--c) 18%, var(--panel-bg)); font-size: var(--fs-xs); line-height: 1.35; color: var(--text-main); min-width: 0; }
+  .bar b { color: var(--text-strong); }
+  .bar .label { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar .flag { position: absolute; top: 2px; }
+  .bar.race { background: color-mix(in srgb, var(--c) 34%, var(--panel-bg)); font-weight: 700; }
+  .bar.live { box-shadow: 0 0 0 1px var(--c); }
+  .bar.past { opacity: 0.5; }
+  .bar.from-prev { margin-left: 0; border-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  .bar.to-next { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
   .empty { padding: 40px; text-align: center; color: var(--text-sub); }
   /* Day details */
   .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
@@ -87,12 +93,13 @@
   .sessions { margin-top: 8px; }
   @media (max-width: 700px) {
     .wrap { padding: 0 10px; }
-    .day { min-height: 54px; padding: 4px 2px; align-items: center; }
+    .week { min-height: 54px; row-gap: 2px; }
+    .day { padding: 4px 2px; text-align: center; }
     .dow { padding: 6px 0; text-align: center; font-size: 10px; }
-    .pill { display: none; }
-    .dots { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; align-items: center; }
-    .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
-    .dots i.race { width: 10px; height: 10px; border-radius: 3px; }
+    .bar { margin: 0 2px; padding: 1px 3px; border-left-width: 2px; font-size: 10px; }
+    .bar .label { text-overflow: clip; }
+    .bar .flag { top: 1px; }
+    .bar .inline-flag.one { display: none; }
     .num { width: 22px; height: 22px; }
     .next-box { text-align: left; }
     .sess { grid-template-columns: 84px 48px 1fr; }
@@ -206,28 +213,54 @@ function shortName(ev) {
   if (m) return m[1];
   m = n.match(/^(.+?) Grand Prix/i);
   if (m) return m[1];
-  return n.replace(/\b(MotoGP|Moto2|Moto3|Official|Test|Round)\b/gi, '').replace(/\s+/g, ' ').trim() || n;
+  return n.replace(/\b(MotoGP|Official|Test|Round)\b/gi, '').replace(/\s+/g, ' ').trim() || n;
 }
 
-// Days on which an event shows up: the days of its sessions, or its date range
+// Days on which an event shows up: every day from its first to its last one
 function eventDays(ev) {
-  const days = new Map();   // ymd -> { race: bool }
-  if (ev.sessions && ev.sessions.length && !ev.allDay) {
-    ev.sessions.forEach(s => {
-      const k = ymd(new Date(s.start));
-      const d = days.get(k) || { race: false };
-      if (RACE_CODES.has(s.code)) d.race = true;
-      days.set(k, d);
-    });
-  } else {
-    const a = new Date((ev.allDay ? ev.start.slice(0, 10) : ymd(new Date(ev.start))) + 'T12:00:00');
-    const b = new Date((ev.allDay ? ev.end.slice(0, 10) : ymd(new Date(ev.end))) + 'T12:00:00');
-    for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) days.set(ymd(d), { race: ev.kind !== 'test' });
+  const days = new Map();   // ymd -> { race: bool }, in date order
+  const sessions = ev.allDay ? [] : (ev.sessions || []);
+  const keys = sessions.map(s => ymd(new Date(s.start)));
+  const races = new Set(sessions.filter(s => RACE_CODES.has(s.code)).map(s => ymd(new Date(s.start))));
+  // No session times yet (or a test, where only some days may be listed): use the calendar
+  // dates at the circuit. Converting to local time would push a 23:59 UTC end to the next day.
+  // The +6 h covers Asia and Oceania, where Friday morning is still Thursday evening in UTC.
+  if (!keys.length || ev.kind === 'test') keys.push(new Date(Date.parse(ev.start) + 6 * 3600000).toISOString().slice(0, 10), ev.end.slice(0, 10));
+  keys.sort();
+  const end = keys[keys.length - 1];
+  for (let d = new Date(keys[0] + 'T12:00:00'); ymd(d) <= end; d.setDate(d.getDate() + 1)) {
+    const k = ymd(d);
+    days.set(k, { race: sessions.length ? races.has(k) : ev.kind !== 'test' });
   }
   return days;
 }
 
 let BY_DAY = new Map();
+
+// Event bars of one week. week = 7 day keys, inMonth = the ones of the month being drawn.
+// Returns the HTML and the number of lanes used.
+function weekBars(spans, week, inMonth, todayKey, now) {
+  const lanes = [];   // last column taken in each lane
+  const html = spans
+    .filter(s => inMonth.some(k => s.days.has(k)))
+    .map(s => ({ ...s, cols: week.map((k, i) => s.days.has(k) ? i : -1).filter(i => i >= 0) }))
+    .sort((a, b) => a.cols[0] - b.cols[0] || b.cols.length - a.cols.length)
+    .map(({ ev, days, first, last, cols }) => {
+      const from = cols[0], n = cols.length;
+      let lane = lanes.findIndex(end => end < from);
+      if (lane < 0) lane = lanes.length;
+      lanes[lane] = from + n - 1;
+      const raceCols = cols.filter(i => days.get(week[i]).race).map(i => i - from);
+      // Every day is a race day: one flag in the label. Otherwise a flag on each race day.
+      const all = raceCols.length === n;
+      const flags = all ? '' : raceCols.map(j => `<span class="flag" style="right:calc(${(n - 1 - j) / n * 100}% + 4px)">🏁</span>`).join('');
+      const room = flags ? ` style="max-width:calc(${(raceCols[0] + 1) / n * 100}% - 16px)"` : '';
+      const live = new Date(ev.start) <= now && now <= new Date(ev.end) && !ev.allDay;
+      const cls = ['bar', ev.kind !== 'test' && 'race', live && 'live', last < todayKey && 'past', first < week[0] && 'from-prev', last > week[6] && 'to-next'].filter(Boolean).join(' ');
+      return `<div class="${cls}" style="--c:${COLORS[ev.series] || '#888'};grid-area:${lane + 2} / ${from + 1} / auto / span ${n}"><span class="label"${room}><b>${esc(SERIES[ev.series] || ev.series)}</b> ${all ? `<span class="inline-flag${n === 1 ? ' one' : ''}">🏁 </span>` : ''}${esc(shortName(ev))}${ev.kind === 'test' ? ' (test)' : ''}</span>${flags}</div>`;
+    }).join('');
+  return { html, lanes: lanes.length };
+}
 
 function renderList() {
   const now = new Date();
@@ -237,8 +270,13 @@ function renderList() {
   if (!list.length) { el.innerHTML = '<div class="empty">No events for the selected series.</div>'; return; }
 
   BY_DAY = new Map();
-  list.forEach(ev => {
-    eventDays(ev).forEach((info, k) => {
+  const spans = list.map(ev => {
+    const days = eventDays(ev);
+    const ks = [...days.keys()];
+    return { ev, days, first: ks[0], last: ks[ks.length - 1] };
+  });
+  spans.forEach(({ ev, days }) => {
+    days.forEach((info, k) => {
       if (!BY_DAY.has(k)) BY_DAY.set(k, []);
       BY_DAY.get(k).push({ ev, race: info.race });
     });
@@ -255,22 +293,26 @@ function renderList() {
     const gridStart = new Date(m.getFullYear(), m.getMonth(), 1 - startPad);
     const daysInMonth = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
     const cells = Math.ceil((startPad + daysInMonth) / 7) * 7;
-    let cellsHtml = DOW.map((d, i) => `<div class="dow${i > 4 ? ' we' : ''}">${d}</div>`).join('');
-    for (let i = 0; i < cells; i++) {
-      const d = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
-      const k = ymd(d);
-      const out = d.getMonth() !== m.getMonth();
-      const items = out ? [] : (BY_DAY.get(k) || []);
-      if (items.some(x => x.race)) count++;
-      const cls = ['day', out && 'out', i % 7 > 4 && 'we', k === todayKey && 'today', k < todayKey && 'past', items.length && 'has'].filter(Boolean).join(' ');
-      const pills = items.map(({ ev, race }) => {
-        const live = new Date(ev.start) <= now && now <= new Date(ev.end) && !ev.allDay;
-        return `<span class="pill${race ? ' race' : ''}${live ? ' live' : ''}" style="--c:${COLORS[ev.series] || '#888'}" title="${esc(SERIES[ev.series] || ev.series)} · ${esc(ev.name)}"><b>${esc(SERIES[ev.series] || ev.series)}</b> ${race ? '🏁 ' : ''}${esc(shortName(ev))}${ev.kind === 'test' ? ' (test)' : ''}</span>`;
+    let weeksHtml = '';
+    for (let w = 0; w < cells; w += 7) {
+      const dates = DOW.map((_, i) => new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + w + i));
+      const week = dates.map(ymd);
+      const inMonth = week.filter((_, i) => dates[i].getMonth() === m.getMonth());
+      const bars = weekBars(spans, week, inMonth, todayKey, now);
+      const daysHtml = week.map((k, i) => {
+        const out = !inMonth.includes(k);
+        const items = out ? [] : (BY_DAY.get(k) || []);
+        if (items.some(x => x.race)) count++;
+        const cls = ['day', out && 'out', i > 4 && 'we', k === todayKey && 'today', items.length && 'has'].filter(Boolean).join(' ');
+        const names = items.map(({ ev }) => `${SERIES[ev.series] || ev.series} · ${ev.name}`);
+        const attrs = items.length ? ` data-day="${k}" role="button" tabindex="0" title="${esc(names.join('\n'))}" aria-label="${esc(fmtLong.format(dates[i]) + ': ' + names.join(', '))}"` : '';
+        return `<div class="${cls}" style="grid-column:${i + 1}"${attrs}><span class="num">${dates[i].getDate()}</span></div>`;
       }).join('');
-      const dots = items.map(({ ev, race }) => `<i class="${race ? 'race' : ''}" style="--c:${COLORS[ev.series] || '#888'}"></i>`).join('');
-      cellsHtml += `<div class="${cls}"${items.length ? ` data-day="${k}" role="button" tabindex="0"` : ''}><span class="num">${d.getDate()}</span>${pills}${dots ? `<span class="dots">${dots}</span>` : ''}</div>`;
+      // Rows: day number, one per lane, then the free space
+      weeksHtml += `<div class="grid week" style="grid-template-rows:30px ${bars.lanes ? `repeat(${bars.lanes}, auto) ` : ''}minmax(3px, 1fr)">${daysHtml}${bars.html}</div>`;
     }
-    html += `<section class="month"><div class="month-title">${esc(fmtMonth.format(m))}<small>${count ? count + ' race day' + (count > 1 ? 's' : '') : 'No races'}</small></div><div class="grid">${cellsHtml}</div></section>`;
+    const dowHtml = DOW.map((d, i) => `<div class="dow${i > 4 ? ' we' : ''}">${d}</div>`).join('');
+    html += `<section class="month"><div class="month-title">${esc(fmtMonth.format(m))}<small>${count ? count + ' race day' + (count > 1 ? 's' : '') : 'No races'}</small></div><div class="grid">${dowHtml}</div>${weeksHtml}</section>`;
   }
   el.innerHTML = html;
   el.querySelectorAll('[data-day]').forEach(c => {
