@@ -2,12 +2,10 @@
  "season": 2026,
  "category": "motogp",
  "general": {
-  "version": 5,
   "round": 22,
-  "text": "",
-  "tries": 3,
-  "failed": "de779351de85",
-  "error": "The statement that \"March‑April saw Aprilia edge Ducati in the constructor tally\" is not supported by the provided facts, which only give the season‑total constructor points and do not specify a March‑April lead."
+  "version": 5,
+  "hash": "8889ab31f925",
+  "text": "The title hung on a swing of the lead five times before settling after round 18, when Marquez retook the top spot and held it to the final race of the 22-round calendar. A 40-point cushion over his nearest challenger made the championship mathematically safe for Marquez, even as the battle for second kept the podium lively. The constructors race reflected the same pattern, with Aprilia topping the table at 635 points, narrowly ahead of Ducati. The season’s story was shaped by the frequent lead swaps and a decisive late-season push that locked the championship in Marquez’s hands."
  },
  "riders": {
   "Marc Marquez": {
@@ -147,8 +145,32 @@
    "version": 5,
    "hash": "e07f1d9d3c4c",
    "text": "Viñales closed the year in 23rd, still lacking a win, podium or pole. He had 5 races with no score and his tally fell to 7 points in the second half after a better opening, while his top weekend delivered 5 points at Catalonia."
+  },
+  "Pol Espargaro": {
+   "round": 22,
+   "version": 5,
+   "hash": "abe284d195d6",
+   "text": "Espargaro managed to improve his racecraft despite lacking wins, podiums or poles. Leaving 3 main races without points, he still extracted a best weekend in Valencia with 6 points. Gaining an average of 1.17 positions per race shows steady progress in a tough field, while his 24th place reflects the challenges."
+  },
+  "Augusto Fernandez": {
+   "round": 22,
+   "version": 5,
+   "hash": "8d348e5736fa",
+   "text": "Fernandez showed resilience after a winless, podium-less season. He endured 4 main races without points but managed a best weekend in Catalonia that delivered 4 points. Gaining an average of 3 positions per race indicates his ability to climb the field, even as his 25th place underscores the difficulty."
+  },
+  "Somkiat Chantra": {
+   "round": 22,
+   "version": 5,
+   "hash": "623ca032529d",
+   "text": "Chantra fought through a season without wins, podiums or poles, yet his best effort came in Japan where he collected 3 points. Finishing 26th highlights the uphill battle he faced, but the Japanese result proves he can still extract value from a race."
+  },
+  "Takaaki Nakagami": {
+   "round": 22,
+   "version": 5,
+   "hash": "38fa7a26a58f",
+   "text": "Nakagami endured a winless, podium-less campaign, but his highlight arrived in Austria with a 3-point haul. Ending the season 27th shows the difficulty of breaking through, yet that Austrian weekend demonstrates he can still capitalize when conditions align."
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-22T23:35:56Z"
+ "updated": "2026-12-22T23:39:42Z"
 }
