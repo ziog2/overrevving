@@ -369,8 +369,9 @@ tbody tr.favorite td { background: transparent !important; }
 @media (max-width: 768px) {
   header.site-header,
   body > header { padding: 10px 12px; }
-  .nav-container { min-height: 42px; gap: 8px; }
-  .header-logo-img { height: 34px; max-width: 42vw; }
+  /* The back button never goes under the logo: on narrow phones the logo moves right instead */
+  .nav-container { min-height: 42px; gap: 8px; grid-template-columns: minmax(min-content, 1fr) auto minmax(42px, 1fr); }
+  .header-logo-img { height: clamp(30px, 9.6vw, 42px); max-width: 42vw; }
   .back-btn { padding: 6px 10px; font-size: var(--fs-sm); gap: 4px; }
   .menu-btn { top: 10px; right: 12px; }
   .page-title { font-size: 20px; }
@@ -379,7 +380,6 @@ tbody tr.favorite td { background: transparent !important; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
 @media (max-width: 480px) {
-  .header-logo-img { height: 30px; max-width: 38vw; }
   .back-btn { font-size: var(--fs-xs); }
 }
 
