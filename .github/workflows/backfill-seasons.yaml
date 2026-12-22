@@ -75,6 +75,9 @@ jobs:
           python3 .github/scripts/backfill_series.py ${{ github.event.inputs.years || '2025 2024' }} 2>&1 | tee backfill-logs/series.log \
             || echo "::warning::Stagioni F1/MX/SX non caricate (vedi log)"
 
+      - name: Statistiche di stagione (data/season_stats/)
+        run: python3 .github/scripts/build_season_stats.py --all
+
       - name: Commit dei dati
         run: |
           git config --global user.name 'github-actions[bot]'

@@ -77,6 +77,7 @@
     }).catch(function () { return target; });
   }
 
+  root.riderCode = riderCode;
   root.teamRiderStyles = teamRiderStyles;
   root.applySeasonRiderStyles = applySeasonRiderStyles;
 })(typeof window !== 'undefined' ? window : globalThis);

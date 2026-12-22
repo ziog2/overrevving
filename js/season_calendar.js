@@ -22,10 +22,6 @@
     var d = Math.floor(ms / DAY), h = Math.floor(ms % DAY / 36e5);
     return d ? d + 'd ' + h + 'h' : h + 'h';
   }
-  function surname(name) {
-    var p = String(name).trim().split(' ');
-    return p.length > 1 ? p.slice(1).join(' ') : name;
-  }
 
   // ev: { num, name, date (race day, ISO), start (ISO, optional), circuit, weather, href, done }
   // Returns the events with .status = past | live | next | upcoming
@@ -44,7 +40,7 @@
     });
   }
 
-  // opts: { el, countEl, events, winners: { num: { name, col } }, roundWord }
+  // opts: { el, countEl, events, winners: { num: [{ name, col, code }] }, roundWord }
   function render(opts) {
     var evs = withStatus(opts.events || []);
     var winners = opts.winners || {};
@@ -55,7 +51,7 @@
       var right = '';
       var w = winners[ev.num];
       if (w) right = w.map(function (x) {
-        return '<span class="cal-winner"><span class="team-dot" style="background:' + esc(x.col || '#888') + '"></span>' + esc(surname(x.name)) + '</span>';
+        return '<span class="cal-winner" title="' + esc(x.name) + '"><span class="team-dot" style="background:' + esc(x.col || '#888') + '"></span>' + esc(x.code || x.name) + '</span>';
       }).join('');
       else if (ev.status === 'live') right = '<span class="cal-badge live">LIVE WEEKEND</span>';
       else if (ev.status === 'next') right = 'in ' + countdown(ev.startDate.getTime() - Date.now());
@@ -78,7 +74,8 @@
     }
   }
 
-  // Renders now, then again with the winners read from data/grid/<year>/<cat>.json
+  // Renders now, then again with the winners read from data/grid/<year>/<cat>.json.
+  // opts.code(name): initials and race number of the winner ("MM93")
   window.renderSeasonCalendar = function (opts) {
     render(opts);
     if (!opts.gridCat || !window.getResultsGridData) return;
@@ -92,7 +89,7 @@
           (g.riders || []).some(function (rd) {
             var c = rd.cells && rd.cells[i];
             if (c && String(c[0]).split('·')[part] === '1') {
-              if (!list.some(function (w) { return w.name === rd.name; })) list.push({ name: rd.name, col: opts.colour ? opts.colour(rd.name) : null });
+              if (!list.some(function (w) { return w.name === rd.name; })) list.push({ name: rd.name, col: opts.colour ? opts.colour(rd.name) : null, code: opts.code ? opts.code(rd.name) : null });
               return true;
             }
             return false;

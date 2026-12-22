@@ -76,76 +76,6 @@
     font-size: 13px;
     color: #666;
   }
-  .charts-section {
-    width: 100%;
-    margin-top: 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-  .chart-container {
-    width: 100%;
-    background: #2c2c32;
-    border-radius: 14px;
-    border: 1px solid #3a3a42;
-    padding: 20px;
-    box-sizing: border-box;
-  }
-  @media (min-width: 1680px) {
-    .page-wrapper {
-      max-width: 1840px;
-      display: grid;
-      grid-template-columns: 1100px 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-    .layout {
-      padding: 0;
-      margin: 0;
-    }
-    .charts-section {
-      margin-top: 0;
-    }
-  }
-  .chart-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-  }
-  .chart-title {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #ccc;
-  }
-  .chart-download-btn {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid #3a3a42;
-    color: #bbb;
-    border-radius: 6px;
-    padding: 5px 9px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    font-size: 11px;
-    font-weight: 600;
-    transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
-  }
-  .chart-download-btn:hover {
-    background: #c0392b;
-    color: #fff;
-    border-color: #e74c3c;
-    transform: translateY(-1px);
-  }
-  .chart-download-btn svg {
-    fill: currentColor;
-    width: 14px;
-    height: 14px;
-  }
   .cal-download-btn {
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid #3a3a42;
@@ -171,7 +101,6 @@
     width: 12px;
     height: 12px;
   }
-  /* Gemini AI Insight Card */
   .footer-social {
     max-width: 1100px;
     margin: 40px auto 0;
@@ -191,17 +120,16 @@
     font-weight: 700;
   }
 </style>
-<script src="js/chart.min.js"></script>
-<script src="js/chart_legend.js"></script>
 <script src="js/season.js"></script>
 <script src="js/team_colors.js"></script>
 <script src="js/results_grid.js"></script>
+<script src="js/season_charts.js"></script>
 <script src="js/season_header.js"></script>
 <script src="js/season_calendar.js"></script>
 <script src="js/standings_tables.js"></script>
 <script src="js/motogp_rider_styles.js"></script>
 </head>
-<body>
+<body class="season-page">
 
 <header class="site-header">
   <div class="nav-container">
@@ -236,7 +164,7 @@
         <div id="teams-table"><div class="loading">⏳ Loading…</div></div>
       </div>
     </div>
-    <div>
+    <div class="riders-col">
       <div class="panel">
         <div class="panel-head"><span>Riders' standings</span><span class="count" id="riders-count"></span></div>
         <div class="standings-toggle-bar">
@@ -275,95 +203,30 @@
     </div>
   </div>
 
-  <div class="charts-section">
-    <!-- 1. Grafico Progressione Totale -->
-    <div class="chart-container" id="chart-container-overall" style="display:none;">
-      <div class="chart-header">
-        <h3 class="chart-title">Overall Points Progression</h3>
-        <button class="chart-download-btn" onclick="downloadChartAsPNG('progressionChartOverall', 'Overall Points Progression')" title="Download PNG">
-          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-          <span>PNG</span>
-        </button>
-      </div>
-      <div style="position: relative; height: 300px;">
-        <canvas id="progressionChartOverall"></canvas>
-      </div>
-    </div>
+  <!-- Charts drawn by js/season_charts.js -->
+  <div class="charts-section" id="season-charts"></div>
 
-    <!-- 2. Grafico Progressione Solo Sprint -->
-    <div class="chart-container" id="chart-container-sprint" style="display:none;">
-      <div class="chart-header">
-        <h3 class="chart-title">Sprint Races Points Progression</h3>
-        <button class="chart-download-btn" onclick="downloadChartAsPNG('progressionChartSprint', 'Sprint Races Points Progression')" title="Download PNG">
-          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-          <span>PNG</span>
-        </button>
-      </div>
-      <div style="position: relative; height: 300px;">
-        <canvas id="progressionChartSprint"></canvas>
-      </div>
-    </div>
+  <div class="charts-section wide">
+    <div class="charts-section" id="season-extra"></div>
 
-    <!-- 3. Grafico Progressione Solo Gare Lunghe -->
-    <div class="chart-container" id="chart-container-long" style="display:none;">
-      <div class="chart-header">
-        <h3 class="chart-title">Main Races Points Progression</h3>
-        <button class="chart-download-btn" onclick="downloadChartAsPNG('progressionChartLong', 'Main Races Points Progression')" title="Download PNG">
-          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-          <span>PNG</span>
-        </button>
-      </div>
-      <div style="position: relative; height: 300px;">
-        <canvas id="progressionChartLong"></canvas>
-      </div>
-    </div>
-
-    <!-- 4. Contatore 0 Punti (Gare Sprint) -->
-    <div class="chart-container" id="chart-container-zero-sprint" style="display:none;">
-      <div class="chart-header">
-        <h3 class="chart-title">Zero-Point Finishes (Sprint Races)</h3>
-        <button class="chart-download-btn" onclick="downloadChartAsPNG('progressionChartZeroSprint', 'Zero-Point Finishes Sprint Races')" title="Download PNG">
-          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-          <span>PNG</span>
-        </button>
-      </div>
-      <div style="position: relative; height: 300px;">
-        <canvas id="progressionChartZeroSprint"></canvas>
-      </div>
-    </div>
-
-    <!-- 5. Contatore 0 Punti (Gare Lunghe) -->
-    <div class="chart-container" id="chart-container-zero-long" style="display:none;">
-      <div class="chart-header">
-        <h3 class="chart-title">Zero-Point Finishes (Main Races)</h3>
-        <button class="chart-download-btn" onclick="downloadChartAsPNG('progressionChartZeroLong', 'Zero-Point Finishes Main Races')" title="Download PNG">
-          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-          <span>PNG</span>
-        </button>
-      </div>
-      <div style="position: relative; height: 300px;">
-        <canvas id="progressionChartZeroLong"></canvas>
-      </div>
-    </div>
-
-    <!-- Gemini AI Season Insight Card (Moved to bottom of all charts) -->
     <!-- Season at a glance: finishing position of every rider in every round -->
     <div class="panel" data-results-grid style="display:none;">
       <div class="panel-head"><span>Season at a glance</span><span class="count" data-grid-note></span></div>
       <div id="results-grid"><div class="loading">⏳ Loading…</div></div>
     </div>
 
-    <div class="ai-insight-card" id="ai-insight-card" style="display:none; margin-top: 20px;">
+    <!-- Commentary written by an AI model (js/season_charts.js) -->
+    <div class="ai-insight-card" id="ai-insight-card" style="display:none;">
       <div class="ai-insight-header">
         <div class="ai-badge">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/>
           </svg>
-          <span>GEMINI AI INSIGHT</span>
+          <span>AI COMMENTARY</span>
         </div>
-        <span class="ai-subtitle">Season Commentary</span>
+        <span class="ai-subtitle"></span>
       </div>
-      <div class="ai-insight-body" id="ai-insight-body"></div>
+      <div class="ai-insight-body"></div>
     </div>
   </div>
 </div>
@@ -410,16 +273,7 @@ function toggleFav(key) {
     const btn = tr.querySelector('.fav-btn');
     if (btn) btn.classList.toggle('active', favorites.has(key));
   });
-  renderAllCharts(currentRiders);
-}
-
-function formatName(fullName) {
-  const parts = fullName.trim().split(' ');
-  if (parts.length < 2) return fullName;
-  const normalized = parts.map(w =>
-    w === w.toUpperCase() && w.length > 1 ? w.charAt(0) + w.slice(1).toLowerCase() : w
-  );
-  return normalized[0][0].toUpperCase() + '. ' + normalized.slice(1).join(' ');
+  showCharts();
 }
 
 function switchStandingsMode(mode) {
@@ -430,6 +284,10 @@ function switchStandingsMode(mode) {
   if (currentRiders.length) {
     renderRidersTable(currentRiders);
   }
+}
+
+function showCharts() {
+  SeasonCharts.show({ cat: catId, year: SEASON_YEAR, riders: currentRiders, calendar: CALENDAR, styles: RIDER_STYLES, favorites });
 }
 
 async function init() {
@@ -467,11 +325,8 @@ async function loadRidersData() {
     renderTeamsTable(teams);
     loadWins(catId);
 
-    try {
-      renderAllCharts(riders);
-    } catch (chartErr) {
-      console.warn('Progression chart render warning:', chartErr);
-    }
+    renderCalendar(); // again, now with the race numbers of the winners
+    showCharts();
 
     renderSeasonHeader({ cat: 'motogp', year: SEASON_YEAR, record: record, calendar: CALENDAR });
   } catch (e) {
@@ -513,7 +368,7 @@ function renderRidersTable(rows) {
 }
 
 function renderConstructorsTable(rows) {
-  document.getElementById('constructors-count').textContent = rows.length ? rows.length + ' manufacturers' : '';
+  document.getElementById('constructors-count').textContent = rows.length ? rows.length + ' makes' : '';
   renderTeamStandings(document.getElementById('constructors-table'), rows,
     { label: 'Constructor', wins: aggregateWins(STANDINGS.riders, RIDER_WINS, 'manufacturer', rows) });
 }
@@ -538,12 +393,19 @@ function circuitOf(round) {
   return ((MOTOGP_ROUNDS || []).find(r => r.round === round) || {}).circuit || '';
 }
 
+// Initials and race number: "MM93"
+function winnerCode(name) {
+  const r = currentRiders.find(x => x.name === name);
+  return (RIDER_STYLES[name] || {}).code || (r ? riderCode(name, r.number) : name);
+}
+
 function renderCalendar() {
   renderSeasonCalendar({
     el: document.getElementById('cal-list'),
     year: SEASON_YEAR,
     gridCat: 'motogp',
     colour: n => (RIDER_STYLES[n] || {}).color,
+    code: winnerCode,
     events: CALENDAR.map(ev => ({
       num: parseInt(ev.round.slice(1), 10), name: ev.name, date: ev.date, circuit: circuitOf(ev.round),
       weather: ev.weather, done: Boolean(ev.weather && ev.weather.includes('RACE')),
@@ -628,362 +490,8 @@ function downloadCalendarICS(calendarData, catName) {
   URL.revokeObjectURL(url);
 }
 
-const LINE_COLORS = [
-  '#3498db', '#e74c3c', '#2ecc71', '#f1c40f', '#9b59b6',
-  '#e67e22', '#1abc9c', '#e84393', '#00cec9', '#fdcb6e'
-];
-
 // Colours of the season shown (set again in init() once the season year is known)
 let RIDER_STYLES = (typeof getMotoGPRiderStyles === 'function') ? getMotoGPRiderStyles() : {};
-
-const logoImg = new Image();
-logoImg.src = 'logo.png';
-
-const watermarkPlugin = {
-  id: 'watermarkLogo',
-  beforeDraw: (chart) => {
-    if (!logoImg.complete || logoImg.naturalWidth === 0) return;
-    const ctx = chart.ctx;
-    const { chartArea } = chart;
-    if (!chartArea) return;
-
-    ctx.save();
-    ctx.globalAlpha = 0.09;
-    const targetWidth = 220;
-    const targetHeight = (logoImg.naturalHeight / logoImg.naturalWidth) * targetWidth;
-    const x = chartArea.left + 12;
-    const y = chartArea.top + 10;
-    ctx.drawImage(logoImg, x, y, targetWidth, targetHeight);
-    ctx.restore();
-  }
-};
-logoImg.onload = () => {
-  if (currentRiders.length) renderAllCharts(currentRiders);
-};
-
-function downloadChartAsPNG(canvasId, titleName) {
-  const sourceCanvas = document.getElementById(canvasId);
-  if (!sourceCanvas) return;
-
-  let sourceChart = null;
-  for (let key in chartInstances) {
-    if (chartInstances[key] && chartInstances[key].canvas === sourceCanvas) {
-      sourceChart = chartInstances[key];
-      break;
-    }
-  }
-
-  const targetWidth = 1920;
-  const targetHeight = 1080;
-
-  const tempCanvas = document.createElement('canvas');
-  tempCanvas.width = targetWidth;
-  tempCanvas.height = targetHeight;
-  const ctx = tempCanvas.getContext('2d');
-
-  ctx.fillStyle = '#2c2c32';
-  ctx.fillRect(0, 0, targetWidth, targetHeight);
-
-  if (sourceChart) {
-    const chartPaddingX = 60;
-    const chartPaddingTop = 130;
-    const chartPaddingBottom = 60;
-
-    const chartW = targetWidth - (chartPaddingX * 2);
-    const chartH = targetHeight - chartPaddingTop - chartPaddingBottom;
-
-    const offscreenCanvas = document.createElement('canvas');
-    offscreenCanvas.width = chartW;
-    offscreenCanvas.height = chartH;
-
-    const hdData = JSON.parse(JSON.stringify(sourceChart.data));
-    const hdOptions = JSON.parse(JSON.stringify(sourceChart.options));
-
-    hdOptions.responsive = false;
-    hdOptions.maintainAspectRatio = false;
-    hdOptions.animation = false;
-
-    if (hdOptions.plugins && hdOptions.plugins.legend) {
-      hdOptions.plugins.legend.labels = hdOptions.plugins.legend.labels || {};
-      hdOptions.plugins.legend.labels.font = { family: 'Inter, system-ui, sans-serif', size: 18, weight: '600' };
-    }
-    if (hdOptions.scales) {
-      if (hdOptions.scales.x) {
-        hdOptions.scales.x.ticks = hdOptions.scales.x.ticks || {};
-        hdOptions.scales.x.ticks.font = { family: 'Inter, system-ui, sans-serif', size: 15 };
-      }
-      if (hdOptions.scales.y) {
-        hdOptions.scales.y.ticks = hdOptions.scales.y.ticks || {};
-        hdOptions.scales.y.ticks.font = { family: 'Inter, system-ui, sans-serif', size: 16 };
-      }
-    }
-
-    if (hdData && hdData.datasets) {
-      hdData.datasets.forEach(ds => {
-        ds.borderWidth = 5;
-        ds.pointRadius = 7;
-        ds.pointHoverRadius = 9;
-      });
-    }
-
-    const hdChart = new Chart(offscreenCanvas.getContext('2d'), {
-      type: 'line',
-      data: hdData,
-      plugins: [watermarkPlugin],
-      options: hdOptions
-    });
-
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 34px Inter, system-ui, sans-serif';
-    ctx.fillText(titleName.toUpperCase(), chartPaddingX, 65);
-
-    ctx.fillStyle = '#888888';
-    ctx.font = '600 18px Inter, system-ui, sans-serif';
-    ctx.fillText(`OVERREVVING · MOTORSPORT STANDINGS ${SEASON_YEAR}`, chartPaddingX, 102);
-
-    ctx.drawImage(offscreenCanvas, chartPaddingX, chartPaddingTop);
-
-    hdChart.destroy();
-  } else {
-    ctx.drawImage(sourceCanvas, 60, 120, targetWidth - 120, targetHeight - 180);
-  }
-
-  const imageURI = tempCanvas.toDataURL('image/png');
-  const link = document.createElement('a');
-  const cleanTitle = (titleName || 'chart').toLowerCase().replace(/[^a-z0-9]+/g, '_');
-  link.download = `motogp_${cleanTitle}_1080p.png`;
-  link.href = imageURI;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-}
-
-function updateAIInsight(riders, catId) {
-  const card = document.getElementById('ai-insight-card');
-  const body = document.getElementById('ai-insight-body');
-  if (!card || !body) return;
-
-  const favRiders = riders.filter(r => {
-    const favKey = catId + ':' + r.name;
-    return favorites.has(favKey);
-  });
-
-  if (favRiders.length === 0) {
-    card.style.display = 'none';
-    return;
-  }
-
-  card.style.display = 'block';
-  const sorted = [...favRiders].sort((a, b) => (b.pts || 0) - (a.pts || 0));
-  const categoryName = catId ? catId.toUpperCase() : 'MOTOGP';
-
-  let html = '';
-
-  if (sorted.length === 1) {
-    const r = sorted[0];
-    const sprPts = r.sprint_pts || 0;
-    const longPts = r.long_pts || (r.pts || 0) - sprPts;
-    const sprZeros = (r.sprint_history || []).filter(p => p === 0).length;
-    const longZeros = (r.long_history || r.history || []).filter(p => p === 0).length;
-
-    html = `🎙️ <em>"What a sensational season we are witnessing from <strong>${formatName(r.name)}</strong>! Leading our focus in solitary glory with a commanding <strong>${r.pts} points</strong> in ${categoryName}. `;
-    if (sprPts > 0) {
-      html += `His tally tells a thrilling story: <span class="ai-highlight">${sprPts} points snatched in Saturday Sprints</span> and a massive <span class="ai-highlight">${longPts} points bagged in Sunday Main Races</span>. `;
-    } else {
-      html += `Accumulated with ruthless consistency round after round. `;
-    }
-    html += `On the reliability front, he has recorded <strong>${longZeros} zero-point finishes in Main Races</strong>${sprPts > 0 ? ` and <strong>${sprZeros} in Sprint sessions</strong>` : ''} — championship pace at its finest!"</em>`;
-  } else if (sorted.length === 2) {
-    const [r1, r2] = sorted;
-    const gap = (r1.pts || 0) - (r2.pts || 0);
-
-    const r1Spr = r1.sprint_pts || 0;
-    const r2Spr = r2.sprint_pts || 0;
-    const r1Long = r1.long_pts || (r1.pts || 0) - r1Spr;
-    const r2Long = r2.long_pts || (r2.pts || 0) - r2Spr;
-
-    const r1Zeros = (r1.long_history || r1.history || []).filter(p => p === 0).length;
-    const r2Zeros = (r2.long_history || r2.history || []).filter(p => p === 0).length;
-
-    html = `🎙️ <em>"Hold onto your seats, what an absolute firestorm between <strong>${formatName(r1.name)}</strong> (${r1.pts} pts) and <strong>${formatName(r2.name)}</strong> (${r2.pts} pts)! Just <span class="ai-highlight">${gap} points</span> separating these two titans on the leaderboard.<br>`;
-    
-    if (r1Spr > 0 || r2Spr > 0) {
-      if (r1Spr > r2Spr) {
-        html += `While <strong>${formatName(r1.name)}</strong> holds the upper hand on Saturday Sprints (${r1Spr} vs ${r2Spr} pts), `;
-      } else if (r2Spr > r1Spr) {
-        html += `While <strong>${formatName(r2.name)}</strong> sparks magic on Saturday Sprints (${r2Spr} vs ${r1Spr} pts), `;
-      }
-      if (r1Long >= r2Long) {
-        html += `<strong>${formatName(r1.name)}</strong> answers back in style on Sunday Main Races (${r1Long} vs ${r2Long} pts).<br>`;
-      } else {
-        html += `<strong>${formatName(r2.name)}</strong> claims Sunday supremacy in the Main Race (${r2Long} vs ${r1Long} pts).<br>`;
-      }
-    } else {
-      html += `Main Race scoring shows ${formatName(r1.name)} holding a ${gap}-point buffer.<br>`;
-    }
-
-    html += `Consistency check: ${formatName(r1.name)} has registered ${r1Zeros} zero-point finishes compared to ${r2Zeros} for ${formatName(r2.name)}. This title fight is going right down to the wire!"</em>`;
-  } else {
-    const leader = sorted[0];
-    const runnerUp = sorted[1];
-    const gap = (leader.pts || 0) - (runnerUp.pts || 0);
-
-    let bestSprRider = sorted[0];
-    let bestLongRider = sorted[0];
-    let minZerosRider = sorted[0];
-    let minZerosCount = 999;
-
-    sorted.forEach(r => {
-      if ((r.sprint_pts || 0) > (bestSprRider.sprint_pts || 0)) bestSprRider = r;
-      const longP = r.long_pts || (r.pts || 0) - (r.sprint_pts || 0);
-      const bestLongP = bestLongRider.long_pts || (bestLongRider.pts || 0) - (bestLongRider.sprint_pts || 0);
-      if (longP > bestLongP) bestLongRider = r;
-
-      const z = (r.long_history || r.history || []).filter(p => p === 0).length;
-      if (z < minZerosCount) {
-        minZerosCount = z;
-        minZerosRider = r;
-      }
-    });
-
-    html = `🎙️ <em>"Pure goosebumps for this World Championship! Among the <strong>${sorted.length} selected riders</strong>, <strong>${formatName(leader.name)}</strong> sits on top with <strong>${leader.pts} points</strong>, but <strong>${formatName(runnerUp.name)}</strong> is breathing down his neck just <span class="ai-highlight">${gap} points behind</span>.<br>`;
-    
-    if (bestSprRider.sprint_pts > 0) {
-      html += `King of Saturday Sprints: <strong>${formatName(bestSprRider.name)}</strong> (${bestSprRider.sprint_pts} pts). `;
-      html += `Sunday Master: <strong>${formatName(bestLongRider.name)}</strong> (${bestLongRider.long_pts || (bestLongRider.pts - bestLongRider.sprint_pts)} pts).<br>`;
-    }
-    html += `The ultimate consistency award goes to <strong>${formatName(minZerosRider.name)}</strong> with only <strong>${minZerosCount} zero-point finishes</strong> in Sunday Main Races. Expect fireworks all the way to the final lap!"</em>`;
-  }
-
-  body.innerHTML = html;
-}
-
-let chartInstances = {
-  overall: null,
-  sprint: null,
-  long: null,
-  zero_sprint: null,
-  zero_long: null
-};
-
-function renderAllCharts(riders) {
-  updateAIInsight(riders, catId);
-  renderChartInstance('progressionChartOverall', 'chart-container-overall', 'overall', riders);
-  renderChartInstance('progressionChartSprint', 'chart-container-sprint', 'sprint', riders);
-  renderChartInstance('progressionChartLong', 'chart-container-long', 'long', riders);
-  renderChartInstance('progressionChartZeroSprint', 'chart-container-zero-sprint', 'zero_sprint', riders);
-  renderChartInstance('progressionChartZeroLong', 'chart-container-zero-long', 'zero_long', riders);
-}
-
-function renderChartInstance(canvasId, containerId, modeKey, riders) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-
-  const favRiders = riders.filter(r => {
-    const favKey = catId + ':' + r.name;
-    const hist = getHistoryForMode(r, modeKey);
-    return favorites.has(favKey) && hist && hist.length > 0;
-  });
-
-  if (favRiders.length === 0) {
-    container.style.display = 'none';
-    if (chartInstances[modeKey]) {
-      chartInstances[modeKey].destroy();
-      chartInstances[modeKey] = null;
-    }
-    return;
-  }
-
-  container.style.display = 'block';
-
-  const maxHistoryLen = Math.max(...favRiders.map(r => getHistoryForMode(r, modeKey).length));
-  const labels = [];
-  for (let i = 0; i < maxHistoryLen; i++) {
-    const gpName = CALENDAR[i] ? CALENDAR[i].name : 'Round ' + (i + 1);
-    labels.push(gpName);
-  }
-
-  const isZeroMode = modeKey.startsWith('zero');
-
-  const datasets = favRiders.map((r, idx) => {
-    const hist = getHistoryForMode(r, modeKey);
-    let data = [];
-    if (isZeroMode) {
-      let zeroCount = 0;
-      data = hist.map(pts => {
-        if (pts === 0) zeroCount += 1;
-        return zeroCount;
-      });
-    } else {
-      let sum = 0;
-      data = hist.map(pts => { sum += pts; return sum; });
-    }
-    const customStyle = RIDER_STYLES[r.name] || {};
-    const color = customStyle.color || LINE_COLORS[idx % LINE_COLORS.length];
-    
-    const ds = {
-      label: formatName(r.name),
-      data: data,
-      borderColor: color,
-      backgroundColor: color + '15',
-      borderWidth: 3,
-      tension: 0,
-      pointRadius: 4,
-      pointHoverRadius: 6,
-      fill: false
-    };
-
-    if (customStyle.borderDash) {
-      ds.borderDash = customStyle.borderDash;
-    }
-
-    return ds;
-  });
-
-  const ctx = document.getElementById(canvasId).getContext('2d');
-  if (chartInstances[modeKey]) {
-    chartInstances[modeKey].data.labels = labels;
-    chartInstances[modeKey].data.datasets = datasets;
-    chartInstances[modeKey].update();
-  } else {
-    chartInstances[modeKey] = new Chart(ctx, {
-      type: 'line',
-      data: { labels, datasets },
-      plugins: [watermarkPlugin],
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            labels: { color: '#ccc', font: { family: 'Inter', size: 12 } }
-          },
-          tooltip: {
-            backgroundColor: '#1e1e22',
-            titleColor: '#fff',
-            bodyColor: '#ddd',
-            borderColor: '#3a3a42',
-            borderWidth: 1
-          }
-        },
-        scales: {
-          x: {
-            grid: { color: 'rgba(255,255,255,0.06)' },
-            ticks: { color: '#999', font: { family: 'Inter', size: 10 } }
-          },
-          y: {
-            beginAtZero: true,
-            grid: { color: 'rgba(255,255,255,0.06)' },
-            ticks: { 
-              color: '#999', 
-              font: { family: 'Inter', size: 11 },
-              precision: isZeroMode ? 0 : undefined
-            }
-          }
-        }
-      }
-    });
-  }
-}
 
 init();
 </script>
