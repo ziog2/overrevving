@@ -1,5 +1,5 @@
 // Overrevving – home page: countdown of every championship, "Next up" and
-// "Latest winners" strip, favourite riders box. Data: data/home.json
+// "Latest winners" strip. Data: data/home.json
 // (built by .github/scripts/build_home.py).
 (function () {
   'use strict';
@@ -138,13 +138,5 @@
       return list.length ? '<div class="hs-group"><h2 class="hs-title">' + title + '</h2><div class="hs-cards">' + list.join('') + '</div></div>' : '';
     }
     el.innerHTML = group('Next up', cards) + group('Latest winners', won);
-  };
-
-  // rows: [{ cat, name, pos, pts, gap }]
-  window.renderHomeFavs = function (el, rows) {
-    el.innerHTML = rows.length ? '<h2 class="hs-title">★ Your favourites</h2><div class="hf-list">' + rows.map(function (r) {
-      return '<div class="hf-row"><span class="hs-badge cat-' + r.cat + '">' + LABEL[r.cat] + '</span><span class="hf-name" title="' + esc(r.name) + '">' + esc(formatName(r.name)) +
-        '</span><span class="hf-pos">P' + r.pos + '</span><span class="hf-pts">' + r.pts + ' pts</span><span class="hf-gap">' + (r.gap ? '-' + r.gap : 'Leader') + '</span></div>';
-    }).join('') + '</div>' : '';
   };
 })();

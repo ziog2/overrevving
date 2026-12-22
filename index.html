@@ -333,9 +333,9 @@
   .cat-sx250w { background: #ad1457; }
   .cat-default { background: #555560; }
 
-  /* "Next up", "Latest winners" and favourites above the standings */
-  .home-strip, .home-favs { padding: 0 16px; margin: 0 auto 20px; }
-  .home-strip:empty, .home-favs:empty { display: none; }
+  /* "Next up" and "Latest winners" above the standings */
+  .home-strip { padding: 0 16px; margin: 0 auto 20px; }
+  .home-strip:empty { display: none; }
   .home-strip { display: flex; justify-content: safe center; gap: 24px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #444450 #252528; padding-bottom: 6px; }
   .hs-group { flex: none; }
   .hs-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #888; margin: 0 0 8px; }
@@ -354,20 +354,8 @@
   .hs-sub { font-size: 11px; color: #a8a8b2; }
   .hs-row { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #ddd; text-decoration: none; white-space: nowrap; }
   .hs-row:hover { color: #6ba6ff; }
-  .home-favs { max-width: 1100px; }
-  .hf-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 6px 10px; max-height: 188px; overflow-y: auto; }
-  .hf-row {
-    display: grid; grid-template-columns: 56px minmax(0, 1fr) 30px 62px 48px; align-items: center; gap: 6px;
-    padding: 6px 10px; background: #2a1f3a; border: 1px solid #3a3a42; border-radius: 8px; font-size: 12px; white-space: nowrap;
-  }
-  .hf-row .hs-badge { justify-self: start; }
-  .hf-name { font-size: 13px; font-weight: 600; color: #fff; overflow: hidden; text-overflow: ellipsis; }
-  .hf-pos { font-weight: 700; color: #ddd; }
-  .hf-pts { text-align: right; font-weight: 700; color: #f0c040; }
-  .hf-gap { text-align: right; color: #888; }
   @media (max-width: 700px) {
-    .home-strip, .home-favs { padding-left: 0; padding-right: 0; }
-    .hf-list { grid-template-columns: minmax(0, 1fr); }
+    .home-strip { padding-left: 0; padding-right: 0; }
   }
 
   .news-content {
@@ -478,7 +466,6 @@
   </div>
 </div>
 
-<section class="home-favs" id="home-favs"></section>
 <section class="home-strip" id="home-strip"></section>
 
 <div class="grid-wrapper"><div class="grid" id="standings-grid"><div class="loading">⏳ Loading standings...</div></div></div>
@@ -716,7 +703,6 @@ function renderAll(all) {
     : ts ? 'Last updated: ' + ts : '';
   // Avvia countdown dopo che il DOM è pronto
   loadCountdown(isPast);
-  renderFavs();
   applyOrder();
   applyVisibility();
   initSortable();
@@ -954,7 +940,6 @@ function toggleFav(key, year) {
     const btn = tr.querySelector('.fav-btn');
     if (btn) btn.classList.toggle('active', favs.has(key));
   });
-  renderFavs();
 }
 document.getElementById('standings-grid').addEventListener('click', e => {
   const btn = e.target.closest('.fav-btn');
@@ -962,19 +947,6 @@ document.getElementById('standings-grid').addEventListener('click', e => {
   const tr = btn.closest('tr');
   toggleFav(tr.dataset.fav, tr.dataset.favYear);
 });
-
-// Box with the favourite riders of every championship (hidden when there are none)
-function renderFavs() {
-  const rows = [];
-  CATEGORIES.forEach(({ id }) => {
-    const riders = LAST_STANDINGS[id] || [];
-    const favs = favsOf(columnYear(id));
-    riders.forEach((r, i) => {
-      if (favs.has(id + ':' + r.name)) rows.push({ cat: id, name: r.name, pos: i + 1, pts: r.pts, gap: riders[0].pts - r.pts });
-    });
-  });
-  renderHomeFavs(document.getElementById('home-favs'), rows);
-}
 
 loadAndRender();
 
