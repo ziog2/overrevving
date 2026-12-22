@@ -309,6 +309,8 @@ tbody tr.favorite td { background: transparent !important; }
   color: #f1c40f;
   font-weight: 600;
 }
+.ai-insight-body p + p { margin-top: 10px; }
+.ai-insight-body .ai-note { font-size: var(--fs-xs); color: var(--text-muted); }
 
 /* ---------- Season page header: coloured band, meta line, key numbers ----------
    Used by motogp.html, category.html, f1.html, f1_event.html (the band colour
@@ -606,3 +608,43 @@ body .round-nav-bar { justify-content: center; }
 .st-cards .col-card { display: block !important; width: auto !important; margin: 0; }
 /* The tabs replace the sidebar that chose which session columns to show */
 body.has-session-tabs .menu-btn, body.has-session-tabs #sidebar, body.has-session-tabs #sidebar-overlay { display: none !important; }
+
+/* ---------- Charts of the season pages (js/season_charts.js; motogp.html, category.html) ---------- */
+.season-page .charts-section { margin-top: 32px; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.season-page .charts-section .charts-section { margin-top: 0; }
+.season-page .charts-section.wide { margin-top: 24px; }
+.season-page .charts-section .ai-insight-card { margin: 0; }
+.season-page .chart-container {
+  background: var(--card-bg); border-radius: 14px; border: 1px solid var(--card-border); padding: 20px; min-width: 0;
+}
+.season-page .chart-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 15px; }
+.season-page .chart-title { font-size: var(--fs-md); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #ccc; }
+.season-page .chart-hint { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 3px; }
+.season-page .chart-box { position: relative; height: 300px; }
+.season-page .chart-download-btn {
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--card-border); color: #bbb; border-radius: 6px;
+  padding: 5px 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font: 600 var(--fs-xs) var(--font-body);
+}
+.season-page .chart-download-btn:hover { background: var(--series, var(--accent-red)); color: #fff; }
+.season-page .chart-download-btn svg { fill: currentColor; width: 14px; height: 14px; }
+.season-page .chart-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .season-page .chart-pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* Large screens: line charts beside the tables, the wide blocks below across the whole page */
+@media (min-width: 1680px) {
+  .season-page .hero, .season-page .kpis-wrap, .season-page .page-wrapper { max-width: 1840px; }
+  .season-page .page-wrapper { display: grid; grid-template-columns: 1060px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .season-page .charts-section, .season-page .charts-section.wide { margin-top: 0; }
+  .season-page .charts-section.wide { grid-column: 1 / -1; }
+}
+
+/* Phones: riders' standings first, 15 rows until "Show all" is tapped */
+.show-all-btn { display: none; }
+@media (max-width: 900px) {
+  .season-page .layout > .riders-col { order: -1; }
+  .rows-more tbody tr:nth-child(n+16):not(.favorite) { display: none; }
+  .rows-more .show-all-btn {
+    display: block; width: 100%; padding: 12px; background: rgba(255, 255, 255, 0.04); border: none;
+    border-top: 1px solid #2e2e34; color: var(--text-main); font: 600 var(--fs-sm) var(--font-body); cursor: pointer;
+  }
+}

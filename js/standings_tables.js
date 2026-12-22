@@ -3,6 +3,8 @@
 (function () {
   'use strict';
 
+  var PHONE_ROWS = 15;
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -66,7 +68,15 @@
         '<td class="star-col"><button class="fav-btn' + (fav ? ' active' : '') + '" onclick="' + (opts.onFav || 'toggleFav') +
         '(\'' + esc(key).replace(/'/g, "\\'") + '\')" title="Favourite rider">★</button></td></tr>';
     });
-    el.innerHTML = h + '</tbody></table>';
+    // Phones: first 15 (and the favourites), the others behind a button (css .rows-more)
+    var more = rows.length > PHONE_ROWS && !el.classList.contains('show-all');
+    el.classList.toggle('rows-more', more);
+    el.innerHTML = h + '</tbody></table>' + (more ? '<button type="button" class="show-all-btn">Show all ' + rows.length + ' riders</button>' : '');
+    if (more) el.querySelector('.show-all-btn').addEventListener('click', function () {
+      el.classList.add('show-all');
+      el.classList.remove('rows-more');
+      this.remove();
+    });
   };
 
   // Constructors or teams. opts: { label, wins: { name: n } }

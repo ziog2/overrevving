@@ -125,13 +125,16 @@
 
   // Standings of a season in the shape of data/standings_latest.json
   // ({ motogp: [...], motogp_constructors: [...], motogp_teams: [...], _updated }).
-  // Season in progress: data/standings_latest.json. Past seasons: the final
-  // standings in data/<category>/<year>.json, for the categories asked for.
+  // Season in progress: data/standings/<category>.json for one championship, else
+  // data/standings_latest.json (all of them). Past seasons: the final standings in
+  // data/<category>/<year>.json, for the categories asked for.
   window.loadSeasonRecord = function (year, cats) {
     return seasonInfo().then(function (info) {
       var list = cats && cats.length ? cats : ['motogp', 'moto2', 'moto3'];
       var isLive = function (c) { return !year || String(year) === seriesSeason(info, c); };
-      var latest = list.some(isLive) ? getJson('data/standings_latest.json?t=' + Date.now()) : null;
+      var all = function () { return getJson('data/standings_latest.json?t=' + Date.now()); };
+      var latest = !list.some(isLive) ? null
+        : list.length === 1 ? getJson('data/standings/' + list[0] + '.json').catch(all) : all();
       if (list.every(isLive)) return latest;
       return Promise.all(list.map(function (c) {
         if (isLive(c)) {

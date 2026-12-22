@@ -1,7 +1,7 @@
 // Overrevving – season page header (same model as f1.html): meta line with the
 // last update, the time zone and the next round, plus a row of key numbers.
-// Used by motogp.html and category.html. Per-round winners come from
-// data/grid/<year>/<cat>.json when the championship has it (js/results_grid.js).
+// Used by motogp.html and category.html. Wins, podiums, sprint wins and poles come from
+// data/season_stats/<year>/<cat>.json when the championship has it (js/season_charts.js).
 (function () {
   'use strict';
   function esc(s) {
@@ -10,10 +10,19 @@
     });
   }
   function lastName(n) { var p = String(n || '').trim().split(/\s+/); return p.length > 1 ? p.slice(1).join(' ') : p[0] || '–'; }
+  // Same surname twice in the championship (Marquez, Fernandez): "M. Marquez"
+  function shortName(n, riders) {
+    var last = lastName(n);
+    var twins = riders.filter(function (r) { return lastName(r.name) === last; }).length > 1;
+    return twins ? String(n).trim().charAt(0) + '. ' + last : last;
+  }
   function num(v) { v = parseFloat(v); return isNaN(v) ? 0 : v; }
   function fmt(v) { return +num(v).toFixed(1); }
   var dayFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
   function tz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, ' '); } catch (e) { return 'local time'; } }
+
+  // "APRILIA" -> "Aprilia"; short makes (KTM, BMW) stay in capitals
+  function makeName(n) { return n === n.toUpperCase() && n.length > 3 ? n.charAt(0) + n.slice(1).toLowerCase() : n; }
 
   // opts: { cat, year, record (standings_latest.json), calendar (series[cat]), roundWord }
   window.renderSeasonHeader = function (opts) {
@@ -34,11 +43,13 @@
     if (metaEl) metaEl.innerHTML = meta.map(function (m) { return '<span>' + m + '</span>'; }).join('');
 
     var word = opts.roundWord || 'Races';
+    var over = cal.length > 0 && done === cal.length;
+    var gap = riders[1] ? ' · +' + fmt(num(riders[0].pts) - num(riders[1].pts)) : '';
     var tiles = [];
     tiles.push([word, done + ' / ' + cal.length, next ? (cal.length - done) + ' to go' : (cal.length ? 'Season complete' : '')]);
-    if (riders[0]) tiles.push(['Leader', lastName(riders[0].name), fmt(riders[0].pts) + ' pts' + (riders[1] ? ' · +' + fmt(num(riders[0].pts) - num(riders[1].pts)) : '')]);
-    if (cons[0]) tiles.push(['Constructors', cons[0].name, fmt(cons[0].pts) + ' pts']);
-    else if (riders[1]) tiles.push(['Runner-up', lastName(riders[1].name), fmt(riders[1].pts) + ' pts']);
+    if (riders[0]) tiles.push([over ? 'Champion' : 'Leader', shortName(riders[0].name, riders), fmt(riders[0].pts) + ' pts' + gap]);
+    if (cons[0]) tiles.push(['Constructors', makeName(cons[0].name), (over ? 'Champion · ' : '') + fmt(cons[0].pts) + ' pts']);
+    else if (riders[1]) tiles.push(['Runner-up', shortName(riders[1].name, riders), fmt(riders[1].pts) + ' pts']);
 
     function draw(extra) {
       var el = document.getElementById('kpis');
@@ -48,28 +59,25 @@
           '</div><div class="kpi-sub">' + esc(k[2]) + '</div></div>';
       }).join('');
     }
+    // Rider with most (ties: every name that fits, "Acosta, Martin")
+    function most(map) {
+      var names = Object.keys(map), max = Math.max.apply(null, names.map(function (n) { return map[n]; }));
+      return { n: max, who: names.filter(function (n) { return map[n] === max; }).map(function (n) { return shortName(n, riders); }).join(', ') };
+    }
 
     var fallback = [['Riders in points', riders.filter(function (r) { return num(r.pts) > 0; }).length, riders.length + ' classified']];
     if (riders[2]) fallback.push(['Podium gap', '+' + fmt(num(riders[0].pts) - num(riders[2].pts)), '1st to 3rd · ' + lastName(riders[2].name) + ' 3rd']);
     draw(fallback);
-    if (!window.getResultsGridData) return;
-    window.getResultsGridData(cat, opts.year).then(function (g) {
-      var wins = {}, podiums = {};
-      g.riders.forEach(function (r) {
-        r.cells.forEach(function (c) {
-          // "5" (MotoGP classes) or "1·4" (SBK race 1 · race 2)
-          String(c[0]).split('·').forEach(function (x) {
-            var n = parseInt(x, 10);
-            if (n === 1) wins[r.name] = (wins[r.name] || 0) + 1;
-            if (n >= 1 && n <= 3) podiums[r.name] = (podiums[r.name] || 0) + 1;
-          });
-        });
-      });
-      var w = Object.keys(wins).sort(function (a, b) { return wins[b] - wins[a]; });
-      var p = Object.keys(podiums).sort(function (a, b) { return podiums[b] - podiums[a]; });
-      if (!w.length) return;
-      draw([['Different winners', w.length, 'Most wins: ' + lastName(w[0]) + ' (' + wins[w[0]] + ')'],
-            ['Most podiums', lastName(p[0]), podiums[p[0]] + ' podiums']]);
+    if (!window.getSeasonStats) return;
+    window.getSeasonStats(cat, opts.year).then(function (st) {
+      if (!Object.keys(st.wins).length) return;
+      var w = most(st.wins), p = most(st.podiums);
+      var extra = [['Different winners', Object.keys(st.wins).length, 'Most wins: ' + w.who + ' (' + w.n + ')'],
+        ['Most podiums', p.who, p.n + ' podiums']];
+      var last = Object.keys(st.sprintWins).length ? [cat === 'sbk' ? 'Superpole Race wins' : 'Sprint wins', most(st.sprintWins), 'win']
+        : Object.keys(st.poles).length ? ['Most poles', most(st.poles), 'pole'] : null;
+      if (last) extra.push([last[0], last[1].who, last[1].n + ' ' + last[2] + (last[1].n === 1 ? '' : 's')]);
+      draw(extra);
     }).catch(function () {});
   };
 })();

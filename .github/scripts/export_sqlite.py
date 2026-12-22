@@ -63,6 +63,12 @@ CREATE TABLE race_session_stats (season INT, series TEXT, gp TEXT, session TEXT,
 CREATE TABLE practice_rider_stats (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, laps INT,
   best_lap_s REAL, ideal_lap_s REAL, best5_avg_s REAL, best_s1 REAL, best_s2 REAL, best_s3 REAL, best_s4 REAL,
   max_speed REAL, min_speed REAL, top5_avg_speed REAL);
+CREATE TABLE season_rider_stats (season INT, series TEXT, rider TEXT, race_wins INT, race_podiums INT, sprint_wins INT,
+  poles INT, races_without_points INT, sprints_without_points INT, avg_positions_gained REAL, races_with_grid INT);
+CREATE TABLE season_teammate_stats (season INT, series TEXT, team TEXT, rider_a TEXT, rider_b TEXT, quali_a INT, quali_b INT,
+  race_a INT, race_b INT, points_a REAL, points_b REAL);
+CREATE TABLE season_constructor_points (season INT, series TEXT, round INT, constructor TEXT, cumulative_points REAL);
+CREATE TABLE ai_commentary (season INT, series TEXT, rider TEXT, after_round INT, model TEXT, text TEXT);
 CREATE TABLE test_laps (season INT, test TEXT, test_code TEXT, session TEXT, rider TEXT, run INT, lap INT,
   lap_s REAL, s1 REAL, s2 REAL, s3 REAL, s4 REAL, top_speed REAL);
 CREATE TABLE test_stints (season INT, test TEXT, test_code TEXT, session TEXT, rider TEXT, number TEXT, run INT,
@@ -286,6 +292,22 @@ def main():
             ins("race_teammate_stats", [(y, cls, gp, sess, t.get("team"), t.get("manufacturer"), t.get("riderA"), t.get("riderB"),
                                          t.get("posA"), t.get("posB"), t.get("gridA"), t.get("gridB"), t.get("paceDelta"),
                                          t.get("bestLapDelta")) for t in st.get("teammates") or []])
+
+    # Season statistics (build_season_stats.py) and AI commentary (rider NULL = whole championship)
+    for path in sorted(glob.glob(os.path.join(DATA, "season_stats", "*", "*.json"))):
+        d = load(path, {})
+        y, cls = d.get("season"), d.get("category")
+        gained = {g[0]: g for g in d.get("gained") or []}
+        names = sorted(set(gained).union(*(d.get(k) or {} for k in ("wins", "podiums", "sprintWins", "poles", "zeros", "zerosSprint"))))
+        ins("season_rider_stats", [(y, cls, n) + tuple(d[k].get(n, 0) for k in ("wins", "podiums", "sprintWins", "poles")) +
+                                   tuple(sum(d[k].get(n, [])) for k in ("zeros", "zerosSprint")) +
+                                   tuple((gained.get(n) or (n, None, None))[1:]) for n in names])
+        ins("season_teammate_stats", [(y, cls, t["team"], *t["riders"], *t["quali"], *t["race"], *t["pts"]) for t in d.get("teammates") or []])
+        ins("season_constructor_points", [(y, cls, i, c["name"], p) for c in d.get("constructors") or [] for i, p in enumerate(c["pts"], 1)])
+    for path in sorted(glob.glob(os.path.join(DATA, "commentary", "*", "*.json"))):
+        d = load(path, {})
+        texts = [(None, d.get("general") or {})] + sorted((d.get("riders") or {}).items())
+        ins("ai_commentary", [(d.get("season"), d.get("category"), n, e.get("round"), d.get("model"), e["text"]) for n, e in texts if e.get("text")])
 
     # MotoGP tests
     for path in sorted(glob.glob(os.path.join(DATA, "motogp_tests_sectors_*.json"))):
