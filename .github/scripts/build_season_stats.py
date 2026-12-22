@@ -76,7 +76,8 @@ def official_team(team, teams):
     if not team or team in teams:
         return team
     best = max(teams, key=lambda t: sum(1 / sum(w in words(x) for x in teams) for w in words(team) & words(t)), default=None)
-    return best if best and words(team) & words(best) else team
+    # Same squad only when one name contains the other: "Yamaha Factory Racing" is not "Red Bull KTM Factory Racing"
+    return best if best and (words(best) <= words(team) or words(team) <= words(best)) else team
 
 
 def team_points(rounds, riders, teams, n):
@@ -106,8 +107,10 @@ def team_points(rounds, riders, teams, n):
         if not total:
             continue
         last = next(t for i in range(n - 1, -1, -1) for t in rounds[i].values() if t in names)
-        out.append({"name": re.sub(r"\s+", " ", last), "rider": max(scored, key=scored.get), "pts": cum})
         ref = sum(t["pts"] for t in teams if t["name"] in names)
+        if teams and not ref:
+            continue  # wild cards of a test team: not in the teams' standings
+        out.append({"name": re.sub(r"\s+", " ", last), "rider": max(scored, key=scored.get), "pts": cum})
         if teams and abs(ref - total) > 0.05:
             print(f"  ! {last}: {total:g} computed, {ref:g} in the teams' standings")
     return sorted(out, key=lambda t: -t["pts"][-1])
