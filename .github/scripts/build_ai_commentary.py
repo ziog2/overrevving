@@ -45,7 +45,7 @@ MODEL = os.environ.get("AI_MODEL") or "openai/gpt-oss-120b"
 MAX_REQUESTS = 20
 TOKENS_PER_MINUTE = 8000
 VERSION = 5  # raise it when the prompts or the facts change: every text is written again
-MAX_TRIES = 3
+MAX_TRIES = 5
 BATCH = 4
 LABELS = {"motogp": "MotoGP", "moto2": "Moto2", "moto3": "Moto3", "sbk": "WorldSBK"}
 
@@ -64,7 +64,8 @@ CHECKER = (
     "You are a strict fact checker for a motorcycle racing site. For each text list every statement that the facts "
     "contradict or do not support: wrong direction of a comparison, wrong rider, figure given to the wrong thing, "
     "invented cause. Pay attention to who is ahead of whom, to 'more', 'better', 'best', 'only' and to what each number "
-    "measures. Opinions, omissions and fair wording are not errors. List only the texts with errors: an empty list if "
+    "measures. Report a statement only if you can quote the fact it contradicts, or if no fact says anything about it: "
+    "what follows from the facts is right. Opinions, omissions and fair wording are not errors. List only the texts with errors: an empty list if "
     "every text is right."
 )
 
@@ -186,8 +187,11 @@ def facts(cat, year, live):
         general.append(f"The championship lead changed hands {count(len(leaders) - 1, 'time')}, in this order: {led} until {'the end' if done == total else 'now'}")
     else:
         general.append(f"{leaders[0][0]} led the championship after every round")
-    general.append("Constructors points: " + ", ".join(f"{c['name']} {fmt(c['pts'])}" for c in cons))
-    general.append(f"{count(len(stats['wins']), 'different rider')} won main races")
+    if cons:
+        cons = sorted(cons, key=lambda c: -(c["pts"] or 0))
+        table = ", ".join(f"{c['name'].title() if len(c['name']) > 3 else c['name']} {fmt(c['pts'])} points" for c in cons)
+        general.append(f"Constructors' championship, {'won by' if done == total else 'led by'} the first in this list: {table}")
+    general.append(f"{count(len(stats['wins']), 'different rider')} won main races over the season (all riders, not only those above)")
     return done, status, "\n".join(general), lines
 
 

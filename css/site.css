@@ -485,7 +485,7 @@ tbody tr.favorite td { background: transparent !important; }
   .season-page #teammates tr:last-child { border-bottom: none; }
   .season-page #teammates th:first-child { display: none; }
   .season-page #teammates td.name { flex: 0 0 100%; padding-bottom: 0; }
-  .season-page #teammates th.r, #teammates td.r { flex: 1 1 0; min-width: 0; padding-left: 4px; padding-right: 4px; text-align: center; }
+  .season-page #teammates th.r, .season-page #teammates td.r { flex: 1 1 0; min-width: 0; padding-left: 4px; padding-right: 4px; text-align: center; }
   .season-page #teammates td { border-bottom: none; }
 }
 /* Season standings: the name column takes the free width, long team names are cut with … */
