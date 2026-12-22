@@ -290,7 +290,7 @@ function toggleFav(key) {
 }
 
 function showCharts() {
-  SeasonCharts.show({ cat: getCatId(), year: SEASON_YEAR, riders: currentRiders, calendar: CALENDARS[getCatId()] || [], styles: RIDER_STYLES, favorites });
+  SeasonCharts.show({ cat: getCatId(), year: SEASON_YEAR, riders: currentRiders, calendar: CALENDARS[getCatId()] || [], styles: RIDER_STYLES, favorites, code: riderLabel });
 }
 
 async function init() {
@@ -415,7 +415,7 @@ function loadWins(cat) {
 }
 
 // Initials and race number: "MM93"
-function winnerCode(name) {
+function riderLabel(name) {
   const r = currentRiders.find(x => x.name === name);
   return (RIDER_STYLES[name] || {}).code || (r ? riderCode(name, r.number) : name);
 }
@@ -429,7 +429,7 @@ function renderCalendar() {
     year: SEASON_YEAR,
     gridCat: catId,
     colour: n => (RIDER_STYLES[n] || {}).color,
-    code: winnerCode,
+    code: riderLabel,
     events: events.map((ev, idx) => {
       const rNum = 'R' + String(idx + 1).padStart(2, '0');
       const mgp = MOTOGP_ROUNDS.find(r => r.round === rNum && r.date && r.date.includes(String(new Date(ev.date + 'T12:00:00').getDate()).padStart(2, '0')));

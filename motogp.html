@@ -287,7 +287,7 @@ function switchStandingsMode(mode) {
 }
 
 function showCharts() {
-  SeasonCharts.show({ cat: catId, year: SEASON_YEAR, riders: currentRiders, calendar: CALENDAR, styles: RIDER_STYLES, favorites });
+  SeasonCharts.show({ cat: catId, year: SEASON_YEAR, riders: currentRiders, calendar: CALENDAR, styles: RIDER_STYLES, favorites, code: riderLabel });
 }
 
 async function init() {
@@ -394,7 +394,7 @@ function circuitOf(round) {
 }
 
 // Initials and race number: "MM93"
-function winnerCode(name) {
+function riderLabel(name) {
   const r = currentRiders.find(x => x.name === name);
   return (RIDER_STYLES[name] || {}).code || (r ? riderCode(name, r.number) : name);
 }
@@ -405,7 +405,7 @@ function renderCalendar() {
     year: SEASON_YEAR,
     gridCat: 'motogp',
     colour: n => (RIDER_STYLES[n] || {}).color,
-    code: winnerCode,
+    code: riderLabel,
     events: CALENDAR.map(ev => ({
       num: parseInt(ev.round.slice(1), 10), name: ev.name, date: ev.date, circuit: circuitOf(ev.round),
       weather: ev.weather, done: Boolean(ev.weather && ev.weather.includes('RACE')),

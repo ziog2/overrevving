@@ -8,6 +8,7 @@ Builds data/season_stats/<year>/<category>.json for MotoGP, Moto2, Moto3 and Wor
                 cancelled are not counted.
   zerosSprint
   wins, podiums, sprintWins, poles   rider -> number
+  numbers       race number of the riders who are not in the standings
   gained        [rider, average of grid - finish, races] (main races, classified finishes)
   teammates     per team, the two riders with most races: qualifying, race and points
   constructors  points after every calendar round (best bike of each make in every race)
@@ -22,6 +23,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calendar_io  # noqa: E402
@@ -83,6 +85,34 @@ def place(row):
         return None
 
 
+def plain(name):
+    return unicodedata.normalize("NFD", name).encode("ascii", "ignore").decode().lower()
+
+
+def standings_name(name, info):
+    """Name used by the standings: the timing sheets write "O'Shea" for "O'shea" and
+    "Antonio Rueda" for "Jose Antonio Rueda"."""
+    if name in info:
+        return name
+    low = plain(name)
+    same = [n for n in info if plain(n) == low] or [n for n in info if plain(n).endswith(" " + low)]
+    return same[0] if len(same) == 1 else name
+
+
+def race_number(name, ev, g, code):
+    """Number on the bike, from the results or the practice timing sheets of the round."""
+    for rows in ev.values():
+        for r in rows if isinstance(rows, list) else []:
+            if r.get("rider") == name and r.get("number"):
+                return str(r["number"])
+    for key, val in g.items():
+        if key.endswith("_STINTS_DATA"):
+            n = ((val.get(code) or {}).get(name) or {}).get("number")
+            if n:
+                return str(n)
+    return None
+
+
 def started(row, cat):
     if place(row) and row.get("status") in ("INSTND", "Classified"):
         return True
@@ -125,7 +155,7 @@ def build(cat, year, live_year):
     main = MAIN.get(cat, ("race",))
     spr = SPRINT.get(cat, "sprint")
     zeros, zeros_spr, wins, podiums, spr_wins, poles, gain = {}, {}, {}, {}, {}, {}, {}
-    entries, makes, events, done = {}, {}, [], 0
+    entries, makes, numbers, events, done = {}, {}, {}, [], 0
 
     def bump(d, k):
         d[k] = d.get(k, 0) + 1
@@ -138,9 +168,15 @@ def build(cat, year, live_year):
         if not races:
             continue
         done = i + 1
-        grids = {s: {r["rider"]: r.get("grid") for r in st.get("riders") or []}
+        grids = {s: {standings_name(r["rider"], info): r.get("grid") for r in st.get("riders") or []}
                  for s, st in ((g.get("EVENT_STATS_DATA") or {}).get(code) or {}).items()}
-        quali = qualifying(ev, cat)
+        for name in {r["rider"] for _, rows in races for r in rows}:
+            known = standings_name(name, info)
+            if known not in info and known not in numbers:
+                n_bike = race_number(name, ev, g, code)
+                if n_bike:
+                    numbers[known] = n_bike
+        quali = {standings_name(k, info): v for k, v in qualifying(ev, cat).items()}
         if quali:
             bump(poles, min(quali, key=quali.get))
         results = []
@@ -149,7 +185,7 @@ def build(cat, year, live_year):
             pos = {}
             best = {}
             for row in rows:
-                name = row["rider"]
+                name = standings_name(row["rider"], info)
                 p, pts = position(row, cat), row.get("pts") or 0
                 if not started(row, cat):
                     continue
@@ -230,7 +266,7 @@ def build(cat, year, live_year):
     gained = [[k, round(sum(v) / len(v), 2), len(v)] for k, v in gain.items() if len(v) >= min(3, done)]
     gained.sort(key=lambda x: (-x[1], x[0]))
     return {"season": int(year), "category": cat, "rounds": done, "zeros": trim(zeros), "zerosSprint": trim(zeros_spr),
-            "wins": wins, "podiums": podiums, "sprintWins": spr_wins, "poles": poles,
+            "wins": wins, "podiums": podiums, "sprintWins": spr_wins, "poles": poles, "numbers": numbers,
             "gained": gained, "teammates": mates, "constructors": cons}
 
 

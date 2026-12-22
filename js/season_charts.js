@@ -1,6 +1,7 @@
 // Overrevving – charts, team-mate battles and commentary of the season pages
 // (motogp.html, category.html).
-//   SeasonCharts.show({ cat, year, riders, calendar, styles, favorites })  draws or redraws everything.
+//   SeasonCharts.show({ cat, year, riders, calendar, styles, favorites, code })  draws or redraws everything.
+// Riders appear in the charts as code(name): initials and race number ("MM93").
 // Riders shown in the line charts: the favourites or, without any, the first five of the standings.
 // Data: the points per round of the standings plus data/season_stats/<year>/<cat>.json
 // (build_season_stats.py) and data/commentary/<year>/<cat>.json (build_ai_commentary.py).
@@ -25,7 +26,11 @@
     var p = String(full).trim().split(' ');
     return p.length < 2 ? full : p[0].charAt(0).toUpperCase() + '. ' + p.slice(1).join(' ');
   }
-  function sum(a) { return a.reduce(function (x, y) { return x + (y || 0); }, 0); }
+  // Riders without championship points may be missing from the standings: their number is in the stats
+  function code(name) {
+    var n = stats && stats.numbers && stats.numbers[name];
+    return n ? window.riderCode(name, n) : S.code(name);
+  }
   function running(a) { var t = 0; return a.map(function (v) { t += v || 0; return +t.toFixed(1); }); }
   function style(name) { return S.styles[name] || {}; }
 
@@ -160,7 +165,7 @@
     if (zero) opt.scales.y.ticks.precision = 0;
     return { type: 'line', options: opt, data: { labels: roundNames(n), datasets: riders.map(function (r, i) {
       var st = style(r.name);
-      return line(shortName(r.name), running(rows[i] || []), st.color || LINE_COLORS[i % LINE_COLORS.length], st.borderDash);
+      return line(code(r.name), running(rows[i] || []), st.color || LINE_COLORS[i % LINE_COLORS.length], st.borderDash);
     }) } };
   }
 
@@ -180,7 +185,7 @@
     opt.scales.y = { grid: { display: false }, ticks: { color: '#ccc', autoSkip: false, font: { family: FONT, size: 10 } } };
     opt.scales.x.title = { display: true, text: 'Positions', color: '#999' };
     return { type: 'bar', options: opt, data: {
-      labels: stats.gained.map(function (g) { return shortName(g[0]); }),
+      labels: stats.gained.map(function (g) { return code(g[0]); }),
       datasets: [{ label: 'Average positions gained', data: stats.gained.map(function (g) { return g[1]; }), borderRadius: 3,
         backgroundColor: stats.gained.map(function (g) { return style(g[0]).color || '#888'; }) }]
     } };
