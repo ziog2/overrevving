@@ -97,6 +97,11 @@ jobs:
         run: |
           python3 .github/scripts/build_results_grid.py
 
+      - name: Dati della home page (data/home.json, prossimi eventi e ultimi vincitori)
+        continue-on-error: true
+        run: |
+          python3 .github/scripts/build_home.py
+
       - name: Esporta database multi-anno, CSV e Excel per BI
         run: |
           python3 .github/scripts/export_database.py

@@ -44,7 +44,9 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data/news.json js/news.js
+          git add data/news.json data/news_home.json
+          # Vecchia copia delle notizie, non piu' usata: rimossa al primo run
+          git rm -q --ignore-unmatch js/news.js
           git add data/analytics exports/csv 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Nessuna nuova notizia da inviare."
