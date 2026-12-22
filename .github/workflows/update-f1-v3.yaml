@@ -105,16 +105,6 @@ jobs:
           python3 .github/scripts/build_season_stats.py
           python3 .github/scripts/split_standings.py
 
-      # Commento scritto da un modello AI gratuito (Groq, gpt-oss-120b). Serve il
-      # secret GROQ_API_KEY: senza, lo script non fa nulla.
-      - name: Commento AI della stagione (data/commentary/)
-        continue-on-error: true
-        timeout-minutes: 3
-        env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: |
-          python3 .github/scripts/build_ai_commentary.py
-
       - name: Dati della home page (data/home.json, prossimi eventi e ultimi vincitori)
         continue-on-error: true
         run: |

@@ -1,0 +1,46 @@
+name: Commento AI delle stagioni
+
+# Testi di data/commentary/ scritti da un modello AI gratuito (Groq, gpt-oss-120b).
+# Separato dall'aggiornamento dei risultati, che così non aspetta i limiti di
+# velocità del piano gratuito. Serve il secret GROQ_API_KEY: senza, non fa nulla.
+on:
+  workflow_run:
+    workflows: ['Aggiorna classifiche Motorsport ed Eventi']
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: ai-commentary
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  commentary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Scrivi i commenti che mancano o sono superati
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          python3 .github/scripts/build_ai_commentary.py
+
+      - name: Commit e push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -A data/commentary
+          if git diff --staged --quiet; then echo "Nessun testo nuovo."; exit 0; fi
+          git commit -m "Update AI season commentary [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          exit 1
