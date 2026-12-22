@@ -1,7 +1,7 @@
 {
   "season": 2024,
   "category": "moto3",
-  "lastUpdated": "2024 final standings · 2026-12-08",
+  "lastUpdated": "2024 final standings · 2026-12-22",
   "calendar": [
     {
       "round": 1,
@@ -199,7 +199,26 @@
         25,
         25,
         25
-      ]
+      ],
+      "other_teams": {
+        "0": "CFMOTO Aspar Team",
+        "1": "CFMOTO Gaviota  Aspar Team",
+        "3": "CFMOTO Gaviota  Aspar Team",
+        "4": "CFMOTO Gaviota  Aspar Team",
+        "5": "CFMOTO Gaviota  Aspar Team",
+        "6": "CFMOTO Valresa  Aspar Team",
+        "7": "CFMOTO Gaviota  Aspar Team",
+        "8": "CFMOTO Gaviota  Aspar Team",
+        "10": "CFMOTO Gaviota  Aspar Team",
+        "11": "CFMOTO Gaviota  Aspar Team",
+        "12": "CFMOTO Gaviota Aspar Team",
+        "13": "CFMOTO Gaviota Aspar Team",
+        "14": "CFMOTO Gaviota Aspar Team",
+        "15": "CFMOTO Gaviota Aspar Team",
+        "16": "CFMOTO Gaviota Aspar Team",
+        "17": "CFMOTO Gaviota Aspar Team",
+        "18": "CFMOTO Gaviota Aspar Team"
+      }
     },
     {
       "name": "Daniel Holgado",
@@ -1339,7 +1358,13 @@
         0,
         7,
         1
-      ]
+      ],
+      "other_teams": {
+        "0": "Rivacold Snipers Team",
+        "1": "Rivacold Snipers Team",
+        "2": "Rivacold Snipers Team",
+        "3": "Rivacold Snipers Team"
+      }
     },
     {
       "name": "Joel Esteban",
@@ -1415,7 +1440,21 @@
         0,
         0,
         0
-      ]
+      ],
+      "other_teams": {
+        "0": "CFMOTO Aspar Team",
+        "1": "CFMOTO Gaviota  Aspar Team",
+        "2": "CFMOTO Valresa Aspar Team",
+        "3": "CFMOTO Gaviota  Aspar Team",
+        "4": "CFMOTO Gaviota  Aspar Team",
+        "5": "CFMOTO Gaviota  Aspar Team",
+        "6": "CFMOTO Valresa  Aspar Team",
+        "7": "CFMOTO Gaviota  Aspar Team",
+        "8": "CFMOTO Gaviota  Aspar Team",
+        "9": "CFMOTO Valresa Aspar Team",
+        "10": "CFMOTO Gaviota  Aspar Team",
+        "11": "CFMOTO Gaviota  Aspar Team"
+      }
     },
     {
       "name": "Riccardo Rossi",
@@ -1643,7 +1682,21 @@
         8,
         0,
         0
-      ]
+      ],
+      "other_teams": {
+        "0": "MLav Racing",
+        "1": "MLav Racing",
+        "2": "MLav Racing",
+        "3": "MLav Racing",
+        "4": "MLav Racing",
+        "5": "MLav Racing",
+        "6": "MLav Racing",
+        "7": "MLav Racing",
+        "8": "MLav Racing",
+        "9": "Fibre Tec Honda - MLav Racing",
+        "10": "Fibre Tec Honda - MLav Racing",
+        "11": "Fibre Tec Honda - MLav Racing"
+      }
     },
     {
       "name": "Nicola Carraro",
@@ -1795,7 +1848,10 @@
         0,
         5,
         2
-      ]
+      ],
+      "other_teams": {
+        "3": "Rivacold Snipers Team"
+      }
     },
     {
       "name": "Xabi Zurutuza",
@@ -1947,7 +2003,14 @@
         0,
         0,
         0
-      ]
+      ],
+      "other_teams": {
+        "0": "Red Bull KTM Ajo",
+        "1": "Red Bull KTM Ajo",
+        "3": "Red Bull KTM Ajo",
+        "9": "Fibre Tec Honda - MLav Racing",
+        "10": "Fibre Tec Honda - MLav Racing"
+      }
     },
     {
       "name": "Noah Dettwiler",

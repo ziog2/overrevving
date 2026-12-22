@@ -1,7 +1,7 @@
 {
   "season": 2025,
   "category": "moto2",
-  "lastUpdated": "2025 final standings · 2026-12-08",
+  "lastUpdated": "2025 final standings · 2026-12-22",
   "calendar": [
     {
       "round": 1,
@@ -299,7 +299,10 @@
         0,
         10,
         0
-      ]
+      ],
+      "other_teams": {
+        "0": "Liqui Moly Dynavolt Intact GP"
+      }
     },
     {
       "name": "Barry Baltus",
@@ -381,7 +384,25 @@
         16,
         11,
         0
-      ]
+      ],
+      "other_teams": {
+        "0": "Fantic Racing LINO SONEGO",
+        "1": "Fantic Racing LINO SONEGO",
+        "2": "Fantic Racing LINO SONEGO",
+        "3": "Fantic Racing LINO SONEGO",
+        "4": "Fantic Racing Lino Sonego",
+        "5": "Fantic Racing Lino Sonego",
+        "6": "Fantic Racing Lino Sonego",
+        "7": "Fantic Racing Lino Sonego",
+        "8": "Fantic Racing Lino Sonego",
+        "9": "Fantic Racing Lino Sonego",
+        "10": "Fantic Racing Lino Sonego",
+        "11": "Fantic Racing Lino Sonego",
+        "12": "Fantic Racing Lino Sonego",
+        "13": "Fantic Racing Lino Sonego",
+        "14": "Fantic Racing Lino Sonego",
+        "15": "Fantic Racing Lino Sonego"
+      }
     },
     {
       "name": "Aron Canet",
@@ -463,7 +484,25 @@
         1,
         13,
         1
-      ]
+      ],
+      "other_teams": {
+        "0": "Fantic Racing LINO SONEGO",
+        "1": "Fantic Racing LINO SONEGO",
+        "2": "Fantic Racing LINO SONEGO",
+        "3": "Fantic Racing LINO SONEGO",
+        "4": "Fantic Racing Lino Sonego",
+        "5": "Fantic Racing Lino Sonego",
+        "6": "Fantic Racing Lino Sonego",
+        "7": "Fantic Racing Lino Sonego",
+        "8": "Fantic Racing Lino Sonego",
+        "9": "Fantic Racing Lino Sonego",
+        "10": "Fantic Racing Lino Sonego",
+        "11": "Fantic Racing Lino Sonego",
+        "12": "Fantic Racing Lino Sonego",
+        "13": "Fantic Racing Lino Sonego",
+        "14": "Fantic Racing Lino Sonego",
+        "15": "Fantic Racing Lino Sonego"
+      }
     },
     {
       "name": "Jake Dixon",
@@ -627,7 +666,18 @@
         13,
         9,
         20
-      ]
+      ],
+      "other_teams": {
+        "2": "CFMOTO Power Electronics Aspar Team",
+        "4": "CFMOTO Gaviota Aspar Team",
+        "6": "CFMOTO Gaviota Aspar Team",
+        "8": "CFMOTO European Privilege Aspar Team",
+        "14": "CFMOTO Impulse Aspar Team",
+        "16": "CFMOTO Power Electronics Aspar Team",
+        "17": "CFMOTO Power Electronics Aspar Team",
+        "18": "CFMOTO Power Electronics Aspar Team",
+        "19": "CFMOTO RCB Aspar Team"
+      }
     },
     {
       "name": "Celestino Vietti",
@@ -709,7 +759,26 @@
         5,
         3,
         8
-      ]
+      ],
+      "other_teams": {
+        "0": "Team HDR Heidrun",
+        "1": "Team HDR Heidrun",
+        "2": "Team HDR Heidrun",
+        "3": "Team HDR Heidrun",
+        "4": "Beta Tools SpeedRS Team",
+        "5": "Folladore SpeedRS Team",
+        "6": "Beta Tools SpeedRS Team",
+        "7": "Beta Tools SpeedRS Team",
+        "8": "Beta Tools SpeedRS Team",
+        "9": "Folladore SpeedRS Team",
+        "10": "Folladore SpeedRS Team",
+        "14": "Beta Tools SpeedRS Team",
+        "15": "Beta Tools SpeedRS Team",
+        "16": "Beta Tools SpeedRS Team",
+        "17": "Beta Tools SpeedRS Team",
+        "18": "Beta Tools SpeedRS Team",
+        "20": "Beta Tools SpeedRS Team"
+      }
     },
     {
       "name": "Albert Arenas",
@@ -873,7 +942,18 @@
         20,
         16,
         0
-      ]
+      ],
+      "other_teams": {
+        "2": "CFMOTO Power Electronics Aspar Team",
+        "4": "CFMOTO Gaviota Aspar Team",
+        "6": "CFMOTO Gaviota Aspar Team",
+        "8": "CFMOTO European Privilege Aspar Team",
+        "14": "CFMOTO Impulse Aspar Team",
+        "16": "CFMOTO Power Electronics Aspar Team",
+        "17": "CFMOTO Power Electronics Aspar Team",
+        "18": "CFMOTO Power Electronics Aspar Team",
+        "19": "CFMOTO RCB Aspar Team"
+      }
     },
     {
       "name": "Senna Agius",
@@ -955,7 +1035,10 @@
         0,
         7,
         9
-      ]
+      ],
+      "other_teams": {
+        "0": "Liqui Moly Dynavolt Intact GP"
+      }
     },
     {
       "name": "Izan Guevara",
@@ -1119,7 +1202,13 @@
         0,
         0,
         4
-      ]
+      ],
+      "other_teams": {
+        "0": "OnlyFans American Racing Team",
+        "1": "OnlyFans American Racing Team",
+        "2": "OnlyFans American Racing Team",
+        "3": "American Racing Team"
+      }
     },
     {
       "name": "Deniz Öncü",
@@ -1283,7 +1372,13 @@
         0,
         0,
         0
-      ]
+      ],
+      "other_teams": {
+        "0": "OnlyFans American Racing Team",
+        "1": "OnlyFans American Racing Team",
+        "2": "OnlyFans American Racing Team",
+        "3": "American Racing Team"
+      }
     },
     {
       "name": "Collin Veijer",
@@ -1611,7 +1706,26 @@
         2,
         0,
         5
-      ]
+      ],
+      "other_teams": {
+        "0": "Team HDR Heidrun",
+        "1": "Team HDR Heidrun",
+        "2": "Team HDR Heidrun",
+        "3": "Team HDR Heidrun",
+        "4": "Beta Tools SpeedRS Team",
+        "5": "Folladore SpeedRS Team",
+        "6": "Beta Tools SpeedRS Team",
+        "7": "Beta Tools SpeedRS Team",
+        "8": "Beta Tools SpeedRS Team",
+        "9": "Folladore SpeedRS Team",
+        "10": "Folladore SpeedRS Team",
+        "14": "Beta Tools SpeedRS Team",
+        "15": "Beta Tools SpeedRS Team",
+        "16": "Beta Tools SpeedRS Team",
+        "17": "Beta Tools SpeedRS Team",
+        "18": "Beta Tools SpeedRS Team",
+        "20": "Beta Tools SpeedRS Team"
+      }
     },
     {
       "name": "Tony Arbolino",
@@ -1775,7 +1889,11 @@
         9,
         5,
         0
-      ]
+      ],
+      "other_teams": {
+        "5": "KLINT Forward Factory Team",
+        "6": "KLINT Forward Factory Team"
+      }
     },
     {
       "name": "Adrian Huertas",
@@ -2021,7 +2139,20 @@
         0,
         0,
         0
-      ]
+      ],
+      "other_teams": {
+        "0": "RW - Idrofoglia Racing GP",
+        "1": "RW - Idrofoglia Racing GP",
+        "2": "RW - Idrofoglia Racing GP",
+        "3": "RW - Idrofoglia Racing GP",
+        "4": "RW - Idrofoglia Racing GP",
+        "5": "RW - Idrofoglia Racing GP",
+        "6": "RW - Idrofoglia Racing GP",
+        "7": "RW - Idrofoglia Racing GP",
+        "8": "RW - Idrofoglia Racing GP",
+        "9": "RW - Idrofoglia Racing GP",
+        "10": "RW - Idrofoglia Racing GP"
+      }
     },
     {
       "name": "Darryn Binder",
@@ -2513,7 +2644,15 @@
         0,
         0,
         0
-      ]
+      ],
+      "other_teams": {
+        "3": "QJMOTOR - FRINSA - MSI",
+        "4": "QJMOTOR - FRINSA - MSI",
+        "5": "QJMOTOR - FRINSA - MSI",
+        "6": "QJMOTOR - FRINSA - MSI",
+        "7": "QJMOTOR - FRINSA - MSI",
+        "13": "LIQUI MOLY Dynavolt Intact GP"
+      }
     }
   ],
   "constructors": [

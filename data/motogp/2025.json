@@ -1,7 +1,7 @@
 {
   "season": 2025,
   "category": "motogp",
-  "lastUpdated": "2025 final standings · 2026-12-08",
+  "lastUpdated": "2025 final standings · 2026-12-22",
   "calendar": [
     {
       "round": 1,
@@ -2021,7 +2021,11 @@
         0,
         0,
         0
-      ]
+      ],
+      "other_teams": {
+        "8": "Honda HRC Castrol",
+        "11": "IDEMITSU Honda LCR"
+      }
     },
     {
       "name": "Lorenzo Savadori",
@@ -2185,7 +2189,13 @@
         0,
         0,
         0
-      ]
+      ],
+      "other_teams": {
+        "2": "Prima Pramac Yamaha MotoGP",
+        "3": "Prima Pramac Yamaha MotoGP",
+        "4": "Prima Pramac Yamaha MotoGP",
+        "7": "Yamaha Factory Racing"
+      }
     },
     {
       "name": "Somkiat Chantra",
