@@ -240,7 +240,7 @@
       });
       return { name: d.first ? d.first + ' ' + d.last : s.id, label: d.code || s.id, col: teamCol(d.team), pts: s.pts, cells: cells };
     });
-    renderResultsGrid('results-grid', { cat: 'f1', rounds: rounds, riders: riders, title: 'Driver' });
+    renderResultsGrid('results-grid', { cat: 'f1', year: YEAR, rounds: rounds, riders: riders, title: 'Driver' });
   }
 
   function renderAll() {

@@ -13,6 +13,7 @@ Builds data/season_stats/<year>/<category>.json for MotoGP, Moto2, Moto3 and Wor
   teammates     per team, the two riders with most races: qualifying, race, points and short race
                 ("sprint", only where the class has one)
   constructors  points after every calendar round (best bike of each make in every race)
+  teams         points after every calendar round and best scorer (gives the team its colour in the chart)
 
 Usage: build_season_stats.py [--all]
 Season in progress of each championship at every run; past seasons only when their file
@@ -76,6 +77,40 @@ def official_team(team, teams):
         return team
     best = max(teams, key=lambda t: sum(1 / sum(w in words(x) for x in teams) for w in words(team) & words(t)), default=None)
     return best if best and words(team) & words(best) else team
+
+
+def team_points(rounds, riders, teams, n):
+    """Cumulative points of every team, with the points of each rider going to the team of that round.
+    rounds: per round, rider -> team name. A squad that changed its name during the season is one line:
+    two names belong together when a rider had both and no round had the two of them on track."""
+    in_round = [set(r.values()) for r in rounds]
+    squad = {t: {t} for names in in_round for t in names if t}
+    for r in riders:
+        own = [t for names in rounds for t in [names.get(r["name"])] if t]
+        for a, b in zip(own, own[1:]):
+            x, y = squad[a], squad[b]
+            if x is not y and words(a) & words(b) and not any(x & t and y & t for t in in_round):
+                x |= y
+                for t in y:
+                    squad[t] = x
+    out = []
+    for names in {id(s): s for s in squad.values()}.values():
+        total, cum, scored = 0, [], {}
+        for i in range(n):
+            for r in riders:
+                h = r.get("history") or []
+                if i < len(h) and rounds[i].get(r["name"]) in names:
+                    total += h[i] or 0
+                    scored[r["name"]] = scored.get(r["name"], 0) + (h[i] or 0)
+            cum.append(round(total, 1))
+        if not total:
+            continue
+        last = next(t for i in range(n - 1, -1, -1) for t in rounds[i].values() if t in names)
+        out.append({"name": re.sub(r"\s+", " ", last), "rider": max(scored, key=scored.get), "pts": cum})
+        ref = sum(t["pts"] for t in teams if t["name"] in names)
+        if teams and abs(ref - total) > 0.05:
+            print(f"  ! {last}: {total:g} computed, {ref:g} in the teams' standings")
+    return sorted(out, key=lambda t: -t["pts"][-1])
 
 
 def place(row):
@@ -157,6 +192,7 @@ def build(cat, year, live_year):
     spr = SPRINT.get(cat, "sprint")
     zeros, zeros_spr, wins, podiums, spr_wins, poles, gain = {}, {}, {}, {}, {}, {}, {}
     entries, makes, numbers, events, done = {}, {}, {}, [], 0
+    round_teams = [{} for _ in codes]
 
     def bump(d, k):
         d[k] = d.get(k, 0) + 1
@@ -204,6 +240,7 @@ def build(cat, year, live_year):
                     if is_main and start:
                         gain.setdefault(name, []).append(start - p)
                 r = info.get(name, {})
+                round_teams[i][name] = official_team(row.get("team") or (r.get("other_teams") or {}).get(str(i)) or r.get("team"), team_names)
                 make = make_of(cat, r, row.get("team") or r.get("team"))
                 if make:
                     best[make] = max(best.get(make, 0), pts)
@@ -273,7 +310,8 @@ def build(cat, year, live_year):
     gained.sort(key=lambda x: (-x[1], x[0]))
     return {"season": int(year), "category": cat, "rounds": done, "zeros": trim(zeros), "zerosSprint": trim(zeros_spr),
             "wins": wins, "podiums": podiums, "sprintWins": spr_wins, "poles": poles, "numbers": numbers,
-            "gained": gained, "teammates": mates, "constructors": cons}
+            "gained": gained, "teammates": mates, "constructors": cons,
+            "teams": team_points(round_teams, riders, teams, done)}
 
 
 def main():

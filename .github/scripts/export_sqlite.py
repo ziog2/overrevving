@@ -68,6 +68,7 @@ CREATE TABLE season_rider_stats (season INT, series TEXT, rider TEXT, race_wins 
 CREATE TABLE season_teammate_stats (season INT, series TEXT, team TEXT, rider_a TEXT, rider_b TEXT, quali_a INT, quali_b INT,
   race_a INT, race_b INT, points_a REAL, points_b REAL, sprint_a INT, sprint_b INT);
 CREATE TABLE season_constructor_points (season INT, series TEXT, round INT, constructor TEXT, cumulative_points REAL);
+CREATE TABLE season_team_points (season INT, series TEXT, round INT, team TEXT, cumulative_points REAL);
 CREATE TABLE ai_commentary (season INT, series TEXT, rider TEXT, after_round INT, model TEXT, text TEXT);
 CREATE TABLE test_laps (season INT, test TEXT, test_code TEXT, session TEXT, rider TEXT, run INT, lap INT,
   lap_s REAL, s1 REAL, s2 REAL, s3 REAL, s4 REAL, top_speed REAL);
@@ -304,6 +305,7 @@ def main():
                                    tuple((gained.get(n) or (n, None, None))[1:]) for n in names])
         ins("season_teammate_stats", [(y, cls, t["team"], *t["riders"], *t["quali"], *t["race"], *t["pts"], *(t.get("sprint") or (None, None))) for t in d.get("teammates") or []])
         ins("season_constructor_points", [(y, cls, i, c["name"], p) for c in d.get("constructors") or [] for i, p in enumerate(c["pts"], 1)])
+        ins("season_team_points", [(y, cls, i, t["name"], p) for t in d.get("teams") or [] for i, p in enumerate(t["pts"], 1)])
     for path in sorted(glob.glob(os.path.join(DATA, "commentary", "*", "*.json"))):
         d = load(path, {})
         texts = [(None, d.get("general") or {})] + sorted((d.get("riders") or {}).items())
