@@ -135,7 +135,9 @@ def motogp_events(year, feed):
                              "time": s["end"] or s["start"], "url": url})
         name = (ev.get("name") or "").strip().title().replace("Of", "of").replace("And The", "and the")
         if kind == "TEST":
-            classes = list(per_class) or ["motogp"]
+            # No sessions yet: the class is in the name ("Jerez Moto3 Test")
+            named = [c for c in ("moto2", "moto3") if c in name.lower()]
+            classes = list(per_class) or named or ["motogp"]
         else:
             classes = ["motogp", "moto2", "moto3"]
         for cls in classes:

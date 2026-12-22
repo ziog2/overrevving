@@ -138,11 +138,11 @@ SUMMARY:SX 450 · Glendale
 URL:https://overrevving.it
 END:VEVENT
 BEGIN:VEVENT
-UID:motogp-2027-02-18-ES2-day@overrevving.it
+UID:moto3-2027-02-18-ES2-day@overrevving.it
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270218
 DTEND;VALUE=DATE:20270219
-SUMMARY:MotoGP · Jerez Moto3 Test
+SUMMARY:Moto3 · Jerez Moto3 Test
 LOCATION:Circuito de Jerez - Ángel Nieto\, ES
 URL:https://overrevving.it
 END:VEVENT
@@ -172,11 +172,11 @@ SUMMARY:SX 450 · Detroit
 URL:https://overrevving.it
 END:VEVENT
 BEGIN:VEVENT
-UID:motogp-2027-02-20-ES4-day@overrevving.it
+UID:moto2-2027-02-20-ES4-day@overrevving.it
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
-SUMMARY:MotoGP · Jerez Moto2 Test
+SUMMARY:Moto2 · Jerez Moto2 Test
 LOCATION:Circuito de Jerez - Ángel Nieto\, ES
 URL:https://overrevving.it
 END:VEVENT

@@ -39,7 +39,9 @@
   .chip.off { opacity: 0.4; }
   .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: var(--radius-sm); border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-main); font: 600 var(--fs-sm) var(--font-body); cursor: pointer; text-decoration: none; }
   .btn:hover { background: var(--hover-bg); }
-  .tz { font-size: var(--fs-sm); color: var(--text-sub); margin-left: auto; }
+  .tz { font-size: var(--fs-sm); color: var(--text-sub); margin-left: auto; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; }
+  .tz select { min-width: 0; max-width: 260px; padding: 7px 10px; border-radius: var(--radius-sm); border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-main); font: 600 var(--fs-sm) var(--font-body); }
+  .sheet-tz { font-size: var(--fs-sm); color: var(--text-sub); }
   .subscribe { display: none; margin: 8px 0 14px; padding: 14px 16px; background: var(--panel-bg); border: 1px solid var(--card-border); border-radius: var(--radius); font-size: var(--fs-md); line-height: 1.6; }
   .subscribe.open { display: block; }
   .subscribe a { color: #9cc3ff; }
@@ -102,6 +104,7 @@
     .bar .inline-flag.one { display: none; }
     .num { width: 22px; height: 22px; }
     .next-box { text-align: left; }
+    .tz { margin-left: 0; }
     .sess { grid-template-columns: 84px 48px 1fr; }
     .sess .st { display: none; }
   }
@@ -132,7 +135,7 @@
   <div class="toolbar">
     <button class="btn" id="btn-subscribe" type="button">📅 Add to my calendar</button>
     <button class="btn" id="btn-past" type="button">Show past</button>
-    <span class="tz" id="tz"></span>
+    <label class="tz">Time zone <select id="tz"></select></label>
   </div>
   <div class="subscribe" id="subscribe"></div>
 
@@ -142,6 +145,7 @@
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
   <div class="sheet">
     <div class="sheet-head"><h2 id="sheet-title"></h2><button class="close" type="button" id="close" aria-label="Close">×</button></div>
+    <div class="sheet-tz" id="sheet-tz"></div>
     <div id="sheet-body"></div>
   </div>
 </div>
@@ -177,9 +181,23 @@ let EVENTS = [];
 let showPast = false;
 let hidden = new Set(JSON.parse(localStorage.getItem(FILTER_KEY) || '[]'));
 
-const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-const fmtDay = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-const fmtTime = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' });
+// Time zone of the visitor's device, unless they picked another one
+const TZ_KEY = 'overrevving_calendar_tz';
+const deviceTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+let tz, fmtDay, fmtTime, fmtKey;
+function setTz(zone) {
+  try { new Intl.DateTimeFormat('en-GB', { timeZone: zone }); } catch (e) { zone = deviceTz; }
+  tz = zone;
+  fmtDay = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: tz });
+  fmtTime = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz });
+  fmtKey = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: tz });
+}
+setTz(localStorage.getItem(TZ_KEY) || deviceTz);
+// "Europe/Rome (GMT+1)"; the offset is the one of that date (summer time)
+function tzLabel(zone, date) {
+  const off = new Intl.DateTimeFormat('en-GB', { timeZone: zone, timeZoneName: 'shortOffset' }).formatToParts(date).find(p => p.type === 'timeZoneName');
+  return zone.replace(/_/g, ' ') + (off && off.value !== zone ? ` (${off.value})` : '');
+}
 const fmtMonth = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -201,7 +219,9 @@ function renderChips() {
   });
 }
 
-// Local calendar day (YYYY-MM-DD) of a date, in the visitor's time zone
+// Day (YYYY-MM-DD) of a session in the chosen time zone
+const dayKey = d => fmtKey.format(d);
+// Day (YYYY-MM-DD) of a grid cell
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const fmtLong = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -213,15 +233,15 @@ function shortName(ev) {
   if (m) return m[1];
   m = n.match(/^(.+?) Grand Prix/i);
   if (m) return m[1];
-  return n.replace(/\b(MotoGP|Official|Test|Round)\b/gi, '').replace(/\s+/g, ' ').trim() || n;
+  return n.replace(/\b(MotoGP|Moto2|Moto3|Official|Test|Round)\b/gi, '').replace(/\s+/g, ' ').trim() || n;
 }
 
 // Days on which an event shows up: every day from its first to its last one
 function eventDays(ev) {
   const days = new Map();   // ymd -> { race: bool }, in date order
   const sessions = ev.allDay ? [] : (ev.sessions || []);
-  const keys = sessions.map(s => ymd(new Date(s.start)));
-  const races = new Set(sessions.filter(s => RACE_CODES.has(s.code)).map(s => ymd(new Date(s.start))));
+  const keys = sessions.map(s => dayKey(new Date(s.start)));
+  const races = new Set(sessions.filter(s => RACE_CODES.has(s.code)).map(s => dayKey(new Date(s.start))));
   // No session times yet (or a test, where only some days may be listed): use the calendar
   // dates at the circuit. Converting to local time would push a 23:59 UTC end to the next day.
   // The +6 h covers Asia and Oceania, where Friday morning is still Thursday evening in UTC.
@@ -264,7 +284,7 @@ function weekBars(spans, week, inMonth, todayKey, now) {
 
 function renderList() {
   const now = new Date();
-  const todayKey = ymd(now);
+  const todayKey = dayKey(now);
   const list = EVENTS.filter(e => !hidden.has(e.series) && (showPast || new Date(e.end) >= new Date(now - 86400000)));
   const el = document.getElementById('list');
   if (!list.length) { el.innerHTML = '<div class="empty">No events for the selected series.</div>'; return; }
@@ -283,7 +303,7 @@ function renderList() {
   });
   const keys = [...BY_DAY.keys()].sort();
   let first = new Date(keys[0] + 'T12:00:00');
-  if (!showPast && first < now) first = new Date(now);
+  if (!showPast && keys[0] < todayKey) first = new Date(todayKey + 'T12:00:00');
   const last = new Date(keys[keys.length - 1] + 'T12:00:00');
 
   let html = '';
@@ -325,13 +345,14 @@ function openDay(k) {
   const now = new Date();
   const items = BY_DAY.get(k) || [];
   document.getElementById('sheet-title').textContent = fmtLong.format(new Date(k + 'T12:00:00'));
+  document.getElementById('sheet-tz').textContent = items.some(({ ev }) => (ev.sessions || []).length) ? 'Times in ' + tzLabel(tz, new Date(k + 'T12:00:00')) : '';
   document.getElementById('sheet-body').innerHTML = items.map(({ ev }) => {
     const live = new Date(ev.start) <= now && now <= new Date(ev.end) && !ev.allDay;
     const place = [ev.circuit, ev.country].filter(Boolean).join(' · ');
     const sessions = (ev.sessions || []).map(s => {
       const d = new Date(s.start);
       const done = sessionEnd(s) < now;
-      const other = ymd(d) !== k;
+      const other = dayKey(d) !== k;
       return `<div class="sess${done ? ' done' : ''}${other ? ' other' : ''}${RACE_CODES.has(s.code) ? ' race' : ''}">
         <span>${esc(fmtDay.format(d))}</span><span class="t">${esc(fmtTime.format(d))}</span>
         <span>${esc(s.name || s.code)}</span><span class="st">${done ? '✓' : ''}</span></div>`;
@@ -411,8 +432,22 @@ function downloadIcs(ev) {
   document.body.appendChild(a); a.click(); a.remove();
 }
 
+function renderTz() {
+  const zones = Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : [];
+  const all = [...new Set([...zones, 'UTC', tz])].filter(z => z !== deviceTz).sort();
+  const sel = document.getElementById('tz');
+  sel.innerHTML = `<option value="">${esc(tzLabel(deviceTz, new Date()))} · your device</option>` +
+    all.map(z => `<option value="${esc(z)}">${esc(z.replace(/_/g, ' '))}</option>`).join('');
+  sel.value = tz === deviceTz ? '' : tz;
+  sel.onchange = () => {
+    sel.value ? localStorage.setItem(TZ_KEY, sel.value) : localStorage.removeItem(TZ_KEY);
+    setTz(sel.value || deviceTz);
+    renderList();
+  };
+}
+
 async function init() {
-  document.getElementById('tz').textContent = 'Times in ' + tz.replace(/_/g, ' ');
+  renderTz();
   try {
     const res = await fetch('data/schedule.json', { cache: 'no-cache' });
     const data = await res.json();
