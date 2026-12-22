@@ -95,7 +95,7 @@
     document.getElementById('season-charts').innerHTML = lines.map(function (c) { return box(c[0], c[1]); }).join('') + (lines.length < 4 ? makes : '');
     document.getElementById('season-extra').innerHTML = (lines.length < 4 ? '' : makes) +
       '<div class="chart-pair"><div class="panel" id="teammates-panel"><div class="panel-head"><span>Teammate battles</span>' +
-      '<span class="count">Qualifying · Race (both classified)</span></div><div id="teammates"></div></div>' +
+      '<span class="count">Races: both riders classified</span></div><div id="teammates"></div></div>' +
       box('gained', 'Positions Gained per Race', 'Average of grid − finish, classified finishes only') + '</div>';
     document.addEventListener('click', function (e) {
       var b = e.target.closest('[data-png]');
