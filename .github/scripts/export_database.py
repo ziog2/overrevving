@@ -31,6 +31,23 @@ SEASON_YEAR = int(calendar_io.load_season()["year"])
 SEASON_CAL = calendar_io.load_calendar(SEASON_YEAR)
 CALENDARS = SEASON_CAL.get("series", {})
 
+
+def live_season(cat, record):
+    """Season of a championship in standings_latest.json: each one changes year at
+    its own first race; Supercross has the season of the standings page (sx_season)."""
+    if cat.startswith("sx"):
+        return int(record.get("sx_season") or SEASON_YEAR)
+    return calendar_io.series_season(cat)
+
+
+def read_season_file(cat, year):
+    try:
+        with open(os.path.join(DATA_DIR, cat, f"{year}.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
 def main():
     os.makedirs(CSV_DIR, exist_ok=True)
     for cat in CATEGORIES:
@@ -47,10 +64,10 @@ def main():
 
     # 2. Write category-specific JSON files
     for cat in CATEGORIES:
-        # Supercross (January-May) can show a different season than the rest:
-        # its standings belong to the season of the standings page (sx_season).
-        year = int(record.get("sx_season") or SEASON_YEAR) if cat.startswith("sx") else SEASON_YEAR
+        year = live_season(cat, record)
         cat_file = os.path.join(DATA_DIR, cat, f"{year}.json")
+        if not record.get(cat) and read_season_file(cat, year).get("riders"):
+            continue  # never replace saved standings with nothing
         cat_payload = {
             "season": year,
             "category": cat,
@@ -70,15 +87,18 @@ def main():
         writer = csv.writer(f)
         writer.writerow(["Season", "Category", "Rank", "Rider_Name", "Total_Points", "Gap_To_Leader", "Sprint_Points", "Main_Race_Points"])
         for cat in CATEGORIES:
-            riders = record.get(cat, [])
-            if riders:
-                leader_pts = riders[0].get("pts", 0) if len(riders) > 0 else 0
+            year = live_season(cat, record)
+            tables = [(year, record.get(cat, []))]
+            if year > SEASON_YEAR:  # new season already started: keep the final standings too
+                tables.append((SEASON_YEAR, read_season_file(cat, SEASON_YEAR).get("riders") or []))
+            for season, riders in tables:
+                leader_pts = riders[0].get("pts", 0) if riders else 0
                 for rank, r in enumerate(riders, start=1):
                     pts = r.get("pts", 0)
                     gap = 0 if rank == 1 else (leader_pts - pts)
                     spr = r.get("sprint_pts", "")
                     long_pts = r.get("long_pts", "")
-                    writer.writerow([SEASON_YEAR, cat.upper(), rank, r.get("name", ""), pts, gap, spr, long_pts])
+                    writer.writerow([season, cat.upper(), rank, r.get("name", ""), pts, gap, spr, long_pts])
     print(f"Wrote {standings_csv_path}")
 
     # 4. Export CSV: calendar_events.csv
@@ -89,6 +109,11 @@ def main():
         for cat, events in CALENDARS.items():
             for ev in events:
                 writer.writerow([SEASON_YEAR, cat.upper(), ev["round"], ev["name"], ev.get("date", ""), ev.get("weather", "")])
+        for cat in CATEGORIES:  # championships in another season than MotoGP
+            year = calendar_io.series_season(cat)
+            if year != SEASON_YEAR and not cat.startswith("sx"):
+                for ev in calendar_io.load_calendar(year).get("series", {}).get(cat, []):
+                    writer.writerow([year, cat.upper(), ev["round"], ev["name"], ev.get("date", ""), ev.get("weather", "")])
     print(f"Wrote {cal_csv_path}")
 
     # 5. Export CSV: race_results_points.csv (Tidy Data for Tableau/Grafana)

@@ -1,6 +1,8 @@
 // Season shown by the site and its calendars.
-//   data/season.json            -> season in progress (switched automatically by
-//                                  .github/scripts/season_rollover.js)
+//   data/season.json            -> season in progress: "year" (MotoGP) and "series"
+//                                  (each championship changes year at its own first
+//                                  race), switched by season_rollover.js and
+//                                  series_rollover.py in .github/scripts
 //   data/calendars/<year>.json  -> race calendars of every series, MotoGP GP list
 //                                  and tests (single source for all pages)
 (function () {
@@ -30,19 +32,22 @@
     return seasonPromise;
   }
   window.siteSeasonInfo = seasonInfo;
-  window.siteCurrentSeason = function () {
-    return seasonInfo().then(function (s) { return String(s.year); });
+  function seriesSeason(info, cat) { return String((cat && info.series && info.series[cat]) || info.year); }
+  window.siteSeriesSeason = seriesSeason;
+  // Season in progress of a championship (without cat: MotoGP's)
+  window.siteCurrentSeason = function (cat) {
+    return seasonInfo().then(function (s) { return seriesSeason(s, cat); });
   };
 
   // Year requested in the link (?year=2026) or the season in progress.
-  window.siteSeasonYear = function () {
+  window.siteSeasonYear = function (cat) {
     var fromUrl = urlYear();
     if (fromUrl) {
       seasonInfo();
       window.OVR_PAGE_YEAR = fromUrl;
       return Promise.resolve(fromUrl);
     }
-    return window.siteCurrentSeason().then(function (y) { window.OVR_PAGE_YEAR = y; return y; });
+    return window.siteCurrentSeason(cat).then(function (y) { window.OVR_PAGE_YEAR = y; return y; });
   };
 
   function urlYear() {
@@ -110,7 +115,7 @@
   // Seasons that can be shown for a championship, newest first.
   window.siteSeasonsFor = function (cat) {
     return seasonInfo().then(function (s) {
-      var years = [String(s.year)];
+      var years = [seriesSeason(s, cat)];
       Object.keys(s.archive || {}).forEach(function (y) {
         if (!cat || (s.archive[y] || []).indexOf(cat) !== -1) years.push(String(y));
       });
@@ -123,10 +128,17 @@
   // Season in progress: data/standings_latest.json. Past seasons: the final
   // standings in data/<category>/<year>.json, for the categories asked for.
   window.loadSeasonRecord = function (year, cats) {
-    return window.siteCurrentSeason().then(function (current) {
-      if (!year || String(year) === current) return getJson('data/standings_latest.json?t=' + Date.now());
+    return seasonInfo().then(function (info) {
       var list = cats && cats.length ? cats : ['motogp', 'moto2', 'moto3'];
+      var isLive = function (c) { return !year || String(year) === seriesSeason(info, c); };
+      var latest = list.some(isLive) ? getJson('data/standings_latest.json?t=' + Date.now()) : null;
+      if (list.every(isLive)) return latest;
       return Promise.all(list.map(function (c) {
+        if (isLive(c)) {
+          return latest.then(function (r) {
+            return { riders: r[c], constructors: r[c + '_constructors'], teams: r[c + '_teams'], lastUpdated: r._updated };
+          });
+        }
         return getJson('data/' + c + '/' + year + '.json').catch(function () { return null; });
       })).then(function (docs) {
         var record = { _season: Number(year), _updated: '' };

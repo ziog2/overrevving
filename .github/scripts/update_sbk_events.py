@@ -537,7 +537,7 @@ def update_year(year):
 
 
 def main():
-    years = [int(y) for y in sys.argv[1:]] or [int(calendar_io.load_season()["year"])]
+    years = [int(y) for y in sys.argv[1:]] or [calendar_io.series_season("sbk")]
     for y in years:
         update_year(y)
 

@@ -610,7 +610,7 @@ def main(year=None):
     """F1 season `year` (default: the season in progress). A past season
     (backfill_series.py) also writes its final standings to data/f1/<year>.json."""
     live = year is None
-    year = int(year or calendar_io.load_season()["year"])
+    year = int(year or calendar_io.series_season("f1"))
     season_path = os.path.join(BASE_DIR, "data", "f1", f"{year}_season.json")
     old = read_json(season_path, {}) or {}
 

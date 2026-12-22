@@ -410,7 +410,7 @@ async function init() {
   const catId = getCatId();
   const meta = CATEGORY_META[catId] || CATEGORY_META.motogp;
 
-  SEASON_YEAR = await siteSeasonYear();
+  SEASON_YEAR = await siteSeasonYear(catId);
   favorites = siteLoadFavs(SEASON_YEAR);
   const seasonCal = await loadSeasonCalendar(SEASON_YEAR);
   CALENDARS = (seasonCal && seasonCal.series) || {};
@@ -429,7 +429,7 @@ async function init() {
   renderSeasonPicker(document.getElementById('season-picker'), catId, SEASON_YEAR);
   // RIDER_STYLES holds the GP colours of the season in progress: past seasons
   // and WorldSBK get the colours of their own teams (js/team_colors.js).
-  if (catId === 'sbk' || SEASON_YEAR !== await siteCurrentSeason()) await applySeasonRiderStyles(RIDER_STYLES, catId, SEASON_YEAR);
+  if (catId === 'sbk' || SEASON_YEAR !== await siteCurrentSeason(catId)) await applySeasonRiderStyles(RIDER_STYLES, catId, SEASON_YEAR);
   document.getElementById('hero-band').style.background = meta.color;
   document.getElementById('hero-band').style.color = '#fff';
 
@@ -1086,7 +1086,7 @@ init();
 document.addEventListener('DOMContentLoaded', function () {
   var cat = getCatId();
   var pages = { motogp: 'event.html', moto2: 'event_moto2.html', moto3: 'event_moto3.html' };
-  siteSeasonYear().then(function (y) {
+  siteSeasonYear(cat).then(function (y) {
     loadResultsGrid('results-grid', cat, y, {
       href: cat === 'sbk' ? function (r) { return 'event_sbk.html?year=' + y + '&round=' + r.code; }
         : (pages[cat] ? function (r) { return pages[cat] + '?year=' + y + '&round=' + r.round; } : null),

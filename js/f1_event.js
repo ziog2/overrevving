@@ -529,7 +529,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     F1.chartDefaults();
     bind();
-    siteSeasonYear().then(function (y) {
+    siteSeasonYear('f1').then(function (y) {
       YEAR = y;
       return F1.loadSeason(y);
     }).then(function (season) {

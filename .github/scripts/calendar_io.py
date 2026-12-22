@@ -21,6 +21,19 @@ def load_season():
         return json.load(f)
 
 
+def series_season(cat, season=None):
+    """Season in progress of a championship: each one changes year at its own
+    first race (series_rollover.py). Default: the MotoGP season."""
+    season = season or load_season()
+    return int(season.get("series", {}).get(cat) or season["year"])
+
+
+def latest_season(season=None):
+    """Newest season already started by any championship."""
+    season = season or load_season()
+    return max([int(season["year"]), *map(int, season.get("series", {}).values())])
+
+
 def calendar_path(year):
     return os.path.join(BASE_DIR, "data", "calendars", f"{year}.json")
 
