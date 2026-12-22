@@ -118,7 +118,7 @@
   .pos-2 td:first-child { color: #c0c0c0; }
   .pos-3 td:first-child { color: #cd7f32; }
   .driver-name { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px; }
-  .next-round { font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: normal; margin-top: 4px; opacity: 0.9; }
+  .next-round { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: normal; margin-top: 4px; opacity: 0.9; }
   .visitor-counter { text-align: center; margin-top: 40px; padding-top: 20px; display: flex; justify-content: center; align-items: center; }
   .visitor-badges-wrapper { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; }
   .footer-social {
@@ -279,6 +279,8 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    color: inherit;
+    text-decoration: none;
     height: 290px;
     box-sizing: border-box;
     position: relative;
@@ -303,6 +305,7 @@
     object-fit: cover;
     display: block;
   }
+  .news-image.no-photo { object-fit: contain; padding: 16px; box-sizing: border-box; }
   .news-cat-badge {
     position: absolute;
     top: 8px;
@@ -325,7 +328,47 @@
   .cat-mx2    { background: #f0a500; }
   .cat-f1     { background: #e10600; }
   .cat-wec    { background: #16a085; }
+  .cat-sx450  { background: #7d3c98; }
+  .cat-sx250e { background: #00838f; }
+  .cat-sx250w { background: #ad1457; }
   .cat-default { background: #555560; }
+
+  /* "Next up", "Latest winners" and favourites above the standings */
+  .home-strip, .home-favs { padding: 0 16px; margin: 0 auto 20px; }
+  .home-strip:empty, .home-favs:empty { display: none; }
+  .home-strip { display: flex; justify-content: safe center; gap: 24px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #444450 #252528; padding-bottom: 6px; }
+  .hs-group { flex: none; }
+  .hs-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #888; margin: 0 0 8px; }
+  .hs-cards { display: flex; gap: 10px; }
+  .hs-card {
+    width: 178px; min-height: 88px; box-sizing: border-box; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px;
+    background: #2c2c32; border: 1px solid #3a3a42; border-radius: 12px; color: #e0e0e0; text-decoration: none;
+  }
+  a.hs-card:hover { background: #333340; }
+  .hs-top { display: flex; align-items: center; gap: 4px; min-height: 17px; }
+  .hs-badge { font-size: 10px; font-weight: 700; color: #fff; padding: 2px 5px; border-radius: 4px; white-space: nowrap; }
+  .hs-in { margin-left: auto; font-size: 11px; font-weight: 600; color: #f0c040; white-space: nowrap; }
+  .hs-in.live { color: #ff6b5e; }
+  .hs-won .hs-in { color: #888; font-weight: 400; }
+  .hs-name { font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hs-sub { font-size: 11px; color: #a8a8b2; }
+  .hs-row { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #ddd; text-decoration: none; white-space: nowrap; }
+  .hs-row:hover { color: #6ba6ff; }
+  .home-favs { max-width: 1100px; }
+  .hf-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 6px 10px; max-height: 188px; overflow-y: auto; }
+  .hf-row {
+    display: grid; grid-template-columns: 56px minmax(0, 1fr) 30px 62px 48px; align-items: center; gap: 6px;
+    padding: 6px 10px; background: #2a1f3a; border: 1px solid #3a3a42; border-radius: 8px; font-size: 12px; white-space: nowrap;
+  }
+  .hf-row .hs-badge { justify-self: start; }
+  .hf-name { font-size: 13px; font-weight: 600; color: #fff; overflow: hidden; text-overflow: ellipsis; }
+  .hf-pos { font-weight: 700; color: #ddd; }
+  .hf-pts { text-align: right; font-weight: 700; color: #f0c040; }
+  .hf-gap { text-align: right; color: #888; }
+  @media (max-width: 700px) {
+    .home-strip, .home-favs { padding-left: 0; padding-right: 0; }
+    .hf-list { grid-template-columns: minmax(0, 1fr); }
+  }
 
   .news-content {
     padding: 10px 12px;
@@ -334,48 +377,41 @@
     flex: 1;
     min-height: 0;
   }
-  .news-date {
-    font-size: 11px;
-    color: #888;
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-  .news-summary {
-    font-size: 12px;
-    line-height: 1.45;
-    color: #d0d0d8;
-    margin: 0 0 8px 0;
+  .news-title {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #fff;
+    margin: 0 0 6px;
     display: -webkit-box;
-    -webkit-line-clamp: 4;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
-    flex: 1;
+    flex-shrink: 0;
   }
-  .news-action {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    margin-top: auto;
-    padding-top: 4px;
+  .news-card:hover .news-title { color: #6ba6ff; }
+  .news-summary {
+    font-size: 12px;
+    line-height: 17px;
+    color: #a8a8b2;
+    margin: 0;
+    max-height: 51px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
-  .news-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+  .news-meta {
     font-size: 11px;
-    font-weight: 600;
-    color: #3d84f5;
-    text-decoration: none;
-    transition: color 0.15s ease;
+    color: #888;
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    white-space: nowrap;
   }
-  .news-link:hover {
-    color: #6ba6ff;
-    text-decoration: underline;
-  }
+  .news-meta span:first-child { overflow: hidden; text-overflow: ellipsis; }
   .news-empty {
     grid-column: 1 / -1;
     text-align: center;
@@ -442,6 +478,9 @@
   </div>
 </div>
 
+<section class="home-favs" id="home-favs"></section>
+<section class="home-strip" id="home-strip"></section>
+
 <div class="grid-wrapper"><div class="grid" id="standings-grid"><div class="loading">⏳ Loading standings...</div></div></div>
 
 <!-- News Section -->
@@ -495,7 +534,7 @@
 </main>
 
 <script src="js/season.js"></script>
-<script src="js/news.js"></script>
+<script src="js/home.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>
 // url: official standings of the season in progress; pastUrl: of a past season ({year})
@@ -541,7 +580,32 @@ async function standingsFor(year) {
     if (sxLive) { rec[id] = latest[id] || []; rec[id + '_constructors'] = latest[id + '_constructors'] || []; }
     else if (year === CURRENT_SEASON) { rec[id] = (sxPast[i] && sxPast[i].riders) || []; }
   });
-  if (year > CURRENT_SEASON) rec._updated = sxLive ? latest._updated : '';
+  if (year < CURRENT_SEASON) return rec;
+  if (year > CURRENT_SEASON) rec._updated = (latest && latest._updated) || '';
+
+  // Season just begun: a championship keeps its final standings of the year
+  // before until its own first points. rec._years[id] = season of the standings shown.
+  rec._years = {};
+  SX_IDS.forEach(id => { if (sxLive) rec._years[id] = year; });
+  const calendar = ((await loadSeasonCalendar(year)) || {}).series || {};
+  // Points that can come from the rounds started so far (62 at most per weekend).
+  // The sources switch to the new season on different days: more points than that
+  // are still the final standings of the year before.
+  const isNewSeason = (id, riders) => {
+    if (!calendar[id] || !calendar[id].length) return year === CURRENT_SEASON;
+    const started = calendar[id].filter(e => new Date(e.date + 'T00:00:00') - 2 * 864e5 < Date.now()).length;
+    return riders[0].pts <= started * 62;
+  };
+  await Promise.all(CATEGORIES.map(async ({ id }) => {
+    if (rec._years[id]) return;
+    const live = SX_IDS.includes(id) ? [] : (latest && latest[id]) || [];
+    const hasPoints = live.some(r => r.pts > 0);
+    if (hasPoints && isNewSeason(id, live)) { rec[id] = live; return; }
+    const prev = String(year - 1);
+    const doc = hasPoints ? null : await getJsonOrNull(`data/${id}/${prev}.json`);
+    const riders = hasPoints ? live : (doc && doc.riders) || [];
+    if (riders.length) { rec[id] = riders; rec._years[id] = prev; }
+  }));
   return rec;
 }
 
@@ -576,8 +640,11 @@ async function loadAndRender() {
     SEASON_INFO = await siteSeasonInfo();
     CURRENT_SEASON = String(SEASON_INFO.year);
     renderYearMenu();
-    const [all, seasonCal] = await Promise.all([standingsFor(YEAR), loadSeasonCalendar(YEAR)]);
-    SEASON_CALENDARS = (seasonCal && seasonCal.series) || {};
+    const [all, seasonCal, currentCal, home] = await Promise.all([standingsFor(YEAR), loadSeasonCalendar(YEAR),
+      loadSeasonCalendar(CURRENT_SEASON), getJsonOrNull('data/home.json')]);
+    // Supercross 2027 is in the 2026 file until the MotoGP season starts
+    SEASON_CALENDARS = { ...((YEAR > CURRENT_SEASON && currentCal && currentCal.series) || {}), ...((seasonCal && seasonCal.series) || {}) };
+    HOME_DATA = home || {};
     renderAll(all);
   } catch(e) {
     document.getElementById('standings-grid').innerHTML =
@@ -587,15 +654,22 @@ async function loadAndRender() {
 }
 
 let LAST_STANDINGS = {};
+let HOME_DATA = {};   // data/home.json: next events and latest winners
+
+// Season of the standings shown in a column (see standingsFor)
+function columnYear(id) { return (LAST_STANDINGS._years && LAST_STANDINGS._years[id]) || YEAR; }
+
 function renderAll(all) {
   LAST_STANDINGS = all || {};
-  favorites = siteLoadFavs(YEAR);
+  favorites = {};
   const isPast = YEAR < CURRENT_SEASON;
   const isFuture = YEAR > CURRENT_SEASON;
   const grid = document.getElementById('standings-grid');
   grid.innerHTML = '';
   CATEGORIES.forEach(cat => {
     const riders = all[cat.id] || [];
+    const colYear = columnYear(cat.id);
+    const colPast = colYear < CURRENT_SEASON;
     const col = document.createElement('div');
     col.className = 'column ' + cat.cls;
     let rows = '';
@@ -607,24 +681,24 @@ function renderAll(all) {
         const pc = i===0?'pos-1':i===1?'pos-2':i===2?'pos-3':'';
         const gap = i === 0 ? '' : `<span style="font-weight:normal;color:#666;font-size:11px;margin-left:4px">-${leader - r.pts}</span>`;
         const shortName = formatName(r.name);
-        const favKey = cat.id + ':' + r.name;
-        const isFav = favorites.has(favKey);
-        rows += `<tr class="${pc}${isFav ? ' favorite' : ''}" data-fav="${favKey}">
+        const favKey = escapeHtml(cat.id + ':' + r.name);
+        const isFav = favsOf(colYear).has(cat.id + ':' + r.name);
+        rows += `<tr class="${pc}${isFav ? ' favorite' : ''}" data-fav="${favKey}" data-fav-year="${colYear}">
           <td>${i+1}</td>
           <td><div class="driver-name" title="${r.name}">${shortName}</div></td>
           <td>${r.pts}${gap}</td>
-          <td style="width:20px;padding:4px 6px"><button class="fav-btn${isFav ? ' active' : ''}" onclick="toggleFav('${favKey}')" title="Favourite rider">★</button></td>
+          <td style="width:20px;padding:4px 6px"><button class="fav-btn${isFav ? ' active' : ''}" title="Favourite rider">★</button></td>
         </tr>`;
       });
     }
     // Detail pages of the season shown (past seasons: when they have data)
-    const pastPage = isPast && ((SEASON_INFO.archive || {})[YEAR] || []).includes(cat.id);
-    const hasDetailPage = ['motogp', 'moto2', 'moto3', 'sbk', 'f1'].includes(cat.id) && (!isPast || pastPage);
-    const yq = isPast ? 'year=' + YEAR : '';
+    const pastPage = colPast && ((SEASON_INFO.archive || {})[colYear] || []).includes(cat.id);
+    const hasDetailPage = ['motogp', 'moto2', 'moto3', 'sbk', 'f1'].includes(cat.id) && (!colPast || pastPage);
+    const yq = colPast ? 'year=' + colYear : '';
     const detailUrl = cat.id === 'motogp' ? 'motogp.html' + (yq ? '?' + yq : '')
       : cat.id === 'f1' ? 'f1.html' + (yq ? '?' + yq : '')
       : `category.html?cat=${cat.id}` + (yq ? '&' + yq : '');
-    const extUrl = ((isPast && cat.pastUrl) || cat.url).replace('{year}', YEAR);
+    const extUrl = ((colPast && cat.pastUrl) || cat.url).replace('{year}', colYear);
     const headerLink = hasDetailPage
       ? `<a href="${detailUrl}" style="color:inherit;text-decoration:none;">${cat.label} <span style="font-size:11px;font-weight:normal;text-transform:none;opacity:0.6;margin-left:4px">(more stats)</span></a>`
       : `<a href="${extUrl}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">${cat.label} ↗</a>`;
@@ -638,9 +712,11 @@ function renderAll(all) {
   });
   const ts = all['_updated'];
   document.getElementById('last-updated').textContent = isPast ? `Final ${YEAR} standings`
-    : ts ? 'Last updated: ' + ts : isFuture ? `${YEAR} season not started yet` : '';
+    : isFuture ? `${YEAR} season · final ${YEAR - 1} standings until each championship starts`
+    : ts ? 'Last updated: ' + ts : '';
   // Avvia countdown dopo che il DOM è pronto
   loadCountdown(isPast);
+  renderFavs();
   applyOrder();
   applyVisibility();
   initSortable();
@@ -739,6 +815,7 @@ function applyVisibility() {
   const visibleCount = visibleChamps.size || 1;
   const gridEl = document.querySelector('.grid');
   if (gridEl) gridEl.style.gridTemplateColumns = `repeat(${visibleCount}, 275px)`;
+  renderStrip();
   if (typeof renderNews === 'function') renderNews();
 }
 
@@ -812,67 +889,91 @@ buildSidebarList();
 
 // Race calendars of the season (Sunday race dates): data/calendars/<year>.json
 let SEASON_CALENDARS = {};
-let countdownTimers = [];
+let countdownTimer = null;
+
+// "Next up" and "Latest winners": season in progress or about to start only
+function renderStrip() {
+  const el = document.getElementById('home-strip');
+  if (!CURRENT_SEASON || YEAR < CURRENT_SEASON) { el.innerHTML = ''; return; }
+  const x = el.scrollLeft;
+  renderHomeStrip(el, HOME_DATA, visibleChamps);
+  el.scrollLeft = x;
+}
+
+// Next race of a championship: data/home.json, or the race day in the calendar
+function nextRace(id, now) {
+  const next = homeNextRace(HOME_DATA.events, id, now);
+  if (next) return next;
+  const e = (SEASON_CALENDARS[id] || []).find(e => new Date(e.date + 'T23:59:59') > now);
+  if (!e) return null;
+  const at = new Date(e.date + 'T00:00:00').getTime();
+  return { ev: { name: e.name, start: e.date, day: 1 }, st: { live: at <= now, session: '', at, timed: false } };
+}
+
+function countdownText(id, now) {
+  const next = nextRace(id, now);
+  const colYear = columnYear(id);
+  if (!next) return `🏁 Final ${colYear} standings`;
+  const text = homeCountdownText(next, now);
+  // Standings of a finished season: the next race belongs to the new one
+  if (homeIsClose(next, now)) return text;
+  if (next.ev.start.slice(0, 4) > colYear) return `Final ${colYear} · ${text.replace('🏁 ', '')}`;
+  const cal = (SEASON_CALENDARS[id] || []).filter(e => e.date.slice(0, 4) === colYear);
+  const done = cal.filter(e => new Date(e.date + 'T18:00:00') < now).length;
+  return !cal.length ? text : `${text} · ${Math.round(done / cal.length * 100)}%`;
+}
 
 function loadCountdown(isPast) {
-  countdownTimers.forEach(clearInterval);
-  countdownTimers = [];
-  const now = new Date();
+  clearInterval(countdownTimer);
   if (isPast) {
     document.querySelectorAll('.next-round').forEach(el => { el.textContent = `🏁 Final ${YEAR} standings`; });
     return;
   }
-  // Start countdown for each category independently
-  ['motogp', 'moto2', 'moto3', 'sbk', 'mxgp', 'mx2', 'sx450', 'sx250e', 'sx250w', 'f1'].forEach(catId => {
-    const cal = SEASON_CALENDARS[catId];
-    if (!cal || !cal.length) {
-      const el = document.getElementById('countdown-' + catId);
-      if (el) el.textContent = '🏁 Calendar not published yet';
-      return;
-    }
-
-    const completedCount = cal.filter(e => new Date(e.date + 'T18:00:00') < now).length;
-    const pct = Math.round((completedCount / cal.length) * 100);
-    const pctBadge = ` · ${pct}%`;
-
-    const next = cal.find(e => new Date(e.date + 'T00:00:00') > now);
-    const el = document.getElementById('countdown-' + catId);
-    if (!el) return;
-    if (!next) { el.textContent = `🏁 Season concluded (${pct}%)`; return; }
-    startCategoryCountdown(el, new Date(next.date + 'T00:00:00'), next.name, pctBadge);
-  });
-}
-
-function startCategoryCountdown(el, targetDate, name, pctBadge) {
-  function tick() {
-    const now = new Date();
-    const diff = targetDate - now;
-    if (diff <= 0) { el.textContent = '🏁 Round in progress!'; return; }
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    el.textContent = `🏁 → ${name}: ${days}d ${hours}h${pctBadge}`;
-  }
+  const tick = () => {
+    const now = Date.now();
+    ALL_CHAMP_IDS.forEach(id => {
+      const el = document.getElementById('countdown-' + id);
+      if (el) el.textContent = el.title = countdownText(id, now);
+    });
+  };
   tick();
-  countdownTimers.push(setInterval(tick, 60 * 1000));
+  countdownTimer = setInterval(() => { tick(); renderStrip(); }, 60 * 1000);
 }
-
-
 
 // ---- Favourites: one list per season (js/season.js) ----
-let favorites = siteLoadFavs(YEAR);
+let favorites = {};   // season -> Set of "<series>:<full name>"
+function favsOf(year) { return favorites[year] || (favorites[year] = siteLoadFavs(year)); }
 
-function toggleFav(key) {
-  if (favorites.has(key)) {
-    favorites.delete(key);
-  } else {
-    favorites.add(key);
-  }
-  siteSaveFavs(favorites, YEAR);
-  document.querySelectorAll(`[data-fav="${key}"]`).forEach(tr => {
-    tr.classList.toggle('favorite', favorites.has(key));
+function toggleFav(key, year) {
+  const favs = favsOf(year);
+  if (favs.has(key)) favs.delete(key); else favs.add(key);
+  siteSaveFavs(favs, year);
+  document.querySelectorAll('tr[data-fav]').forEach(tr => {
+    if (tr.dataset.fav !== key) return;
+    tr.classList.toggle('favorite', favs.has(key));
     const btn = tr.querySelector('.fav-btn');
-    if (btn) btn.classList.toggle('active', favorites.has(key));
+    if (btn) btn.classList.toggle('active', favs.has(key));
   });
+  renderFavs();
+}
+document.getElementById('standings-grid').addEventListener('click', e => {
+  const btn = e.target.closest('.fav-btn');
+  if (!btn) return;
+  const tr = btn.closest('tr');
+  toggleFav(tr.dataset.fav, tr.dataset.favYear);
+});
+
+// Box with the favourite riders of every championship (hidden when there are none)
+function renderFavs() {
+  const rows = [];
+  CATEGORIES.forEach(({ id }) => {
+    const riders = LAST_STANDINGS[id] || [];
+    const favs = favsOf(columnYear(id));
+    riders.forEach((r, i) => {
+      if (favs.has(id + ':' + r.name)) rows.push({ cat: id, name: r.name, pos: i + 1, pts: r.pts, gap: riders[0].pts - r.pts });
+    });
+  });
+  renderHomeFavs(document.getElementById('home-favs'), rows);
 }
 
 loadAndRender();
@@ -916,10 +1017,10 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-function formatNewsDate(isoString, rawDate) {
+function formatNewsDate(isoString) {
   try {
-    const d = new Date(isoString || rawDate);
-    if (isNaN(d.getTime())) return rawDate || '';
+    const d = new Date(isoString);
+    if (isNaN(d.getTime())) return '';
     const day = String(d.getDate()).padStart(2, '0');
     const month = String(d.getMonth() + 1).padStart(2, '0');
     const year = d.getFullYear();
@@ -927,7 +1028,7 @@ function formatNewsDate(isoString, rawDate) {
     const minutes = String(d.getMinutes()).padStart(2, '0');
     return `${day}/${month}/${year} ${hours}:${minutes}`;
   } catch(e) {
-    return rawDate || '';
+    return '';
   }
 }
 
@@ -975,11 +1076,11 @@ function updateNewsLastUpdatedUI() {
     updatedEl.textContent = 'Last update: ' + formatLastUpdated(newsLastUpdated);
   } else if (allNewsItems && allNewsItems.length > 0) {
     const top = allNewsItems.find(i => {
-      const d = i.pubDateISO || i.pubDate;
+      const d = i.pubDateISO;
       return d && !d.startsWith('0001');
     });
     if (top) {
-      const topDate = top.pubDateISO || top.pubDate;
+      const topDate = top.pubDateISO;
       updatedEl.textContent = 'Last update: ' + formatLastUpdated(topDate);
     }
   }
@@ -1014,7 +1115,7 @@ function renderNews() {
     });
 
     // Ordina per data decrescente e prendi le prime 5
-    catItems.sort((a, b) => new Date(b.pubDateISO || b.pubDate) - new Date(a.pubDateISO || a.pubDate));
+    catItems.sort((a, b) => new Date(b.pubDateISO) - new Date(a.pubDateISO));
     const top5 = catItems.slice(0, 5);
     selectedNews.push(...top5);
   });
@@ -1031,7 +1132,7 @@ function renderNews() {
   });
 
   // Ordina l'intero set cronologicamente dal più recente al più vecchio
-  uniqueNews.sort((a, b) => new Date(b.pubDateISO || b.pubDate) - new Date(a.pubDateISO || a.pubDate));
+  uniqueNews.sort((a, b) => new Date(b.pubDateISO) - new Date(a.pubDateISO));
 
   if (uniqueNews.length === 0) {
     container.innerHTML = '<div class="news-empty">No news found for the selected categories.</div>';
@@ -1046,33 +1147,18 @@ function renderNews() {
   let html = '';
   uniqueNews.forEach(item => {
     const badgeCls = getNewsCategoryClass(item.category);
-    const dateFormatted = formatNewsDate(item.pubDateISO, item.pubDate);
-    const summaryText = (item.aiSummary || item.summary || item.title || '').trim();
-    const imgSrc = item.image ? escapeHtml(item.image) : 'logo.png';
-    const escapedTitle = escapeHtml(item.title || '');
-    const escapedSummary = escapeHtml(summaryText);
-    const catLabel = escapeHtml(item.category || 'NEWS');
-
     html += `
-      <div class="news-card">
+      <a class="news-card" href="${escapeHtml(item.link)}" data-nid="${escapeHtml(item.id || '')}" target="_blank" rel="noopener">
         <div class="news-image-wrapper">
-          <span class="news-cat-badge ${badgeCls}">${catLabel}</span>
-          <img class="news-image" src="${imgSrc}" alt="${escapedTitle}" loading="lazy" onerror="this.onerror=null;this.src='logo.png';this.style.objectFit='contain';this.style.padding='16px';">
+          <span class="news-cat-badge ${badgeCls}">${escapeHtml(item.category || 'NEWS')}</span>
+          <img class="news-image${item.image ? '' : ' no-photo'}" src="${item.image ? escapeHtml(item.image) : 'logo.png'}" alt="" loading="lazy" onerror="this.onerror=null;this.src='logo.png';this.classList.add('no-photo');">
         </div>
         <div class="news-content">
-          <div class="news-date">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:0.7"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            <span>${dateFormatted}</span>
-          </div>
-          <div class="news-summary" title="${escapedTitle}">${escapedSummary}</div>
-          <div class="news-action">
-            <a class="news-link" href="${escapeHtml(item.link)}" data-nid="${escapeHtml(item.id || '')}" target="_blank" rel="noopener">
-              Read article
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-            </a>
-          </div>
+          <h3 class="news-title">${escapeHtml(item.title)}</h3>
+          ${item.summary ? `<p class="news-summary">${escapeHtml(item.summary)}</p>` : ''}
+          <div class="news-meta"><span>${escapeHtml(item.source || '')}</span><span>${formatNewsDate(item.pubDateISO)}</span></div>
         </div>
-      </div>
+      </a>
     `;
   });
 
@@ -1081,29 +1167,10 @@ function renderNews() {
 }
 
 async function initNews() {
-  if (window.NEWS_DATA) {
-    if (Array.isArray(window.NEWS_DATA.items)) {
-      allNewsItems = window.NEWS_DATA.items;
-    }
-    if (window.NEWS_DATA.lastUpdated) {
-      newsLastUpdated = window.NEWS_DATA.lastUpdated;
-    }
-  }
-  try {
-    const res = await fetch('data/news.json?t=' + Date.now());
-    if (res.ok) {
-      const data = await res.json();
-      if (data) {
-        if (Array.isArray(data.items)) {
-          allNewsItems = data.items;
-        }
-        if (data.lastUpdated) {
-          newsLastUpdated = data.lastUpdated;
-        }
-      }
-    }
-  } catch(e) {
-    // offline o fallback su window.NEWS_DATA
+  const data = await getJsonOrNull('data/news_home.json');
+  if (data && Array.isArray(data.items)) {
+    allNewsItems = data.items;
+    newsLastUpdated = data.lastUpdated || '';
   }
   updateNewsLastUpdatedUI();
   renderNews();

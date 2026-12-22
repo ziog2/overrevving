@@ -2,7 +2,8 @@
 """
 Motorsport News Fetcher Script (Pure Python 3, zero third-party dependencies)
 Fetches RSS feeds for F1, MotoGP, Moto2, Moto3, SBK, MXGP, MX2, WEC.
-Generates Italian summaries, extracts images, and writes to data/news.json and js/news.js.
+Generates Italian summaries, extracts images, and writes to data/news.json (every article)
+and data/news_home.json (the few shown by the home page).
 """
 
 import os
@@ -138,6 +139,29 @@ def load_rosters(standings_path="data/standings_latest.json"):
     return full_map, surname_map
 
 SUMMARY_LANG = "en"
+
+HOME_NEWS_PER_CATEGORY = 5
+HOME_SUMMARY_CHARS = 220
+
+
+def write_home_news(output, path="data/news_home.json"):
+    """Light copy for the home page: latest articles of each category, only the fields shown."""
+    count, items = {}, []
+    for it in sorted(output["items"], key=lambda x: x["pubDateISO"], reverse=True):
+        cat = it["category"]
+        count[cat] = count.get(cat, 0) + 1
+        if count[cat] > HOME_NEWS_PER_CATEGORY:
+            continue
+        summary = (it.get("aiSummary") or "").strip()
+        if len(summary) > HOME_SUMMARY_CHARS:
+            summary = summary[:HOME_SUMMARY_CHARS].rsplit(" ", 1)[0].rstrip(" .,;:") + "…"
+        if summary.rstrip(" .…").lower() == it["title"].strip().rstrip(" .…").lower():
+            summary = ""
+        items.append({"id": it["id"], "title": it["title"], "link": it["link"], "pubDateISO": it["pubDateISO"],
+                      "source": it["source"], "category": cat, "image": it.get("image"), "summary": summary})
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"lastUpdated": output["lastUpdated"], "items": items}, f, ensure_ascii=False, separators=(",", ":"))
+
 
 def load_summary_cache(news_path="data/news.json"):
     """Reuse summaries already generated in English (older Italian ones are rebuilt)."""
@@ -516,19 +540,17 @@ def main():
 
     # Ensure output directories exist
     os.makedirs("data", exist_ok=True)
-    os.makedirs("js", exist_ok=True)
 
     json_raw = json.dumps(output, indent=2, ensure_ascii=False)
 
     with open("data/news.json", "w", encoding="utf-8") as f:
         f.write(json_raw)
 
-    with open("js/news.js", "w", encoding="utf-8") as f:
-        f.write("window.NEWS_DATA = " + json.dumps(output, separators=(',', ':'), ensure_ascii=False) + ";\n")
+    write_home_news(output)
 
     print("\n✓ File generati con successo:")
     print(f"  - data/news.json ({len(final_list)} notizie, {translated_new} nuovi riassunti)")
-    print(f"  - js/news.js")
+    print("  - data/news_home.json")
     for cat_name in sorted(grouped.keys()):
         print(f"    • {cat_name}: {min(len(grouped[cat_name]), 40)} notizie (estratte: {len(grouped[cat_name])})")
 

@@ -182,10 +182,31 @@ async function main() {
     })),
   };
   const calFile = path.join(ROOT, 'data', 'calendars', `${nextYear}.json`);
+  // Supercross of the new year (January-May) is already in the calendar of the old season
+  if (!TARGET) {
+    const oldFile = path.join(ROOT, 'data', 'calendars', `${season.year}.json`);
+    const oldSeries = (fs.existsSync(oldFile) && JSON.parse(fs.readFileSync(oldFile, 'utf8')).series) || {};
+    for (const id of ['sx450', 'sx250e', 'sx250w']) {
+      calendar.series[id] = (oldSeries[id] || []).filter(e => String(e.date).startsWith(String(nextYear)));
+    }
+  }
   if (!fs.existsSync(calFile)) {
     fs.mkdirSync(path.dirname(calFile), { recursive: true });
     fs.writeFileSync(calFile, dumpCalendar(calendar));
     console.log(`✓ Creato data/calendars/${nextYear}.json (${gps.length} GP, ${f1.length} gare F1)`);
+  } else if (!TARGET) {
+    // update_series.py creates the file early, with the MXGP/MX2 calendar only:
+    // keep what is there and fill in what is missing.
+    const ready = JSON.parse(fs.readFileSync(calFile, 'utf8'));
+    ready.series = ready.series || {};
+    for (const [id, list] of Object.entries(calendar.series)) {
+      if (!(ready.series[id] || []).length) ready.series[id] = list;
+    }
+    for (const key of ['motogp_rounds', 'motogp_tests']) {
+      if (!(ready[key] || []).length) ready[key] = calendar[key];
+    }
+    fs.writeFileSync(calFile, dumpCalendar(ready));
+    console.log(`✓ Completato data/calendars/${nextYear}.json (${gps.length} GP, ${f1.length} gare F1)`);
   }
 
   // 2. Empty the season-wide working files
