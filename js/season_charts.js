@@ -278,11 +278,13 @@
       return '<td class="r"><span class="' + (p[0] > p[1] ? 'pb' : '') + '">' + p[0] + '</span><span class="muted"> – </span><span class="' +
         (p[1] > p[0] ? 'pb' : '') + '">' + p[1] + '</span></td>';
     };
-    el.innerHTML = '<table class="data-table"><thead><tr><th>Team</th><th class="r">Quali</th><th class="r">Race</th><th class="r">Points</th></tr></thead><tbody>' +
+    var short = list.some(function (t) { return t.sprint; }); // Moto2 and Moto3 have no short race
+    var shortHead = S.cat === 'sbk' ? '<th class="r" title="Superpole Race">SPR</th>' : '<th class="r">Sprint</th>';
+    el.innerHTML = '<table class="data-table"><thead><tr><th>Team</th><th class="r">Quali</th>' + (short ? shortHead : '') + '<th class="r">Race</th><th class="r">Points</th></tr></thead><tbody>' +
       list.map(function (t) {
         return '<tr><td class="name"><span class="team-bar" style="background:' + esc(style(t.riders[0]).color || '#888') + '"></span><span title="' +
           esc(t.riders.join(' vs ')) + '">' + esc(shortName(t.riders[0])) + ' vs ' + esc(shortName(t.riders[1])) +
-          '<span class="sub">' + esc(t.team) + '</span></span></td>' + cell(t.quali) + cell(t.race) + cell(t.pts) + '</tr>';
+          '<span class="sub">' + esc(t.team) + '</span></span></td>' + cell(t.quali) + (short ? cell(t.sprint || [0, 0]) : '') + cell(t.race) + cell(t.pts) + '</tr>';
       }).join('') + '</tbody></table>';
   }
 

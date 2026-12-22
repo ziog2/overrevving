@@ -44,7 +44,7 @@ URL = os.environ.get("AI_API_URL", "https://api.groq.com/openai/v1/chat/completi
 MODEL = os.environ.get("AI_MODEL") or "openai/gpt-oss-120b"
 MAX_REQUESTS = 20
 TOKENS_PER_MINUTE = 8000
-VERSION = 4  # raise it when the prompts or the facts change: every text is written again
+VERSION = 5  # raise it when the prompts or the facts change: every text is written again
 MAX_TRIES = 3
 BATCH = 4
 LABELS = {"motogp": "MotoGP", "moto2": "Moto2", "moto3": "Moto3", "sbk": "WorldSBK"}
@@ -55,7 +55,7 @@ SYSTEM = (
     "most, link them and say what they mean. Use ONLY the facts given: no outside knowledge (nationality, home race, "
     "age, experience, injuries, transfers) and no causes that are not in the facts. When you compare riders, keep the "
     "comparison exactly as the facts state it. Never calculate new numbers: every figure you write must appear in the "
-    "facts, as digits. At most four figures per text. Repeat the surname instead of using pronouns. Plain, lively "
+    "facts, as digits. At most four figures per text. A race 'without points' was ridden and finished outside the points or not finished, never missed. Repeat the surname instead of using pronouns. Plain, lively "
     "sentences, no emojis, no markdown, no headings. Example of the style, on an invented rider: 'Smith qualified like "
     "a front-runner and raced like a midfielder. Beating team-mate Brown on Saturdays never turned into points, and "
     "the second part of the season brought far fewer than the first.'"
@@ -87,11 +87,13 @@ def ranks(riders, key):
     return {r["name"]: vals.index(r.get(key) or 0) + 1 for r in riders}
 
 
-def verdict(t, x):
+def verdict(t, x, sprint):
     """The comparison of rider x with the team-mate, in words whose direction cannot be misread."""
     mate, y = t["riders"][1 - x], 1 - x
     won, lost, level = [], [], []
-    for key, label in (("quali", "in qualifying"), ("race", "in the races both finished"), ("pts", "on points")):
+    for key, label in (("quali", "in qualifying"), ("sprint", f"in the {sprint}s both finished"), ("race", "in the main races both finished"), ("pts", "on points")):
+        if key not in t:
+            continue
         a, b = t[key][x], t[key][y]
         score = "" if key == "pts" else f" {fmt(a)}-{fmt(b)}"
         (won if a > b else lost if a < b else level).append(label + score)
@@ -117,7 +119,7 @@ def facts(cat, year, live):
     riders = sorted(riders, key=lambda r: -(r.get("pts") or 0))
     lead = riders[0]["pts"] or 0
     gained = {g[0]: (g[1], g[2]) for g in stats["gained"]}
-    mate = {t["riders"][x]: verdict(t, x) for t in stats["teammates"] for x in (0, 1)}
+    mate = {t["riders"][x]: verdict(t, x, sprint) for t in stats["teammates"] for x in (0, 1)}
     status = f"Season finished after {done} rounds." if done == total else f"{done} of {total} rounds done, {total - done} to go."
 
     spr_rank, race_rank = ranks(riders, "sprint_pts"), ranks(riders, "long_pts")
@@ -198,7 +200,7 @@ def numbers(text):
 
 
 OUTSIDE = r"home (?:race|round|soil|crowd|grand prix|gp|\w+ round)|compatriot|rookie|veteran|injur\w*|spaniard|italian rider|countryman"
-AHEAD = r"beat|beating|beats|out-?\w+ed|out-?\w+ing|ahead of|edged|edging|better of"
+AHEAD = r"held (?:\w+ )?own|matched|beat|beating|beats|out-?\w+ed|out-?\w+ing|ahead of|edged|edging|better of"
 BEHIND = r"behind|beaten by|lost to|losing to|trailed|trailing|second to|out-?\w+ed by"
 
 
