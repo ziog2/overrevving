@@ -3,20 +3,26 @@
 Overrevving - season commentary written by an AI model, for motogp.html and category.html.
 
 Writes data/commentary/<year>/<category>.json:
-  general   {round, hash, text}        the championship as a whole
-  riders    name -> {round, hash, text}  one short text per rider: the page shows those of the
+  general   {round, version, hash, text}        the championship as a whole
+  riders    name -> {the same}            one short text per rider: the page shows those of the
                                        visitor's favourite riders
 The favourites are known only to the visitor's browser and an API key cannot go in a public
 page, so every text is written here once and the page picks the ones it needs.
 
 Model: gpt-oss-120b on the free plan of Groq (OpenAI-compatible API). The key is the GitHub
 Actions secret GROQ_API_KEY: without it this script does nothing.
-Free plan limits (Dec 2026): 10 requests/min, 100/day, 8,000 tokens/min. So a text is written
-again only when the facts behind it change, a run makes at most MAX_REQUESTS requests and the
-following runs carry on. Past seasons are written once, after the seasons in progress.
+Free plan limits (Dec 2026): 10 requests/min, 100/day, 8,000 tokens/min, 200,000/day. So a text
+is written again only when the facts behind it change, requests are spaced out, a run makes at
+most MAX_REQUESTS of them and the following runs carry on. Past seasons are written once, after
+the seasons in progress.
 
-The model receives only facts computed from the results; a text with a number that is not
-among those facts is thrown away and asked again at the next run (MAX_TRIES times).
+The model receives only facts computed from the results, already interpreted ("beaten by team-mate
+... in qualifying 4-15"): asked to compare by itself, it gets the direction wrong. Each text is then
+checked by the code (numbers not in the facts, direction of the team-mate comparison, words that
+bring in outside knowledge) and by a second request that looks for statements the facts contradict.
+A text that fails is thrown away and asked again with the reason (MAX_TRIES times).
+
+Usage: build_ai_commentary.py [category]   (workflow ai-commentary.yaml)
 """
 
 import hashlib
@@ -36,17 +42,32 @@ DATA = os.path.join(calendar_io.BASE_DIR, "data")
 KEY = os.environ.get("GROQ_API_KEY", "").strip()
 URL = os.environ.get("AI_API_URL", "https://api.groq.com/openai/v1/chat/completions")
 MODEL = os.environ.get("AI_MODEL") or "openai/gpt-oss-120b"
-MAX_REQUESTS = 4
-MAX_TRIES = 3
-BATCH = 7
+MAX_REQUESTS = 20
+TOKENS_PER_MINUTE = 8000
+VERSION = 5  # raise it when the prompts or the facts change: every text is written again
+MAX_TRIES = 5
+BATCH = 4
 LABELS = {"motogp": "MotoGP", "moto2": "Moto2", "moto3": "Moto3", "sbk": "WorldSBK"}
 
 SYSTEM = (
-    "You write short commentary in English for a motorcycle racing statistics site. Interpret the season: what "
-    "decided it, strengths, weaknesses, trends. Do not just list the figures. Use ONLY the facts given: no outside "
-    "knowledge, no injuries, transfers, quotes or causes that are not in the facts. Never calculate new numbers: every "
-    "figure you write must appear in the facts. Write figures as digits. Refer to riders by name and never use "
-    "gendered pronouns. Plain, lively sentences, no emojis, no markdown, no headings."
+    "You write short commentary in English for a motorcycle racing statistics site. The readers already see the "
+    "standings, so do not open with position or points: explain the season. Pick the two or three facts that matter "
+    "most, link them and say what they mean. Use ONLY the facts given: no outside knowledge (nationality, home race, "
+    "age, experience, injuries, transfers) and no causes that are not in the facts. When you compare riders, keep the "
+    "comparison exactly as the facts state it. Never calculate new numbers: every figure you write must appear in the "
+    "facts, as digits. At most four figures per text. A race 'without points' was "
+    "ridden and finished outside the points or not finished, never missed. Repeat the surname instead of using pronouns. Plain, lively "
+    "sentences, no emojis, no markdown, no headings. Example of the style, on an invented rider: 'Smith qualified like "
+    "a front-runner and raced like a midfielder. Beating team-mate Brown on Saturdays never turned into points, and "
+    "the second part of the season brought far fewer than the first.'"
+)
+CHECKER = (
+    "You are a strict fact checker for a motorcycle racing site. For each text list every statement that the facts "
+    "contradict or do not support: wrong direction of a comparison, wrong rider, figure given to the wrong thing, "
+    "invented cause. Pay attention to who is ahead of whom, to 'more', 'better', 'best', 'only' and to what each number "
+    "measures. Report a statement only if you can quote the fact it contradicts, or if no fact says anything about it: "
+    "what follows from the facts is right. Opinions, omissions and fair wording are not errors. List only the texts with errors: an empty list if "
+    "every text is right."
 )
 
 
@@ -56,6 +77,30 @@ class Stop(Exception):
 
 def fmt(v):
     return f"{v:g}"
+
+
+def count(n, word):
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+
+def ranks(riders, key):
+    """rider -> place in the ranking of `key` points (same points, same place)."""
+    vals = sorted((r.get(key) or 0 for r in riders), reverse=True)
+    return {r["name"]: vals.index(r.get(key) or 0) + 1 for r in riders}
+
+
+def verdict(t, x, sprint):
+    """The comparison of rider x with the team-mate, in words whose direction cannot be misread."""
+    mate, y = t["riders"][1 - x], 1 - x
+    won, lost, level = [], [], []
+    for key, label in (("quali", "in qualifying"), ("sprint", f"in the {sprint}s both finished"), ("race", "in the main races both finished"), ("pts", "on points")):
+        if key not in t:
+            continue
+        a, b = t[key][x], t[key][y]
+        score = "" if key == "pts" else f" {fmt(a)}-{fmt(b)}"
+        (won if a > b else lost if a < b else level).append(label + score)
+    return "; ".join(text + " " + " and ".join(where) for text, where in
+                     ((f"beat team-mate {mate}", won), (f"beaten by team-mate {mate}", lost), (f"level with team-mate {mate}", level)) if where)
 
 
 def split_points(history):
@@ -75,42 +120,55 @@ def facts(cat, year, live):
     names = [e.get("name") for e in cal]
     riders = sorted(riders, key=lambda r: -(r.get("pts") or 0))
     lead = riders[0]["pts"] or 0
-    gained = {g[0]: g[1] for g in stats["gained"]}
-    mate = {}
-    for t in stats["teammates"]:
-        a, b = t["riders"]
-        for me, other, x, y in ((a, b, 0, 1), (b, a, 1, 0)):
-            mate[me] = (f"against team-mate {other}: qualifying {t['quali'][x]}-{t['quali'][y]}, "
-                        f"races {t['race'][x]}-{t['race'][y]}, points {fmt(t['pts'][x])}-{fmt(t['pts'][y])}")
+    gained = {g[0]: (g[1], g[2]) for g in stats["gained"]}
+    mate = {t["riders"][x]: verdict(t, x, sprint) for t in stats["teammates"] for x in (0, 1)}
     status = f"Season finished after {done} rounds." if done == total else f"{done} of {total} rounds done, {total - done} to go."
 
-    lines = {}
+    spr_rank, race_rank = ranks(riders, "sprint_pts"), ranks(riders, "long_pts")
+    last = min(4, done)
+    form = ranks([{"name": r["name"], "last": sum((r.get("history") or [])[done - last:done])} for r in riders], "last")
+    lines, top6 = {}, []
     for i, r in enumerate(riders):
         n, h = r["name"], (r.get("history") or [])[:done]
         pts = r.get("pts") or 0
         if not h or (not pts and i >= 25):
             continue
-        first, second, half = split_points(h)
-        bits = [f"{n} ({r.get('team') or 'no team'}): position {i + 1}, {fmt(pts)} points"]
+        bits = [f"{n} ({r.get('team') or 'no team'}): number {i + 1} in the championship"]
         if i:
-            bits.append(f"{fmt(lead - pts)} points behind the leader {riders[0]['name']}")
-            bits.append(f"{fmt((riders[i - 1].get('pts') or 0) - pts)} behind position {i}")
-        elif len(riders) > 1:
-            bits.append(f"{fmt(pts - (riders[1].get('pts') or 0))} ahead of {riders[1]['name']}")
-        for key, label in (("wins", "race wins"), ("podiums", "race podiums"), ("sprintWins", f"{sprint} wins"), ("poles", "poles")):
-            if key != "sprintWins" or stats["sprintWins"]:
-                bits.append(f"{stats[key].get(n, 0)} {label}")
-        if r.get("sprint_pts"):
-            bits.append(f"{fmt(r['sprint_pts'])} points in {sprint}s and {fmt(r.get('long_pts') or 0)} in main races")
-        bits.append(f"{sum(stats['zeros'].get(n, []))} main races started without scoring")
-        if done >= 4:
-            bits.append(f"{fmt(first)} points in the first {half} rounds, {fmt(second)} in the last {done - half}")
+            gap = f"{fmt(lead - pts)} points behind {riders[0]['name']}"
+        else:
+            gap = f"{fmt(pts - (riders[1].get('pts') or 0))} points ahead of {riders[1]['name']}" if len(riders) > 1 else ""
+        if i < 5 and gap:
+            bits.append(gap)
+        won = [count(stats[key][n], label) for key, label in
+               (("wins", "main race win"), ("podiums", "main race podium"), ("sprintWins", f"{sprint} win"), ("poles", "pole")) if stats[key].get(n)]
+        bits.append(", ".join(won) if won else "no wins, podiums or poles")
+        if i < 6:
+            top6.append("; ".join([f"{bits[0]} with {fmt(pts)} points"] + bits[1:]))
+        a, b = spr_rank[n], race_rank[n]
+        if stats["sprintWins"] and pts and abs(a - b) >= 2 and min(a, b) <= 15:
+            strong, weak = (f"{sprint}s", "main races") if a < b else ("main races", f"{sprint}s")
+            bits.append(f"stronger in {strong} (number {min(a, b)} of all riders on points) than in {weak} (number {max(a, b)})")
+        zero = sum(stats["zeros"].get(n, []))
+        if zero:
+            bits.append(f"left {count(zero, 'main race')} without points")
+        elif pts and gained.get(n, (0, 0))[1] >= done * 0.6:
+            bits.append("never left a main race started without points")
+        first, second, half = split_points(h)
+        if done >= 6 and first and second and max(first, second) >= 10:
+            if 0.87 <= second / first <= 1.15:
+                bits.append("scored at the same pace all season")
+            else:
+                bits.append(f"{'much ' if not 0.6 < second / first < 1.6 else ''}{'better' if second > first else 'worse'} in the second part "
+                            f"of the season ({fmt(second)} points) than in the first ({fmt(first)} points)")
         top = max(range(len(h)), key=lambda k: h[k])
         if h[top]:
-            bits.append(f"best weekend {names[top]} with {fmt(h[top])} points")
-        bits.append("points in the last rounds: " + ", ".join(f"{names[k]} {fmt(h[k])}" for k in range(max(0, done - 4), done)))
-        if n in gained:
-            bits.append(f"on average {gained[n]:+g} positions from grid to finish")
+            bits.append(f"best weekend: {names[top]}, {fmt(h[top])} points")
+        if done >= 8 and pts and abs(form[n] - i - 1) >= 3 and i < 15:
+            bits.append(f"number {form[n]} on points over the last {last} rounds, {'better' if form[n] < i + 1 else 'worse'} than the championship position")
+        g, races = gained.get(n, (0, 0))
+        if races >= 3 and abs(g) >= 1:
+            bits.append(f"{'gains' if g > 0 else 'loses'} {abs(g):g} positions per main race on average between grid and finish")
         if n in mate:
             bits.append(mate[n])
         lines[n] = "; ".join(bits)
@@ -123,53 +181,94 @@ def facts(cat, year, live):
             run[r["name"]] += h[k] if k < len(h) else 0
         top = max(run, key=run.get)
         if not leaders or leaders[-1][0] != top:
-            leaders.append((top, names[k]))
-    general = [status, "Riders:"] + [lines[r["name"]] for r in riders[:6] if r["name"] in lines]
-    general.append("Championship leaders: " + ", ".join(f"{n} from {g}" for n, g in leaders))
-    general.append("Constructors: " + ", ".join(f"{c['name']} {fmt(c['pts'])}" for c in cons))
-    general.append(f"Different race winners: {len(stats['wins'])}")
+            leaders.append((top, f"{names[k]} (round {k + 1})"))
+    general = [status, "Best riders:"] + top6
+    if len(leaders) > 1:
+        led = "; ".join(f"{n} from {g}" for n, g in leaders)
+        general.append(f"The championship lead changed hands {count(len(leaders) - 1, 'time')}, in this order: {led} until {'the end' if done == total else 'now'}")
+    else:
+        general.append(f"{leaders[0][0]} led the championship after every round")
+    if cons:
+        cons = sorted(cons, key=lambda c: -(c["pts"] or 0))
+        table = ", ".join(f"{c['name'].title() if len(c['name']) > 3 else c['name']} {fmt(c['pts'])} points" for c in cons)
+        general.append(f"Constructors' championship, {'won by' if done == total else 'led by'} the first in this list: {table}")
+    general.append(f"{count(len(stats['wins']), 'different rider')} won main races over the season (all riders, not only those above)")
     return done, status, "\n".join(general), lines
 
 
 def digest(text):
-    return hashlib.sha1(text.encode()).hexdigest()[:12]
+    return hashlib.sha1(f"{VERSION}\n{text}".encode()).hexdigest()[:12]
 
 
 def numbers(text):
     return {n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", text)}
 
 
-def valid(text, source):
-    """Long enough, plain text and no number that is not in the facts."""
-    return 60 <= len(text) <= 1500 and not re.search(r"[<>*#]", text) and numbers(text) <= numbers(source)
+OUTSIDE = r"home (?:race|round|soil|crowd|grand prix|gp|\w+ round)|compatriot|rookie|veteran|injur\w*|spaniard|italian rider|countryman"
+AHEAD = r"held (?:\w+ )?own|matched|beat|beating|beats|out-?\w+ed|out-?\w+ing|ahead of|edged|edging|better of"
+BEHIND = r"behind|beaten by|lost to|losing to|trailed|trailing|second to|out-?\w+ed by"
+
+
+def problems(text, source):
+    """What the code itself can find wrong in a text."""
+    out = []
+    if not 60 <= len(text) <= 1500 or re.search(r"[<>*#]", text):
+        out.append("wrong length or format")
+    extra = numbers(text) - numbers(source)
+    if extra:
+        out.append("figures not in the facts: " + ", ".join(sorted(extra)))
+    found = re.search(rf"\b(?:{OUTSIDE})\b", text, re.I)
+    if found:
+        out.append(f"outside knowledge: {found.group(0)}")
+    # Direction of the team-mate comparison, when the facts give only one
+    won, lost = (re.search(rf"{w} team-mate ([^;]+?) (?:in|on) ", source) for w in ("beat", "beaten by"))
+    if bool(won) != bool(lost) and "level with team-mate" not in source:
+        mate = re.escape((won or lost).group(1).split()[-1])
+        for m in re.finditer(rf"([^.;]*?)\b(?:team-?mate|{mate})\b", text, re.I):
+            near = m.group(1)[-45:]
+            below = re.search(rf"\b(?:{BEHIND})\b", near, re.I)
+            above = not below and re.search(rf"\b(?:{AHEAD})\b", near, re.I)
+            if (won and below) or (lost and above):
+                out.append("wrong direction: the facts say " + (won or lost).group(0).strip())
+                break
+    return out
 
 
 calls = 0
+ready_at = 0.0
 
 
-def ask(prompt, schema):
+def ask(prompt, schema, system=SYSTEM, effort="medium"):
     """One request to the model; the answer is JSON in the shape of `schema`."""
-    global calls
+    global calls, ready_at
     for attempt in range(2):
         if calls >= MAX_REQUESTS:
             raise Stop("requests of this run used up")
         calls += 1
+        time.sleep(max(0.0, ready_at - time.time()))
         body = {
             "model": MODEL,
-            "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
-            "reasoning_effort": "low",
-            "max_completion_tokens": 3000,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+            "reasoning_effort": effort,
+            "max_completion_tokens": 4000,
             "response_format": {"type": "json_schema", "json_schema": {"name": "commentary", "strict": True, "schema": schema}},
         }
         req = urllib.request.Request(URL, data=json.dumps(body).encode(), headers={
             "Authorization": f"Bearer {KEY}", "Content-Type": "application/json", "User-Agent": "season-commentary/1.0"})
         try:
             with urllib.request.urlopen(req, timeout=60) as res:
-                return json.loads(json.load(res)["choices"][0]["message"]["content"])
+                doc = json.load(res)
+            used = (doc.get("usage") or {}).get("total_tokens") or 4000
+            ready_at = time.time() + used * 60 / TOKENS_PER_MINUTE + 1
+            return json.loads(doc["choices"][0]["message"]["content"])
         except urllib.error.HTTPError as e:
+            detail = e.read()[:300].decode(errors="replace")
+            if "json_validate_failed" in detail and not attempt:  # the answer was cut: ask once more
+                ready_at = time.time() + 45
+                continue
             wait = float(e.headers.get("retry-after") or 60)
             if e.code != 429 or attempt or wait > 45:
-                raise Stop(f"HTTP {e.code}: {e.read()[:300].decode(errors='replace')}") from e
+                raise Stop(f"HTTP {e.code}: {detail}") from e
             time.sleep(wait + 1)
         except (OSError, ValueError, KeyError, IndexError, TypeError) as e:
             raise Stop(f"no usable answer: {e!r}") from e
@@ -179,15 +278,48 @@ def due(entry, h):
     return not entry or entry.get("hash") != h and (entry.get("failed") != h or entry.get("tries", 0) < MAX_TRIES)
 
 
-def store(old, text, source, h, rnd):
-    """New entry; the previous text stays when the new one is not valid."""
-    text = re.sub(r"\s+", " ", str(text or "")).strip()
-    if valid(text, source):
-        return {"round": rnd, "hash": h, "text": text}
-    print(f"  text rejected: {text[:120]!r} {sorted(numbers(text) - numbers(source))}")
-    keep = dict(old or {"text": ""})
+def clean(text):
+    text = re.sub("[\u2010\u2011]", "-", str(text or ""))
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def check(source, texts):
+    """name -> errors found by the model in its own texts, read again next to the facts."""
+    item = {"type": "object", "properties": {"name": {"type": "string", "enum": list(texts)},
+                                             "errors": {"type": "array", "items": {"type": "string"}}},
+            "required": ["name", "errors"], "additionalProperties": False}
+    listed = "\n".join(f"[{n}] {t}" for n, t in texts.items())
+    out = ask(f"Facts:\n{source}\n\nTexts to check:\n{listed}",
+              {"type": "object", "properties": {"texts": {"type": "array", "items": item}}, "required": ["texts"], "additionalProperties": False},
+              system=CHECKER)
+    found = {x["name"]: x["errors"] for x in out["texts"]}
+    return {n: found.get(n, []) for n in texts}
+
+
+def approve(source, facts_of, texts):
+    """(name -> text that passed every check, name -> why it was thrown away)."""
+    texts = {n: clean(t) for n, t in texts.items()}
+    bad = {n: found for n, t in texts.items() if (found := problems(t, facts_of[n]))}
+    good = {n: t for n, t in texts.items() if n not in bad}
+    if good:
+        bad.update({n: errors for n, errors in check(source, good).items() if errors})
+    for n, errors in bad.items():
+        print(f"  rejected {n}: {texts[n]} {errors}")
+    return {n: t for n, t in good.items() if n not in bad}, {n: "; ".join(e)[:300] for n, e in bad.items()}
+
+
+def again(name, old):
+    """Tells the model why its previous text was thrown away."""
+    return f"\nThe previous text on {name} was wrong, do not repeat the error: {old['error']}" if old and old.get("error") else ""
+
+
+def entry(old, text, h, rnd, error=""):
+    """New entry; a text written from other facts stays only if it is of this VERSION."""
+    if text:
+        return {"round": rnd, "version": VERSION, "hash": h, "text": text}
+    keep = dict(old) if old and old.get("version") == VERSION else {"version": VERSION, "round": rnd, "text": ""}
     keep["tries"] = keep.get("tries", 0) + 1 if keep.get("failed") == h else 1
-    keep["failed"] = h
+    keep["failed"], keep["error"] = h, error
     return keep
 
 
@@ -200,6 +332,10 @@ def update(cat, year, live):
     doc = read(path) or {"season": year, "category": cat, "general": None, "riders": {}}
     title = f"{LABELS[cat]} {year}"
     text_schema = {"type": "string"}
+    # Texts of an older version are dropped at once
+    if (doc["general"] or {}).get("version") != VERSION:
+        doc["general"] = None
+    doc["riders"] = {n: e for n, e in doc["riders"].items() if e.get("version") == VERSION}
 
     def save():
         doc["model"] = MODEL.split("/")[-1]
@@ -210,25 +346,31 @@ def update(cat, year, live):
             f.write("\n")
 
     h = digest(general)
-    if due(doc["general"], h):
-        out = ask(f"{title} championship. Facts:\n{general}\n\nWrite 90 to 130 words on the championship as a whole.",
+    while due(doc["general"], h):
+        out = ask(f"{title} championship. Facts:\n{general}\n\nWrite 90 to 130 words on the championship as a whole: how the title "
+                  "was decided, then the most telling stories behind it." + again("the championship", doc["general"]),
                   {"type": "object", "properties": {"text": text_schema}, "required": ["text"], "additionalProperties": False})
-        doc["general"] = store(doc["general"], out.get("text"), f"{title}\n{general}", h, rnd)
+        source = f"{title}\n{general}"
+        ok, bad = approve(source, {"championship": source}, {"championship": out.get("text")})
+        doc["general"] = entry(doc["general"], ok.get("championship"), h, rnd, bad.get("championship", ""))
         save()
 
-    todo = [n for n, f in riders.items() if due(doc["riders"].get(n), digest(f))]
-    for i in range(0, len(todo), BATCH):
-        names = todo[i:i + BATCH]
+    while True:
+        names = [n for n, f in riders.items() if due(doc["riders"].get(n), digest(f))][:BATCH]
+        if not names:
+            break
         listed = "\n".join(riders[n] for n in names)
         item = {"type": "object", "properties": {"name": {"type": "string", "enum": names}, "text": text_schema},
                 "required": ["name", "text"], "additionalProperties": False}
         out = ask(f"{title} championship. {status} Facts, one rider per line:\n{listed}\n\n"
-                  "For each rider write 35 to 55 words on that rider's season, using only that rider's line.",
+                  "For each rider write 35 to 55 words on that rider's season, using only that rider's line. Vary the "
+                  "opening and the angle from rider to rider." + "".join(again(n, doc["riders"].get(n)) for n in names),
                   {"type": "object", "properties": {"riders": {"type": "array", "items": item}}, "required": ["riders"],
                    "additionalProperties": False})
-        texts = {x.get("name"): x.get("text") for x in out.get("riders") or []}
+        texts = {x.get("name"): x.get("text") for x in out.get("riders") or [] if x.get("name") in names}
+        ok, bad = approve(f"{title}. {status}\n{listed}", {n: f"{title}\n{status}\n{riders[n]}" for n in names}, texts)
         for n in names:
-            doc["riders"][n] = store(doc["riders"].get(n), texts.get(n), f"{title}\n{status}\n{riders[n]}", digest(riders[n]), rnd)
+            doc["riders"][n] = entry(doc["riders"].get(n), ok.get(n), digest(riders[n]), rnd, bad.get(n, ""))
         save()
     print(f"✓ commentary {year} {cat}: up to date")
 
@@ -242,6 +384,8 @@ def main():
     years = sorted((int(y) for y in os.listdir(root) if y.isdigit()), reverse=True)
     live = {c: calendar_io.series_season(c, season) for c in LABELS}
     jobs = [(c, live[c]) for c in LABELS] + [(c, y) for y in years for c in LABELS if y != live[c]]
+    if len(sys.argv) > 1:
+        jobs = [j for j in jobs if j[0] == sys.argv[1]]
     try:
         for cat, year in jobs:
             update(cat, year, live[cat])

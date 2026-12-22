@@ -10,7 +10,8 @@ Builds data/season_stats/<year>/<category>.json for MotoGP, Moto2, Moto3 and Wor
   wins, podiums, sprintWins, poles   rider -> number
   numbers       race number of the riders who are not in the standings
   gained        [rider, average of grid - finish, races] (main races, classified finishes)
-  teammates     per team, the two riders with most races: qualifying, race and points
+  teammates     per team, the two riders with most races: qualifying, race, points and short race
+                ("sprint", only where the class has one)
   constructors  points after every calendar round (best bike of each make in every race)
 
 Usage: build_season_stats.py [--all]
@@ -179,7 +180,7 @@ def build(cat, year, live_year):
         quali = {standings_name(k, info): v for k, v in qualifying(ev, cat).items()}
         if quali:
             bump(poles, min(quali, key=quali.get))
-        results = []
+        results, short = [], {}
         for sess, rows in races:
             is_main = sess in main
             pos = {}
@@ -214,7 +215,9 @@ def build(cat, year, live_year):
                 makes.setdefault(make, [0] * n)[i] += pts
             if is_main:
                 results.append(pos)
-        events.append((quali, results))
+            else:
+                short = pos
+        events.append((quali, results, short))
     if not done:
         return None
 
@@ -226,16 +229,19 @@ def build(cat, year, live_year):
         if len(pair) < 2:
             continue
         a, b = sorted(pair, key=lambda x: -(info.get(x, {}).get("pts") or 0))
-        q, r = [0, 0], [0, 0]
-        for quali, results in events:
+        q, r, s = [0, 0], [0, 0], [0, 0]
+        for quali, results, short in events:
             if a in quali and b in quali:
                 q[quali[a] > quali[b]] += 1
             for pos in results:
                 if a in pos and b in pos:
                     r[pos[a] > pos[b]] += 1
+            if a in short and b in short:
+                s[short[a] > short[b]] += 1
         if sum(q) + sum(r):
             mates.append({"team": team, "riders": [a, b], "quali": q, "race": r,
-                          "pts": [info.get(x, {}).get("pts") or 0 for x in (a, b)]})
+                          "pts": [info.get(x, {}).get("pts") or 0 for x in (a, b)],
+                          **({"sprint": s} if any(e[2] for e in events) else {})})
 
     if cat != "sbk":
         # Official points per round (penalties and half points included): best bike of

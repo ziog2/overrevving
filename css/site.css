@@ -479,6 +479,15 @@ tbody tr.favorite td { background: transparent !important; }
 
 #riders-table, #constructors-table, #teams-table { overflow-x: auto; }
 .data-table td.name > span:last-child { white-space: normal; min-width: 0; }
+/* Team-mate battles on phones: riders on one line, the scores below */
+@media (max-width: 600px) {
+  .season-page #teammates tr { display: flex; flex-wrap: wrap; border-bottom: 1px solid #28282e; }
+  .season-page #teammates tr:last-child { border-bottom: none; }
+  .season-page #teammates th:first-child { display: none; }
+  .season-page #teammates td.name { flex: 0 0 100%; padding-bottom: 0; }
+  .season-page #teammates th.r, .season-page #teammates td.r { flex: 1 1 0; min-width: 0; padding-left: 4px; padding-right: 4px; text-align: center; }
+  .season-page #teammates td { border-bottom: none; }
+}
 /* Season standings: the name column takes the free width, long team names are cut with … */
 :is(#riders-table, #constructors-table, #teams-table) td.name { width: 100%; max-width: 0; }
 :is(#riders-table, #constructors-table, #teams-table) td.name > span:last-child { white-space: normal; }

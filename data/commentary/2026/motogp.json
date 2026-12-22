@@ -3,81 +3,174 @@
  "category": "motogp",
  "general": {
   "round": 22,
-  "hash": "198e3f879111",
-  "text": "The 2026 MotoGP season unfolded over 22 rounds with Marc Marquez clinching the title on 459 points, 40 ahead of Marco Bezzecchi’s 419. Both Marquez and Bezzecchi notched seven race wins, but Marquez’s edge came from ten sprint wins and a higher main‑race tally of 295 points. Bezzecchi’s consistency showed in 13 podiums and seven poles, while his teammate Jorge Martin trailed closely with 416 points, a single win and four sprint wins. Aprilia’s strong showing, reflected in 635 constructor points, eclipsed Ducati’s 614 despite Marquez’s dominance. The battle tightened in the second half, with Marquez scoring 269 points versus Bezzecchi’s 233. Eight different riders won races, underscoring the season’s competitive depth."
+  "version": 5,
+  "hash": "8889ab31f925",
+  "text": "The title hung on a swing of the lead five times before settling after round 18, when Marquez retook the top spot and held it to the final race of the 22-round calendar. A 40-point cushion over his nearest challenger made the championship mathematically safe for Marquez, even as the battle for second kept the podium lively. The constructors race reflected the same pattern, with Aprilia topping the table at 635 points, narrowly ahead of Ducati. The season’s story was shaped by the frequent lead swaps and a decisive late-season push that locked the championship in Marquez’s hands."
  },
  "riders": {
   "Marc Marquez": {
    "round": 22,
-   "hash": "c910c045c32e",
-   "text": "Marc Marquez topped the standings with 459 points, 40 ahead of Marco Bezzecchi. Seven race wins and ten sprint wins drove the campaign, while nine podiums added consistency. He scored 190 points in the first half and 269 later, peaking with 37 points in Hungary."
+   "version": 5,
+   "hash": "d91988dc4650",
+   "text": "Marquez sealed the title, finishing 40 points ahead of Bezzecchi. He secured 7 main race wins and left only 2 main races without points. The Hungarian weekend produced his best 37-point haul, underlining a strong finish to the campaign."
   },
   "Marco Bezzecchi": {
    "round": 22,
-   "hash": "5f4ed14f00c9",
-   "text": "Marco Bezzecchi finished second with 419 points, 40 behind Marc Marquez. He matched Marquez’s seven race wins and added thirteen podiums and two sprint wins. Scoring 186 points early and 233 later, his best weekend was Portugal with 37 points."
+   "version": 5,
+   "hash": "55e80c506850",
+   "text": "Bezzecchi finished runner-up, 40 points shy of Marquez. He logged 7 main race wins while 3 main races produced no points. The Portuguese round gave his top 37-point performance, and his consistency kept him ahead of most rivals in the latter half of the season."
   },
   "Jorge Martin": {
    "round": 22,
-   "hash": "9e262f4cce92",
-   "text": "Jorge Martin placed third with 416 points, just three behind Marco Bezzecchi. One race win and ten podiums highlighted consistency, supported by four sprint wins and four poles. He earned 208 points in each half of the season, topping his calendar at France with 37 points."
+   "version": 5,
+   "hash": "d03bb6bf8bbc",
+   "text": "Martin secured third place, 43 points behind Marquez. He claimed 1 main race win and endured 2 main races without points. The French weekend delivered his best 37-point haul, and his steady pace produced the same results throughout the campaign."
   },
   "Pedro Acosta": {
    "round": 22,
-   "hash": "27cf8a3cb5bf",
-   "text": "Pedro Acosta secured fourth place with 334 points, 125 behind Marc Marquez. He claimed one race win and eight podiums, plus two sprint wins and one pole. Scoring 148 points early and 186 later, his strongest weekend was Thailand with 32 points."
+   "version": 5,
+   "hash": "54f06518cae4",
+   "text": "Acosta finished fourth, 125 points adrift of Marquez. He captured 1 main race win while 4 main races yielded no points. The Thai weekend produced his top 32-point score, underscoring steady improvement throughout the campaign."
   },
   "Ai Ogura": {
    "round": 22,
-   "hash": "d10fd095d0f5",
-   "text": "Ai Ogura finished fifth with 325 points, 134 behind Marc Marquez. He earned one race win, four podiums and a pole, while scoring 94 sprint points and 231 main points. After a strong first half of 194 points, his form dipped to 131 later, best weekend in Netherlands with 34 points."
+   "version": 5,
+   "hash": "76ad925f2955",
+   "text": "Ogura's season slipped after the halfway point, scoring fewer points in the second half (131) than in the first (194). Despite a strong Dutch weekend delivering 34 points, he left two races without points and gained an average of 4.12 positions per race."
   },
   "Fabio Di Giannantonio": {
    "round": 22,
-   "hash": "88bfd5977719",
-   "text": "Fabio Di Giannantonio took sixth with 310 points, 149 behind Marc Marquez. One race win and three podiums came alongside two poles and 97 sprint points. He accumulated 184 points early, 126 later, and his top weekend was Catalonia with 32 points."
+   "version": 5,
+   "hash": "8940a1e0ceb6",
+   "text": "Di Giannantonio shone in sprints, ranking 4 on points while dropping to 7 in the main races. He loses 2.1 positions per race on average, and the second half of the season slowed to 126 points, reflecting a dip after a stronger start."
   },
   "Raul Fernandez": {
    "round": 22,
-   "hash": "ca0c354c38c9",
-   "text": "Raul Fernandez ended seventh with 308 points, 151 behind Marc Marquez. Two race wins and eight podiums, plus two sprint wins and a pole, added depth. He posted 159 points in the first half and 149 later, matching his best weekend in Netherlands with 32 points."
+   "version": 5,
+   "hash": "fc4637de6824",
+   "text": "Fernandez kept a steady rhythm all season, never varying his pace. He proved stronger in the main races, ranking 6 on points versus 8 in sprints. A Dutch weekend yielded 32 points, and his final four rounds lifted him to 3 on points, outpacing his championship slot."
   },
   "Alex Marquez": {
    "round": 22,
-   "hash": "a80b8451d132",
-   "text": "Finishing eighth with 208 points, Alex Marquez stayed 251 points off the leader. One race win, three podiums and a sprint win highlighted the year, while six main races yielded no score. The second half improved, adding 121 points versus 87 early, and averaged +2.44 positions per race."
+   "version": 5,
+   "hash": "d97491a6a2bb",
+   "text": "Marquez turned the tide after the halfway mark, improving to 121 points compared with 87 earlier. He climbs an average of 2.44 positions per race, and his Spanish weekend delivered 25 points, highlighting a late-season surge."
   },
   "Francesco Bagnaia": {
    "round": 22,
-   "hash": "3cbe2dba874a",
-   "text": "Francesco Bagnaia ended ninth with 173 points, 286 back from the champion. He earned four podiums and a sprint win but no race victories. After a strong first half of 143 points, only 30 came later. He averaged +2 positions and out‑qualified teammate Marc Marquez despite a points gap."
+   "version": 5,
+   "hash": "6924b510af39",
+   "text": "Bagnaia finished the season 9 overall, but only 4 main-race podiums highlight Bagnaia's pace. Bagnaia endured 8 races without points and saw Bagnaia's form collapse, scoring just 30 points after the midway break compared with a strong first half. Consistency remained elusive."
   },
   "Enea Bastianini": {
    "round": 22,
-   "hash": "ef15e7e2061d",
-   "text": "Enea Bastianini placed tenth, scoring 167 points and sitting 292 behind the leader. No wins or podiums came, yet he gathered 30 sprint points and 137 main points. The season flipped, with 91 points in the latter half versus 76 early, and he improved +5.5 positions from grid to finish on average."
+   "version": 5,
+   "hash": "1b339dedb82b",
+   "text": "Bastianini closed the year 10 in the standings, yet Bastianini's strength lay in the main races where Bastianini ranked 8 among point-scorers. Only 2 outings yielded no points, and the latter half produced a surge of 91 points versus a modest first half."
   },
   "Fermin Aldeguer": {
    "round": 22,
-   "hash": "a676e0d9a317",
-   "text": "Fermin Aldeguer finished eleventh with 148 points, 311 shy of the champion. He claimed one podium but no wins, adding 22 sprint points and 126 main points. His season was balanced, 76 points each half, and he gained +3.21 positions on average, beating teammate Alex Marquez in qualifying."
+   "version": 5,
+   "hash": "b97448dfad34",
+   "text": "Aldeguer finished the campaign 11th, highlighted by a 1 podium that proved Aldeguer's peak. Consistency showed as Aldeguer never strayed from a steady pace, yet 2 races produced no points. The best weekend delivered 20 points in Catalonia, underscoring a modest but reliable effort."
   },
   "Brad Binder": {
    "round": 22,
-   "hash": "2d42d0ab32fb",
-   "text": "Brad Binder took twelfth place with 129 points, 330 behind the leader. He earned no wins or podiums, collecting 21 sprint points and 108 main points. Points were evenly split, 64 early and 65 later, and he improved +4.67 positions per race on average."
+   "version": 5,
+   "hash": "bdbdf6a1df32",
+   "text": "Binder ended the year 12th, yet victories remained elusive. Throughout the season Binder consistently missed points in 4 races, while a steady pace produced a peak of 13 points in Thailand. The average gain of 4.67 grid spots per race highlighted Binder's upward trajectory despite the challenges."
   },
   "Luca Marini": {
    "round": 22,
-   "hash": "e872ac8c1497",
-   "text": "Luca Marini ended thirteenth with 125 points, 334 off the champion. He secured no wins or podiums, scoring 7 sprint points and 118 main points. A stronger first half gave 79 points versus 46 later, and he gained +4.45 positions on average from grid to finish."
+   "version": 5,
+   "hash": "8621ffdd5d69",
+   "text": "Marini ended the season positioned 13 overall. He never finished a main race he started without points, yet his average climb of 4.45 places per race highlights strong racecraft. The second half of the campaign delivered only 46 points compared with 79 in the opening half, marking a clear dip."
   },
   "Fabio Quartararo": {
    "round": 22,
-   "hash": "e39aa684e4b2",
-   "text": "Fabio Quartararo placed fourteenth with 87 points, 372 behind the leader. He recorded no wins or podiums, tallying 17 sprint points and 70 main points. After 55 points in the first half, only 32 came later, and he improved just +0.28 positions per race on average."
+   "version": 5,
+   "hash": "7311d655ada4",
+   "text": "Quartararo closed the year in 14 place. He endured 8 main races without points, and the second segment of the season produced only 32 points against 55 in the first half, underscoring a noticeable slowdown after a strong start."
+  },
+  "Diogo Moreira": {
+   "round": 22,
+   "version": 5,
+   "hash": "d7125008cdca",
+   "text": "Moreira finished the campaign in 15 place. He recorded 8 main races without points, and the latter half yielded only 34 points compared with 48 in the opening half, highlighting a dip in form despite a respectable overall standing."
+  },
+  "Franco Morbidelli": {
+   "round": 22,
+   "version": 5,
+   "hash": "73b4be229686",
+   "text": "Morbidelli wrapped the season in 16 place. He suffered 4 main races without points, and the second half produced only 25 points against 46 in the first half, reflecting a clear decline despite a solid top-sixteen finish."
+  },
+  "Johann Zarco": {
+   "round": 22,
+   "version": 5,
+   "hash": "b8b620bd61b8",
+   "text": "Zarco kept a steady rhythm all season, never breaking into wins or podiums. He proved stronger in sprint points, ranking 13th, while five main races left him empty-handed. The Qatar weekend delivered his peak haul of 12 points, yet he typically lost 1.2 positions per race."
+  },
+  "Joan Mir": {
+   "round": 22,
+   "version": 5,
+   "hash": "7a17364e0f80",
+   "text": "Mir struggled to convert grid spots into results, gaining 1.83 places per race on average. Ten main events ended without points, and the second half produced only 13 points versus the first. His best haul came in Czechia with 11 points."
+  },
+  "Jack Miller": {
+   "round": 22,
+   "version": 5,
+   "hash": "fea85b56c639",
+   "text": "Miller finished the year in 19th place with a modest record – no wins, podiums or poles. He endured 11 races without points and saw his points drop to 15 in the second half, after a highlight of 8 points at Hungary."
+  },
+  "Alex Rins": {
+   "round": 22,
+   "version": 5,
+   "hash": "b5c383733de0",
+   "text": "Rins turned his pace into progress, climbing an average of 3.94 places each race. Nine main events ended without points, and the second half fell to 10 points after a stronger start. His strongest weekend came in the Netherlands, netting 7 points."
+  },
+  "Iker Lecuona": {
+   "round": 22,
+   "version": 5,
+   "hash": "dcd3b8e61ddc",
+   "text": "Lecuona ended the campaign in 21st, still searching for a win, podium or pole. After only 2 point-free races, he turned the season around, climbing from 9 points in Hungary to 16 in the latter half, showing clear improvement."
+  },
+  "Toprak Razgatlioglu": {
+   "round": 22,
+   "version": 5,
+   "hash": "8877b0294c29",
+   "text": "Razgatlioglu finished the season in 22nd, without a win, podium or pole. He endured 10 point-free races and his form slipped, managing only 6 points in the latter half after a stronger start, with his best haul of 5 at Hungary."
+  },
+  "Maverick Viñales": {
+   "round": 22,
+   "version": 5,
+   "hash": "e07f1d9d3c4c",
+   "text": "Viñales closed the year in 23rd, still lacking a win, podium or pole. He had 5 races with no score and his tally fell to 7 points in the second half after a better opening, while his top weekend delivered 5 points at Catalonia."
+  },
+  "Pol Espargaro": {
+   "round": 22,
+   "version": 5,
+   "hash": "abe284d195d6",
+   "text": "Espargaro managed to improve his racecraft despite lacking wins, podiums or poles. Leaving 3 main races without points, he still extracted a best weekend in Valencia with 6 points. Gaining an average of 1.17 positions per race shows steady progress in a tough field, while his 24th place reflects the challenges."
+  },
+  "Augusto Fernandez": {
+   "round": 22,
+   "version": 5,
+   "hash": "8d348e5736fa",
+   "text": "Fernandez showed resilience after a winless, podium-less season. He endured 4 main races without points but managed a best weekend in Catalonia that delivered 4 points. Gaining an average of 3 positions per race indicates his ability to climb the field, even as his 25th place underscores the difficulty."
+  },
+  "Somkiat Chantra": {
+   "round": 22,
+   "version": 5,
+   "hash": "623ca032529d",
+   "text": "Chantra fought through a season without wins, podiums or poles, yet his best effort came in Japan where he collected 3 points. Finishing 26th highlights the uphill battle he faced, but the Japanese result proves he can still extract value from a race."
+  },
+  "Takaaki Nakagami": {
+   "round": 22,
+   "version": 5,
+   "hash": "38fa7a26a58f",
+   "text": "Nakagami endured a winless, podium-less campaign, but his highlight arrived in Austria with a 3-point haul. Ending the season 27th shows the difficulty of breaking through, yet that Austrian weekend demonstrates he can still capitalize when conditions align."
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-22T23:03:02Z"
+ "updated": "2026-12-22T23:39:42Z"
 }
