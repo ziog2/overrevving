@@ -244,6 +244,13 @@ async function main() {
         gpShortNames.forEach(gp => { riderMatrix[r][gp] = { spr: 0.0, rac: 0.0 }; });
       });
 
+      // Rounds ridden for another team than the one of the standings (replacements, sponsor names)
+      const otherTeams = {};
+      const noteTeam = (name, gp, c) => {
+        const team = String(pickName(own(c, 'team')) || pickName(own(c, 'team_name'))).trim();
+        if (team && team !== (riderInfo[name] || {}).team) (otherTeams[name] = otherTeams[name] || {})[gpShortNames.indexOf(gp)] = team;
+      };
+
       for (const shortName of gpShortNames) {
         const evId = gpEventsMap[shortName];
         if (!evId) continue;
@@ -270,6 +277,7 @@ async function main() {
                 gpShortNames.forEach(gp => { riderMatrix[name][gp] = { spr: 0.0, rac: 0.0 }; });
               }
               riderMatrix[name][shortName].spr = ptsVal;
+              noteTeam(name, shortName, c);
             }
           } catch(e) {}
         }
@@ -289,6 +297,7 @@ async function main() {
                 gpShortNames.forEach(gp => { riderMatrix[name][gp] = { spr: 0.0, rac: 0.0 }; });
               }
               riderMatrix[name][shortName].rac = ptsVal;
+              noteTeam(name, shortName, c);
             }
           } catch(e) {}
         }
@@ -306,6 +315,7 @@ async function main() {
         cleanRiders.push({
           name: name,
           ...(riderInfo[name] || {}),
+          ...(otherTeams[name] ? { other_teams: otherTeams[name] } : {}), // round index -> team
           pts: Number.isInteger(officialTotal) ? officialTotal : officialTotal,
           history: totHist,
           sprint_pts: Number.isInteger(sprPts) ? sprPts : sprPts,

@@ -64,7 +64,7 @@ def season_standings(cls, cat, season_uuid, rounds):
             r = riders[name] = {
                 "name": name, "team": "", "manufacturer": "", "number": rd.get("number"),
                 "nat": ((rd.get("country") or {}).get("iso") or ""),
-                "history": [0] * n, "sprint_history": [0] * n, "long_history": [0] * n,
+                "history": [0] * n, "sprint_history": [0] * n, "long_history": [0] * n, "teams": {},
             }
         team = (c.get("team") or {}).get("name") or ""
         man = (c.get("constructor") or {}).get("name") or ""
@@ -97,6 +97,7 @@ def season_standings(cls, cat, season_uuid, rounds):
             best_by_man = {}
             for c in classification(sess["id"], cat):
                 r = rider(c)
+                r["teams"][str(i)] = r["team"]
                 pts = c.get("points") or 0
                 if not pts:
                     continue
@@ -140,6 +141,10 @@ def season_standings(cls, cat, season_uuid, rounds):
     for r in rows:
         out_rows.append({k: r[k] for k in ("name", "team", "manufacturer", "number", "nat", "pts", "history",
                                            "sprint_pts", "sprint_history", "long_pts", "long_history")})
+        # Rounds ridden for another team than the last one: round index -> team
+        other = {i: t for i, t in r["teams"].items() if t != r["team"]}
+        if other:
+            out_rows[-1]["other_teams"] = other
     constructors = [{"name": k.upper(), "pts": v} for k, v in sorted(man_pts.items(), key=lambda x: -x[1])]
     teams = [{"name": k, "pts": v} for k, v in sorted(team_pts.items(), key=lambda x: -x[1]) if k]
     return out_rows, constructors, teams
