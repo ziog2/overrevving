@@ -174,13 +174,13 @@ def main():
         ins("round_points", rows)
 
     st = load(os.path.join(DATA, "standings_latest.json"), {})
-    cal = (calendar_io.load_calendar(SEASON).get("series") or {})
     # Supercross live standings belong to their own season (sx_season)
-    live_year = {sid: (int(st.get("sx_season") or SEASON) if sid.startswith("sx") else SEASON) for sid in SERIES}
+    # and every other championship changes year at its own first race
+    live_year = {sid: (int(st.get("sx_season") or SEASON) if sid.startswith("sx") else calendar_io.series_season(sid)) for sid in SERIES}
     for sid in SERIES:
         y = live_year[sid]
         add_standings(y, sid, st.get(sid) or [], st.get(sid + "_constructors"), st.get(sid + "_teams"),
-                      cal.get(sid, []) if y == SEASON else (calendar_io.load_calendar(y).get("series") or {}).get(sid, []))
+                      (calendar_io.load_calendar(y).get("series") or {}).get(sid, []))
     for sid in SERIES:
         for path in sorted(glob.glob(os.path.join(DATA, sid, "[0-9][0-9][0-9][0-9].json"))):
             doc = load(path, {}) or {}

@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calendar_io  # noqa: E402
 
 BASE_DIR = calendar_io.BASE_DIR
-SEASON_YEAR = int(calendar_io.load_season()["year"])
+SEASON = calendar_io.load_season()
 OUT = os.path.join(BASE_DIR, "data", "home.json")
 RACES_PER_SERIES = 3
 TESTS = 3
@@ -75,7 +75,8 @@ def next_events(now):
 
 def grid_winners(cat):
     """Winners of the latest round with a result: (year, round number, [(label, rider)])."""
-    for year in (SEASON_YEAR, SEASON_YEAR - 1):
+    current = calendar_io.series_season(cat, SEASON)
+    for year in (current, current - 1):
         g = load(f"data/grid/{year}/{cat}.json")
         if not g:
             continue
@@ -120,7 +121,8 @@ def latest_winners():
         url = f"event_sbk.html?year={year}&round={rnd['code']}"
         cards.append({"id": f"sbk-{year}-{num}", "name": cal.get("name") or rnd["name"], "date": cal.get("date"),
                       "rows": [{"series": "sbk", "label": f"SBK R{p + 1}", "name": n, "url": url} for p, n in zip(parts, names)]})
-    for year in (SEASON_YEAR, SEASON_YEAR - 1):
+    current = calendar_io.series_season("f1", SEASON)
+    for year in (current, current - 1):
         f1 = load(f"data/f1/{year}_season.json") or {}
         done = [r for r in f1.get("rounds", []) if (f1.get("results", {}).get(str(r["round"])) or {}).get("R")]
         if not done:

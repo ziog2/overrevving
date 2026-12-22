@@ -510,7 +510,7 @@ function noData(msg) {
 
 async function initSbkEventPage() {
   var params = new URLSearchParams(location.search);
-  var year = params.get('year') || await siteSeasonYear();
+  var year = params.get('year') || await siteSeasonYear('sbk');
   SBK_YEAR = year;
   var cal = await loadSeasonCalendar(year);
   SBK_ROUNDS = ((cal && cal.series && cal.series.sbk) || []).filter(function (r) { return r.code; });

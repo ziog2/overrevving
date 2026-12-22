@@ -149,19 +149,16 @@ def build_sbk(year, standings):
 
 
 def main():
-    year = int(calendar_io.load_season()["year"])
-    cal = calendar_io.load_calendar(year)
+    season = calendar_io.load_season()
     st = read(os.path.join(BASE_DIR, "data", "standings_latest.json"), {}) or {}
-    out = {"season": year}
+    grids = []
     for cls in ("motogp", "moto2", "moto3"):
-        g = build_moto(year, cls, cal, st.get(cls, []))
-        if g:
-            out[cls] = g
-    g = build_sbk(year, st.get("sbk", []))
-    if g:
-        out["sbk"] = g
-    for cat, grid in out.items():
-        if cat == "season":
+        year = calendar_io.series_season(cls, season)
+        grids.append((cls, year, build_moto(year, cls, calendar_io.load_calendar(year), st.get(cls, []))))
+    year = calendar_io.series_season("sbk", season)
+    grids.append(("sbk", year, build_sbk(year, st.get("sbk", []))))
+    for cat, year, grid in grids:
+        if not grid:
             continue
         grid = {"season": year, "category": cat, **grid}
         path = os.path.join(BASE_DIR, "data", "grid", str(year), f"{cat}.json")

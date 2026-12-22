@@ -20,7 +20,9 @@ import re
 import sys
 import time
 import urllib.request
+from datetime import date, datetime, timedelta, timezone
 from html import unescape
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calendar_io  # noqa: E402
@@ -28,7 +30,8 @@ import calendar_io  # noqa: E402
 BASE_DIR = calendar_io.BASE_DIR
 DATA_DIR = os.path.join(BASE_DIR, "data")
 STANDINGS_PATH = os.path.join(DATA_DIR, "standings_latest.json")
-SEASON_YEAR = int(calendar_io.load_season()["year"])
+# Season in progress of each championship (series_rollover.py)
+SEASON = calendar_io.load_season()
 
 UA = "Mozilla/5.0 (compatible; overrevving-updater/1.0; +https://overrevving.it)"
 SBK_API = "https://api.wsbk.pulselive.com"
@@ -115,7 +118,7 @@ def rel_id(item, key):
 def update_sbk(standings, calendar_doc, year=None):
     """WorldSBK of `year` (default: the season in progress). Also used by
     backfill_sbk.py to load past seasons."""
-    year = year or SEASON_YEAR
+    year = year or calendar_io.series_season("sbk", SEASON)
     rounds = http(f"{SBK_API}/wsbk-events/v1/seasons/{year}/rounds").get("data", [])
     rounds = sorted(rounds, key=lambda r: r["attributes"].get("sequence_order") or 0)
     if not rounds:
@@ -328,26 +331,43 @@ def parse_mx_standings(html):
     return riders, makers
 
 
-def update_mx(standings, calendar_doc, next_docs):
+MX_MAX_POINTS = 60   # most points of a rider in a Grand Prix (qualifying race included)
+
+
+def mx_page_is_season(riders, stored, year, rounds):
+    """The standings page has no year and moves to the new season on its own day:
+    tell from the leader's points whether it still shows / already shows `year`."""
+    leader = riders[0].get("pts") or 0
+    today = datetime.now(timezone.utc).date().isoformat()
+    started = sum(1 for r in rounds if str(year) <= str(r.get("date")) and
+                  (date.fromisoformat(r["date"]) - timedelta(days=2)).isoformat() <= today)
+    if rounds and leader > started * MX_MAX_POINTS:
+        return False   # more points than the rounds so far can give: season before
+    # Points only grow during a season: far fewer than stored means the next one
+    return leader > 0 and leader >= 0.8 * ((stored or [{}])[0].get("pts") or 0)
+
+
+def update_mx(standings, calendars):
+    """calendars(year) -> calendar document of that year, saved by main()."""
     ok = False
     for cid in ("mxgp", "mx2"):
+        season = calendar_io.series_season(cid, SEASON)
         try:
             year, rows = parse_mx_calendar(http(f"https://mxgpresults.com/{cid}/calendar", as_json=False))
-            if rows and year == SEASON_YEAR:
-                calendar_doc["series"][cid] = rows
-            elif rows and year and year > SEASON_YEAR:
-                # Calendar of next season already published: keep it ready for the rollover
-                nd = next_docs.setdefault(year, calendar_io.load_calendar(year))
-                nd.setdefault("series", {})[cid] = rows
+            if rows and year and year >= season:   # the next season is published early
+                calendars(year).setdefault("series", {})[cid] = rows
             print(f"✓ {cid.upper()}: calendario {year} ({len(rows)} round)")
         except Exception as e:  # noqa: BLE001
             print(f"{cid} calendario:", e)
         try:
             riders, makers = parse_mx_standings(http(f"https://mxgpresults.com/{cid}/standings", as_json=False))
-            if riders:
+            rounds = calendars(season).get("series", {}).get(cid, [])
+            if riders and mx_page_is_season(riders, standings.get(cid), season, rounds):
                 standings[cid] = riders
-            if makers:
-                standings[cid + "_constructors"] = makers
+                if makers:
+                    standings[cid + "_constructors"] = makers
+            elif riders:
+                print(f"{cid} classifica: la pagina mostra un'altra stagione, dati {season} mantenuti")
             ok = True
         except Exception as e:  # noqa: BLE001
             print(f"{cid} classifica:", e)
@@ -364,23 +384,26 @@ def update_mx(standings, calendar_doc, next_docs):
 def main():
     standings = load_json(STANDINGS_PATH, {})
     before = json.dumps(standings, sort_keys=True)
-    cal_doc = calendar_io.load_calendar(SEASON_YEAR)
-    cal_doc.setdefault("series", {})
-    next_docs = {}
+    docs = {}
 
-    for name, fn in (("SBK", lambda: update_sbk(standings, cal_doc)),
-                     ("MX", lambda: update_mx(standings, cal_doc, next_docs))):
+    def calendars(year):
+        if year not in docs:
+            docs[year] = calendar_io.load_calendar(year)
+            docs[year].setdefault("series", {})
+        return docs[year]
+
+    for name, fn in (("SBK", lambda: update_sbk(standings, calendars(calendar_io.series_season("sbk", SEASON)))),
+                     ("MX", lambda: update_mx(standings, calendars))):
         try:
             fn()
         except Exception as e:  # noqa: BLE001
             print(f"⚠ {name}: {e} (dati precedenti mantenuti)")
 
-    if calendar_io.save_calendar(cal_doc):
-        print("✓ Calendario aggiornato")
-    for doc in next_docs.values():
+    for doc in docs.values():
         if calendar_io.save_calendar(doc):
-            print(f"✓ Calendario {doc['year']} (prossima stagione) aggiornato")
+            print(f"✓ Calendario {doc['year']} aggiornato")
     if json.dumps(standings, sort_keys=True) != before:
+        standings["_updated"] = datetime.now(ZoneInfo("Europe/Rome")).strftime("%Y-%m-%d %H:%M:%S") + " · Auto-update"
         with open(STANDINGS_PATH, "w", encoding="utf-8") as f:
             json.dump(standings, f, ensure_ascii=False, indent=2)
         print("✓ data/standings_latest.json aggiornato")

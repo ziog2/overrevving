@@ -23,7 +23,8 @@ import calendar_io  # noqa: E402
 
 BASE_DIR = calendar_io.BASE_DIR
 SITE_URL = "https://overrevving.it"
-SEASON_YEAR = int(calendar_io.load_season()["year"])
+SEASON = calendar_io.load_season()
+SEASON_YEAR = int(SEASON["year"])
 TODAY = date.today().isoformat()
 MOTOGP_PAGES = {"motogp": "event.html", "moto2": "event_moto2.html", "moto3": "event_moto3.html"}
 
@@ -40,7 +41,7 @@ def seasons():
     years = []
     for p in glob.glob(os.path.join(BASE_DIR, "data", "calendars", "*.json")):
         name = os.path.splitext(os.path.basename(p))[0]
-        if name.isdigit() and int(name) <= SEASON_YEAR:
+        if name.isdigit() and int(name) <= calendar_io.latest_season(SEASON):
             years.append(int(name))
     return sorted(years, reverse=True)
 
@@ -78,11 +79,10 @@ def build():
                 urls.append((f"f1_event.html?year={year}&round={r['round']}", day(r.get("date"))))
 
     # standings of past seasons (the current one is listed above without ?year)
+    pages = (("motogp", "motogp.html?"), ("moto2", "category.html?cat=moto2&"), ("moto3", "category.html?cat=moto3&"),
+             ("sbk", "category.html?cat=sbk&"), ("f1", "f1.html?"))
     for year in seasons():
-        if year != SEASON_YEAR:
-            urls += [(f"motogp.html?year={year}", None), (f"category.html?cat=moto2&year={year}", None),
-                     (f"category.html?cat=moto3&year={year}", None), (f"category.html?cat=sbk&year={year}", None),
-                     (f"f1.html?year={year}", None)]
+        urls += [(f"{page}year={year}", None) for cat, page in pages if year < calendar_io.series_season(cat, SEASON)]
     # static results pages (build_results_pages.py): lastmod = date of their last change in content
     for p in sorted(glob.glob(os.path.join(BASE_DIR, "results", "**", "*.html"), recursive=True)):
         rel = os.path.relpath(p, BASE_DIR).replace(os.sep, "/")

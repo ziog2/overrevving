@@ -56,6 +56,8 @@ jobs:
       - name: Controlla se è iniziata una nuova stagione (cambio anno automatico)
         run: |
           node .github/scripts/season_rollover.js
+          # SBK, MXGP, MX2 e F1 cambiano anno alla loro prima gara, non con la MotoGP
+          python3 .github/scripts/series_rollover.py
 
       - name: Scarica ed estrai classifiche da PDF Dorna e API
         run: |

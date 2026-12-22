@@ -550,47 +550,30 @@ function getJsonOrNull(url) {
   return fetch(url, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 }
 
-// Standings of `year` in the layout of data/standings_latest.json.
+// Season in progress of a championship: each one changes year at its own first
+// race (data/season.json "series"); Supercross follows its standings (sx_season).
+let SX_SEASON = '';
+function seriesSeason(id) { return SX_IDS.includes(id) ? SX_SEASON || CURRENT_SEASON : siteSeriesSeason(SEASON_INFO, id); }
+
+// Standings of `year` in the layout of data/standings_latest.json. For each championship:
 //   season in progress -> data/standings_latest.json
 //   past seasons       -> final standings in data/<category>/<year>.json
-// Supercross runs January-May, so its live standings (sx_season) can belong to a
-// different year than the rest: they are used only for their own season.
+//   not started yet, or without points -> final standings of the year before
+// rec._years[id] = season of the standings shown.
 async function standingsFor(year) {
   const latest = await getJsonOrNull('data/standings_latest.json?t=' + Date.now());
   if (!latest && year === CURRENT_SEASON) throw new Error('Failed to load standings data');
-  let rec;
-  if (year === CURRENT_SEASON) rec = { ...latest };
-  else rec = await loadSeasonRecord(year, CATEGORIES.map(c => c.id));
-  const sxLive = latest && String(latest.sx_season || CURRENT_SEASON) === year;
-  const sxPast = sxLive ? [] : await Promise.all(SX_IDS.map(id => getJsonOrNull(`data/${id}/${year}.json`)));
-  SX_IDS.forEach((id, i) => {
-    if (sxLive) { rec[id] = latest[id] || []; rec[id + '_constructors'] = latest[id + '_constructors'] || []; }
-    else if (year === CURRENT_SEASON) { rec[id] = (sxPast[i] && sxPast[i].riders) || []; }
-  });
-  if (year < CURRENT_SEASON) return rec;
-  if (year > CURRENT_SEASON) rec._updated = (latest && latest._updated) || '';
-
-  // Season just begun: a championship keeps its final standings of the year
-  // before until its own first points. rec._years[id] = season of the standings shown.
-  rec._years = {};
-  SX_IDS.forEach(id => { if (sxLive) rec._years[id] = year; });
-  const calendar = ((await loadSeasonCalendar(year)) || {}).series || {};
-  // Points that can come from the rounds started so far (62 at most per weekend).
-  // The sources switch to the new season on different days: more points than that
-  // are still the final standings of the year before.
-  const isNewSeason = (id, riders) => {
-    if (!calendar[id] || !calendar[id].length) return year === CURRENT_SEASON;
-    const started = calendar[id].filter(e => new Date(e.date + 'T00:00:00') - 2 * 864e5 < Date.now()).length;
-    return riders[0].pts <= started * 62;
-  };
+  SX_SEASON = String((latest && latest.sx_season) || '');
+  const rec = { _years: {}, _updated: (latest && latest._updated) || '' };
+  const ridersOf = async (id, y) => (y > seriesSeason(id) ? []
+    : y === seriesSeason(id) ? (latest && latest[id]) || []
+    : ((await getJsonOrNull(`data/${id}/${y}.json`)) || {}).riders || []);
   await Promise.all(CATEGORIES.map(async ({ id }) => {
-    if (rec._years[id]) return;
-    const live = SX_IDS.includes(id) ? [] : (latest && latest[id]) || [];
-    const hasPoints = live.some(r => r.pts > 0);
-    if (hasPoints && isNewSeason(id, live)) { rec[id] = live; return; }
+    rec._years[id] = year;
+    rec[id] = await ridersOf(id, year);
+    if (year < CURRENT_SEASON || rec[id].some(r => r.pts > 0)) return;
     const prev = String(year - 1);
-    const doc = hasPoints ? null : await getJsonOrNull(`data/${id}/${prev}.json`);
-    const riders = hasPoints ? live : (doc && doc.riders) || [];
+    const riders = await ridersOf(id, prev);
     if (riders.length) { rec[id] = riders; rec._years[id] = prev; }
   }));
   return rec;
@@ -656,7 +639,7 @@ function renderAll(all) {
   CATEGORIES.forEach(cat => {
     const riders = all[cat.id] || [];
     const colYear = columnYear(cat.id);
-    const colPast = colYear < CURRENT_SEASON;
+    const colPast = colYear < seriesSeason(cat.id);
     const col = document.createElement('div');
     col.className = 'column ' + cat.cls;
     let rows = '';

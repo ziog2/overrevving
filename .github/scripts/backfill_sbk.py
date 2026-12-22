@@ -98,7 +98,7 @@ def update_sbk_checked(standings, cal, year):
 
 def main():
     years = [int(y) for y in sys.argv[1:]]
-    current = int(calendar_io.load_season()["year"])
+    current = calendar_io.series_season("sbk")
     failed = []
     for year in years:
         if year >= current:

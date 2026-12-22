@@ -342,7 +342,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     F1.chartDefaults();
     bind();
-    siteSeasonYear().then(function (y) {
+    siteSeasonYear('f1').then(function (y) {
       YEAR = y; showSeasonYear(y);
       renderSeasonPicker(document.getElementById('season-picker'), 'f1', y);
       return load();

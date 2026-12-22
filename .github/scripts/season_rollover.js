@@ -249,11 +249,13 @@ async function main() {
   }
 
   // 4. Switch
-  // The season that ends joins the archive of seasons shown by the season selector.
+  // The season that ends joins the archive of seasons in series_rollover.py, which
+  // also keeps the season of each championship ("series").
   const archive = { ...(season.archive || {}) };
-  if (!TARGET) archive[String(season.year)] = ['motogp', 'moto2', 'moto3', 'sbk', 'f1', 'mxgp', 'mx2', 'sx450', 'sx250e', 'sx250w'];
   delete archive[String(nextYear)];
-  fs.writeFileSync(SEASON_FILE, JSON.stringify({ ...season, year: nextYear, motogp_season_uuid: next.id, archive }, null, 2) + '\n');
+  const switched = { ...season, year: nextYear, motogp_season_uuid: next.id, archive };
+  if (TARGET) delete switched.series;   // temporary copy: every script works on that year
+  fs.writeFileSync(SEASON_FILE, JSON.stringify(switched, null, 2) + '\n');
   console.log(`✓ data/season.json → ${nextYear}`);
 }
 

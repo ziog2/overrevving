@@ -28,7 +28,7 @@ import calendar_io  # noqa: E402
 
 BASE_DIR = calendar_io.BASE_DIR
 SITE = "https://overrevving.it"
-SEASON_YEAR = int(calendar_io.load_season()["year"])
+SEASON = calendar_io.load_season()
 MOTO_CLASSES = [("motogp", "MotoGP", "event.html", "#c0392b"),
                 ("moto2", "Moto2", "event_moto2.html", "#d35400"),
                 ("moto3", "Moto3", "event_moto3.html", "#27ae60")]
@@ -228,7 +228,7 @@ SITE_LINKS = """<nav class="site-links" aria-label="Site">
 
 
 def standings_href(year, kind):
-    q = "" if year == SEASON_YEAR else f"year={year}"
+    q = "" if year == calendar_io.series_season(kind, SEASON) else f"year={year}"
     base = {"motogp": "/motogp.html", "moto2": "/category.html?cat=moto2", "moto3": "/category.html?cat=moto3",
             "sbk": "/category.html?cat=sbk", "f1": "/f1.html"}[kind]
     return base + (("&" if "?" in base else "?") + q if q else "")
@@ -705,7 +705,8 @@ def season_hub(year, moto, sbk, f1):
     body = [f'<p class="res-intro">Every {year} race result on Overrevving: winners of each MotoGP, Moto2 and Moto3 Grand Prix, '
             f'every WorldSBK round and every Formula 1 Grand Prix, with links to the full classification and the lap-by-lap analysis.</p>']
     std = "".join(f'<a class="page-link" href="{standings_href(year, k)}">{l} {year} standings</a>'
-                  for k, l in (("motogp", "MotoGP"), ("moto2", "Moto2"), ("moto3", "Moto3"), ("sbk", "WorldSBK"), ("f1", "Formula 1")))
+                  for k, l in (("motogp", "MotoGP"), ("moto2", "Moto2"), ("moto3", "Moto3"), ("sbk", "WorldSBK"), ("f1", "Formula 1"))
+                  if year <= calendar_io.series_season(k, SEASON))
     body.append(f'<div class="res-links">{std}</div>')
 
     def w(row):
@@ -754,7 +755,8 @@ def archive(summary):
             f'{min(ALL_YEARS)}, with winners, full classifications, pole positions, fastest laps and links to the lap-by-lap analysis.</p>']
     for y in ALL_YEARS:
         m, s, f = summary[y]
-        std = " · ".join(f'<a href="{standings_href(y, k)}">{l}</a>' for k, l in (("motogp", "MotoGP"), ("moto2", "Moto2"), ("moto3", "Moto3"), ("sbk", "WorldSBK"), ("f1", "F1")))
+        std = " · ".join(f'<a href="{standings_href(y, k)}">{l}</a>' for k, l in (("motogp", "MotoGP"), ("moto2", "Moto2"), ("moto3", "Moto3"), ("sbk", "WorldSBK"), ("f1", "F1"))
+                         if y <= calendar_io.series_season(k, SEASON))
         gps = " · ".join(f'<a href="/{p["path"]}">{esc(e["name"])}</a>' for e, p in m)
         sbks = " · ".join(f'<a href="/{p["path"]}">{esc(e["name"])}</a>' for e, p in s)
         f1s = " · ".join(f'<a href="/{p["path"]}">{esc(e["r"].get("name") or e["name"])}</a>' for e, p in f)
@@ -773,7 +775,7 @@ def seasons():
     ys = []
     for p in glob.glob(os.path.join(BASE_DIR, "data", "calendars", "*.json")):
         n = os.path.splitext(os.path.basename(p))[0]
-        if n.isdigit() and int(n) <= SEASON_YEAR and os.path.isdir(os.path.join(BASE_DIR, "data", "rounds", n)):
+        if n.isdigit() and int(n) <= calendar_io.latest_season(SEASON) and os.path.isdir(os.path.join(BASE_DIR, "data", "rounds", n)):
             ys.append(int(n))
     return sorted(ys, reverse=True)
 
