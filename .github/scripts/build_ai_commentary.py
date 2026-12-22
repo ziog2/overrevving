@@ -42,11 +42,11 @@ DATA = os.path.join(calendar_io.BASE_DIR, "data")
 KEY = os.environ.get("GROQ_API_KEY", "").strip()
 URL = os.environ.get("AI_API_URL", "https://api.groq.com/openai/v1/chat/completions")
 MODEL = os.environ.get("AI_MODEL") or "openai/gpt-oss-120b"
-MAX_REQUESTS = 14
+MAX_REQUESTS = 20
 TOKENS_PER_MINUTE = 8000
-VERSION = 3  # raise it when the prompts or the facts change: every text is written again
+VERSION = 4  # raise it when the prompts or the facts change: every text is written again
 MAX_TRIES = 3
-BATCH = 7
+BATCH = 4
 LABELS = {"motogp": "MotoGP", "moto2": "Moto2", "moto3": "Moto3", "sbk": "WorldSBK"}
 
 SYSTEM = (
@@ -55,8 +55,10 @@ SYSTEM = (
     "most, link them and say what they mean. Use ONLY the facts given: no outside knowledge (nationality, home race, "
     "age, experience, injuries, transfers) and no causes that are not in the facts. When you compare riders, keep the "
     "comparison exactly as the facts state it. Never calculate new numbers: every figure you write must appear in the "
-    "facts, as digits. At most four figures per text. Never use he, him, his, she or her: repeat the surname. Plain, "
-    "lively sentences, no emojis, no markdown, no headings."
+    "facts, as digits. At most four figures per text. Repeat the surname instead of using pronouns. Plain, lively "
+    "sentences, no emojis, no markdown, no headings. Example of the style, on an invented rider: 'Smith qualified like "
+    "a front-runner and raced like a midfielder. Beating team-mate Brown on Saturdays never turned into points, and "
+    "the second part of the season brought far fewer than the first.'"
 )
 CHECKER = (
     "You are a strict fact checker for a motorcycle racing site. For each text list every statement that the facts "
@@ -175,7 +177,7 @@ def facts(cat, year, live):
             run[r["name"]] += h[k] if k < len(h) else 0
         top = max(run, key=run.get)
         if not leaders or leaders[-1][0] != top:
-            leaders.append((top, names[k]))
+            leaders.append((top, f"{names[k]} (round {k + 1})"))
     general = [status, "Best riders:"] + top6
     if len(leaders) > 1:
         led = "; ".join(f"{n} from {g}" for n, g in leaders)
@@ -196,7 +198,6 @@ def numbers(text):
 
 
 OUTSIDE = r"home (?:race|round|soil|crowd|grand prix|gp|\w+ round)|compatriot|rookie|veteran|injur\w*|spaniard|italian rider|countryman"
-GENDERED = r"he|him|his|she|her|hers"
 AHEAD = r"beat|beating|beats|out-?\w+ed|out-?\w+ing|ahead of|edged|edging|better of"
 BEHIND = r"behind|beaten by|lost to|losing to|trailed|trailing|second to|out-?\w+ed by"
 
@@ -209,10 +210,9 @@ def problems(text, source):
     extra = numbers(text) - numbers(source)
     if extra:
         out.append("figures not in the facts: " + ", ".join(sorted(extra)))
-    for pattern, label in ((OUTSIDE, "outside knowledge"), (GENDERED, "gendered pronoun")):
-        found = re.search(rf"\b(?:{pattern})\b", text, re.I)
-        if found:
-            out.append(f"{label}: {found.group(0)}")
+    found = re.search(rf"\b(?:{OUTSIDE})\b", text, re.I)
+    if found:
+        out.append(f"outside knowledge: {found.group(0)}")
     # Direction of the team-mate comparison, when the facts give only one
     won, lost = (re.search(rf"{w} team-mate ([^;]+?) (?:in|on) ", source) for w in ("beat", "beaten by"))
     if bool(won) != bool(lost) and "level with team-mate" not in source:
@@ -255,9 +255,13 @@ def ask(prompt, schema, system=SYSTEM, effort="medium"):
             ready_at = time.time() + used * 60 / TOKENS_PER_MINUTE + 1
             return json.loads(doc["choices"][0]["message"]["content"])
         except urllib.error.HTTPError as e:
+            detail = e.read()[:300].decode(errors="replace")
+            if "json_validate_failed" in detail and not attempt:  # the answer was cut: ask once more
+                ready_at = time.time() + 45
+                continue
             wait = float(e.headers.get("retry-after") or 60)
             if e.code != 429 or attempt or wait > 45:
-                raise Stop(f"HTTP {e.code}: {e.read()[:300].decode(errors='replace')}") from e
+                raise Stop(f"HTTP {e.code}: {detail}") from e
             time.sleep(wait + 1)
         except (OSError, ValueError, KeyError, IndexError, TypeError) as e:
             raise Stop(f"no usable answer: {e!r}") from e
