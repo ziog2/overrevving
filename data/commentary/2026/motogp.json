@@ -1,0 +1,83 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "general": {
+  "round": 22,
+  "hash": "198e3f879111",
+  "text": "The 2026 MotoGP season unfolded over 22 rounds with Marc Marquez clinching the title on 459 points, 40 ahead of Marco Bezzecchi’s 419. Both Marquez and Bezzecchi notched seven race wins, but Marquez’s edge came from ten sprint wins and a higher main‑race tally of 295 points. Bezzecchi’s consistency showed in 13 podiums and seven poles, while his teammate Jorge Martin trailed closely with 416 points, a single win and four sprint wins. Aprilia’s strong showing, reflected in 635 constructor points, eclipsed Ducati’s 614 despite Marquez’s dominance. The battle tightened in the second half, with Marquez scoring 269 points versus Bezzecchi’s 233. Eight different riders won races, underscoring the season’s competitive depth."
+ },
+ "riders": {
+  "Marc Marquez": {
+   "round": 22,
+   "hash": "c910c045c32e",
+   "text": "Marc Marquez topped the standings with 459 points, 40 ahead of Marco Bezzecchi. Seven race wins and ten sprint wins drove the campaign, while nine podiums added consistency. He scored 190 points in the first half and 269 later, peaking with 37 points in Hungary."
+  },
+  "Marco Bezzecchi": {
+   "round": 22,
+   "hash": "5f4ed14f00c9",
+   "text": "Marco Bezzecchi finished second with 419 points, 40 behind Marc Marquez. He matched Marquez’s seven race wins and added thirteen podiums and two sprint wins. Scoring 186 points early and 233 later, his best weekend was Portugal with 37 points."
+  },
+  "Jorge Martin": {
+   "round": 22,
+   "hash": "9e262f4cce92",
+   "text": "Jorge Martin placed third with 416 points, just three behind Marco Bezzecchi. One race win and ten podiums highlighted consistency, supported by four sprint wins and four poles. He earned 208 points in each half of the season, topping his calendar at France with 37 points."
+  },
+  "Pedro Acosta": {
+   "round": 22,
+   "hash": "27cf8a3cb5bf",
+   "text": "Pedro Acosta secured fourth place with 334 points, 125 behind Marc Marquez. He claimed one race win and eight podiums, plus two sprint wins and one pole. Scoring 148 points early and 186 later, his strongest weekend was Thailand with 32 points."
+  },
+  "Ai Ogura": {
+   "round": 22,
+   "hash": "d10fd095d0f5",
+   "text": "Ai Ogura finished fifth with 325 points, 134 behind Marc Marquez. He earned one race win, four podiums and a pole, while scoring 94 sprint points and 231 main points. After a strong first half of 194 points, his form dipped to 131 later, best weekend in Netherlands with 34 points."
+  },
+  "Fabio Di Giannantonio": {
+   "round": 22,
+   "hash": "88bfd5977719",
+   "text": "Fabio Di Giannantonio took sixth with 310 points, 149 behind Marc Marquez. One race win and three podiums came alongside two poles and 97 sprint points. He accumulated 184 points early, 126 later, and his top weekend was Catalonia with 32 points."
+  },
+  "Raul Fernandez": {
+   "round": 22,
+   "hash": "ca0c354c38c9",
+   "text": "Raul Fernandez ended seventh with 308 points, 151 behind Marc Marquez. Two race wins and eight podiums, plus two sprint wins and a pole, added depth. He posted 159 points in the first half and 149 later, matching his best weekend in Netherlands with 32 points."
+  },
+  "Alex Marquez": {
+   "round": 22,
+   "hash": "a80b8451d132",
+   "text": "Finishing eighth with 208 points, Alex Marquez stayed 251 points off the leader. One race win, three podiums and a sprint win highlighted the year, while six main races yielded no score. The second half improved, adding 121 points versus 87 early, and averaged +2.44 positions per race."
+  },
+  "Francesco Bagnaia": {
+   "round": 22,
+   "hash": "3cbe2dba874a",
+   "text": "Francesco Bagnaia ended ninth with 173 points, 286 back from the champion. He earned four podiums and a sprint win but no race victories. After a strong first half of 143 points, only 30 came later. He averaged +2 positions and out‑qualified teammate Marc Marquez despite a points gap."
+  },
+  "Enea Bastianini": {
+   "round": 22,
+   "hash": "ef15e7e2061d",
+   "text": "Enea Bastianini placed tenth, scoring 167 points and sitting 292 behind the leader. No wins or podiums came, yet he gathered 30 sprint points and 137 main points. The season flipped, with 91 points in the latter half versus 76 early, and he improved +5.5 positions from grid to finish on average."
+  },
+  "Fermin Aldeguer": {
+   "round": 22,
+   "hash": "a676e0d9a317",
+   "text": "Fermin Aldeguer finished eleventh with 148 points, 311 shy of the champion. He claimed one podium but no wins, adding 22 sprint points and 126 main points. His season was balanced, 76 points each half, and he gained +3.21 positions on average, beating teammate Alex Marquez in qualifying."
+  },
+  "Brad Binder": {
+   "round": 22,
+   "hash": "2d42d0ab32fb",
+   "text": "Brad Binder took twelfth place with 129 points, 330 behind the leader. He earned no wins or podiums, collecting 21 sprint points and 108 main points. Points were evenly split, 64 early and 65 later, and he improved +4.67 positions per race on average."
+  },
+  "Luca Marini": {
+   "round": 22,
+   "hash": "e872ac8c1497",
+   "text": "Luca Marini ended thirteenth with 125 points, 334 off the champion. He secured no wins or podiums, scoring 7 sprint points and 118 main points. A stronger first half gave 79 points versus 46 later, and he gained +4.45 positions on average from grid to finish."
+  },
+  "Fabio Quartararo": {
+   "round": 22,
+   "hash": "e39aa684e4b2",
+   "text": "Fabio Quartararo placed fourteenth with 87 points, 372 behind the leader. He recorded no wins or podiums, tallying 17 sprint points and 70 main points. After 55 points in the first half, only 32 came later, and he improved just +0.28 positions per race on average."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-22T23:03:02Z"
+}
