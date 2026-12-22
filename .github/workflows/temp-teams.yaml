@@ -14,13 +14,9 @@ jobs:
         with: { node-version: '20' }
       - run: |
           R=$PWD
-          for Y in 2025 2024; do
-            W=$(mktemp -d)/repo; mkdir -p $W; tar --exclude=./.git --exclude=./exports --exclude=./data/rounds -cf - . | tar -C $W -xf -
-            (cd $W && mkdir -p exports/csv && ROLLOVER_TARGET_YEAR=$Y node .github/scripts/season_rollover.js && python3 .github/scripts/backfill_standings.py && for c in motogp moto2 moto3; do cp data/$c/$Y.json $R/data/$c/$Y.json; done) &
-          done
-          node .github/scripts/update_standings.js || true
-          wait
+          npm install --quiet --no-save pdfjs-dist@3.11.174
+          node .github/scripts/update_standings.js
           git config user.name 'github-actions[bot]'; git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data/standings_latest.json data/motogp data/moto2 data/moto3
+          git add data/standings_latest.json
           git diff --staged --stat
           git commit -m "TEMP teams by round [skip ci]" && git push origin HEAD:claude/project-thread-6k9rjr
