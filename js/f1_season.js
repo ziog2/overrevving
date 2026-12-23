@@ -8,16 +8,20 @@
   function driverTeam(id) { var d = S.driverById[id]; return d ? d.team : ''; }
 
   // ---------------- standings ----------------
+  // Totals on the same vertical line, as in js/standings_tables.js
+  function ptsWidth(rows) {
+    return ' style="--pts-w:' + Math.max.apply(null, rows.map(function (x) { return String(x.pts).length; })) + 'ch"';
+  }
   function renderTeams() {
     var rows = (S.standings.teams || []);
     var lead = rows.length ? rows[0].pts : 0;
     document.getElementById('teams-count').textContent = rows.length ? 'after round ' + S.standings.rounds : '';
     if (!rows.length) { document.getElementById('teams-table').innerHTML = '<div class="empty">No results yet</div>'; return; }
-    var h = '<table class="data-table"><thead><tr><th>Pos</th><th>Team</th><th class="r">Wins</th><th class="r">Pts</th></tr></thead><tbody>';
+    var h = '<table class="data-table"' + ptsWidth(rows) + '><thead><tr><th>Pos</th><th>Team</th><th class="r">Wins</th><th class="pts-col">Pts</th></tr></thead><tbody>';
     rows.forEach(function (t, i) {
       var team = S.teamById[t.id] || { name: t.id };
       h += '<tr class="pos-' + (i + 1) + '"><td>' + (i + 1) + '</td><td class="name"><span class="team-bar" style="background:' + teamCol(t.id) + '"></span>' +
-        esc(team.name) + '</td><td class="r muted">' + (t.wins || '') + '</td><td class="r"><b>' + t.pts + '</b>' +
+        esc(team.name) + '</td><td class="r muted">' + (t.wins || '') + '</td><td class="pts-col"><b>' + t.pts + '</b>' +
         (i ? '<span class="gap">−' + +(lead - t.pts).toFixed(1) + '</span>' : '') + '</td></tr>';
     });
     document.getElementById('teams-table').innerHTML = h + '</tbody></table>';
@@ -32,14 +36,14 @@
     document.getElementById('drivers-count').textContent = rows.length + ' drivers';
     if (!rows.length) { document.getElementById('drivers-table').innerHTML = '<div class="empty">No results yet</div>'; return; }
     var lead = rows[0].pts;
-    var h = '<table class="data-table"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Wins</th><th class="r">Pts</th><th class="star-col"></th></tr></thead><tbody>';
+    var h = '<table class="data-table"' + ptsWidth(rows) + '><thead><tr><th>Pos</th><th>Driver</th><th class="r">Wins</th><th class="pts-col">Pts</th><th class="star-col"></th></tr></thead><tbody>';
     rows.forEach(function (x, i) {
       var d = S.driverById[x.r.id] || { first: '', last: x.r.id, team: '' };
       var team = S.teamById[d.team] || { name: '' };
       var key = F1.favKey(S, x.r.id);
       h += '<tr class="pos-' + (i + 1) + (F1.isFav(key) ? ' favorite' : '') + '"><td>' + (i + 1) + '</td><td class="name"><span class="team-bar" style="background:' + teamCol(d.team) + '"></span><span>' +
         esc(d.first) + ' <b>' + esc(d.last) + '</b><span class="sub">' + esc(team.name) + '</span></span></td>' +
-        '<td class="r muted">' + (MODE === 'spr' ? '' : (x.r.wins || '')) + '</td><td class="r"><b>' + x.pts + '</b>' +
+        '<td class="r muted">' + (MODE === 'spr' ? '' : (x.r.wins || '')) + '</td><td class="pts-col"><b>' + x.pts + '</b>' +
         (i ? '<span class="gap">−' + +(lead - x.pts).toFixed(1) + '</span>' : '') + '</td><td class="star-col">' + F1.favButton(key) + '</td></tr>';
     });
     document.getElementById('drivers-table').innerHTML = h + '</tbody></table>';

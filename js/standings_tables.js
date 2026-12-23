@@ -37,8 +37,12 @@
   }
   window.standingsBrandColour = brandColour;
 
+  // Totals start on the same vertical line; the room of the longest one keeps the gaps aligned too
+  function ptsWidth(rows) {
+    return ' style="--pts-w:' + Math.max.apply(null, rows.map(function (x) { return String(num(x.pts)).length; })) + 'ch"';
+  }
   function gapCell(i, lead, pts) {
-    return '<td class="r"><b>' + pts + '</b>' + (i ? '<span class="gap">−' + num(lead - pts) + '</span>' : '') + '</td>';
+    return '<td class="pts-col"><b>' + pts + '</b>' + (i ? '<span class="gap">−' + num(lead - pts) + '</span>' : '') + '</td>';
   }
 
   // opts: { cat, mode ('overall'|'sprint'|'long'), pts(r, mode), colour(name), wins: { name: n }, onFav: 'fnName' }
@@ -53,8 +57,8 @@
     var wins = opts.wins || {};
     var showWins = mode !== 'sprint';
     var lead = rows[0].pts;
-    var h = '<table class="data-table"><thead><tr><th>Pos</th><th>Rider</th><th class="r">' + (showWins ? 'Wins' : '') +
-      '</th><th class="r">Pts</th><th class="star-col"></th></tr></thead><tbody>';
+    var h = '<table class="data-table"' + ptsWidth(rows) + '><thead><tr><th>Pos</th><th>Rider</th><th class="r">' + (showWins ? 'Wins' : '') +
+      '</th><th class="pts-col">Pts</th><th class="star-col"></th></tr></thead><tbody>';
     rows.forEach(function (x, i) {
       var r = x.r, key = opts.cat + ':' + r.name, fav = favs.has(key);
       var parts = String(r.name).trim().split(' ');
@@ -106,8 +110,8 @@
     var wins = opts.wins || {};
     var anyWins = Object.keys(wins).length > 0;
     var lead = num(rows[0].pts);
-    var h = '<table class="data-table"><thead><tr><th>Pos</th><th>' + esc(opts.label || 'Team') + '</th>' +
-      (anyWins ? '<th class="r">Wins</th>' : '') + '<th class="r">Pts</th></tr></thead><tbody>';
+    var h = '<table class="data-table"' + ptsWidth(rows) + '><thead><tr><th>Pos</th><th>' + esc(opts.label || 'Team') + '</th>' +
+      (anyWins ? '<th class="r">Wins</th>' : '') + '<th class="pts-col">Pts</th></tr></thead><tbody>';
     rows.forEach(function (t, i) {
       var name = /^[A-Z0-9 \-]+$/.test(t.name) ? t.name.split(' ').map(title).join(' ').replace(/^Ktm$/, 'KTM').replace(/^Bmw$/, 'BMW') : t.name;
       h += '<tr class="pos-' + (i + 1) + '"><td>' + (i + 1) + '</td><td class="name"><span class="team-bar" style="background:' +
