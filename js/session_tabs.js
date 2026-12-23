@@ -130,6 +130,13 @@
     }
     // Charts drawn in a panel that was off screen pick up their size
     window.dispatchEvent(new Event('resize'));
+    requestAnimationFrame(function () {
+      if (!window.Chart || !Chart.getChart || !panels[i]) return;
+      Array.prototype.forEach.call(panels[i].querySelectorAll('canvas'), function (c) {
+        var chart = Chart.getChart(c), box = c.parentElement;
+        if (chart && chart.options.responsive && box.clientWidth && Math.abs(chart.width - box.clientWidth) > 1) chart.resize();
+      });
+    });
   }
 
   // Deep links (?session=race) and the 🔗 buttons of the columns

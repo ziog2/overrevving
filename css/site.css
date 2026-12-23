@@ -621,6 +621,16 @@ body .round-nav-bar { justify-content: center; }
   gap: 16px; margin: 0 0 24px; align-items: start;
 }
 .st-cards .col-card { display: block !important; width: auto !important; margin: 0; }
+/* Room for the link button of site_tools.js and for the DNF / NC labels */
+.st-cards .col-header { padding-right: 34px; }
+.st-cards .standings-table col:nth-child(2) { width: 32px !important; }
+.st-cards .standings-table .pos-dnf { padding: 1px 3px; }
+/* Phones: the rider column takes what is left (no table wider than its card) and the charts go one per row */
+@media (max-width: 768px) {
+  .st-cards .standings-table col:nth-child(3) { width: auto !important; }
+  :is(.st-track .st-panel, .sector-section.sector-section) :is(#fp1-analysis-grid, #pr-analysis-grid, #fp2-analysis-grid, .progression-grid-unified, .sector-grid-1row, .sector-grid-2x2) { grid-template-columns: minmax(0, 1fr) !important; }
+  .st-panel .sector-card-title { flex-wrap: wrap; row-gap: 6px; }
+}
 /* The tabs replace the sidebar that chose which session columns to show */
 body.has-session-tabs .menu-btn, body.has-session-tabs #sidebar, body.has-session-tabs #sidebar-overlay { display: none !important; }
 

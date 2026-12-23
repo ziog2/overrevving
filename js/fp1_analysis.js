@@ -3970,7 +3970,8 @@ const speedRangeLabelsPlugin = {
         ctx.beginPath(); ctx.moveTo(ax, bar.y - 9); ctx.lineTo(ax, bar.y + 9); ctx.stroke();
       }
       ctx.font = '700 10.5px Inter, sans-serif'; ctx.fillStyle = '#f0f6fc'; ctx.textAlign = 'left';
-      ctx.fillText(it.maxSpeed.toFixed(1) + ' km/h (avg ' + it.avgSpeed.toFixed(1) + ')', bar.x + 8, bar.y);
+      ctx.fillText(chart.customSpeedNarrow ? it.maxSpeed.toFixed(1) + ' (' + it.avgSpeed.toFixed(1) + ')'
+        : it.maxSpeed.toFixed(1) + ' km/h (avg ' + it.avgSpeed.toFixed(1) + ')', bar.x + 8, bar.y);
     });
     ctx.restore();
   }
@@ -4005,10 +4006,12 @@ function speedRangeDraw(p, prevInst, all, mode, favList) {
   const xMin = Math.floor((Math.min(...items.map(x => x.minSpeed)) - 3) / 5) * 5;
   const xMax = Math.ceil((Math.max(...items.map(x => x.maxSpeed)) + 3) / 5) * 5;
   const fmt = (typeof formatName === 'function') ? formatName : (n => n);
+  // Phones: only the rider code and shorter values, so the bars keep most of the width
+  const narrow = window.innerWidth <= 768;
   const inst = new Chart(cvs.getContext('2d'), {
     type: 'bar',
     data: {
-      labels: items.map(it => it.code + ' · ' + fmt(it.name)),
+      labels: items.map(it => narrow ? it.code : it.code + ' · ' + fmt(it.name)),
       datasets: [{
         data: items.map(it => [it.minSpeed === it.maxSpeed ? +(it.minSpeed - 0.3).toFixed(1) : it.minSpeed, it.maxSpeed]),
         backgroundColor: items.map(it => it.color + 'cc'), borderColor: items.map(it => it.color),
@@ -4018,7 +4021,7 @@ function speedRangeDraw(p, prevInst, all, mode, favList) {
     plugins: (typeof watermarkPlugin !== 'undefined' ? [watermarkPlugin] : []).concat([speedRangeLabelsPlugin]),
     options: {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
-      layout: { padding: { right: 148 } },
+      layout: { padding: { right: narrow ? 92 : 148 } },
       plugins: {
         legend: { display: false },
         tooltip: {
@@ -4041,12 +4044,13 @@ function speedRangeDraw(p, prevInst, all, mode, favList) {
         }
       },
       scales: {
-        x: { min: xMin, max: xMax, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#888', font: { family: 'Inter', size: 10, weight: '600' }, callback: v => v + ' km/h' } },
+        x: { min: xMin, max: xMax, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#888', font: { family: 'Inter', size: 10, weight: '600' }, callback: v => narrow ? v : v + ' km/h' } },
         y: { grid: { display: false }, ticks: { color: '#ddd', font: { family: 'Inter', size: 11, weight: '600' } } }
       }
     }
   });
   inst.customSpeedItems = items;
+  inst.customSpeedNarrow = narrow;
   inst.update('none');
   return inst;
 }
