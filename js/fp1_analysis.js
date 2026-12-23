@@ -3942,18 +3942,67 @@ window.addEventListener('resize', () => {
 // One shape per rider from the lowest to the highest kept speed-trap reading, thicker where there are more
 // laps, with a dot for every lap; white marker = average of the 5 highest.
 // Readings under 85% of the rider's best (red flags, crashes, rain, cool-down laps) are left out.
-function speedRangeStats(lapGroups) {
-  const speeds = [];
+// ---- Slipstream (races only: practice laps have no clock time, so gaps on track are unknown) ----
+// Last timing point before the speed trap: 0 = finish line (trap on the main straight), 1-3 = end of that sector.
+// Circuits not listed use 0. Read by .github/scripts/export_sqlite.py too: keep it valid JSON on one line.
+const SPEED_TRAP_POINT = {"ARA":3,"JPN":3,"GBR":3,"USA":2,"AME":2,"NED":2,"RSM":2,"EMI":2,"SPA":1,"JER":1,"ARG":1,"SBK_ITA":2,"SBK_GBR":2};
+const SLIPSTREAM_GAP = 0.2; // seconds behind the rider ahead
+
+function raceClock(t) {
+  const m = String(t == null ? '' : t).match(/^(?:(\d+):)?(\d+)[:'](\d+(?:\.\d+)?)$/);
+  return m ? (+m[1] || 0) * 3600 + +m[2] * 60 + +m[3] : null;
+}
+
+// laps = { rider: [{lap, time, t1, t2, t3}] }, official = classification of the race.
+// Lap times are added up from the start to get when each rider passes the last timing point before the trap.
+// Returns { rider: { lap: gap to the rider ahead there } }, or null when the sums do not match the official race times.
+function slipstreamGaps(laps, trapKey, official) {
+  const point = SPEED_TRAP_POINT[trapKey] !== undefined ? SPEED_TRAP_POINT[trapKey] : (SPEED_TRAP_POINT[trapKey.replace('SBK_', '')] || 0);
+  const passes = [], ends = {};
+  Object.keys(laps).forEach(n => {
+    let clock = 0, next = 1;
+    for (const l of laps[n] || []) {
+      const sec = raceClock(l && l.time);
+      if (!sec || l.lap !== next) break;
+      const parts = [l.t1, l.t2, l.t3].slice(0, point);
+      if (parts.every(v => v > 0)) passes.push({ n, lap: next, at: parts.reduce((a, b) => a + b, clock) });
+      clock += sec; next++;
+    }
+    ends[n] = { laps: next - 1, clock };
+  });
+  const diffs = (official || []).map(r => {
+    const n = r && (typeof r.rider === 'string' ? r.rider : (r.rider && r.rider.full_name)), t = r && (r.time_ms / 1000 || raceClock(r.time));
+    return t && ends[n] && ends[n].laps === r.laps ? ends[n].clock - t : null;
+  }).filter(d => d !== null).sort((a, b) => a - b);
+  if (diffs.length < 3) return null;
+  const mid = diffs[diffs.length >> 1];
+  if (diffs.filter(d => Math.abs(d - mid) > 0.05).length > diffs.length * 0.4) return null;
+  passes.sort((a, b) => a.at - b.at);
+  const out = {};
+  passes.forEach((p, i) => { if (i) (out[p.n] = out[p.n] || {})[p.lap] = p.at - passes[i - 1].at; });
+  return out;
+}
+
+// lapGroups = lists of laps; gaps (optional) = { lap: gap ahead } of slipstreamGaps
+function speedRangeStats(lapGroups, gaps) {
+  const speeds = [], tow = {};
+  let towLaps = 0;
   (lapGroups || []).forEach(laps => (laps || []).forEach(l => {
-    if (l && typeof l.speed === 'number' && l.speed > 0) speeds.push(l.speed);
+    if (!(l && typeof l.speed === 'number' && l.speed > 0)) return;
+    speeds.push(l.speed);
+    if (gaps && gaps[l.lap] < SLIPSTREAM_GAP) tow[l.speed] = (tow[l.speed] || 0) + 1;
   }));
   if (!speeds.length) return null;
   speeds.sort((a, b) => b - a);
   const cut = speeds[0] * 0.85;
   while (speeds.length > 1 && speeds[speeds.length - 1] < cut) speeds.pop();
   const top = speeds.slice(0, 5);
-  return { maxSpeed: speeds[0], minSpeed: speeds[speeds.length - 1], avgSpeed: +(top.reduce((a, b) => a + b, 0) / top.length).toFixed(1), topCount: top.length, readings: speeds.length, speeds };
+  Object.keys(tow).forEach(v => { if (+v >= speeds[speeds.length - 1]) towLaps += tow[v]; });
+  return { tow, towLaps: gaps ? towLaps : null, maxSpeed: speeds[0], minSpeed: speeds[speeds.length - 1], avgSpeed: +(top.reduce((a, b) => a + b, 0) / top.length).toFixed(1), topCount: top.length, readings: speeds.length, speeds };
 }
+
+const SPEED_RACE_BADGE = 'Thicker = More Laps &middot; Dot = 1 Lap &middot; <span class="speed-tow-key"><span style="color:#ffe600">Yellow = Slipstream</span> &middot; </span>White Mark = Avg on Top 5 Laps &middot; Excludes Lap 1';
+const SPEED_TOW_NOTE = 'Slipstream: less than 0.2 s behind the rider ahead at the last timing point before the speed trap.';
 
 function speedRangeBlockHtml(p, mode, setter, badge, badgeTitle) {
   return '<div class="sector-card-title speed-block-head">' +
@@ -4017,11 +4066,13 @@ const speedShapePlugin = {
       // Laps at the same speed are stacked around the middle of the line
       const same = {};
       it.speeds.forEach(v => { same[v] = (same[v] || 0) + 1; });
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.5)'; ctx.strokeStyle = 'rgba(15, 16, 22, 0.55)'; ctx.lineWidth = 0.75;
+      ctx.strokeStyle = 'rgba(15, 16, 22, 0.55)'; ctx.lineWidth = 0.75;
       Object.keys(same).forEach(v => {
         const n = same[v], step = Math.min(4.5, 2 * (SPEED_SHAPE_HALF - 2) / Math.max(1, n - 1));
         for (let i = 0; i < n; i++) {
-          ctx.beginPath(); ctx.arc(x(+v), y + (i - (n - 1) / 2) * step, 2, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+          const inTow = i < (it.tow[v] || 0);
+          ctx.fillStyle = inTow ? '#ffe600' : 'rgba(255, 255, 255, 0.5)';
+          ctx.beginPath(); ctx.arc(x(+v), y + (i - (n - 1) / 2) * step, inTow ? 2.4 : 2, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
         }
       });
     });
@@ -4073,6 +4124,9 @@ function speedRangeDraw(p, prevInst, all, mode, favList) {
   if (prevInst) { try { prevInst.destroy(); } catch (e) {} }
   if (!cvs || !box) return null;
   const showEmpty = (msg) => { box.style.height = '90px'; cvs.style.display = 'none'; if (emptyEl) { emptyEl.innerHTML = msg; emptyEl.style.display = 'flex'; } return null; };
+  // The yellow key is hidden in the few races whose lap times do not add up to the official result
+  const towKey = document.querySelector('#' + p + '-speed .speed-tow-key');
+  if (towKey) towKey.style.display = all.some(x => x.st.towLaps !== null) ? '' : 'none';
   if (!all.length) return showEmpty('Speed trap readings are not available for this session yet.');
   let pick;
   if (mode === 'favs') {
@@ -4125,7 +4179,7 @@ function speedRangeDraw(p, prevInst, all, mode, favList) {
                 ' Delta to Fastest: ' + (it.maxSpeed - items[0].maxSpeed).toFixed(1) + ' km/h',
                 ' Most laps around: ' + it.density.reduce((a, b) => b.d > a.d ? b : a).v.toFixed(0) + ' km/h',
                 ' Readings: ' + it.readings + ' laps'
-              ];
+              ].concat(it.towLaps === null ? [] : [' In slipstream: ' + it.towLaps + ' laps']);
             }
           }
         }
@@ -4175,15 +4229,17 @@ function renderRaceSpeedCard(gpShort, sessionKey) {
   gpShort = gpShort || window.CURRENT_EVENT_SHORT;
   const st = RACE_SPEED_STATE[sessionKey];
   const laps = gpShort ? raceSpeedLaps(sessionKey, gpShort) : null;
-  const all = laps ? Object.keys(laps).map(n => ({ n, st: speedRangeStats([(laps[n] || []).filter(l => l && l.lap !== 1)]) })).filter(x => x.st) : [];
+  const event = (typeof STATIC_EVENT_DATA !== 'undefined' && STATIC_EVENT_DATA[gpShort]) || {};
+  const gaps = laps ? slipstreamGaps(laps, gpShort, event[sessionKey === 'SPR' ? 'sprint' : 'race']) : null;
+  const all = laps ? Object.keys(laps).map(n => ({ n, st: speedRangeStats([(laps[n] || []).filter(l => l && l.lap !== 1)], gaps && (gaps[n] || {})) })).filter(x => x.st) : [];
   if (!all.length) {
     if (st.inst) { try { st.inst.destroy(); } catch (e) {} st.inst = null; }
     host.innerHTML = '';
     return;
   }
   if (!document.getElementById(p + '-speed-container')) {
-    host.innerHTML = speedRangeBlockHtml(p, st.mode, 'setRaceSpeedMode' + sessionKey, 'Thicker = More Laps &middot; Dot = 1 Lap &middot; White Mark = Avg on Top 5 Laps &middot; Excludes Lap 1',
-      'Lap 1 (standing start) and readings under 85% of the rider\'s best (crashes, slow laps) are left out');
+    host.innerHTML = speedRangeBlockHtml(p, st.mode, 'setRaceSpeedMode' + sessionKey, SPEED_RACE_BADGE,
+      'Lap 1 (standing start) and readings under 85% of the rider\'s best (crashes, slow laps) are left out. ' + SPEED_TOW_NOTE);
   }
   if (typeof racePickMode === 'function') {
     document.getElementById(p + '-speed-btn-favs').textContent = racePickMode(all.map(x => x.n)) === 'top5' ? 'Top 5' : 'Favorites (★)';

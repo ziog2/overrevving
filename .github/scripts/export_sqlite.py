@@ -47,7 +47,7 @@ CREATE TABLE offroad_results (season INT, series TEXT, round TEXT, format TEXT, 
   nationality TEXT, bike TEXT, team TEXT, laps INT, time TEXT, gap TEXT, status TEXT, best_lap_s REAL, avg_speed REAL, points INT);
 CREATE TABLE session_weather (season INT, series TEXT, gp TEXT, session TEXT, track_condition TEXT, air_c REAL, track_c REAL);
 CREATE TABLE race_laps (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, lap INT, lap_time TEXT, lap_s REAL,
-  s1 REAL, s2 REAL, s3 REAL, s4 REAL, top_speed REAL);
+  s1 REAL, s2 REAL, s3 REAL, s4 REAL, top_speed REAL, gap_ahead_s REAL, slipstream INT);
 CREATE TABLE race_positions (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, lap INT, position INT, gap_s REAL);
 CREATE TABLE practice_stints (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, number TEXT, run INT,
   front_tyre TEXT, rear_tyre TEXT, laps INT, start_lap INT, end_lap INT, fastest_s REAL, stint_type TEXT);
@@ -125,6 +125,41 @@ def lap_seconds(t):
     return sec
 
 
+def speed_trap_points():
+    """Last timing point before the speed trap of each circuit, kept in js/fp1_analysis.js."""
+    with open(os.path.join(os.path.dirname(DATA), "js", "fp1_analysis.js"), encoding="utf-8") as f:
+        return json.loads(re.search(r"SPEED_TRAP_POINT = (\{.*?\});", f.read()).group(1))
+
+
+def slipstream(laps, point, official):
+    """{(rider, lap): gap to the rider ahead at the last timing point before the speed trap}, the same rule as
+    slipstreamGaps() in js/fp1_analysis.js. Empty when the lap times do not add up to the official race times."""
+    passes, ends = [], {}
+    for rider, lst in laps.items():
+        clock, nxt = 0.0, 1
+        for lp in lst or []:
+            sec = lap_seconds(lp.get("time"))
+            if not sec or lp.get("lap") != nxt:
+                break
+            parts = [lp.get(k) for k in ("t1", "t2", "t3")[:point]]
+            if all(parts):
+                passes.append((clock + sum(parts), rider, nxt))
+            clock += sec
+            nxt += 1
+        ends[rider] = (nxt - 1, clock)
+    diffs = []
+    for r in official or []:
+        rider = r.get("rider") if isinstance(r.get("rider"), str) else (r.get("rider") or {}).get("full_name")
+        t = r["time_ms"] / 1000 if r.get("time_ms") else lap_seconds(r.get("time"))
+        if t and rider in ends and ends[rider][0] == r.get("laps"):
+            diffs.append(ends[rider][1] - t)
+    diffs.sort()
+    if len(diffs) < 3 or sum(abs(d - diffs[len(diffs) // 2]) > 0.05 for d in diffs) > len(diffs) * 0.4:
+        return {}
+    passes.sort(key=lambda p: p[0])
+    return {(b[1], b[2]): round(b[0] - a[0], 3) for a, b in zip(passes, passes[1:])}
+
+
 def weather(w):
     """'Dry | Air: 16°C | Track: 19°C' -> ('Dry', 16, 19)."""
     if not isinstance(w, str):
@@ -133,6 +168,11 @@ def weather(w):
     air = re.search(r"Air:\s*(-?[\d.]+)", w)
     trk = re.search(r"Track:\s*(-?[\d.]+)", w)
     return cond, (float(air.group(1)) if air else None), (float(trk.group(1)) if trk else None)
+
+
+def tow_columns(tow, rider, lp):
+    gap = tow.get((rider, lp.get("lap")))
+    return gap, (None if gap is None else int(gap < 0.2))
 
 
 def name_key(name):
@@ -212,6 +252,7 @@ def main():
             add_standings(int(y), sid, doc.get("riders") or [], doc.get("constructors"), doc.get("teams"), past_cal)
 
     # MotoGP / Moto2 / Moto3 / WorldSBK: one file per GP (round), every season
+    trap = speed_trap_points()
     for path in sorted(glob.glob(os.path.join(DATA, "rounds", "*", "*", "*.json"))):
         if os.path.basename(path) == "index.json":
             continue
@@ -236,10 +277,13 @@ def main():
         ins("session_weather", [(y, cls, gp, s) + weather(v) for s, v in w.items()])
         for key, sess in (("EVENT_LAPS_DATA", "race"), ("EVENT_SPR_LAPS_DATA", "sprint")):
             rows = []
-            for rider, laps in ((g.get(key) or {}).get(gp) or {}).items():
+            by_rider = (g.get(key) or {}).get(gp) or {}
+            tow = slipstream(by_rider, trap.get(gp, 0), res.get(sess))
+            for rider, laps in by_rider.items():
                 for lp in laps:
                     rows.append((y, cls, gp, sess, rider, num(lp.get("lap")), lp.get("time"), lap_seconds(lp.get("time")),
-                                 lp.get("t1"), lp.get("t2"), lp.get("t3"), lp.get("t4"), lp.get("speed")))
+                                 lp.get("t1"), lp.get("t2"), lp.get("t3"), lp.get("t4"), lp.get("speed"))
+                                + tow_columns(tow, rider, lp))
             ins("race_laps", rows)
         charts = g.get("EVENT_LAP_CHARTS_DATA") or {}
         for key, sess in (("RAC", "race"), ("SPR", "sprint")):
@@ -248,8 +292,10 @@ def main():
                                    for rider, pos in (ch.get("riders") or {}).items() for i, p in enumerate(pos)])
         # WorldSBK (update_sbk_events.py): Race 1, Superpole Race, Race 2 with laps, positions and gap to the leader
         for sess, laps_by in ((g.get("EVENT_RACE_LAPS_DATA") or {}).get(gp) or {}).items():
+            tow = slipstream(laps_by, trap.get("SBK_" + gp, trap.get(gp, 0)), res.get(sess))
             ins("race_laps", [(y, cls, gp, sess, rider, num(lp.get("lap")), lp.get("time"), lp.get("sec"),
                                lp.get("t1"), lp.get("t2"), lp.get("t3"), lp.get("t4"), lp.get("speed"))
+                              + tow_columns(tow, rider, lp)
                               for rider, laps in laps_by.items() for lp in laps])
         for sess, ch in ((g.get("EVENT_RACE_CHART_DATA") or {}).get(gp) or {}).items():
             gaps = ch.get("gaps") or {}
