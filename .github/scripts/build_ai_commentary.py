@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """
-Overrevving - season commentary written by an AI model, for motogp.html and category.html.
+Overrevving - season and Grand Prix commentary written by an AI model, for motogp.html,
+category.html and the MotoGP / Moto2 / Moto3 event pages.
 
 Writes data/commentary/<year>/<category>.json:
   general   {round, version, hash, text}        the championship as a whole
   riders    name -> {the same}            one short text per rider: the page shows those of the
                                        visitor's favourite riders
+Writes data/commentary/gp/<year>/<class>/<GP>.json:
+  sessions  sprint | race -> {the same}   a short text on the Sprint and one on the race, from the
+                                       numbers of build_round_files.js (index.json lists the GPs)
 The favourites are known only to the visitor's browser and an API key cannot go in a public
 page, so every text is written here once and the page picks the ones it needs.
 
@@ -13,8 +17,8 @@ Model: gpt-oss-120b on the free plan of Groq (OpenAI-compatible API). The key is
 Actions secret GROQ_API_KEY: without it this script does nothing.
 Free plan limits (Dec 2026): 10 requests/min, 100/day, 8,000 tokens/min, 200,000/day. So a text
 is written again only when the facts behind it change, requests are spaced out, a run makes at
-most MAX_REQUESTS of them and the following runs carry on. Past seasons are written once, after
-the seasons in progress.
+most MAX_REQUESTS of them and the following runs carry on. Order: seasons in progress, their
+Grands Prix from the latest, past seasons, past Grands Prix.
 
 The model receives only facts computed from the results, already interpreted ("beaten by team-mate
 ... in qualifying 4-15"): asked to compare by itself, it gets the direction wrong. Each text is then
@@ -73,6 +77,16 @@ CHECKER = (
     "measures. Report a statement only if you can quote the fact it contradicts, or if no fact says anything about it: "
     "what follows from the facts is right. Opinions, omissions and fair wording are not errors. List only the texts with errors: an empty list if "
     "every text is right."
+)
+
+GP_CLASSES = ("motogp", "moto2", "moto3")
+GP_SYSTEM = (
+    "You write short race reports in English for a motorcycle racing statistics site. The readers already see the "
+    "classification: explain how the race went. Use ONLY the facts given: no outside knowledge (nationality, home race, "
+    "championship, injuries, tyres, overtaking places) and no causes that are not in the facts. Never calculate new "
+    "numbers: every figure you write must appear in the facts, as digits. At most five figures per text. Keep every "
+    "comparison exactly as the facts state it. A rider who 'did not finish' retired or crashed: do not say which. "
+    "Repeat the surname instead of using pronouns. Plain, lively sentences, no emojis, no markdown, no headings."
 )
 
 
@@ -384,6 +398,115 @@ def update(cat, year, live):
     print(f"✓ commentary {year} {cat}: up to date")
 
 
+def lap_text(sec):
+    return f"{int(sec // 60)}'{sec % 60:06.3f}"
+
+
+def gp_facts(doc, sess):
+    """Facts of a Sprint or race, or None until its lap times are in the GP file."""
+    g, gp = doc.get("globals") or {}, doc.get("short")
+    st = ((g.get("EVENT_STATS_DATA") or {}).get(gp) or {}).get(sess)
+    if not st:
+        return None
+    riders, k = st["riders"], st["kpi"]
+    home = sorted((r for r in riders if isinstance(r.get("pos"), int)), key=lambda r: r["pos"])
+    if len(home) < 3 or not home[0].get("avgPace"):
+        return None
+    name = "Sprint" if sess == "sprint" else "race"
+    win, second, third = home[:3]
+
+    def start(r):
+        return "from pole position" if r.get("grid") == 1 else f"from {r['grid']} on the grid" if r.get("grid") else ""
+
+    out = [f"{win['rider']} won the {name} {start(win)}".strip() + (f", {k['margin']:.3f} seconds ahead of {second['rider']}" if k.get("margin") is not None else ""),
+           f"Second: {second['rider']} {start(second)}".strip(), f"Third: {third['rider']} {start(third)}".strip(), f"Distance: {k['laps']} laps"]
+    chart = (((g.get("EVENT_LAP_CHARTS_DATA") or {}).get("SPR" if sess == "sprint" else "RAC") or {}).get(gp) or {}).get("riders") or {}
+    led = []
+    for i in range(k["laps"] or 0):
+        first = next((n for n, pos in chart.items() if i < len(pos) and pos[i] == 1), None)
+        if first and (not led or led[-1][0] != first):
+            led.append([first, i + 1])
+    if len(led) == 1 and led[0][0] == win["rider"]:
+        out.append(f"{win['rider']} led every lap")
+    elif 1 < len(led) <= 6:
+        out.append("Leader at the end of the lap, in this order: " + ", then ".join(f"{n} from lap {lap}" for n, lap in led))
+    elif led:
+        out.append(f"The lead changed hands {len(led) - 1} times between laps")
+    pole = next((r for r in riders if r.get("grid") == 1), None)
+    if pole and pole is not win:
+        out.append(f"{pole['rider']} started from pole position and " + (f"finished number {pole['pos']}" if pole in home else "did not finish"))
+    if k.get("fastestLap"):
+        out.append(f"Fastest lap: {k['fastestLap']['rider']}, {lap_text(k['fastestLap']['sec'])} on lap {k['fastestLap']['lap']}")
+    if (k.get("mostGained") or {}).get("gained", 0) >= 3:
+        m = k["mostGained"]
+        out.append(f"Best recovery: {m['rider']}, from {m['grid']} on the grid to number {m['pos']} ({m['gained']} places gained)")
+    lost = min((r for r in home if r.get("gained") is not None), key=lambda r: r["gained"], default=None)
+    if lost and lost["gained"] <= -4:
+        out.append(f"Biggest drop among the finishers: {lost['rider']}, from {lost['grid']} on the grid to number {lost['pos']}")
+    pace = min((r for r in home if r.get("avgPace") and (r.get("cleanLaps") or 0) >= (k["laps"] or 0) * 0.6), key=lambda r: r["avgPace"], default=None)
+    if pace:
+        out.append(f"Best average race pace: {pace['rider']}" + ("" if pace is win else f", better than the winner {win['rider']}"))
+    out_of = [r["rider"] for r in riders if r.get("status") == "OUTSTND" and r not in home and (r.get("grid") or 99) <= 12]
+    if out_of:
+        out.append("Did not finish, among those who started in the first 12: " + ", ".join(out_of))
+    track = str(k.get("weather") or "").split("|")[0].strip()
+    if track:
+        out.append(f"Track condition: {track.lower()}")
+    return "\n".join(out)
+
+
+def update_gp(cat, year, path):
+    """The texts of one Grand Prix that are missing or out of date."""
+    src = read(path) or {}
+    gp = src.get("short")
+    facts_of = {s: f for s in ("sprint", "race") if (f := gp_facts(src, s))}
+    folder = os.path.join(DATA, "commentary", "gp", str(year), cat)
+    target = os.path.join(folder, f"{gp}.json")
+    doc = read(target) or {"season": year, "category": cat, "gp": gp, "sessions": {}}
+    doc["sessions"] = {s: e for s, e in doc["sessions"].items() if e.get("version") == VERSION}
+    while True:
+        todo = [s for s, f in facts_of.items() if due(doc["sessions"].get(s), digest(f))]
+        if not todo:
+            return
+        name = next((r.get("name") for r in calendar_io.load_calendar(year).get("motogp_rounds", []) if r.get("short") == gp), gp)
+        title = f"{LABELS[cat]} {name} {year}"
+        listed = "\n\n".join(f"[{s}]\n{facts_of[s]}" for s in todo)
+        out = ask(f"{title}. Facts of each session:\n{listed}\n\nFor each session write 45 to 70 words on how it went."
+                  + "".join(again(s, doc["sessions"].get(s)) for s in todo),
+                  {"type": "object", "properties": {s: {"type": "string"} for s in todo}, "required": todo, "additionalProperties": False},
+                  system=GP_SYSTEM)
+        ok, bad = approve(f"{title}\n{listed}", {s: f"{title}\n{facts_of[s]}" for s in todo}, {s: out.get(s) for s in todo})
+        for s in todo:
+            doc["sessions"][s] = entry(doc["sessions"].get(s), ok.get(s), digest(facts_of[s]), gp, bad.get(s, ""))
+        doc["model"] = MODEL.split("/")[-1]
+        doc["updated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        os.makedirs(folder, exist_ok=True)
+        with open(target, "w", encoding="utf-8") as f:
+            json.dump(doc, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+
+
+def gp_jobs(year):
+    """(class, year, GP file) of a season, latest round first and the three classes together."""
+    rounds = [r["short"] for r in calendar_io.load_calendar(year).get("motogp_rounds", [])]
+    return [(c, year, p) for short in reversed(rounds) for c in GP_CLASSES
+            if os.path.exists(p := os.path.join(DATA, "rounds", str(year), c, f"{short}.json"))]
+
+
+def write_gp_indexes(years):
+    """index.json = GPs with a text: the event page asks only for files that exist."""
+    for year in years:
+        for cat in GP_CLASSES:
+            folder = os.path.join(DATA, "commentary", "gp", str(year), cat)
+            os.makedirs(folder, exist_ok=True)
+            done = sorted(f[:-5] for f in os.listdir(folder) if f != "index.json" and
+                          any(e.get("text") for e in (read(os.path.join(folder, f)) or {}).get("sessions", {}).values()))
+            if read(os.path.join(folder, "index.json")) != done:
+                with open(os.path.join(folder, "index.json"), "w", encoding="utf-8") as f:
+                    json.dump(done, f)
+                    f.write("\n")
+
+
 def main():
     if not KEY:
         print("No GROQ_API_KEY: AI commentary skipped")
@@ -392,14 +515,21 @@ def main():
     root = os.path.join(DATA, "season_stats")
     years = sorted((int(y) for y in os.listdir(root) if y.isdigit()), reverse=True)
     live = {c: calendar_io.series_season(c, season) for c in (*LABELS, *OFFROAD)}
-    jobs = [(c, live[c]) for c in LABELS] + [(c, y) for y in years for c in LABELS if y != live[c]] + [(c, live[c]) for c in OFFROAD]
+    past = [(c, y) for y in years for c in LABELS if y != live[c]] + [(c, live[c]) for c in OFFROAD]
+    gp_years = [y for y in years if os.path.isdir(os.path.join(DATA, "rounds", str(y), "motogp"))]
+    jobs = [(c, live[c]) for c in LABELS] + gp_jobs(live["motogp"]) + past + [j for y in gp_years if y != live["motogp"] for j in gp_jobs(y)]
     if len(sys.argv) > 1:
         jobs = [j for j in jobs if j[0] == sys.argv[1]]
     try:
-        for cat, year in jobs:
-            update(cat, year, live[cat])
+        for cat, year, *gp_file in jobs:
+            if gp_file:
+                update_gp(cat, year, gp_file[0])
+            else:
+                update(cat, year, live[cat])
     except Stop as e:
         print(f"AI commentary: {e} (continues at the next run)")
+    finally:
+        write_gp_indexes(sorted({*gp_years, live["motogp"]}))
 
 
 if __name__ == "__main__":

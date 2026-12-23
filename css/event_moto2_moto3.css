@@ -236,7 +236,9 @@
 
     .fp1-header  { background: #8e44ad; color: #fff; }
     .pr-header   { background: #d35400; color: #fff; }
-    .fp2-header  { background: #16a085; color: #fff; }
+    .fp2-header { background: #16a085; color: #fff; }
+    .fp3-header { background: #27ae60; color: #fff; }
+    .spq-header { background: #f39c12; color: #fff; }
     .q1-header   { background: #0984e3; color: #fff; }
     .q2-header   { background: #6c5ce7; color: #fff; }
     .grid-header { background: #2980b9; color: #fff; }
@@ -629,17 +631,20 @@
     .sector-section.minimized #fp1-analysis-grid,
     .sector-section.minimized #pr-analysis-grid,
     .sector-section.minimized #fp2-analysis-grid,
+    .sector-section.minimized #fp3-analysis-grid,
     .sector-section.minimized .progression-grid-unified,
     .sector-section.minimized .progression-grid-2col,
     .sector-section.minimized .fp1-sectors-block,
     .sector-section.minimized .pr-sectors-block,
-    .sector-section.minimized .fp2-sectors-block {
+    .sector-section.minimized .fp2-sectors-block,
+    .sector-section.minimized .fp3-sectors-block {
       display: none !important;
     }
 
     #fp1-analysis-grid,
     #pr-analysis-grid,
-    #fp2-analysis-grid {
+    #fp2-analysis-grid,
+    #fp3-analysis-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 14px;
@@ -647,13 +652,15 @@
     }
     #fp1-analysis-grid.no-heatmap,
     #pr-analysis-grid.no-heatmap,
-    #fp2-analysis-grid.no-heatmap {
+    #fp2-analysis-grid.no-heatmap,
+    #fp3-analysis-grid.no-heatmap {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     #fp1-sector-grid,
     #pr-sector-grid,
     #fp2-sector-grid,
+    #fp3-sector-grid,
     .sector-grid-1row {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -663,31 +670,36 @@
     #fp1-sector-grid .sector-card,
     #pr-sector-grid .sector-card,
     #fp2-sector-grid .sector-card,
+    #fp3-sector-grid .sector-card,
     .sector-grid-1row .sector-card {
       grid-area: auto !important;
     }
     #fp1-sector-grid .sector-canvas-container,
     #pr-sector-grid .sector-canvas-container,
-    #fp2-sector-grid .sector-canvas-container {
+    #fp2-sector-grid .sector-canvas-container,
+    #fp3-sector-grid .sector-canvas-container {
       height: 250px;
     }
 
     @media (max-width: 1680px) {
       #fp1-analysis-grid,
       #pr-analysis-grid,
-      #fp2-analysis-grid {
+      #fp2-analysis-grid,
+      #fp3-analysis-grid {
         grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       }
       #fp1-analysis-grid.no-heatmap,
       #pr-analysis-grid.no-heatmap,
-      #fp2-analysis-grid.no-heatmap {
+      #fp2-analysis-grid.no-heatmap,
+      #fp3-analysis-grid.no-heatmap {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
     @media (max-width: 1400px) {
       #fp1-analysis-grid.no-heatmap,
       #pr-analysis-grid.no-heatmap,
-      #fp2-analysis-grid.no-heatmap {
+      #fp2-analysis-grid.no-heatmap,
+      #fp3-analysis-grid.no-heatmap {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
@@ -695,6 +707,7 @@
       #fp1-sector-grid,
       #pr-sector-grid,
       #fp2-sector-grid,
+      #fp3-sector-grid,
       .sector-grid-1row {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -703,20 +716,32 @@
       #fp1-analysis-grid,
       #pr-analysis-grid,
       #fp2-analysis-grid,
+      #fp3-analysis-grid,
       #fp1-analysis-grid.no-heatmap,
       #pr-analysis-grid.no-heatmap,
       #fp2-analysis-grid.no-heatmap,
+      #fp3-analysis-grid.no-heatmap,
       #fp1-sector-grid,
       #pr-sector-grid,
       #fp2-sector-grid,
+      #fp3-sector-grid,
       .sector-grid-1row {
         grid-template-columns: 1fr !important;
       }
     }
 
-    #fp1-tooltip, #fp1-heatmap-tooltip, #fp1-deg-tooltip,
-    #pr-tooltip, #pr-heatmap-tooltip, #pr-deg-tooltip,
-    #fp2-tooltip, #fp2-heatmap-tooltip, #fp2-deg-tooltip {
+    #fp1-tooltip,
+    #fp1-heatmap-tooltip,
+    #fp1-deg-tooltip,
+    #pr-tooltip,
+    #pr-heatmap-tooltip,
+    #pr-deg-tooltip,
+    #fp2-tooltip,
+    #fp3-tooltip,
+    #fp2-heatmap-tooltip,
+    #fp3-heatmap-tooltip,
+    #fp2-deg-tooltip,
+    #fp3-deg-tooltip {
       position: absolute;
       display: none;
       pointer-events: none;
@@ -730,9 +755,18 @@
       color: #e6edf3;
       min-width: 180px;
     }
-    #fp1-tooltip .tt-title, #fp1-heatmap-tooltip .tt-title, #fp1-deg-tooltip .tt-title,
-    #pr-tooltip .tt-title, #pr-heatmap-tooltip .tt-title, #pr-deg-tooltip .tt-title,
-    #fp2-tooltip .tt-title, #fp2-heatmap-tooltip .tt-title, #fp2-deg-tooltip .tt-title {
+    #fp1-tooltip .tt-title,
+    #fp1-heatmap-tooltip .tt-title,
+    #fp1-deg-tooltip .tt-title,
+    #pr-tooltip .tt-title,
+    #pr-heatmap-tooltip .tt-title,
+    #pr-deg-tooltip .tt-title,
+    #fp2-tooltip .tt-title,
+    #fp3-tooltip .tt-title,
+    #fp2-heatmap-tooltip .tt-title,
+    #fp3-heatmap-tooltip .tt-title,
+    #fp2-deg-tooltip .tt-title,
+    #fp3-deg-tooltip .tt-title {
       font-weight: 800;
       font-size: 12px;
       color: #fff;
@@ -743,18 +777,36 @@
       justify-content: space-between;
       gap: 8px;
     }
-    #fp1-tooltip .tt-row, #fp1-heatmap-tooltip .tt-row, #fp1-deg-tooltip .tt-row,
-    #pr-tooltip .tt-row, #pr-heatmap-tooltip .tt-row, #pr-deg-tooltip .tt-row,
-    #fp2-tooltip .tt-row, #fp2-heatmap-tooltip .tt-row, #fp2-deg-tooltip .tt-row {
+    #fp1-tooltip .tt-row,
+    #fp1-heatmap-tooltip .tt-row,
+    #fp1-deg-tooltip .tt-row,
+    #pr-tooltip .tt-row,
+    #pr-heatmap-tooltip .tt-row,
+    #pr-deg-tooltip .tt-row,
+    #fp2-tooltip .tt-row,
+    #fp3-tooltip .tt-row,
+    #fp2-heatmap-tooltip .tt-row,
+    #fp3-heatmap-tooltip .tt-row,
+    #fp2-deg-tooltip .tt-row,
+    #fp3-deg-tooltip .tt-row {
       display: flex;
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 3px;
       color: #8b949e;
     }
-    #fp1-tooltip .tt-val, #fp1-heatmap-tooltip .tt-val, #fp1-deg-tooltip .tt-val,
-    #pr-tooltip .tt-val, #pr-heatmap-tooltip .tt-val, #pr-deg-tooltip .tt-val,
-    #fp2-tooltip .tt-val, #fp2-heatmap-tooltip .tt-val, #fp2-deg-tooltip .tt-val {
+    #fp1-tooltip .tt-val,
+    #fp1-heatmap-tooltip .tt-val,
+    #fp1-deg-tooltip .tt-val,
+    #pr-tooltip .tt-val,
+    #pr-heatmap-tooltip .tt-val,
+    #pr-deg-tooltip .tt-val,
+    #fp2-tooltip .tt-val,
+    #fp3-tooltip .tt-val,
+    #fp2-heatmap-tooltip .tt-val,
+    #fp3-heatmap-tooltip .tt-val,
+    #fp2-deg-tooltip .tt-val,
+    #fp3-deg-tooltip .tt-val {
       font-weight: 700;
       color: #f0f6fc;
     }

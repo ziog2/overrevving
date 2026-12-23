@@ -122,14 +122,7 @@ function chartRiders(key, pool) {
 }
 
 // ---- Practice / Superpole analysis (js/fp1_analysis.js) ----------------------
-// fp1 and fp2 controllers already exist there; FP3 and Superpole are added here.
-PRACTICE_ANALYSIS_CONTROLLERS.fp3 = createPracticeAnalysisController({
-  prefix: 'fp3', capPrefix: 'Fp3', stintsGlobal: 'EVENT_FP3_STINTS_DATA', sectorsGlobal: 'EVENT_FP3_SECTORS_DATA',
-  weatherKey: 'fp3', staticKey: 'fp3', degStripId: 'fp3-deg-stats-strip',
-  titleWithTyres: '⏱ FP3 - Free Practice 3 Analysis & Tyre Strategy',
-  titleNoTyres: '⏱ FP3 - Free Practice 3 Analysis & Stints Strategy',
-  minStorageKey: 'overrevving_fp3_analysis_minimized', heatmapStorageKey: 'overrevving_fp3_heatmap_mode'
-});
+// The FP1, FP2 and FP3 controllers already exist there; Superpole is added here.
 PRACTICE_ANALYSIS_CONTROLLERS.sp = createPracticeAnalysisController({
   prefix: 'sp', capPrefix: 'Sp', stintsGlobal: 'EVENT_SP_STINTS_DATA', sectorsGlobal: 'EVENT_SP_SECTORS_DATA',
   weatherKey: 'sp', staticKey: 'sp', degStripId: 'sp-deg-stats-strip',
@@ -137,7 +130,7 @@ PRACTICE_ANALYSIS_CONTROLLERS.sp = createPracticeAnalysisController({
   titleNoTyres: '⏱ SUPERPOLE - Runs Analysis',
   minStorageKey: 'overrevving_sp_analysis_minimized', heatmapStorageKey: 'overrevving_sp_heatmap_mode'
 });
-['Fp3', 'Sp'].forEach(function (cap) {
+['Sp'].forEach(function (cap) {
   var c = PRACTICE_ANALYSIS_CONTROLLERS[cap.toLowerCase()];
   window['toggle' + cap + 'AnalysisMinimize'] = function () { return c.toggleMinimize(); };
   window['set' + cap + 'DensityMode'] = function (m) { return c.setDensityMode(m); };
@@ -529,6 +522,7 @@ async function initSbkEventPage() {
     history.replaceState(null, '', location.pathname + '?' + params.toString() + location.hash);
   }
   await loadEventRoundData('sbk', year, gp.code);
+  watchEventRound('sbk', year, gp.code, gp.date, initSbkEventPage);
   await applySeasonRiderStyles(RIDER_STYLES, 'sbk', year);
   var name = (roundData('EVENT_SBK_INFO').name) || gp.name;
   document.title = year + ' WorldSBK R' + String(gp.round).padStart(2, '0') + ' · ' + name + ' · Overrevving';

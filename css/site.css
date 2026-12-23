@@ -532,6 +532,57 @@ body .round-nav-bar { justify-content: center; }
 .standings-table td.gain-cell.ins-down { color: #e74c3c; }
 .standings-table td.gain-cell.muted { color: var(--text-muted); }
 
+/* Gap and best lap in the Sprint / Race results */
+.standings-table td.gap-cell.muted { color: var(--text-muted); }
+.standings-table .bl-cell { text-align: right; }
+.standings-table td.bl-cell { font-size: 11px; color: var(--text-sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.standings-table td.bl-cell.best { color: #b36bff; font-weight: 700; }
+.fl-tag { display: none; margin-left: 5px; padding: 0 4px; border-radius: 4px; background: #b36bff; color: #14141a; font-size: 10px; font-weight: 800; }
+@media (max-width: 768px) {
+  .standings-table .bl-cell, .standings-table .bl-col { display: none; }
+  .fl-tag { display: inline-block; }
+}
+/* Manufacturers and ideal lap side by side */
+.ins-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 14px; align-items: start; }
+.ideal-scroll { overflow: auto; max-height: 330px; scrollbar-width: thin; }
+.ideal-table thead th { position: sticky; top: 0; background: var(--panel-head-bg); z-index: 1; }
+.ideal-table td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ideal-table .fav-row td { background: rgba(255, 215, 0, 0.07); }
+.progression-grid-unified .ideal-table { font-size: 11px; }
+.progression-grid-unified .ideal-table :is(td, th) { padding: 5px 3px; }
+.ideal-card { container-type: inline-size; }
+@container (max-width: 380px) {
+  .progression-grid-unified .ideal-table { font-size: 10.5px; }
+  .progression-grid-unified .ideal-table :is(td, th) { padding: 5px 2px; }
+  .progression-grid-unified .ideal-table :is(td, th):nth-child(3) { display: none; }
+  .progression-grid-unified .ideal-table td:first-child { max-width: 70px; overflow: hidden; text-overflow: ellipsis; }
+}
+.race-pick { margin-left: auto; margin-right: 10px; flex-shrink: 0; }
+.fp1-toggle-btn:disabled { opacity: 0.4; cursor: default; }
+.gp-ai:empty { display: none; }
+
+/* Event pages on phones: short header, key numbers and PDFs on one line each, so the results start in the first screen */
+@media (max-width: 768px) {
+  body.has-session-tabs .hero-card { padding: 14px; margin-bottom: 14px; }
+  body.has-session-tabs .event-title { font-size: 20px; margin-bottom: 4px; }
+  body.has-session-tabs .round-badge { margin-bottom: 6px; padding: 2px 10px; }
+  body.has-session-tabs .event-meta { flex-wrap: wrap; gap: 4px 12px; font-size: 12px; }
+  body.has-session-tabs .event-details-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; padding-top: 10px; }
+  body.has-session-tabs .detail-item:nth-child(n+4) { display: none; }
+  body.has-session-tabs .detail-label { font-size: 10px; letter-spacing: 0; }
+  body.has-session-tabs .detail-val { font-size: 12px; }
+  body.has-session-tabs .st-bar, #race-insights { margin-bottom: 12px; }
+  .ins-kpi-head { display: none; }
+  .ins-kpis { display: flex; overflow-x: auto; gap: 8px; scrollbar-width: none; }
+  .ins-kpis::-webkit-scrollbar, body.has-session-tabs .pdf-links::-webkit-scrollbar { display: none; }
+  .ins-kpis .kpi { flex: 0 0 auto; min-width: 120px; padding: 8px 10px; }
+  .ins-kpis .kpi-value { font-size: 15px; margin-top: 2px; }
+  body.has-session-tabs .pdf-bar { padding: 0; margin-bottom: 12px; border: none; background: none; }
+  body.has-session-tabs .pdf-title { display: none; }
+  body.has-session-tabs .pdf-links { flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; }
+  body.has-session-tabs .pdf-btn { flex: 0 0 auto; padding: 5px 10px; font-size: 12px; }
+}
+
 /* ---- Top speed analysis in the practice sections of the event pages (js/fp1_analysis.js) ---- */
 .speed-block { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 .speed-block-head { margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
@@ -628,9 +679,26 @@ body .round-nav-bar { justify-content: center; }
 /* Phones: the rider column takes what is left (no table wider than its card) and the charts go one per row */
 @media (max-width: 768px) {
   .st-cards .standings-table col:nth-child(3) { width: auto !important; }
-  :is(.st-track .st-panel, .sector-section.sector-section) :is(#fp1-analysis-grid, #pr-analysis-grid, #fp2-analysis-grid, .progression-grid-unified, .sector-grid-1row, .sector-grid-2x2) { grid-template-columns: minmax(0, 1fr) !important; }
+  :is(.st-track .st-panel, .sector-section.sector-section) :is(#fp1-analysis-grid, #pr-analysis-grid, #fp2-analysis-grid, #fp3-analysis-grid, .progression-grid-unified, .sector-grid-1row, .sector-grid-2x2) { grid-template-columns: minmax(0, 1fr) !important; }
   .st-panel .sector-card-title { flex-wrap: wrap; row-gap: 6px; }
 }
+/* Computers: the classification beside the first charts of its section */
+.sector-section.st-wide[style*="display: block"] {
+  display: grid !important; grid-template-columns: 410px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 20px; margin-top: 0;
+}
+.st-wide > * { grid-column: 1 / -1; min-width: 0; }
+.st-wide > .st-cards { grid-column: 1; grid-row: 1 / span 2; grid-template-columns: minmax(0, 1fr); margin: 0; align-content: start; }
+.st-wide > .sector-header { grid-column: 2; grid-row: 1; }
+.st-wide.st-wide > .progression-grid-unified { grid-column: 2; grid-row: 2; align-content: start; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.st-wide.st-wide > :is(#fp1-analysis-grid, #pr-analysis-grid, #fp2-analysis-grid, #fp3-analysis-grid, #sp-analysis-grid) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+/* No tyre data (Moto2, Moto3): five cards, the ideal lap table takes the free place */
+.st-wide > .no-heatmap > .ideal-card { grid-column: span 2; }
+.st-wide.st-wide.st-wide > .no-heatmap:is(#fp1-analysis-grid, #fp2-analysis-grid, #fp3-analysis-grid, #sp-analysis-grid):not(:has(.ideal-card)) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+/* Race of MotoGP: race and GP points one above the other, so lap times and top speed stand beside them too */
+.st-wide.st-tall { grid-template-rows: auto auto auto 1fr !important; }
+.st-wide.st-tall > .st-cards { grid-row: 1 / span 4; }
+.st-wide.st-tall > .laptimes-block { grid-column: 2; grid-row: 3; }
+.st-wide.st-tall > .speed-block { grid-column: 2; grid-row: 4; }
 /* The tabs replace the sidebar that chose which session columns to show */
 body.has-session-tabs .menu-btn, body.has-session-tabs #sidebar, body.has-session-tabs #sidebar-overlay { display: none !important; }
 

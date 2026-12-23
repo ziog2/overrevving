@@ -93,6 +93,7 @@
       { id: 'fp1', label: 'FP1', color: '#8e44ad', width: '350px' },
       { id: 'pr', label: 'PR', color: '#d35400', width: '350px' },
       { id: 'fp2', label: 'FP2', color: '#16a085', width: '350px' },
+      { id: 'fp3', label: 'FP3', color: '#27ae60', width: '350px' },
       { id: 'q1', label: 'Q1', color: '#0984e3', width: '350px' },
       { id: 'q2', label: 'Q2', color: '#6c5ce7', width: '350px' },
       { id: 'grid', label: 'Starting Grid', color: '#2980b9', width: '350px' },
@@ -889,10 +890,7 @@
       }
 
       const allRiderNames = Object.keys(rawLapsData);
-      let activeFavRiders = allRiderNames.filter(r => isRiderFavorite(r));
-      if (activeFavRiders.length === 0 && passedFavRiders && passedFavRiders.length > 0) {
-        activeFavRiders = passedFavRiders.filter(r => allRiderNames.includes(r) || allRiderNames.some(k => k.toLowerCase() === r.toLowerCase()));
-      }
+      const activeFavRiders = pickRaceRiders(allRiderNames, currentGpShort, 'race');
 
       if (activeFavRiders.length === 0) {
         cardEl.style.display = 'none';
@@ -1312,10 +1310,7 @@
       }
 
       const allRiderNames = Object.keys(rawLapsData);
-      let activeFavRiders = allRiderNames.filter(r => isRiderFavorite(r));
-      if (activeFavRiders.length === 0 && passedFavRiders && passedFavRiders.length > 0) {
-        activeFavRiders = passedFavRiders.filter(r => allRiderNames.includes(r) || allRiderNames.some(k => k.toLowerCase() === r.toLowerCase()));
-      }
+      const activeFavRiders = pickRaceRiders(allRiderNames, currentGpShort, 'race');
 
       if (activeFavRiders.length === 0) {
         cardEl.style.display = 'none';
@@ -1535,27 +1530,7 @@
 
       const gpLaps = EVENT_LAPS_DATA[currentGpShort];
       const normKeys = Object.keys(gpLaps);
-      const activeFavRiders = [];
-      for (let rName of normKeys) {
-        if (isRiderFavorite(rName)) {
-          activeFavRiders.push(rName);
-        }
-      }
-
-      if (activeFavRiders.length === 0) {
-        const raceList = (typeof STATIC_EVENT_DATA !== 'undefined' && STATIC_EVENT_DATA[currentGpShort] && STATIC_EVENT_DATA[currentGpShort].race) || [];
-        for (let item of raceList) {
-          const rName = item.rider;
-          const matched = normKeys.find(k => k.toLowerCase() === (rName || '').toLowerCase());
-          if (matched && !activeFavRiders.includes(matched)) {
-            activeFavRiders.push(matched);
-            if (activeFavRiders.length >= 3) break;
-          }
-        }
-        if (activeFavRiders.length === 0) {
-          activeFavRiders.push(...normKeys.slice(0, 3));
-        }
-      }
+      const activeFavRiders = pickRaceRiders(normKeys, currentGpShort, 'race');
 
       if (activeFavRiders.length === 0) {
         sectionEl.style.display = 'none';
@@ -1694,29 +1669,7 @@
         ...Object.keys(rawLapsData || {})
       ]);
 
-      const activeFavRiders = [];
-      for (let rName of ridersPool) {
-        if (isRiderFavorite(rName)) {
-          activeFavRiders.push(rName);
-        }
-      }
-
-      if (activeFavRiders.length === 0) {
-        const raceList = (typeof STATIC_EVENT_DATA !== 'undefined' && STATIC_EVENT_DATA[currentGpShort] && STATIC_EVENT_DATA[currentGpShort].race) || [];
-        for (let item of raceList) {
-          const rName = item.rider;
-          if (rName) {
-            const matched = Array.from(ridersPool).find(k => k.toLowerCase() === rName.toLowerCase());
-            if (matched && !activeFavRiders.includes(matched)) {
-              activeFavRiders.push(matched);
-              if (activeFavRiders.length >= 3) break;
-            }
-          }
-        }
-        if (activeFavRiders.length === 0) {
-          activeFavRiders.push(...Array.from(ridersPool).slice(0, 3));
-        }
-      }
+      const activeFavRiders = pickRaceRiders(ridersPool, currentGpShort, 'race');
 
       if (activeFavRiders.length === 0) {
         sectionEl.style.display = 'none';
@@ -1870,7 +1823,7 @@
       return '+' + diff.toFixed(3);
     }
 
-    function renderPageLayout(year, gp, prevGp, nextGp, weather, fp1Results, prResults, fp2Results, q1Results, q2Results, gridResults, raceResults) {
+    function renderPageLayout(year, gp, prevGp, nextGp, weather, fp1Results, prResults, fp2Results, q1Results, q2Results, gridResults, raceResults, fp3Results) {
       const gpWeather = (typeof SESSION_WEATHER_DATA !== 'undefined' && SESSION_WEATHER_DATA[gp.short]) ? SESSION_WEATHER_DATA[gp.short] : {};
       const isRaceCancelled = Boolean(gpWeather.race && gpWeather.race.toLowerCase().includes('cancel'));
       const cleanW = (txt, hasData) => {
@@ -1961,7 +1914,7 @@
 
       function renderRaceRows(items) {
         if (isRaceCancelled) {
-          return `<tr><td colspan="5" style="text-align:center; padding: 32px 16px;">
+          return `<tr><td colspan="7" style="text-align:center; padding: 32px 16px;">
             <div style="display:inline-block; padding: 6px 14px; background: rgba(231, 76, 60, 0.15); border: 1px solid rgba(231, 76, 60, 0.4); border-radius: 6px; color: #ff6b6b; font-weight: 600; font-size: 13px; margin-bottom: 6px;">
               🛑 Race Cancelled
             </div>
@@ -1971,7 +1924,7 @@
           </td></tr>`;
         }
         if (!items || items.length === 0) {
-          return '<tr><td colspan="5" style="text-align:center; padding: 24px; color: var(--text-sub);">No Race data available for this round.</td></tr>';
+          return '<tr><td colspan="7" style="text-align:center; padding: 24px; color: var(--text-sub);">No Race data available for this round.</td></tr>';
         }
         let html = '';
         items.forEach((r, idx) => {
@@ -1990,9 +1943,10 @@
             </td>
             <td class="pos-cell">${posCell}</td>
             <td>
-              <div class="rider-name">${formatName(rawName)}</div>
+              <div class="rider-name">${formatName(rawName)}${fastestLapTag(gp.short, 'RAC', rawName)}</div>
             </td>
             ${gridGainCell(gridPosMap, rawName, posNum, isDNF)}
+            ${raceTimeCells(gp.short, 'RAC', items, r, rawName, isDNF)}
             <td class="pts-scored" style="${isDNF ? 'color: #666;' : ''}">${pts}</td>
           </tr>`;
         });
@@ -2011,7 +1965,6 @@
       const flagHtml = gp.countryCode ? `<img src="https://flagcdn.com/w20/${gp.countryCode}.png" srcset="https://flagcdn.com/w40/${gp.countryCode}.png 2x" class="flag-img" alt="${gp.location}">` : '';
       const specs = (typeof CIRCUIT_SPECS !== 'undefined' && CIRCUIT_SPECS[gp.short]) ? CIRCUIT_SPECS[gp.short] : { length: '4.55 km', corners: '12 (5 left &middot; 7 right)', straight: '1000 m' };
       const racFolder = (String(year) === String(EVENT_CLASS.season) && (EVENT_CLASS.rac2Rounds || []).includes(gp.short)) ? 'RAC2' : 'RAC';
-      const pdfBase = `https://resources.motogp.com/files/results/${year}/${gp.short}/${EVENT_CLASS.label}/${racFolder}`;
 
       const mainEl = document.getElementById('event-main');
       mainEl.innerHTML = `
@@ -2048,17 +2001,7 @@
           </div>
         </div>
 
-        <div class="pdf-bar">
-          <div class="pdf-title">📄 Official Dorna PDF Documents:</div>
-          <div class="pdf-links">
-            <a href="${pdfBase}/Classification.pdf" target="_blank" class="pdf-btn">📊 Classification.pdf</a>
-            <a href="${pdfBase}/Analysis.pdf" target="_blank" class="pdf-btn">⏱️ Analysis.pdf</a>
-            <a href="${pdfBase}/MaximumSpeed.pdf" target="_blank" class="pdf-btn">🚀 TopSpeed.pdf</a>
-            <a href="${pdfBase}/Grid.pdf" target="_blank" class="pdf-btn">🏁 Grid.pdf</a>
-            <a href="https://resources.motogp.com/files/results/${year}/${gp.short}/${EVENT_CLASS.label}/WorldStanding.pdf" target="_blank" class="pdf-btn">🏆 WorldStanding.pdf</a>
-            <a href="https://resources.motogp.com/files/results/${year}/${gp.short}/CircuitInformation.pdf" target="_blank" class="pdf-btn">📍 CircuitInformation.pdf</a>
-          </div>
-        </div>
+        <div class="pdf-bar" id="pdf-bar"></div>
 
         <div class="grid-wrapper-event">
           <div class="grid-event-col">
@@ -2179,13 +2122,15 @@
             <div class="col-card" data-session="race">
               <div class="col-header race-header"><div class="col-header-title">&#x1F3C1; RACE</div><div class="col-header-sub" id="race-weather">${raceW}</div></div>
               <table class="standings-table" style="table-layout: fixed;">
-                <colgroup><col style="width: 22px;"><col style="width: 24px;"><col style="width: 180px;"><col style="width: 34px;"><col style="width: 65px;"></colgroup>
+                <colgroup><col style="width: 22px;"><col style="width: 24px;"><col style="width: auto;"><col style="width: 34px;"><col style="width: 76px;"><col class="bl-col" style="width: 66px;"><col style="width: 40px;"></colgroup>
                 <thead>
                   <tr>
                     <th class="star-col"></th>
                     <th style="text-align:center">#</th>
                     <th>Rider</th>
                     <th style="text-align:center" title="Places gained (▲) or lost (▼) from the grid">±</th>
+                  <th style="text-align:right" title="Gap to the winner">Gap</th>
+                  <th class="bl-cell" style="text-align:right" title="Best lap of each rider, fastest of the race in purple">Best lap</th>
                   <th style="text-align:right">Pts</th>
                   </tr>
                 </thead>
@@ -2678,6 +2623,8 @@
         </div>
       `;
 
+      setEventPdfs({ year, short: gp.short, cls: EVENT_CLASS.label, race: racFolder });
+      addNewFormatSessions(year, gp.short, fp3Results, []);
       buildSidebarList();
       applySessionVisibility();
       if (typeof renderAllPracticeAnalysisSections === 'function') renderAllPracticeAnalysisSections(gp.short);
@@ -2723,6 +2670,7 @@
       }
       // Only this GP's data is downloaded (data/rounds/<year>/<class>/<SHORT>.json).
       await loadEventRoundData(EVENT_CLASS.id, year, gp.short);
+      watchEventRound(EVENT_CLASS.id, year, gp.short, gp.date, initEventPage);
       if (String(year) !== String(EVENT_CLASS.season)) await applySeasonRiderStyles(RIDER_STYLES, EVENT_CLASS.id, year);
       const prevGp = roundIdx > 0 ? GP_ROUNDS[roundIdx - 1] : null;
       const nextGp = roundIdx < GP_ROUNDS.length - 1 ? GP_ROUNDS[roundIdx + 1] : null;
@@ -2755,7 +2703,7 @@
         if (evData.race) raceResults = evData.race;
       }
 
-      renderPageLayout(year, gp, prevGp, nextGp, weatherInfo, fp1Results, prResults, fp2Results, q1Results, q2Results, gridResults, raceResults);
+      renderPageLayout(year, gp, prevGp, nextGp, weatherInfo, fp1Results, prResults, fp2Results, q1Results, q2Results, gridResults, raceResults, (STATIC_EVENT_DATA[gp.short] || {}).fp3 || []);
     }
 
     document.addEventListener('DOMContentLoaded', initEventPage);

@@ -10,6 +10,7 @@
     { id: 'fp1', label: 'FP1', cards: ['fp1'], sections: ['fp1-analysis-section'] },
     { id: 'pr', label: 'Practice', cards: ['pr'], sections: ['pr-analysis-section'] },
     { id: 'fp2', label: 'FP2', cards: ['fp2'], sections: ['fp2-analysis-section'] },
+    { id: 'spq', label: 'Sprint Quali', cards: ['spq'], sections: [] },
     { id: 'fp3', label: 'FP3', cards: ['fp3'], sections: ['fp3-analysis-section'] },
     { id: 'q', label: 'Qualifying', cards: ['q1', 'q2', 'grid'], sections: [] },
     { id: 'sp', label: 'Superpole', cards: ['sp'], sections: ['sp-analysis-section'] },
@@ -20,6 +21,29 @@
     { id: 'race2', label: 'Race 2', cards: ['race2'], sections: ['r2-race-section'] },
     { id: 'race', label: 'Race', cards: ['race', 'gp'], sections: ['rac-progression-section', 'sector-section'] }
   ];
+
+  // On a computer the classification stands beside the first charts of its section
+  var wide = window.matchMedia('(min-width: 1200px)');
+  function place(panel) {
+    var box = panel.querySelector('.st-cards'), note = panel.querySelector('.gp-ai');
+    if (!box) return;
+    var section = Array.prototype.filter.call(panel.querySelectorAll('.sector-section'), function (s) {
+      return s.style.display !== 'none' && s.querySelector(':scope > .progression-grid-unified');
+    })[0];
+    panel.querySelectorAll('.st-wide').forEach(function (s) { s.classList.remove('st-wide', 'st-tall'); });
+    if (wide.matches && section) {
+      section.classList.add('st-wide');
+      section.classList.toggle('st-tall', box.children.length > 1);
+      section.prepend(box);
+      if (note) panel.prepend(note);
+    } else {
+      panel.prepend(box);
+      if (note) box.after(note);
+    }
+  }
+  function announce(built) {
+    document.dispatchEvent(new CustomEvent('session-tab', { detail: { id: groups[active].id, built: built } }));
+  }
 
   var bar, track, panels = [], groups = [], active = -1, ro, observer, scrollTimer, building = false;
 
@@ -52,7 +76,7 @@
     GROUPS.forEach(function (g) {
       var cards = g.cards.map(function (c) { return wrapper.querySelector('.col-card[data-session="' + c + '"]'); }).filter(Boolean);
       var sections = g.sections.map(function (id) { return document.getElementById(id); }).filter(Boolean);
-      if (!cards.length && !sections.length) return;
+      if (!cards.length) return;
       var panel = document.createElement('div');
       panel.className = 'st-panel';
       panel.setAttribute('role', 'tabpanel');
@@ -63,6 +87,13 @@
         panel.appendChild(box);
       }
       sections.forEach(function (s) { if (!panel.contains(s)) panel.appendChild(s); });
+      if (g.id === 'sprint' || g.id === 'race') {  // AI commentary, filled by js/event_stats.js
+        var note = document.createElement('div');
+        note.className = 'gp-ai';
+        note.id = 'gp-ai-' + g.id;
+        panel.appendChild(note);
+      }
+      place(panel);
       g = Object.assign({}, g, { hasData: cards.some(cardHasData) });
       groups.push(g);
       panels.push(panel);
@@ -75,8 +106,8 @@
     }).join('');
     wrapper.style.display = 'none';
     document.body.classList.add('has-session-tabs');
-    var anchor = document.getElementById('race-insights') || wrapper;
-    anchor.after(bar, track);
+    // Tabs first, then what changes with them: key numbers, official PDFs, the session
+    wrapper.after.apply(wrapper, [bar, document.getElementById('race-insights'), document.getElementById('pdf-bar'), track].filter(Boolean));
 
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('.toggle-btn'); if (!b) return;
@@ -99,6 +130,7 @@
     }
     active = -1;
     select(start, false, false, true);
+    announce(true);
     building = false;
   }
 
@@ -121,6 +153,7 @@
     var btn = bar.children[i];
     if (btn && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: btn.offsetLeft - (bar.clientWidth - btn.offsetWidth) / 2, behavior: instant ? 'auto' : 'smooth' });
     if (!instant) {
+      announce(false);
       var q = new URLSearchParams(location.search);
       q.set('session', groups[i].id);
       history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
@@ -145,6 +178,13 @@
     if (i >= 0) { select(i, true, false); return true; }
     return false;
   };
+
+  window.sessionTabsCurrent = function () { return groups[active] ? groups[active].id : ''; };
+
+  wide.addEventListener('change', function () {
+    panels.forEach(place);
+    window.dispatchEvent(new Event('resize'));
+  });
 
   window.addEventListener('resize', function () {
     if (!track || active < 0) return;

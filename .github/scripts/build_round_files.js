@@ -16,9 +16,9 @@ const season = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'season.json')
 const YEAR = String(season.year);
 
 const CLASSES = {
-  motogp: ['motogp_event_data', 'motogp_fp1_data', 'motogp_fp1_sectors', 'motogp_pr_data', 'motogp_pr_sectors', 'motogp_fp2_data', 'motogp_fp2_sectors'],
-  moto2: ['moto2_event_data', 'moto2_fp1_data', 'moto2_fp1_sectors', 'moto2_pr_data', 'moto2_pr_sectors', 'moto2_fp2_data', 'moto2_fp2_sectors'],
-  moto3: ['moto3_event_data', 'moto3_fp1_data', 'moto3_fp1_sectors', 'moto3_pr_data', 'moto3_pr_sectors', 'moto3_fp2_data', 'moto3_fp2_sectors'],
+  motogp: ['motogp_event_data', 'motogp_fp1_data', 'motogp_fp1_sectors', 'motogp_pr_data', 'motogp_pr_sectors', 'motogp_fp2_data', 'motogp_fp2_sectors', 'motogp_fp3_data', 'motogp_fp3_sectors'],
+  moto2: ['moto2_event_data', 'moto2_fp1_data', 'moto2_fp1_sectors', 'moto2_pr_data', 'moto2_pr_sectors', 'moto2_fp2_data', 'moto2_fp2_sectors', 'moto2_fp3_data', 'moto2_fp3_sectors'],
+  moto3: ['moto3_event_data', 'moto3_fp1_data', 'moto3_fp1_sectors', 'moto3_pr_data', 'moto3_pr_sectors', 'moto3_fp2_data', 'moto3_fp2_sectors', 'moto3_fp3_data', 'moto3_fp3_sectors'],
 };
 // Globals keyed by session first, then by GP (EVENT_LAP_CHARTS_DATA.RAC.VAL).
 const BY_SESSION = new Set(['EVENT_LAP_CHARTS_DATA']);
@@ -123,7 +123,7 @@ function fmtLap(sec) {
   return `${m}'${s}`;
 }
 function repairStints(data, short) {
-  for (const s of ['FP1', 'PR', 'FP2']) {
+  for (const s of ['FP1', 'PR', 'FP2', 'FP3']) {
     const st = data[`EVENT_${s}_STINTS_DATA`] && data[`EVENT_${s}_STINTS_DATA`][short];
     const se = data[`EVENT_${s}_SECTORS_DATA`] && data[`EVENT_${s}_SECTORS_DATA`][short];
     if (!st) continue;
@@ -304,32 +304,73 @@ function computeSessionStats(cls, results, grid, laps, lapChart, weather) {
 // 4. Lap charts (position at the end of every lap) missing for a race or sprint:
 //    worked out from the lap times, like update_event_data.py does when the
 //    LapChart PDF cannot be read (e.g. some past seasons).
+function chartFromLaps(allLaps, without = []) {
+  const laps = Object.fromEntries(Object.entries(allLaps).filter(([rider]) => !without.includes(rider)));
+  let total = 0;
+  for (const ls of Object.values(laps)) for (const l of (ls || [])) if (l && l.lap > total) total = l.lap;
+  if (!total) return null;
+  const cum = {};
+  for (const [rider, ls] of Object.entries(laps)) {
+    let t = 0, alive = true;
+    cum[rider] = [];
+    for (let n = 1; n <= total; n++) {
+      const l = (ls || []).find(x => x && x.lap === n);
+      const sec = l ? lapSec(l.time) : null;
+      if (alive && sec > 0) { t += sec; cum[rider].push(t); } else { alive = false; cum[rider].push(null); }
+    }
+  }
+  const riders = {};
+  Object.keys(cum).forEach(r => { riders[r] = new Array(total).fill(null); });
+  for (let i = 0; i < total; i++) {
+    Object.keys(cum).filter(r => cum[r][i] != null).sort((a, b) => cum[a][i] - cum[b][i])
+      .forEach((r, p) => { riders[r][i] = p + 1; });
+  }
+  return { totalLaps: total, riders };
+}
+// Lap 1 of a few riders comes without its first sectors (missing in the PDF), so they would lead the
+// lap chart: the rest of the race time in the classification gives the real lap 1. Where that is
+// not possible the rider is left out of the chart.
+function repairFirstLaps(data, short) {
+  for (const [sess, lapsGlobal, key] of [['RAC', 'EVENT_LAPS_DATA', 'race'], ['SPR', 'EVENT_SPR_LAPS_DATA', 'sprint']]) {
+    const laps = data[lapsGlobal] && data[lapsGlobal][short];
+    const results = data.STATIC_EVENT_DATA && data.STATIC_EVENT_DATA[short] && data.STATIC_EVENT_DATA[short][key];
+    if (!laps || !Array.isArray(results)) continue;
+    const first = Object.values(laps).map(ls => ls && ls[0] && ls[0].lap === 1 ? lapSec(ls[0].time) : null).filter(v => v > 0).sort((a, b) => a - b);
+    const usual = first[Math.floor(first.length / 2)];
+    const wrong = [], unknown = [];
+    for (const [rider, ls] of Object.entries(laps)) {
+      const res = results.find(r => r && normName(r.rider) === normName(rider));
+      const one = ls && ls[0] && ls[0].lap === 1 ? lapSec(ls[0].time) : null;
+      if (!res || !(one > 0) || one > usual * 0.95) continue;
+      const missing = res.laps === ls.length ? totalSec(res.time) - ls.reduce((t, l) => t + lapSec(l.time), 0) : 0;
+      if (missing > 1 && one + missing > usual * 0.95) wrong.push([ls[0], one + missing]);
+      else unknown.push(rider);
+    }
+    if (!wrong.length && !unknown.length) continue;
+    const chart = data.EVENT_LAP_CHARTS_DATA && data.EVENT_LAP_CHARTS_DATA[sess];
+    const computed = chart && chart[short] && JSON.stringify(sorted(chart[short].riders)) === JSON.stringify(sorted(chartFromLaps(laps).riders));
+    wrong.forEach(([lap, sec]) => { lap.time = fmtLap(sec); });
+    if (!computed) continue; // official chart: already right
+    chart[short] = chartFromLaps(laps, unknown);
+    const stats = data.EVENT_STATS_DATA && data.EVENT_STATS_DATA[short] && data.EVENT_STATS_DATA[short][key];
+    if (stats) stats.riders.forEach(r => {
+      const name = Object.keys(chart[short].riders).find(n => normName(n) === normName(r.rider));
+      if (r.lap1Pos == null) return;
+      r.lap1Pos = name ? chart[short].riders[name][0] : null;
+      r.lap1Gain = r.grid && r.lap1Pos ? r.grid - r.lap1Pos : null;
+    });
+  }
+}
+const sorted = o => Object.keys(o).sort().map(k => [k, o[k]]);
 function fillLapCharts(data, short) {
   for (const [sess, lapsGlobal] of [['RAC', 'EVENT_LAPS_DATA'], ['SPR', 'EVENT_SPR_LAPS_DATA']]) {
     const laps = data[lapsGlobal] && data[lapsGlobal][short];
     const charts = data.EVENT_LAP_CHARTS_DATA || {};
     const have = charts[sess] && charts[sess][short];
     if (!laps || !Object.keys(laps).length || (have && have.riders && Object.keys(have.riders).length)) continue;
-    let total = 0;
-    for (const ls of Object.values(laps)) for (const l of (ls || [])) if (l && l.lap > total) total = l.lap;
-    if (!total) continue;
-    const cum = {};
-    for (const [rider, ls] of Object.entries(laps)) {
-      let t = 0, alive = true;
-      cum[rider] = [];
-      for (let n = 1; n <= total; n++) {
-        const l = (ls || []).find(x => x && x.lap === n);
-        const sec = l ? lapSec(l.time) : null;
-        if (alive && sec > 0) { t += sec; cum[rider].push(t); } else { alive = false; cum[rider].push(null); }
-      }
-    }
-    const riders = {};
-    Object.keys(cum).forEach(r => { riders[r] = new Array(total).fill(null); });
-    for (let i = 0; i < total; i++) {
-      Object.keys(cum).filter(r => cum[r][i] != null).sort((a, b) => cum[a][i] - cum[b][i])
-        .forEach((r, p) => { riders[r][i] = p + 1; });
-    }
-    charts[sess] = { ...(charts[sess] || {}), [short]: { totalLaps: total, riders } };
+    const chart = chartFromLaps(laps);
+    if (!chart) continue;
+    charts[sess] = { ...(charts[sess] || {}), [short]: chart };
     data.EVENT_LAP_CHARTS_DATA = charts;
   }
 }
@@ -342,10 +383,118 @@ function addRoundStats(cls, data, short) {
   const race = computeSessionStats(cls, st.race, st.grid, data.EVENT_LAPS_DATA && data.EVENT_LAPS_DATA[short],
     charts.RAC && charts.RAC[short], w.race);
   if (race) out.race = race;
-  const sprint = computeSessionStats(cls, st.sprint, st.grid, data.EVENT_SPR_LAPS_DATA && data.EVENT_SPR_LAPS_DATA[short],
+  // From 2027 the Sprint has its own grid, set by Friday's Sprint Qualifying (spq)
+  const sprint = computeSessionStats(cls, st.sprint, (st.spq || []).length ? st.spq : st.grid, data.EVENT_SPR_LAPS_DATA && data.EVENT_SPR_LAPS_DATA[short],
     charts.SPR && charts.SPR[short], w.sprint);
   if (sprint) out.sprint = sprint;
   if (Object.keys(out).length) data.EVENT_STATS_DATA = { [short]: out };
+}
+
+// 5. Best sectors and ideal lap (sum of the rider's four best sectors) of every session
+//    with lap times, plus the key numbers of the practice sessions, qualifying and warm up
+//    (EVENT_PRACTICE_STATS_DATA). Race and sprint keep theirs in EVENT_STATS_DATA.
+//    Out: lap 1 of the races, laps that end in the pits, laps whose sectors do not add up.
+const TIMES = ['t1', 't2', 't3', 't4'];
+// A lap cut short (retirement, red flag) has its missing sectors filled with equal parts of
+// the time left, or one sector far too quick: sectorFloor = 95% of the 4th best rider.
+const complete = l => l.sec > 0 && TIMES.every(k => l[k] > 0) && Math.abs(TIMES.reduce((a, k) => a + l[k], 0) - l.sec) < 0.02 &&
+  Math.abs(l.t3 - l.t4) > 0.0015;
+function sectorFloor(lapsOfRiders) {
+  return TIMES.map(k => {
+    const best = lapsOfRiders.map(ls => Math.min(...ls.filter(complete).map(l => l[k]))).filter(isFinite).sort((a, b) => a - b);
+    return best.length ? best[Math.min(3, best.length - 1)] * 0.95 : 0;
+  });
+}
+const fullLap = (l, floor) => complete(l) && TIMES.every((k, i) => l[k] >= floor[i]);
+function bestSectors(laps, floor) {
+  const ok = laps.filter(l => fullLap(l, floor));
+  if (!ok.length) return null;
+  const sectors = TIMES.map(k => r3(Math.min(...ok.map(l => l[k]))));
+  return { sectors, ideal: r3(sectors.reduce((a, b) => a + b, 0)) };
+}
+function addIdealLaps(stats, lapsByRider) {
+  if (!stats || !lapsByRider) return;
+  const by = {};
+  Object.entries(lapsByRider).forEach(([k, v]) => {
+    by[normName(k)] = (v || []).filter(l => l && l.lap > 1).map(l => ({ ...l, sec: lapSec(l.time) }));
+  });
+  const floor = sectorFloor(Object.values(by));
+  // Laps with a stop in the middle (crash, red flag) are no lap times either
+  const times = Object.values(by).flat().map(l => l.sec).filter(v => v > 0).sort((a, b) => a - b);
+  const limit = 1.5 * times[Math.floor(times.length / 2)];
+  const good = l => l.sec <= limit && fullLap(l, floor);
+  let fixed = false;
+  for (const rider of stats.riders) {
+    const laps = by[normName(rider.rider)] || [];
+    const best = bestSectors(laps.filter(good), floor);
+    if (best) Object.assign(rider, best);
+    const top = laps.find(l => l.lap === rider.bestLapNo);
+    if (!top || good(top)) continue;
+    const full = laps.filter(good).sort((a, b) => a.sec - b.sec)[0];
+    if (!full && TIMES.every(k => top[k] > 0)) { rider.bestLap = null; rider.bestLapNo = null; fixed = true; }
+    if (full && full.sec > top.sec) { rider.bestLap = r3(full.sec); rider.bestLapNo = full.lap; fixed = true; }
+  }
+  if (!fixed) return;
+  const of = {};
+  stats.riders.forEach(r => { of[r.rider] = r.bestLap; });
+  const fl = stats.riders.filter(r => r.bestLap != null).sort((a, b) => a.bestLap - b.bestLap)[0];
+  stats.kpi.fastestLap = fl ? { rider: fl.rider, sec: fl.bestLap, lap: fl.bestLapNo } : null;
+  stats.manufacturers.forEach(m => {
+    const v = stats.riders.filter(r => r.manufacturer === m.manufacturer && r.bestLap != null).map(r => r.bestLap);
+    m.bestLap = v.length ? Math.min(...v) : null;
+  });
+  stats.teammates.forEach(t => {
+    t.bestLapDelta = of[t.riderA] != null && of[t.riderB] != null ? r3(of[t.riderB] - of[t.riderA]) : null;
+  });
+}
+const isNum = v => typeof v === 'number' && isFinite(v);
+function practiceStats(results, sectors, weather) {
+  const list = (Array.isArray(results) ? results : []).filter(r => r && r.rider);
+  if (!list.length) return null;
+  const by = {};
+  Object.entries(sectors || {}).forEach(([k, v]) => { by[normName(k)] = v; });
+  const flying = d => ((d && d.runs) || []).flatMap(run => run.laps || []).filter(l => !l.pit && l.sec > 0 && l.sec < 240);
+  const floor = sectorFloor(Object.values(by).map(flying));
+  const riders = list.map(r => {
+    const runs = (by[normName(r.rider)] || {}).runs || [];
+    // Speed trap without the out-lap of each run, as in the Top Speed chart
+    const speeds = runs.flatMap(run => (run.laps || []).slice(1)).map(l => l.speed).filter(v => isNum(v) && v > 0);
+    return {
+      rider: r.rider, pos: isNum(r.pos) ? r.pos : null, laps: r.laps || 0, bestLap: r3(totalSec(r.time)),
+      ...(bestSectors(flying(by[normName(r.rider)]), floor) || {}), ...(speeds.length ? { topSpeed: Math.max(...speeds) } : {}),
+    };
+  });
+  const timed = riders.filter(r => r.bestLap > 0).sort((a, b) => a.bestLap - b.bestLap);
+  const top = (f, dir) => riders.filter(r => r[f] != null).sort((a, b) => dir * (a[f] - b[f]))[0] || null;
+  const ideal = top('ideal', 1), speed = top('topSpeed', -1), laps = top('laps', -1);
+  return {
+    kpi: {
+      fastest: timed[0] ? { rider: timed[0].rider, sec: timed[0].bestLap } : null,
+      margin: timed.length > 1 ? r3(timed[1].bestLap - timed[0].bestLap) : null,
+      second: timed.length > 1 ? timed[1].rider : null,
+      ideal: ideal ? { rider: ideal.rider, sec: ideal.ideal } : null,
+      topSpeed: speed ? { rider: speed.rider, kmh: speed.topSpeed } : null,
+      mostLaps: laps && laps.laps ? { rider: laps.rider, laps: laps.laps } : null,
+      within1s: timed.length ? timed.filter(r => r.bestLap - timed[0].bestLap <= 1).length : null,
+      riders: riders.length, weather: weather || '',
+    },
+    riders,
+  };
+}
+function addPracticeStats(data, short) {
+  const st = data.STATIC_EVENT_DATA && data.STATIC_EVENT_DATA[short];
+  if (!st) return;
+  const w = (data.SESSION_WEATHER_DATA && data.SESSION_WEATHER_DATA[short]) || {};
+  const races = (data.EVENT_STATS_DATA && data.EVENT_STATS_DATA[short]) || {};
+  addIdealLaps(races.race, data.EVENT_LAPS_DATA && data.EVENT_LAPS_DATA[short]);
+  addIdealLaps(races.sprint, data.EVENT_SPR_LAPS_DATA && data.EVENT_SPR_LAPS_DATA[short]);
+  const out = {};
+  for (const s of ['fp1', 'pr', 'fp2', 'spq', 'fp3', 'q1', 'q2', 'wup']) {
+    const sec = data[`EVENT_${s.toUpperCase()}_SECTORS_DATA`];
+    const stats = practiceStats(st[s], sec && sec[short], w[s]);
+    if (stats) out[s] = stats;
+  }
+  if (Object.keys(out).length) data.EVENT_PRACTICE_STATS_DATA = { [short]: out };
 }
 
 // Time of the last real change of a GP file (Rome time, like the other "_updated"
@@ -366,6 +515,25 @@ function writeRoundFile(file, obj) {
 }
 
 let written = 0;
+
+// "--stats-only": adds the numbers of point 5 to the GP files already written, of every
+// season (the past ones have no working copy in js/). "updated" stays as it is.
+if (process.argv.includes('--stats-only')) {
+  const base = path.join(ROOT, 'data', 'rounds');
+  for (const year of fs.readdirSync(base)) for (const cls of Object.keys(CLASSES)) {
+    const dir = path.join(base, year, cls);
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir)) {
+      const file = path.join(dir, f), doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+      if (f === 'index.json') doc.globals = [...new Set([...doc.globals, 'EVENT_PRACTICE_STATS_DATA'])].sort();
+      else { repairFirstLaps(doc.globals, doc.short); addPracticeStats(doc.globals, doc.short); }
+      if (writeIfChanged(file, doc)) written++;
+    }
+  }
+  console.log(`${written} file aggiornati.`);
+  process.exit(0);
+}
+
 for (const [cls, files] of Object.entries(CLASSES)) {
   const globals = {};
   for (const name of files) {
@@ -400,8 +568,10 @@ for (const [cls, files] of Object.entries(CLASSES)) {
   for (const [short, data] of Object.entries(perRound)) {
     perRound[short] = renameDeep(data, renameMap);
     repairStints(perRound[short], short);
+    repairFirstLaps(perRound[short], short);
     fillLapCharts(perRound[short], short);
     addRoundStats(cls, perRound[short], short);
+    addPracticeStats(perRound[short], short);
   }
 
   const outDir = path.join(ROOT, 'data', 'rounds', YEAR, cls);
@@ -420,7 +590,7 @@ for (const [cls, files] of Object.entries(CLASSES)) {
   if (writeIfChanged(path.join(outDir, 'index.json'), {
     year: Number(YEAR),
     cls,
-    globals: [...new Set([...Object.keys(globals), 'EVENT_STATS_DATA'])].sort(),
+    globals: [...new Set([...Object.keys(globals), 'EVENT_STATS_DATA', 'EVENT_PRACTICE_STATS_DATA'])].sort(),
     rounds: Object.keys(perRound).sort(),
     withResults: withResults.sort(),
   })) written++;
