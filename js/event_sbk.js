@@ -335,13 +335,14 @@ function renderRaceSection(r) {
 
   // 5. Top speed (shared chart of js/fp1_analysis.js), lap 1 left out
   var host = document.getElementById(p + '-speed');
+  var towGaps = slipstreamGaps(laps, 'SBK_' + window.CURRENT_EVENT_SHORT, roundData('STATIC_EVENT_DATA')[r.key]);
   var all = Object.keys(laps).map(function (n) {
-    return { n: n, st: speedRangeStats([(laps[n] || []).filter(function (l) { return l.lap !== 1; })]) };
+    return { n: n, st: speedRangeStats([(laps[n] || []).filter(function (l) { return l.lap !== 1; })], towGaps && (towGaps[n] || {})) };
   }).filter(function (x) { return x.st; });
   if (!all.length) { host.innerHTML = ''; return; }
   if (!document.getElementById(p + '-speed-container')) {
-    host.innerHTML = speedRangeBlockHtml(p, st.speedMode, 'sbkSpeedMode_' + p, 'Min &ndash; Max Range &middot; Avg on Top 5 Laps &middot; Excludes Lap 1',
-      'Lap 1 (standing start) and readings under 85% of the rider\'s best (crashes, slow laps) are left out');
+    host.innerHTML = speedRangeBlockHtml(p, st.speedMode, 'sbkSpeedMode_' + p, SPEED_RACE_BADGE,
+      'Lap 1 (standing start) and readings under 85% of the rider\'s best (crashes, slow laps) are left out. ' + SPEED_TOW_NOTE);
   }
   st.speedInst = speedRangeDraw(p, st.speedInst, all, st.speedMode, riders);
 }
