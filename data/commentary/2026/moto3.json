@@ -1,0 +1,80 @@
+{
+ "season": 2026,
+ "category": "moto3",
+ "general": {
+  "round": 22,
+  "version": 5,
+  "hash": "287b481fcf45",
+  "text": "The title was sealed after 22 rounds, with the championship lead swapping only once. David Almansa headed the standings after the opening race, but Maximo Quiles took over the next weekend and never looked back. Quiles’s 12 main-race wins and consistent podiums created a 142-point cushion that proved insurmountable. Behind them, Alvaro Carpe and Brian Uriarte fought for podium places, while Adrian Fernandez kept the fight alive for the top five. The season’s story is one of early momentum overturned by sustained dominance, turning a brief early lead into a clear, long-term victory."
+ },
+ "riders": {
+  "Maximo Quiles": {
+   "round": 22,
+   "version": 5,
+   "hash": "6477b5deef73",
+   "text": "Quiles dominated a flawless season, never finishing a race without points and keeping a steady pace from start to finish. Twelve main race wins highlighted the campaign, with the Brazil weekend delivering a peak 25-point haul. Averaging a gain of 2.55 positions per race, Quiles secured the championship lead."
+  },
+  "David Almansa": {
+   "round": 22,
+   "version": 5,
+   "hash": "de9eaa2ccc3b",
+   "text": "Almansa surged into second place with a sharp second-half rise, adding 184 points after a modest start. Five main race wins and eight poles marked the campaign, while the Thailand weekend produced a 25-point surge. Only one race finished without points, underscoring consistency."
+  },
+  "Alvaro Carpe": {
+   "round": 22,
+   "version": 5,
+   "hash": "8f8cfb8da248",
+   "text": "Carpe kept a steady rhythm all season, never drifting from the same pace. Nine podiums and a single pole highlighted the effort, while the Catalonia weekend delivered a 20-point high. On average Carpe improved 1.67 positions per race, securing third overall."
+  },
+  "Brian Uriarte": {
+   "round": 22,
+   "version": 5,
+   "hash": "1fa8acf52969",
+   "text": "Uriarte maintained a consistent tempo through the year, never slipping from the same pace. Two victories and four poles marked the highlights, while the Italy weekend produced a 25-point boost. However, an average loss of 2.35 positions per race kept Uriarte just outside the top three."
+  },
+  "Adrian Fernandez": {
+   "round": 22,
+   "version": 5,
+   "hash": "4ed20ccb4b57",
+   "text": "Fernandez finished the season fifth overall, collecting four podiums and a pole. His best weekend came in Spain with a 20-point haul. He improved on average by 1.45 places per race, yet his second half yielded fewer points than the opening half."
+  },
+  "Marco Morelli": {
+   "round": 22,
+   "version": 5,
+   "hash": "7739bce59a97",
+   "text": "Morelli closed the campaign sixth in the standings, tallying three podium finishes. His top performance arrived in Brazil, netting a 20-point weekend, and he improved on average by 1.14 places from grid to finish. He was out-qualified by teammate Maximo Quiles but still finished on points."
+  },
+  "Veda Pratama": {
+   "version": 5,
+   "round": 22,
+   "text": "",
+   "tries": 3,
+   "failed": "867203c4ae4e",
+   "error": "The statement \"while Mitani scored zero\" is not supported by any fact; no data on Zen Mitani's season points is provided."
+  },
+  "Hakim Danish": {
+   "round": 22,
+   "version": 5,
+   "hash": "f9d211604be6",
+   "text": "Danish wrapped the season eighth, highlighted by a single race win. His strongest showing came in Czechia with a 25-point weekend, and he improved by an average of 1.42 places each race. He out-qualified teammate Ryusei Yamanaka and both finished on the board."
+  },
+  "Valentin Perrone": {
+   "version": 5,
+   "round": 22,
+   "text": "",
+   "tries": 2,
+   "failed": "25f9cbd0c627",
+   "error": "The claim \"Over the final four rounds he was only 18 points shy of the leaders\" is not supported; the facts only state he was \"number 18 on points over the last 4 rounds,\" which refers to his rank, not a 18‑point gap."
+  },
+  "Rico Salmela": {
+   "version": 5,
+   "round": 22,
+   "text": "",
+   "tries": 2,
+   "failed": "a4b23a52083a",
+   "error": "wrong direction: the facts say beaten by team-mate Valentin Perrone in"
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-23T10:55:42Z"
+}

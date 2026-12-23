@@ -147,36 +147,36 @@
    "text": "Canet concluded the year in 23rd place after twelve barren outings. He gathered thirteen-point-five early on, with a modest six-point performance at France as his highlight. Throughout the season Canet stayed behind teammate Öncü in qualifying and race results."
   },
   "Zonta Vd Goorbergh": {
-   "version": 5,
    "round": 22,
-   "text": "",
-   "tries": 2,
-   "failed": "2293735e5734",
-   "error": "Sasaki consistently out-qualified and out-finished him."
+   "version": 5,
+   "hash": "2293735e5734",
+   "text": "Zonta Vd Goorbergh ended the season at 24 in the standings, yet spent 13 races without points. His first half yielded 12 points, slipping to 8 in the latter half. Portugal delivered his best weekend, but Sasaki consistently out-qualified and out-finished him."
   },
   "Taiyo Furusato": {
-   "version": 5,
    "round": 22,
-   "text": "",
-   "tries": 1,
-   "failed": "d92f6ab75e20",
-   "error": "Mario Aji edged him on the overall tally."
+   "version": 5,
+   "hash": "d92f6ab75e20",
+   "text": "Taiyo Furusato closed the year at 25, having failed to score in 17 races. He amassed 15 points in the first half but only 2 later, with his strongest showing in Germany. Mario Aji edged him on the overall tally, also out-qualifying and out-finishing him."
   },
   "Sergio Garcia": {
-   "version": 5,
    "round": 22,
-   "text": "",
-   "tries": 1,
-   "failed": "7351c19c149a",
-   "error": "Lopez out-qualified and out-finished him."
+   "version": 5,
+   "hash": "7351c19c149a",
+   "text": "Sergio Garcia finished the campaign at 26, enduring 13 point-free races. His best weekend in Great Britain earned 6 points, while he lifted an average of 1.36 places per race. Lopez out-qualified and out-finished him throughout the season."
   },
   "Mario Aji": {
    "round": 22,
    "version": 5,
    "hash": "a4e5a16526f4",
    "text": "Mario Aji wrapped the season 27th, still searching for a win, podium or pole. He endured 14 races without points, his best haul 3 points in Brazil. He out-qualified Furusato 9-6 on the grid, yet Furusato kept the points edge."
+  },
+  "Xabi Zurutuza": {
+   "round": 22,
+   "version": 5,
+   "hash": "2ec6e485a9e4",
+   "text": "Xabi Zurutuza wrapped the season at 28 after 15 races without points. Portugal gave him a solitary point, his top result, and he improved an average of 4.25 places per race. Escrig out-qualified and out-finished him each weekend."
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-23T09:50:13Z"
+ "updated": "2026-12-23T10:50:38Z"
 }
