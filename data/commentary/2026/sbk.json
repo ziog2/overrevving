@@ -1,0 +1,106 @@
+{
+ "season": 2026,
+ "category": "sbk",
+ "general": {
+  "round": 12,
+  "version": 5,
+  "hash": "bf93ef841406",
+  "text": "The 12-round season was ruled by Nicolo Bulega, who never slipped from the lead after any round. His dominance was underlined by a gap of 163 points to the nearest rival and by collecting 21 main-race victories. Yet the race-winning action was limited, with only 2 different riders ever standing on the top step, highlighting how the leader’s pace left little room for others. Iker Lecuona stayed in contention for second, amassing many podiums but few wins, while Yari Montella secured third with regular points finishes. The constructors’ battle mirrored the rider story, as Ducati’s strong package carried the teams’ title."
+ },
+ "riders": {
+  "Nicolo Bulega": {
+   "round": 12,
+   "version": 5,
+   "hash": "11f07fa6a212",
+   "text": "Bulega dominated the season, finishing as champion. Bulega never left a main race started without points and kept a steady pace. The 21 main race wins and 24 podiums underline consistency, while 11 poles highlighted speed. The Phillip Island weekend produced a personal best of 62 points."
+  },
+  "Iker Lecuona": {
+   "round": 12,
+   "version": 5,
+   "hash": "706011ecca26",
+   "text": "Lecuona held second place with steady form. Lecuona never left a main race started without points and matched the season’s pace. The 3 main race wins and 22 podiums show competitiveness, while a single pole reflects qualifying strength. Cremona delivered the top weekend total of 62 points."
+  },
+  "Yari Montella": {
+   "round": 12,
+   "version": 5,
+   "hash": "3a3a12a1ceb2",
+   "text": "Montella secured third overall despite 5 main races without points. Montella’s 10 podiums underline consistency, and the second half of the season surged with 187 points compared with earlier results. The Donington weekend stood out, delivering a personal best of 41 points."
+  },
+  "Sam Lowes": {
+   "round": 12,
+   "version": 5,
+   "hash": "fb818ce33252",
+   "text": "Lowes finished fourth overall, matching his season-long pace. He collected eight main-race podiums and his strongest showing came at Jerez with 43 points. Four main races ended without points, highlighting the contrast between his high-point weekend and occasional scoreless outings."
+  },
+  "Alex Lowes": {
+   "round": 12,
+   "version": 5,
+   "hash": "32e727334c6b",
+   "text": "Alex Lowes ended the season fifth, keeping a steady pace. He left three main races without points but still managed a best weekend of 32 points at Portimao. In qualifying he out-performed teammate Axel Bassani 11-1, and the head-to-head gaps stayed consistent through the races."
+  },
+  "Lorenzo Baldassarri": {
+   "round": 12,
+   "version": 5,
+   "hash": "71e198aeab68",
+   "text": "Baldassarri finished sixth, matching the season’s uniform rhythm. He secured a single main-race podium and his peak performance arrived at Most with 29 points. Three main races produced no points, underlining the occasional gaps that punctuated an otherwise steady campaign."
+  },
+  "Axel Bassani": {
+   "round": 12,
+   "version": 5,
+   "hash": "7d0a936e4ce6",
+   "text": "Bassani closed the championship seventh, keeping a constant season rhythm. He achieved one main-race podium and his finest weekend came at Phillip Island with 42 points. On average he lifted 2.45 positions per race, yet three main events ended without points, showing a mix of progress and setbacks."
+  },
+  "Alberto Surra": {
+   "round": 12,
+   "version": 5,
+   "hash": "cced98f11757",
+   "text": "Surra turned the tide after the halfway mark, taking two main-race podiums while Surra's second-half haul jumped to 126 points against just 72 in the opening half. Surra still loses about 1.15 positions per main race on average, keeping the championship tight."
+  },
+  "Alvaro Bautista": {
+   "round": 12,
+   "version": 5,
+   "hash": "8f1b430c7eb5",
+   "text": "Bautista battled through a rocky campaign, scoring just one podium and enduring six point-free main races. Bautista still managed to boost race-day performance, gaining roughly 2.81 places per start, and Bautista's brightest show came at Assen with 32 points."
+  },
+  "Garrett Gerloff": {
+   "round": 12,
+   "version": 5,
+   "hash": "5d6b4813568e",
+   "text": "Gerloff kept a steady rhythm all year, never breaking into the podium but placing ninth in the main-race standings. Gerloff finished three races without points and still improved by about 2.14 places per start, highlighted by a 28-point surge at Most."
+  },
+  "Miguel Oliveira": {
+   "round": 12,
+   "version": 5,
+   "hash": "bd6fcd1ecba0",
+   "text": "Oliveira opened the year strongly, collecting three podiums while Oliveira's first half yielded 85 points compared with just 57 later on. Oliveira still endured five point-free outings, but Oliveira's pace kept Oliveira competitive throughout the campaign."
+  },
+  "Andrea Locatelli": {
+   "round": 12,
+   "version": 5,
+   "hash": "1ed3b0ceb657",
+   "text": "Locatelli finished the season 12 overall, never reaching a win, podium or pole. He left 6 main races without points but still managed a best Misano weekend of 20 points. An average gain of 3.1 places per main race shows steady progress despite a mixed qualifying record."
+  },
+  "Xavi Vierge": {
+   "version": 5,
+   "round": 12,
+   "text": "",
+   "tries": 1,
+   "failed": "65487456adb0",
+   "error": "A qualifying edge of 9 over Locatelli highlighted his speed even as overall points lagged behind his teammate."
+  },
+  "Thomas Bridewell": {
+   "round": 12,
+   "version": 5,
+   "hash": "fc19877e4017",
+   "text": "Bridewell closed the year 14 overall, never achieving a win, podium or pole. He proved stronger in Superpole, ranking 11, while main races lagged. He left 9 main races without points but still delivered a best Aragon weekend of 21 points, showing consistent pace."
+  },
+  "Tarran Mackenzie": {
+   "round": 12,
+   "version": 5,
+   "hash": "3881e397a69f",
+   "text": "Mackenzie finished the season 15 in the table, without a win, podium or pole. He left only 2 main races without points but saw his tally drop from 64 in the first half to 17 in the latter, with a best Phillip Island weekend."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-23T18:17:12Z"
+}
