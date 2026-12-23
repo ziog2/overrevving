@@ -1885,7 +1885,6 @@
 
     };
 
-    const SEASON_2026 = "e88b4e43-2209-47aa-8e83-0e0b1cedde6e";
 
     const CAT_MOTOGP = "e8c110ad-64aa-4e8e-8a86-f2f152f6a942";
 
@@ -2149,7 +2148,9 @@
 
       if (isCurrentSeason) try {
 
-        const eventsUrl = `https://api.motogp.pulselive.com/motogp/v1/results/events?seasonUuid=${SEASON_2026}&categoryUuid=${CAT_MOTOGP}`;
+        // Season id of the year in progress (data/season.json, switched by season_rollover.js)
+        const seasonUuid = (await siteSeasonInfo()).motogp_season_uuid;
+        const eventsUrl = `https://api.motogp.pulselive.com/motogp/v1/results/events?seasonUuid=${seasonUuid}&categoryUuid=${CAT_MOTOGP}`;
 
         const events = await fetch(eventsUrl).then(r => r.json());
 

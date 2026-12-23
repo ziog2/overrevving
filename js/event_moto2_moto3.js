@@ -47,7 +47,6 @@
       }
     };
 
-    const SEASON_2026 = "e88b4e43-2209-47aa-8e83-0e0b1cedde6e";
     const CAT_CLASS = EVENT_CLASS.apiCategory;
 
     // Grand Prix list of the season: data/calendars/<year>.json (motogp_rounds)
