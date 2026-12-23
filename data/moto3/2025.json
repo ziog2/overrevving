@@ -1,7 +1,7 @@
 {
   "season": 2025,
   "category": "moto3",
-  "lastUpdated": "2025 final standings · 2026-12-08",
+  "lastUpdated": "2025 final standings · 2026-12-22",
   "calendar": [
     {
       "round": 1,
@@ -381,7 +381,23 @@
         10,
         25,
         11
-      ]
+      ],
+      "other_teams": {
+        "5": "CFMOTO Gaviota Aspar Team",
+        "7": "CFMOTO Viel Aspar Team",
+        "9": "CFMOTO Gaviota Aspar Team",
+        "10": "CFMOTO Gaviota Aspar Team",
+        "11": "CFMOTO Gaviota Aspar Team",
+        "12": "CFMOTO Gaviota Aspar Team",
+        "13": "CFMOTO Gaviota Aspar Team",
+        "14": "CFMOTO Gaviota Aspar Team",
+        "15": "CFMOTO Gaviota Aspar Team",
+        "16": "CFMOTO Gaviota Aspar Team",
+        "17": "CFMOTO Gaviota Aspar Team",
+        "18": "CFMOTO Gaviota Aspar Team",
+        "19": "CFMOTO Power Electronics Aspar Team",
+        "20": "CFMOTO Gaviota Aspar Team"
+      }
     },
     {
       "name": "Alvaro Carpe",
@@ -545,7 +561,10 @@
         0,
         0,
         0
-      ]
+      ],
+      "other_teams": {
+        "0": "Liqui Moly Dynavolt Intact GP"
+      }
     },
     {
       "name": "Joel Kelso",
@@ -1201,7 +1220,10 @@
         1,
         0,
         13
-      ]
+      ],
+      "other_teams": {
+        "0": "Liqui Moly Dynavolt Intact GP"
+      }
     },
     {
       "name": "Dennis Foggia",
@@ -1283,7 +1305,25 @@
         0,
         2,
         0
-      ]
+      ],
+      "other_teams": {
+        "0": "CFMOTO Gaviota Aspar Team",
+        "1": "CFMOTO Gaviota Aspar Team",
+        "3": "CFMOTO Gaviota Aspar Team",
+        "4": "CFMOTO Gaviota Aspar Team",
+        "5": "CFMOTO Gaviota Aspar Team",
+        "7": "CFMOTO Viel Aspar Team",
+        "9": "CFMOTO Gaviota Aspar Team",
+        "10": "CFMOTO Gaviota Aspar Team",
+        "11": "CFMOTO Gaviota Aspar Team",
+        "12": "CFMOTO Gaviota Aspar Team",
+        "13": "CFMOTO Gaviota Aspar Team",
+        "14": "CFMOTO Gaviota Aspar Team",
+        "15": "CFMOTO Gaviota Aspar Team",
+        "16": "CFMOTO Gaviota Aspar Team",
+        "17": "CFMOTO Gaviota Aspar Team",
+        "20": "CFMOTO Gaviota Aspar Team"
+      }
     },
     {
       "name": "Scott Ogden",
@@ -1693,7 +1733,14 @@
         0,
         13,
         0
-      ]
+      ],
+      "other_teams": {
+        "3": "CFMOTO Gaviota Aspar Team",
+        "4": "CFMOTO Gaviota Aspar Team",
+        "6": "Leopard Racing",
+        "18": "CFMOTO Gaviota Aspar Team",
+        "19": "CFMOTO Power Electronics Aspar Team"
+      }
     },
     {
       "name": "Cormac Buchanan",
@@ -2021,7 +2068,12 @@
         0,
         0,
         0
-      ]
+      ],
+      "other_teams": {
+        "0": "GRYD - Mlav Racing",
+        "1": "GRYD - Mlav Racing",
+        "7": "GRYD - Mlav Racing"
+      }
     },
     {
       "name": "Marco Morelli",
@@ -2103,7 +2155,10 @@
         4,
         5,
         4
-      ]
+      ],
+      "other_teams": {
+        "11": "DENSSI Racing - BOE"
+      }
     },
     {
       "name": "Casey O'Gorman",
@@ -2185,7 +2240,11 @@
         0,
         10,
         3
-      ]
+      ],
+      "other_teams": {
+        "12": "SIC58 Squadra Corse",
+        "13": "SIC58 Squadra Corse"
+      }
     },
     {
       "name": "Ruche Moodley",
@@ -2349,7 +2408,11 @@
         0,
         0,
         1
-      ]
+      ],
+      "other_teams": {
+        "4": "GRYD - Mlav Racing",
+        "5": "GRYD - Mlav Racing"
+      }
     },
     {
       "name": "Brian Uriarte",
@@ -2431,7 +2494,11 @@
         8,
         3,
         0
-      ]
+      ],
+      "other_teams": {
+        "18": "LIQUI MOLY Dynavolt Intact GP",
+        "19": "LIQUI MOLY Dynavolt Intact GP"
+      }
     },
     {
       "name": "Vicente Perez",
@@ -2513,7 +2580,13 @@
         0,
         0,
         0
-      ]
+      ],
+      "other_teams": {
+        "4": "LEVELUP-MTA",
+        "5": "LEVELUP-MTA",
+        "6": "LEVELUP-MTA",
+        "7": "LEVELUP-MTA"
+      }
     },
     {
       "name": "Jesus Rios",
@@ -2677,7 +2750,10 @@
         0,
         4,
         2
-      ]
+      ],
+      "other_teams": {
+        "19": "AEON CREDIT SIC RACING MSI"
+      }
     },
     {
       "name": "Eddie O'Shea",

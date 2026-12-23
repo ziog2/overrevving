@@ -595,13 +595,14 @@ function downloadCalendarICS(calendarData, catName) {
   URL.revokeObjectURL(url);
 }
 
-init();
+const pageReady = init().catch(e => console.warn(e));
 </script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var cat = getCatId();
   var pages = { motogp: 'event.html', moto2: 'event_moto2.html', moto3: 'event_moto3.html' };
-  siteSeasonYear(cat).then(function (y) {
+  // after init(): the grid uses the rider colours it loads
+  pageReady.then(function () { return siteSeasonYear(cat); }).then(function (y) {
     loadResultsGrid('results-grid', cat, y, {
       href: cat === 'sbk' ? function (r) { return 'event_sbk.html?year=' + y + '&round=' + r.code; }
         : (pages[cat] ? function (r) { return pages[cat] + '?year=' + y + '&round=' + r.round; } : null),

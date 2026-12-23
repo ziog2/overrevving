@@ -630,13 +630,36 @@ body.has-session-tabs .menu-btn, body.has-session-tabs #sidebar, body.has-sessio
 .season-page .chart-title { font-size: var(--fs-md); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #ccc; }
 .season-page .chart-hint { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 3px; }
 .season-page .chart-box { position: relative; height: 300px; }
-.season-page .chart-download-btn {
+.season-page .chart-tools { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+/* PNG button in a panel title bar (Season at a glance) */
+.panel-head .chart-download-btn { flex: none; margin-left: 10px; }
+.panel-head:has(.chart-download-btn) .count { margin-left: auto; padding-left: 10px; }
+/* Same switch as the charts of the event pages (.fp1-toggle-group) */
+.season-page .chart-switch {
+  display: inline-flex; gap: 2px; padding: 2px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.season-page .chart-switch button {
+  background: transparent; border: none; border-radius: 10px; padding: 3px 9px; cursor: pointer; white-space: nowrap;
+  color: #8b949e; font: 700 10px/1.3 var(--font-body);
+}
+.season-page .chart-switch button:hover:not(:disabled) { color: #fff; }
+.season-page .chart-switch button.active { background: #8e44ad; color: #fff; }
+.season-page .chart-switch button:disabled { opacity: 0.45; cursor: default; }
+.chart-download-btn {
   background: rgba(255, 255, 255, 0.06); border: 1px solid var(--card-border); color: #bbb; border-radius: 6px;
   padding: 5px 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font: 600 var(--fs-xs) var(--font-body);
 }
-.season-page .chart-download-btn:hover { background: var(--series, var(--accent-red)); color: #fff; }
-.season-page .chart-download-btn svg { fill: currentColor; width: 14px; height: 14px; }
+.chart-download-btn:hover { background: var(--series, var(--accent-red)); color: #fff; }
+.chart-download-btn svg { fill: currentColor; width: 14px; height: 14px; }
 .season-page .chart-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+@media (max-width: 600px) {
+  .season-page .chart-container { padding: 16px 12px; }
+  .season-page [data-chart="teams"] .chart-box { height: 420px; }  /* long legend */
+  .season-page .chart-header { flex-wrap: wrap; }
+  .season-page .chart-tools { width: 100%; justify-content: space-between; }
+  .season-page .chart-tools .chart-download-btn { margin-left: auto; }
+}
 @media (max-width: 900px) { .season-page .chart-pair { grid-template-columns: minmax(0, 1fr); } }
 
 /* Large screens: line charts beside the tables, the wide blocks below across the whole page */

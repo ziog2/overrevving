@@ -1,7 +1,7 @@
 {
   "season": 2024,
   "category": "moto2",
-  "lastUpdated": "2024 final standings · 2026-12-08",
+  "lastUpdated": "2024 final standings · 2026-12-22",
   "calendar": [
     {
       "round": 1,
@@ -351,7 +351,25 @@
         7,
         5,
         20
-      ]
+      ],
+      "other_teams": {
+        "0": "QJMOTOR Gresini Moto2",
+        "1": "QJMOTOR Gresini Moto2",
+        "2": "QJMOTOR Gresini Moto2",
+        "3": "QJMOTOR Gresini Moto2",
+        "4": "QJMOTOR Gresini Moto2",
+        "5": "QJMOTOR Gresini Moto2",
+        "6": "QJMOTOR Gresini Moto2",
+        "7": "QJMOTOR Gresini Moto2",
+        "8": "QJMOTOR Gresini Moto2",
+        "9": "QJMOTOR Gresini Moto2",
+        "10": "QJMOTOR Gresini Moto2",
+        "11": "QJMOTOR Gresini Moto2",
+        "12": "QJMOTOR Gresini Moto2",
+        "13": "QJMOTOR Gresini Moto2",
+        "14": "QJMOTOR Gresini Moto2",
+        "15": "QJMOTOR Gresini Moto2"
+      }
     },
     {
       "name": "Sergio Garcia",
@@ -503,7 +521,24 @@
         0,
         0,
         7
-      ]
+      ],
+      "other_teams": {
+        "1": "Beta Tools SpeedUp",
+        "2": "Beta Tools SpeedUp",
+        "3": "Beta Tools SpeedUp",
+        "4": "Folladore SpeedUp",
+        "5": "MB Conveyors SpeedUp",
+        "6": "MB Conveyors SpeedUp",
+        "7": "Folladore SpeedUp",
+        "8": "MB Conveyors SpeedUp",
+        "9": "GT Trevisan SpeedUp",
+        "12": "Beta Tools SpeedUp",
+        "13": "MB Conveyors SpeedUp",
+        "14": "Beta Tools SpeedUp",
+        "15": "Beta Tools SpeedUp",
+        "16": "Beta Tools SpeedUp",
+        "17": "Beta Tools SpeedUp"
+      }
     },
     {
       "name": "Alonso Lopez",
@@ -579,7 +614,24 @@
         5,
         3,
         8
-      ]
+      ],
+      "other_teams": {
+        "1": "Beta Tools SpeedUp",
+        "2": "Beta Tools SpeedUp",
+        "3": "Beta Tools SpeedUp",
+        "4": "Folladore SpeedUp",
+        "5": "MB Conveyors SpeedUp",
+        "6": "MB Conveyors SpeedUp",
+        "7": "Folladore SpeedUp",
+        "8": "MB Conveyors SpeedUp",
+        "9": "GT Trevisan SpeedUp",
+        "12": "Beta Tools SpeedUp",
+        "13": "MB Conveyors SpeedUp",
+        "14": "Beta Tools SpeedUp",
+        "15": "Beta Tools SpeedUp",
+        "16": "Beta Tools SpeedUp",
+        "17": "Beta Tools SpeedUp"
+      }
     },
     {
       "name": "Celestino Vietti",
@@ -731,7 +783,13 @@
         9,
         13,
         0
-      ]
+      ],
+      "other_teams": {
+        "2": "CFMOTO Asterius Aspar Team",
+        "3": "CFMOTO Aspar Team",
+        "8": "CFMOTO Polarcube Aspar Team",
+        "18": "CFMOTO RCB Aspar Team"
+      }
     },
     {
       "name": "Joe Roberts",
@@ -1111,7 +1169,25 @@
         8,
         4,
         0
-      ]
+      ],
+      "other_teams": {
+        "0": "QJMOTOR Gresini Moto2",
+        "1": "QJMOTOR Gresini Moto2",
+        "2": "QJMOTOR Gresini Moto2",
+        "3": "QJMOTOR Gresini Moto2",
+        "4": "QJMOTOR Gresini Moto2",
+        "5": "QJMOTOR Gresini Moto2",
+        "6": "QJMOTOR Gresini Moto2",
+        "7": "QJMOTOR Gresini Moto2",
+        "8": "QJMOTOR Gresini Moto2",
+        "9": "QJMOTOR Gresini Moto2",
+        "10": "QJMOTOR Gresini Moto2",
+        "11": "QJMOTOR Gresini Moto2",
+        "12": "QJMOTOR Gresini Moto2",
+        "13": "QJMOTOR Gresini Moto2",
+        "14": "QJMOTOR Gresini Moto2",
+        "15": "QJMOTOR Gresini Moto2"
+      }
     },
     {
       "name": "Diogo Moreira",
@@ -1415,7 +1491,14 @@
         10,
         16,
         9
-      ]
+      ],
+      "other_teams": {
+        "0": "CFMOTO Aspar Team",
+        "2": "CFMOTO Asterius Aspar Team",
+        "3": "CFMOTO Aspar Team",
+        "8": "CFMOTO Polarcube Aspar Team",
+        "18": "CFMOTO RCB Aspar Team"
+      }
     },
     {
       "name": "Senna Agius",
@@ -1871,7 +1954,15 @@
         1,
         20,
         0
-      ]
+      ],
+      "other_teams": {
+        "3": "KLINT Forward Factory Team",
+        "4": "KLINT Forward Factory Team",
+        "5": "KLINT Forward Factory Team",
+        "9": "KLINT Forward Factory Team",
+        "10": "KLINT Forward Factory Team",
+        "11": "KLINT Forward Factory Team"
+      }
     },
     {
       "name": "Dennis Foggia",
@@ -2099,7 +2190,13 @@
         0,
         0,
         0
-      ]
+      ],
+      "other_teams": {
+        "0": "Pertamina Mandalika GAS UP Team",
+        "1": "Pertamina Mandalika GAS UP Team",
+        "2": "Pertamina Mandalika GAS UP Team",
+        "3": "Pertamina Mandalika GAS UP Team"
+      }
     },
     {
       "name": "Ayumu Sasaki",
@@ -2251,7 +2348,16 @@
         0,
         0,
         2
-      ]
+      ],
+      "other_teams": {
+        "0": "Pertamina Mandalika GAS UP Team",
+        "1": "Pertamina Mandalika GAS UP Team",
+        "2": "Pertamina Mandalika GAS UP Team",
+        "3": "Pertamina Mandalika GAS UP Team",
+        "4": "Pertamina Mandalika GAS UP Team",
+        "5": "Pertamina Mandalika GAS UP Team",
+        "6": "Pertamina Mandalika GAS UP Team"
+      }
     },
     {
       "name": "Mario Aji",
