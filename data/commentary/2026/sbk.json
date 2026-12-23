@@ -84,9 +84,9 @@
    "version": 5,
    "round": 12,
    "text": "",
-   "tries": 1,
+   "tries": 2,
    "failed": "65487456adb0",
-   "error": "A qualifying edge of 9 over Locatelli highlighted his speed even as overall points lagged behind his teammate."
+   "error": "A qualifying edge of 9 over Locatelli highlighted his speed"
   },
   "Thomas Bridewell": {
    "round": 12,
@@ -99,8 +99,28 @@
    "version": 5,
    "hash": "3881e397a69f",
    "text": "Mackenzie finished the season 15 in the table, without a win, podium or pole. He left only 2 main races without points but saw his tally drop from 64 in the first half to 17 in the latter, with a best Phillip Island weekend."
+  },
+  "Remy Gardner": {
+   "version": 5,
+   "round": 12,
+   "text": "",
+   "tries": 1,
+   "failed": "97eb0cbeab72",
+   "error": "a ten-point qualifying edge over Manzi underscored his speed; though the teammate still outscored him overall"
+  },
+  "Danilo Petrucci": {
+   "round": 12,
+   "version": 5,
+   "hash": "ccae5fc974db",
+   "text": "Petrucci maintained a flat tempo, never reaching wins, podiums or poles. He missed six main races, and his season split sharply: the first half delivered 46 points, the latter just 15. The high point arrived at Phillip Island with 16 points, yet he lagged behind Oliveira overall."
+  },
+  "Stefano Manzi": {
+   "round": 12,
+   "version": 5,
+   "hash": "989643dbcfd1",
+   "text": "Manzi never reached wins, podiums or poles and spent eleven main races outside the points. He improved by an average of 3.1 grid spots per race, yet his form fell, scoring 28 points early and only 18 later. The top outing was at Cremona with ten points, still behind Gardner."
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-23T18:17:12Z"
+ "updated": "2026-12-23T18:36:12Z"
 }
