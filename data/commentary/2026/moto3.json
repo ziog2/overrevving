@@ -45,12 +45,10 @@
    "text": "Morelli closed the campaign sixth in the standings, tallying three podium finishes. His top performance arrived in Brazil, netting a 20-point weekend, and he improved on average by 1.14 places from grid to finish. He was out-qualified by teammate Maximo Quiles but still finished on points."
   },
   "Veda Pratama": {
-   "version": 5,
    "round": 22,
-   "text": "",
-   "tries": 3,
-   "failed": "867203c4ae4e",
-   "error": "The statement \"while Mitani scored zero\" is not supported by any fact; no data on Zen Mitani's season points is provided."
+   "version": 5,
+   "hash": "867203c4ae4e",
+   "text": "Pratama secured two podiums and capped the season with a twenty-point haul in Malaysia. The second half yielded only sixty-two points, a drop from eighty-six in the first half. He also out-qualified and out-finished teammate Zen Mitani, both races delivering points."
   },
   "Hakim Danish": {
    "round": 22,
@@ -59,22 +57,48 @@
    "text": "Danish wrapped the season eighth, highlighted by a single race win. His strongest showing came in Czechia with a 25-point weekend, and he improved by an average of 1.42 places each race. He out-qualified teammate Ryusei Yamanaka and both finished on the board."
   },
   "Valentin Perrone": {
-   "version": 5,
    "round": 22,
-   "text": "",
-   "tries": 2,
-   "failed": "25f9cbd0c627",
-   "error": "The claim \"Over the final four rounds he was only 18 points shy of the leaders\" is not supported; the facts only state he was \"number 18 on points over the last 4 rounds,\" which refers to his rank, not a 18‑point gap."
+   "version": 5,
+   "hash": "25f9cbd0c627",
+   "text": "Valentin Perrone recorded two podiums and a pole. His strongest showing came in Thailand with a sixteen-point weekend. The latter half of the campaign was weaker, and over the final four rounds he ranked eighteenth on points, behind his championship position. He also edged teammate Rico Salmela in qualifying and races, both on points."
   },
   "Rico Salmela": {
-   "version": 5,
    "round": 22,
-   "text": "",
-   "tries": 2,
-   "failed": "a4b23a52083a",
-   "error": "wrong direction: the facts say beaten by team-mate Valentin Perrone in"
+   "version": 5,
+   "hash": "a4b23a52083a",
+   "text": "Rico Salmela secured a single podium and topped his final four rounds, ranking sixth on points. Portugal delivered his best weekend with twenty points. He improved by an average of 2.12 positions per race, yet teammate Valentin Perrone out-qualified and out-finished him in both qualifying and races, all on points."
+  },
+  "Matteo Bertelle": {
+   "round": 22,
+   "version": 5,
+   "hash": "ae09a9ad2696",
+   "text": "Matteo Bertelle achieved two podiums and his best weekend in France with sixteen points. He kept a steady pace, gaining 1.07 positions per race. In the final four rounds he slipped to twenty-second on points, behind his championship standing, while out-qualifying and out-finishing teammate Joel Esteban in both qualifying and races, on points."
+  },
+  "Guido Pini": {
+   "round": 22,
+   "version": 5,
+   "hash": "37315b83ece4",
+   "text": "Pini held twelfth in the championship, delivering a solitary win and podium across the season. He left nine main races without points but found his rhythm at the USA round, scoring twenty-five points. Consistent pace defined his year despite being out-qualified by teammate Adrian Fernandez."
+  },
+  "Adrian Cruces": {
+   "round": 22,
+   "version": 5,
+   "hash": "abd193834b3b",
+   "text": "Cruces ended thirteenth in the championship, never tasting a win, podium or pole. He left six main races without points, yet the second half produced fifty points, driven by an average gain of five-point-twelve positions per race. Consistency improved his tally."
+  },
+  "Joel Esteban": {
+   "round": 22,
+   "version": 5,
+   "hash": "40c9d2431050",
+   "text": "Esteban secured fourteenth overall, highlighted by a single pole. He missed seven main races without points but maintained a steady pace, climaxing with an eleven-point performance in France. Over the final quartet he ranked ninth on points, outpacing his championship slot despite qualifying setbacks."
+  },
+  "Joel Kelso": {
+   "round": 22,
+   "version": 5,
+   "hash": "7bb467bb75b9",
+   "text": "Kelso finished fifteenth, without a win, podium or pole. He left six main races without points, yet the latter half added forty-eight points, highlighted by an eleven-point showing in Portugal. Over the last four rounds he climbed to ninth on points, despite losing positions on average each race."
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-23T10:55:42Z"
+ "updated": "2026-12-23T12:44:39Z"
 }
