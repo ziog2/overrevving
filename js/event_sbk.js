@@ -340,7 +340,7 @@ function renderRaceSection(r) {
   }).filter(function (x) { return x.st; });
   if (!all.length) { host.innerHTML = ''; return; }
   if (!document.getElementById(p + '-speed-container')) {
-    host.innerHTML = speedRangeBlockHtml(p, st.speedMode, 'sbkSpeedMode_' + p, 'Min &ndash; Max Range &middot; Avg on Top 5 Laps &middot; Excludes Lap 1',
+    host.innerHTML = speedRangeBlockHtml(p, st.speedMode, 'sbkSpeedMode_' + p, 'Thicker = More Laps &middot; Dot = 1 Lap &middot; White Mark = Avg on Top 5 Laps &middot; Excludes Lap 1',
       'Lap 1 (standing start) and readings under 85% of the rider\'s best (crashes, slow laps) are left out');
   }
   st.speedInst = speedRangeDraw(p, st.speedInst, all, st.speedMode, riders);

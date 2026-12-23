@@ -3647,7 +3647,7 @@ function createPracticeAnalysisController(cfg) {
     block = document.createElement('div');
     block.className = 'speed-block';
     block.id = p + '-speed-block';
-    block.innerHTML = speedRangeBlockHtml(p, currentSpeedMode, 'set' + cfg.capPrefix + 'SpeedMode', 'Min &ndash; Max Range &middot; Avg on Top 5 Laps',
+    block.innerHTML = speedRangeBlockHtml(p, currentSpeedMode, 'set' + cfg.capPrefix + 'SpeedMode', 'Thicker = More Laps &middot; Dot = 1 Lap &middot; White Mark = Avg on Top 5 Laps',
       'Out-laps and readings under 85% of the rider\'s best (red flags, slow laps) are left out');
     const sectors = document.getElementById(p + '-sectors-container');
     if (sectors && sectors.parentNode === section) sectors.insertAdjacentElement('afterend', block);
@@ -3939,7 +3939,8 @@ window.addEventListener('resize', () => {
 
 
 // ---- Top speed range chart (practice, Sprint and Race sections of the event pages) ----
-// Bar from the lowest to the highest kept speed-trap reading, white marker = average of the 5 highest.
+// One shape per rider from the lowest to the highest kept speed-trap reading, thicker where there are more
+// laps, with a dot for every lap; white marker = average of the 5 highest.
 // Readings under 85% of the rider's best (red flags, crashes, rain, cool-down laps) are left out.
 function speedRangeStats(lapGroups) {
   const speeds = [];
@@ -3951,7 +3952,7 @@ function speedRangeStats(lapGroups) {
   const cut = speeds[0] * 0.85;
   while (speeds.length > 1 && speeds[speeds.length - 1] < cut) speeds.pop();
   const top = speeds.slice(0, 5);
-  return { maxSpeed: speeds[0], minSpeed: speeds[speeds.length - 1], avgSpeed: +(top.reduce((a, b) => a + b, 0) / top.length).toFixed(1), topCount: top.length, readings: speeds.length };
+  return { maxSpeed: speeds[0], minSpeed: speeds[speeds.length - 1], avgSpeed: +(top.reduce((a, b) => a + b, 0) / top.length).toFixed(1), topCount: top.length, readings: speeds.length, speeds };
 }
 
 function speedRangeBlockHtml(p, mode, setter, badge, badgeTitle) {
@@ -3977,6 +3978,57 @@ function speedRangeSetActive(p, mode) {
   });
 }
 
+// Under this number of laps the shape would suggest a precision that is not there: thin line and dots only
+const SPEED_SHAPE_MIN_LAPS = 5;
+const SPEED_SHAPE_HALF = 12; // px, half of the thickest point
+
+// Share of laps around each speed (Gaussian kernel), 0-1 of the rider's busiest speed.
+// The trap reads in steps of about 1.2 km/h at 350, so the kernel is never narrower than that.
+function speedDensity(speeds) {
+  const n = speeds.length, avg = speeds.reduce((a, b) => a + b, 0) / n;
+  const sd = Math.sqrt(speeds.reduce((a, v) => a + (v - avg) ** 2, 0) / n);
+  const h = Math.min(3, Math.max(1.2, 0.9 * sd * Math.pow(n, -0.2)));
+  const at = v => speeds.reduce((a, x) => a + Math.exp(-0.5 * ((v - x) / h) ** 2), 0);
+  const min = speeds[n - 1], max = speeds[0], steps = Math.max(1, Math.ceil((max - min) / 0.4));
+  const pts = Array.from({ length: steps + 1 }, (_, i) => { const v = min + (max - min) * i / steps; return { v, d: at(v) }; });
+  const peak = Math.max(...pts.map(p => p.d));
+  return pts.map(p => ({ v: p.v, d: p.d / peak }));
+}
+
+const speedShapePlugin = {
+  id: 'speedShape',
+  beforeDatasetsDraw: (chart) => {
+    const items = chart.customSpeedItems, meta = chart.getDatasetMeta(0), xs = chart.scales && chart.scales.x;
+    if (!items || !meta || !xs) return;
+    const ctx = chart.ctx;
+    ctx.save();
+    meta.data.forEach((bar, idx) => {
+      const it = items[idx];
+      if (!it) return;
+      const x = v => xs.getPixelForValue(v), y = bar.y;
+      const shape = it.readings >= SPEED_SHAPE_MIN_LAPS ? it.density : [{ v: it.minSpeed, d: 0 }, { v: it.maxSpeed, d: 0 }];
+      const half = d => 1.5 + d * (SPEED_SHAPE_HALF - 1.5);
+      ctx.beginPath();
+      shape.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](x(p.v), y - half(p.d)));
+      shape.slice().reverse().forEach(p => ctx.lineTo(x(p.v), y + half(p.d)));
+      ctx.closePath();
+      ctx.fillStyle = it.color + '99'; ctx.fill();
+      ctx.strokeStyle = it.color; ctx.lineWidth = 1.5; ctx.lineJoin = 'round'; ctx.stroke();
+      // Laps at the same speed are stacked around the middle of the line
+      const same = {};
+      it.speeds.forEach(v => { same[v] = (same[v] || 0) + 1; });
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.5)'; ctx.strokeStyle = 'rgba(15, 16, 22, 0.55)'; ctx.lineWidth = 0.75;
+      Object.keys(same).forEach(v => {
+        const n = same[v], step = Math.min(4.5, 2 * (SPEED_SHAPE_HALF - 2) / Math.max(1, n - 1));
+        for (let i = 0; i < n; i++) {
+          ctx.beginPath(); ctx.arc(x(+v), y + (i - (n - 1) / 2) * step, 2, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+        }
+      });
+    });
+    ctx.restore();
+  }
+};
+
 const speedRangeLabelsPlugin = {
   id: 'speedRangeLabels',
   afterDatasetsDraw: (chart) => {
@@ -4000,9 +4052,9 @@ const speedRangeLabelsPlugin = {
         const ax = xs.getPixelForValue(it.avgSpeed);
         ctx.lineCap = 'round';
         ctx.strokeStyle = 'rgba(15, 16, 22, 0.85)'; ctx.lineWidth = 4.5;
-        ctx.beginPath(); ctx.moveTo(ax, bar.y - 9); ctx.lineTo(ax, bar.y + 9); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ax, bar.y - 13); ctx.lineTo(ax, bar.y + 13); ctx.stroke();
         ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.moveTo(ax, bar.y - 9); ctx.lineTo(ax, bar.y + 9); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ax, bar.y - 13); ctx.lineTo(ax, bar.y + 13); ctx.stroke();
       }
       ctx.font = '700 10.5px Inter, sans-serif'; ctx.fillStyle = '#f0f6fc'; ctx.textAlign = 'left';
       ctx.fillText(chart.customSpeedNarrow ? it.maxSpeed.toFixed(1) + ' (' + it.avgSpeed.toFixed(1) + ')'
@@ -4032,11 +4084,11 @@ function speedRangeDraw(p, prevInst, all, mode, favList) {
   if (!pick.length) return showEmpty('No speed readings for the selected riders.');
   const items = pick.map((x, i) => {
     const style = getFp1RiderStyle(x.n, i);
-    return Object.assign({ name: x.n, code: getRiderCode(x.n), color: style.color || '#3498db' }, x.st);
+    return Object.assign({ name: x.n, code: getRiderCode(x.n), color: style.color || '#3498db', density: speedDensity(x.st.speeds) }, x.st);
   }).sort((a, b) => b.maxSpeed - a.maxSpeed || b.avgSpeed - a.avgSpeed);
   if (emptyEl) emptyEl.style.display = 'none';
   cvs.style.display = 'block';
-  box.style.height = Math.max(150, items.length * 28 + 56) + 'px';
+  box.style.height = Math.max(150, items.length * 34 + 56) + 'px';
   // Axis ends on multiples of 5 so the end ticks do not overlap the regular ones
   const xMin = Math.floor((Math.min(...items.map(x => x.minSpeed)) - 3) / 5) * 5;
   const xMax = Math.ceil((Math.max(...items.map(x => x.maxSpeed)) + 3) / 5) * 5;
@@ -4049,11 +4101,10 @@ function speedRangeDraw(p, prevInst, all, mode, favList) {
       labels: items.map(it => narrow ? it.code : it.code + ' · ' + fmt(it.name)),
       datasets: [{
         data: items.map(it => [it.minSpeed === it.maxSpeed ? +(it.minSpeed - 0.3).toFixed(1) : it.minSpeed, it.maxSpeed]),
-        backgroundColor: items.map(it => it.color + 'cc'), borderColor: items.map(it => it.color),
-        borderWidth: 1.5, borderSkipped: false, borderRadius: 4, barThickness: 16
+        backgroundColor: 'transparent', borderWidth: 0, barThickness: 26 // drawn by speedShapePlugin, the bar is the hover area
       }]
     },
-    plugins: (typeof watermarkPlugin !== 'undefined' ? [watermarkPlugin] : []).concat([speedRangeLabelsPlugin]),
+    plugins: (typeof watermarkPlugin !== 'undefined' ? [watermarkPlugin] : []).concat([speedShapePlugin, speedRangeLabelsPlugin]),
     options: {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
       layout: { padding: { right: narrow ? 92 : 148 } },
@@ -4072,6 +4123,7 @@ function speedRangeDraw(p, prevInst, all, mode, favList) {
                 ' Min Recorded Speed: ' + it.minSpeed.toFixed(1) + ' km/h',
                 ' Range (Max - Min): ' + (it.maxSpeed - it.minSpeed).toFixed(1) + ' km/h',
                 ' Delta to Fastest: ' + (it.maxSpeed - items[0].maxSpeed).toFixed(1) + ' km/h',
+                ' Most laps around: ' + it.density.reduce((a, b) => b.d > a.d ? b : a).v.toFixed(0) + ' km/h',
                 ' Readings: ' + it.readings + ' laps'
               ];
             }
@@ -4130,7 +4182,7 @@ function renderRaceSpeedCard(gpShort, sessionKey) {
     return;
   }
   if (!document.getElementById(p + '-speed-container')) {
-    host.innerHTML = speedRangeBlockHtml(p, st.mode, 'setRaceSpeedMode' + sessionKey, 'Min &ndash; Max Range &middot; Avg on Top 5 Laps &middot; Excludes Lap 1',
+    host.innerHTML = speedRangeBlockHtml(p, st.mode, 'setRaceSpeedMode' + sessionKey, 'Thicker = More Laps &middot; Dot = 1 Lap &middot; White Mark = Avg on Top 5 Laps &middot; Excludes Lap 1',
       'Lap 1 (standing start) and readings under 85% of the rider\'s best (crashes, slow laps) are left out');
   }
   if (typeof racePickMode === 'function') {
