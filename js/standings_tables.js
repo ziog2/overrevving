@@ -16,7 +16,8 @@
   // Manufacturer / team colour from the name (motorcycle series)
   var BRANDS = [
     [/ducati|gresini|pertamina|vr46|aruba|barni|motocorsa|go eleven/i, '#d4001a'],
-    [/aprilia|trackhouse/i, '#41bfe3'],
+    [/trackhouse/i, '#8ec0e4'],
+    [/aprilia/i, '#a8b0bd'], // same as its riders in js/motogp_rider_styles.js
     [/ktm|tech ?3|red bull|intact|leopard/i, '#ff6600'],
     [/honda|lcr/i, '#e2231a'],
     [/yamaha|pramac|gyts|ten kate|gmt94/i, '#1d4ed8'],
@@ -79,7 +80,26 @@
     });
   };
 
-  // Constructors or teams. opts: { label, wins: { name: n } }
+  // Colour of a team = colour of its best rider. Riders' teams may carry one more sponsor than the
+  // teams' standings ("Castrol Honda LCR" is in "LCR Honda") or have changed name (other_teams).
+  // riders: standings rows in championship order; styles: rider -> { color }
+  window.teamRiderColour = function (team, riders, styles) {
+    function words(s) { return String(s || '').toLowerCase().match(/[a-z0-9]+/g) || []; }
+    function within(a, b) { return a.length > 0 && a.every(function (w) { return b.indexOf(w) !== -1; }); }
+    var tw = words(team);
+    var tests = [
+      function (r) { return r.team === team; },
+      function (r) { return within(tw, words(r.team)) || within(words(r.team), tw); },
+      function (r) { return Object.keys(r.other_teams || {}).some(function (k) { return r.other_teams[k] === team; }); }
+    ];
+    for (var i = 0; i < tests.length; i++) {
+      var r = riders.filter(function (x) { return (styles[x.name] || {}).color && tests[i](x); })[0];
+      if (r) return styles[r.name].color;
+    }
+    return null;
+  };
+
+  // Constructors or teams. opts: { label, wins: { name: n }, colour(name) }
   window.renderTeamStandings = function (el, rows, opts) {
     opts = opts || {};
     if (!rows.length) { el.innerHTML = '<div class="empty">No data available yet</div>'; return; }
@@ -91,7 +111,7 @@
     rows.forEach(function (t, i) {
       var name = /^[A-Z0-9 \-]+$/.test(t.name) ? t.name.split(' ').map(title).join(' ').replace(/^Ktm$/, 'KTM').replace(/^Bmw$/, 'BMW') : t.name;
       h += '<tr class="pos-' + (i + 1) + '"><td>' + (i + 1) + '</td><td class="name"><span class="team-bar" style="background:' +
-        brandColour(t.name) + '"></span><span>' + esc(name) + '</span></td>' +
+        esc((opts.colour && opts.colour(t.name)) || brandColour(t.name)) + '"></span><span>' + esc(name) + '</span></td>' +
         (anyWins ? '<td class="r muted">' + (wins[t.name] || '') + '</td>' : '') + gapCell(i, lead, num(t.pts)) + '</tr>';
     });
     el.innerHTML = h + '</tbody></table>';

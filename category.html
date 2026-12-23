@@ -401,7 +401,8 @@ function renderConstructorsTable(rows) {
 function renderTeamsTable(rows) {
   document.getElementById('teams-count').textContent = rows.length ? rows.length + ' teams' : '';
   renderTeamStandings(document.getElementById('teams-table'), rows,
-    { label: 'Team', wins: aggregateWins(STANDINGS.riders, RIDER_WINS, 'team', rows) });
+    { label: 'Team', wins: aggregateWins(STANDINGS.riders, RIDER_WINS, 'team', rows),
+      colour: name => teamRiderColour(name, STANDINGS.riders, RIDER_STYLES) });
 }
 
 // Wins come from the season grid: tables are drawn again once it is loaded

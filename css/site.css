@@ -655,7 +655,7 @@ body.has-session-tabs .menu-btn, body.has-session-tabs #sidebar, body.has-sessio
 .season-page .chart-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
 @media (max-width: 600px) {
   .season-page .chart-container { padding: 16px 12px; }
-  .season-page [data-chart="teams"] .chart-box { height: 420px; }  /* long legend */
+  .season-page [data-chart="teams"] .chart-box { height: 380px; }  /* long legend */
   .season-page .chart-header { flex-wrap: wrap; }
   .season-page .chart-tools { width: 100%; justify-content: space-between; }
   .season-page .chart-tools .chart-download-btn { margin-left: auto; }

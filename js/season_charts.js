@@ -4,6 +4,7 @@
 // Riders appear in the charts as code(name): initials and race number ("MM93").
 // Riders' charts have a Favorites / Top 5 switch each. Until the visitor uses it: the favourites or,
 // without any, the first five of the standings (all riders in Positions Gained).
+// The teams' chart switches between the first five teams and all of them.
 // Data: the points per round of the standings plus data/season_stats/<year>/<cat>.json
 // (build_season_stats.py) and data/commentary/<year>/<cat>.json (build_ai_commentary.py).
 // Chart.js is downloaded only when the visitor gets near the charts.
@@ -70,7 +71,7 @@
   var MODES = { favs: 'Favorites (★)', top5: 'Top ' + TOP, all: 'All Riders' };
   function box(id, title, hint, modes) {
     var sw = !modes ? '' : '<div class="chart-switch">' + modes.map(function (m) {
-      return '<button type="button" data-mode-of="' + id + '" data-riders="' + m + '">' + MODES[m] + '</button>';
+      return '<button type="button" data-mode-of="' + id + '" data-riders="' + m + '">' + (id === 'teams' && m === 'all' ? 'All Teams' : MODES[m]) + '</button>';
     }).join('') + '</div>';
     return '<div class="chart-container" data-chart="' + id + '"><div class="chart-header"><div><h3 class="chart-title">' + esc(title) + '</h3>' +
       '<div class="chart-hint">' + esc(hint || '') + '</div></div><div class="chart-tools">' + sw +
@@ -98,7 +99,7 @@
     var lines = lineCharts();
     document.getElementById('season-charts').innerHTML = lines.map(function (c) { return box(c[0], c[1], '', ['favs', 'top5']); }).join('');
     document.getElementById('season-extra').innerHTML = '<div class="chart-pair">' + box('constructors', "Constructors' Points Progression", 'Best bike of each constructor in every race') +
-      box('teams', "Teams' Points Progression", 'Points of all the riders of each team') + '</div>' +
+      box('teams', "Teams' Points Progression", 'Points of all the riders of each team', ['top5', 'all']) + '</div>' +
       '<div class="chart-pair"><div class="panel" id="teammates-panel"><div class="panel-head"><span>Teammate battles</span>' +
       '<span class="count">Races: both riders classified</span></div><div id="teammates"></div></div>' +
       box('gained', 'Positions Gained per Race', 'Average of grid − finish, classified finishes only', ['favs', 'top5', 'all']) + '</div>';
@@ -156,6 +157,7 @@
   function isFav(name) { return S.favorites.has(S.cat + ':' + name); }
   function mode(id) {
     if (picked[id] && (picked[id] !== 'favs' || hadFavs)) return picked[id];
+    if (id === 'teams') return 'top5';
     return hadFavs ? 'favs' : id === 'gained' ? 'all' : 'top5';
   }
   function shownRiders(id) {
@@ -201,7 +203,7 @@
   function teamsConfig() {
     if (!stats || !(stats.teams || []).length) return null;
     var used = {};
-    return { type: 'line', options: options(), data: { labels: roundNames(stats.rounds), datasets: stats.teams.map(function (t, i) {
+    return { type: 'line', options: options(), data: { labels: roundNames(stats.rounds), datasets: (mode('teams') === 'all' ? stats.teams : stats.teams.slice(0, TOP)).map(function (t, i) {
       var col = style(t.rider).color || LINE_COLORS[i % LINE_COLORS.length];
       var dash = used[col] ? [6, 4] : null; // two teams with the same livery colour
       used[col] = true;
@@ -255,7 +257,7 @@
 
   function draw() {
     var favs = S.riders.some(function (r) { return isFav(r.name); });
-    if (favs && !hadFavs) picked = {}; // first favourite: every chart moves to the favourites
+    if (favs && !hadFavs) picked = picked.teams ? { teams: picked.teams } : {}; // first favourite: every chart moves to the favourites
     hadFavs = favs;
     document.querySelectorAll('[data-mode-of]').forEach(function (b) {
       var on = b.dataset.riders === mode(b.dataset.modeOf);
