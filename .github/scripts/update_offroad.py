@@ -8,6 +8,7 @@ Writes, for every season asked for:
   data/calendars/<year>.json            rounds with date, circuit, country and code
   standings with the points of every round, manufacturers and teams: data/standings_latest.json
   for the season in progress, data/<cat>/<year>.json for the past ones
+  data/sx_manufacturers/<year>.json     official Supercross Manufacturers Championship (450 + 250 together, 2026 onwards)
 
 Free public sources, no key:
   results.mxgp.com            official MXGP/MX2 timing: sessions, championship, manufacturers, teams
@@ -616,6 +617,40 @@ def sx_official_points(cat, year, events):
     return out
 
 
+def update_sx_manufacturers(year, events, calendar):
+    """Official Manufacturers Championship: best 450 plus best 250 rider of each make in every round."""
+    latest = max((d for d in events if d.startswith(str(year))), default=None)
+    if not latest:
+        return
+    html = http(f"{SX_OFFICIAL}/results/?p=view_event&id={events[latest]}", as_json=False)
+    m = re.search(r'p=view_series_points&(?:amp;)?id=(\d+)&(?:amp;)?event_id=\d+"[^>]*>\s*(?:<i[^>]*></i>)?\s*%d SX Manufacturers Championship' % year, html)
+    if not m:
+        return
+    html = http(f"{SX_OFFICIAL}/results/?p=view_series_points&id={m[1]}&event_id={events[latest]}", as_json=False)
+    rows = []
+    for block in html.split('<div class="manufacturer">')[1:]:
+        head, *cells = block.split('style="margin: 0; padding: 0;"')  # one cell per round
+        text = [c for c in _cells(head) if c]
+        if len(text) < 2 or not text[1].isdigit():
+            continue
+        rounds = []
+        for cell in cells[:len(calendar)]:
+            total = re.search(r"<b>\s*(\d+)\s*</b>", cell)
+            entry = {"pts": int(total[1]) if total else 0}
+            for cls, rider, pts in re.findall(r"<u>(450|250)</u>.*?</sup>\s*\S+\s+(.*?)<br.*?\((\d+) pts\)", cell, re.S):
+                entry[cls] = {"rider": unescape(rider).strip(), "pts": int(pts)}
+            rounds.append(entry)
+        name, total = make_name(text[0]), int(text[1])
+        if sum(r["pts"] for r in rounds) != total:
+            print(f"  ! {year} manufacturers, {name}: {sum(r['pts'] for r in rounds)} from the rounds, {total} official")
+        rows.append({"name": name, "pts": total, "rounds": rounds})
+    if any(r["pts"] for r in rows):
+        path = os.path.join(DATA, "sx_manufacturers", f"{year}.json")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        write_json_if_changed(path, {"season": year, "rounds": [r["code"] for r in calendar],
+                                     "manufacturers": [r for r in rows if r["pts"]]}, indent=None)
+
+
 def update_sx(cat, year, doc, stored, live, shared):
     try:
         listed = sx_season_page(cat, year)
@@ -696,6 +731,12 @@ def update_sx(cat, year, doc, stored, live, shared):
     done = max((r["round"] for r in calendar if sessions_of(year, cat, r["code"])[1].get("race")), default=0)
     if not table or not done:
         return None
+
+    if cat == "sx450":
+        try:
+            update_sx_manufacturers(year, events, calendar)
+        except Exception as e:  # noqa: BLE001
+            print(f"  official manufacturers: {e} (previous data kept)")
 
     # Points of every round: official table when published, else from the finishing positions
     official = {}
