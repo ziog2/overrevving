@@ -672,6 +672,16 @@ body.has-session-tabs .menu-btn, body.has-session-tabs #sidebar, body.has-sessio
   .season-page .charts-section.wide { grid-column: 1 / -1; }
 }
 
+/* Long standings on computers: the first rows, then a scrollbar as on the home page (js/standings_tables.js) */
+@media (min-width: 901px) {
+  .rows-scroll { max-height: var(--rows-h); overflow-y: auto; }
+  .rows-scroll th { position: sticky; top: 0; z-index: 1; background: #1c1c20; }
+  .rows-scroll::-webkit-scrollbar { width: 5px; }
+  .rows-scroll::-webkit-scrollbar-track { background: #252528; }
+  .rows-scroll::-webkit-scrollbar-thumb { background: #444450; border-radius: 4px; }
+  .rows-scroll::-webkit-scrollbar-thumb:hover { background: #555565; }
+}
+
 /* Phones: riders' standings first, 15 rows until "Show all" is tapped */
 .show-all-btn { display: none; }
 @media (max-width: 900px) {

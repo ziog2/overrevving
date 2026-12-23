@@ -45,7 +45,19 @@
     return '<td class="pts-col"><b>' + pts + '</b>' + (i ? '<span class="gap">−' + num(lead - pts) + '</span>' : '') + '</td>';
   }
 
-  // opts: { cat, mode ('overall'|'sprint'|'long'), pts(r, mode), colour(name), wins: { name: n }, onFav: 'fnName' }
+  // Height of the header and the first n rows, measured: long names take two lines
+  function limitRows(box, n, top) {
+    var table = box.firstChild, next = table.tBodies[0].rows[n];
+    function fit() {
+      if (next.offsetParent) box.style.setProperty('--rows-h', Math.ceil(next.getBoundingClientRect().top - table.getBoundingClientRect().top) + 'px');
+    }
+    fit();
+    box.scrollTop = top;
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(table);
+  }
+
+  // opts: { cat, mode ('overall'|'sprint'|'long'), pts(r, mode), colour(name), wins: { name: n }, onFav: 'fnName',
+  //         visible: rows shown on computers, the others with a scrollbar }
   window.renderRiderStandings = function (el, riders, opts) {
     opts = opts || {};
     if (!riders.length) { el.innerHTML = '<div class="empty">No data available</div>'; return; }
@@ -76,7 +88,12 @@
     // Phones: first 15 (and the favourites), the others behind a button (css .rows-more)
     var more = rows.length > PHONE_ROWS && !el.classList.contains('show-all');
     el.classList.toggle('rows-more', more);
-    el.innerHTML = h + '</tbody></table>' + (more ? '<button type="button" class="show-all-btn">Show all ' + rows.length + ' riders</button>' : '');
+    var old = el.querySelector('.rows-scroll');
+    var top = old ? old.scrollTop : 0;
+    var scroll = opts.visible && rows.length > opts.visible;
+    h += '</tbody></table>';
+    el.innerHTML = (scroll ? '<div class="rows-scroll" tabindex="0">' + h + '</div>' : h) + (more ? '<button type="button" class="show-all-btn">Show all ' + rows.length + ' riders</button>' : '');
+    if (scroll) limitRows(el.querySelector('.rows-scroll'), opts.visible, top);
     if (more) el.querySelector('.show-all-btn').addEventListener('click', function () {
       el.classList.add('show-all');
       el.classList.remove('rows-more');
