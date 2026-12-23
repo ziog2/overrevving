@@ -64,6 +64,22 @@
     return String(d.getMonth() === 0 && d.getDate() < 15 ? y - 1 : y);
   };
 
+  // Words of the season pages for the off-road championships, where the short race is the
+  // Qualifying Race (MXGP, MX2) or does not exist (Supercross).
+  var MX = {
+    shortRace: 'Qualifying Race', shortRaces: 'Qualifying Races', shortHead: 'QR', mainTab: 'Race 1 + 2',
+    gained: 'Average of Qualifying Race place − finish in Race 1 and 2'
+  };
+  var SX = {
+    poles: 'Fastest qualifier', pole: 'time',
+    zero: ' · rounds entered without points, main event missed included',
+    gained: 'Average of qualifying place − finish, riders of the main event only',
+    makers: 'Best bike', teams: 'Sum of riders', oneDay: true
+  };
+  window.siteOffroad = function (cat) {
+    return { mxgp: MX, mx2: MX, sx450: SX, sx250e: SX, sx250w: SX }[cat] || null;
+  };
+
   // Season chosen with a season menu, remembered on this browser until the
   // default season moves on (then visitors start again from the new season).
   var CHOICE_KEY = 'overrevving_year_choice';

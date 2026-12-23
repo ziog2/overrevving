@@ -82,7 +82,7 @@
   // Line charts of the championship: [id, title]
   function lineCharts() {
     var sprint = S.riders.some(function (r) { return r.sprint_pts > 0; });
-    var word = S.cat === 'sbk' ? 'Superpole Races' : 'Sprint Races';
+    var word = S.cat === 'sbk' ? 'Superpole Races' : (window.siteOffroad(S.cat) || {}).shortRaces || 'Sprint Races';
     var out = [['overall', 'Overall Points Progression']];
     if (sprint && S.cat === 'motogp') {
       out.push(['sprint', word + ' Points Progression'], ['long', 'Main Races Points Progression']);
@@ -102,7 +102,7 @@
       box('teams', "Teams' Points Progression", 'Points of all the riders of each team', ['top5', 'all']) + '</div>' +
       '<div class="chart-pair"><div class="panel" id="teammates-panel"><div class="panel-head"><span>Teammate battles</span>' +
       '<span class="count">Races: both riders classified</span></div><div id="teammates"></div></div>' +
-      box('gained', 'Positions Gained per Race', 'Average of grid − finish, classified finishes only', ['favs', 'top5', 'all']) + '</div>';
+      box('gained', 'Positions Gained per Race', (window.siteOffroad(S.cat) || {}).gained || 'Average of grid − finish, classified finishes only', ['favs', 'top5', 'all']) + '</div>';
     document.addEventListener('click', function (e) {
       var b = e.target.closest('[data-png]');
       if (b) downloadPNG(b.dataset.png);
@@ -191,7 +191,7 @@
     if (!stats || !stats.constructors.length) return null;
     return { type: 'line', options: options(), data: { labels: roundNames(stats.rounds), datasets: stats.constructors.map(function (c) {
       // Honda and Ducati share a red in the tables, Bimota and Kawasaki a green: here they need to be told apart
-      var col = { Honda: '#ff9aa2', Bimota: '#d4145a' }[c.name] || window.standingsBrandColour(c.name);
+      var col = { Honda: '#ff9aa2', Bimota: '#d4145a' }[c.name] || (window.siteOffroad(S.cat) && { GASGAS: '#e84393', Husqvarna: '#ffffff' }[c.name]) || window.standingsBrandColour(c.name);
       return line(c.name, c.pts, col);
     }) } };
   }
@@ -268,9 +268,14 @@
     });
     lineCharts().forEach(function (c) {
       var el = document.querySelector('[data-chart="' + c[0] + '"] .chart-hint');
-      var what = c[0].indexOf('zero') === 0 ? ' · races started and finished without points' : '';
+      var what = c[0].indexOf('zero') === 0 ? (window.siteOffroad(S.cat) || {}).zero || ' · races started and finished without points' : '';
       var top = mode(c[0]) === 'top5';
       if (el) el.textContent = (!top ? 'Favorite riders' : 'Top ' + TOP + ' of the championship' + (favs ? '' : ' · tap ★ in the standings to choose your riders')) + what;
+    });
+    if (stats && !(stats.teams || []).length) toggle('teams', false);
+    // Panels without data are hidden (past off-road seasons have no teams): the other one takes the row
+    document.querySelectorAll('.chart-pair').forEach(function (p) {
+      p.classList.toggle('single', Array.prototype.some.call(p.children, function (x) { return x.style.display === 'none'; }));
     });
     if (stats) {
       // Room for every rider of the bar chart
@@ -329,7 +334,9 @@
         (p[1] > p[0] ? 'pb' : '') + '">' + p[1] + '</span></td>';
     };
     var short = list.some(function (t) { return t.sprint; }); // Moto2 and Moto3 have no short race
-    var shortHead = S.cat === 'sbk' ? '<th class="r" title="Superpole Race">SPR</th>' : '<th class="r">Sprint</th>';
+    var words = window.siteOffroad(S.cat);
+    var shortHead = S.cat === 'sbk' ? '<th class="r" title="Superpole Race">SPR</th>'
+      : words && words.shortHead ? '<th class="r" title="' + words.shortRace + '">' + words.shortHead + '</th>' : '<th class="r">Sprint</th>';
     el.innerHTML = '<table class="data-table"><thead><tr><th>Team</th><th class="r">Quali</th>' + (short ? shortHead : '') + '<th class="r">Race</th><th class="r">Points</th></tr></thead><tbody>' +
       list.map(function (t) {
         return '<tr><td class="name"><span class="team-bar" style="background:' + esc(style(t.riders[0]).color || '#888') + '"></span><span title="' +

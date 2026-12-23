@@ -85,6 +85,10 @@
       (g.rounds || []).forEach(function (r, i) {
         var num = parseInt(String(r.round).replace(/\D/g, ''), 10);
         var list = [];
+        if (r.winner) { // MXGP, MX2 and Supercross: overall winner of the event
+          if (r.winner.length) winners[num] = r.winner.map(function (n) { return { name: n, col: opts.colour ? opts.colour(n) : null, code: opts.code ? opts.code(n) : null }; });
+          return;
+        }
         [0, 1].forEach(function (part) {
           (g.riders || []).some(function (rd) {
             var c = rd.cells && rd.cells[i];

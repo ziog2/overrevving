@@ -1,297 +1,1448 @@
 {
   "season": 2025,
   "category": "sx250w",
-  "lastUpdated": "2025 final standings · 2026-12-09",
-  "calendar": [],
+  "lastUpdated": "2025 final standings · 2026-12-23",
+  "calendar": [
+    {
+      "round": 1,
+      "name": "Anaheim 1",
+      "circuit": "Angel Stadium of Anaheim, CA",
+      "code": "A1",
+      "country": "United States",
+      "date": "2025-01-11"
+    },
+    {
+      "round": 2,
+      "name": "San Diego",
+      "circuit": "Snapdragon Stadium, CA",
+      "code": "SD",
+      "country": "United States",
+      "date": "2025-01-18"
+    },
+    {
+      "round": 3,
+      "name": "Anaheim 2",
+      "circuit": "Angel Stadium of Anaheim, CA",
+      "code": "A2",
+      "country": "United States",
+      "date": "2025-01-25"
+    },
+    {
+      "round": 4,
+      "name": "Glendale",
+      "circuit": "State Farm Stadium, AZ",
+      "code": "GLE",
+      "country": "United States",
+      "date": "2025-02-01",
+      "format": "Triple Crown"
+    },
+    {
+      "round": 5,
+      "name": "Arlington",
+      "circuit": "AT&T Stadium, TX",
+      "code": "ARL",
+      "country": "United States",
+      "date": "2025-02-22",
+      "format": "Triple Crown"
+    },
+    {
+      "round": 6,
+      "name": "Indianapolis",
+      "circuit": "Lucas Oil Stadium, IN",
+      "code": "IND",
+      "country": "United States",
+      "date": "2025-03-08",
+      "format": "East/West Showdown"
+    },
+    {
+      "round": 7,
+      "name": "Seattle",
+      "circuit": "Lumen Field, WA",
+      "code": "SEA",
+      "country": "United States",
+      "date": "2025-03-29"
+    },
+    {
+      "round": 8,
+      "name": "Philadelphia",
+      "circuit": "Lincoln Financial Field, PA",
+      "code": "PHI",
+      "country": "United States",
+      "date": "2025-04-12"
+    },
+    {
+      "round": 9,
+      "name": "Denver",
+      "circuit": "Empower Field at Mile High, CO",
+      "code": "DEN",
+      "country": "United States",
+      "date": "2025-05-03"
+    },
+    {
+      "round": 10,
+      "name": "Salt Lake City",
+      "circuit": "Rice-Eccles Stadium, UT",
+      "code": "SLC",
+      "country": "United States",
+      "date": "2025-05-10",
+      "format": "East/West Showdown"
+    }
+  ],
   "riders": [
     {
       "name": "Haiden Deegan",
       "pts": 221,
       "number": "1W",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Monster Energy Yamaha Star Racing",
+      "history": [
+        17,
+        20,
+        25,
+        22,
+        25,
+        20,
+        20,
+        22,
+        25,
+        25
+      ]
     },
     {
       "name": "Julien Beaumer",
       "pts": 189,
       "number": "23",
-      "bike": null,
-      "nat": null
+      "bike": "KTM",
+      "manufacturer": "KTM",
+      "team": "Red Bull KTM Factory Racing",
+      "history": [
+        22,
+        25,
+        22,
+        18,
+        16,
+        14,
+        18,
+        10,
+        22,
+        22
+      ]
     },
     {
       "name": "Cole Davies",
       "pts": 171,
       "number": "100",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Monster Energy Yamaha Star Racing",
+      "history": [
+        14,
+        18,
+        20,
+        20,
+        15,
+        17,
+        25,
+        25,
+        17,
+        0
+      ]
     },
     {
       "name": "Jo Shimoda",
       "pts": 163,
       "number": "30",
-      "bike": null,
-      "nat": null
+      "bike": "Honda",
+      "manufacturer": "Honda",
+      "team": "Honda HRC Progressive",
+      "history": [
+        25,
+        15,
+        16,
+        12,
+        18,
+        16,
+        17,
+        17,
+        13,
+        14
+      ]
     },
     {
       "name": "Garrett Marchbanks",
       "pts": 145,
       "number": "36",
-      "bike": null,
-      "nat": null
+      "bike": "Kawasaki",
+      "manufacturer": "Kawasaki",
+      "team": "Monster Energy Pro Circuit Kawasaki",
+      "history": [
+        13,
+        14,
+        0,
+        16,
+        17,
+        13,
+        22,
+        15,
+        20,
+        15
+      ]
     },
     {
       "name": "Coty Schock",
       "pts": 144,
       "number": "37",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "ClubMX Yamaha",
+      "history": [
+        16,
+        16,
+        17,
+        15,
+        22,
+        5,
+        14,
+        11,
+        16,
+        13
+      ],
+      "adjustment": -1
     },
     {
       "name": "Michael Mosiman",
       "pts": 131,
       "number": "93",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Monster Energy Yamaha Star Racing",
+      "history": [
+        7,
+        13,
+        15,
+        17,
+        20,
+        7,
+        16,
+        4,
+        15,
+        17
+      ]
     },
     {
       "name": "Jordon Smith",
       "pts": 126,
       "number": "19",
-      "bike": null,
-      "nat": null
+      "bike": "Triumph",
+      "manufacturer": "Triumph",
+      "team": "Triumph Racing Factory Team",
+      "history": [
+        20,
+        22,
+        18,
+        25,
+        0,
+        0,
+        10,
+        13,
+        18,
+        0
+      ]
     },
     {
       "name": "Hunter Yoder",
       "pts": 78,
       "number": "63",
-      "bike": null,
-      "nat": null
+      "bike": "Kawasaki",
+      "manufacturer": "Kawasaki",
+      "team": "Partzilla PRMX Racing",
+      "history": [
+        9,
+        12,
+        12,
+        8,
+        11,
+        4,
+        9,
+        3,
+        5,
+        5
+      ]
     },
     {
       "name": "Lux Turner",
       "pts": 71,
       "number": "65",
-      "bike": null,
-      "nat": null
+      "bike": "KTM",
+      "manufacturer": "KTM",
+      "team": "AEO Powersports KTM Racing",
+      "history": [
+        11,
+        0,
+        11,
+        11,
+        13,
+        6,
+        11,
+        0,
+        2,
+        6
+      ]
     },
     {
       "name": "Cole Thompson",
       "pts": 58,
       "number": "61",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Team Solitaire Yamaha",
+      "history": [
+        12,
+        10,
+        0,
+        3,
+        9,
+        0,
+        13,
+        0,
+        11,
+        0
+      ]
     },
     {
       "name": "Enzo Lopes",
       "pts": 57,
       "number": "166",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Toyota Redlands BarX",
+      "history": [
+        0,
+        0,
+        5,
+        0,
+        14,
+        0,
+        15,
+        9,
+        12,
+        2
+      ]
     },
     {
       "name": "Parker Ross",
       "pts": 57,
       "number": "302",
-      "bike": null,
-      "nat": null
+      "bike": "Honda",
+      "manufacturer": "Honda",
+      "team": "SLR Honda",
+      "history": [
+        5,
+        7,
+        10,
+        13,
+        8,
+        0,
+        8,
+        0,
+        6,
+        0
+      ]
     },
     {
       "name": "Anthony Bourdon",
       "pts": 54,
       "number": "52",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Toyota Redlands BarX",
+      "history": [
+        15,
+        11,
+        13,
+        14,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "adjustment": 1
     },
     {
       "name": "Gavin Towers",
       "pts": 46,
       "number": "115",
-      "bike": null,
-      "nat": null
+      "bike": "Honda",
+      "manufacturer": "Honda",
+      "team": "Phenix Racing Honda",
+      "history": [
+        3,
+        4,
+        7,
+        0,
+        5,
+        2,
+        12,
+        2,
+        8,
+        3
+      ]
     },
     {
       "name": "Dylan Walsh",
       "pts": 41,
       "number": "101",
-      "bike": null,
-      "nat": null
+      "bike": "Kawasaki",
+      "manufacturer": "Kawasaki",
+      "team": "Grindstone Friesen Group Kawasaki",
+      "history": [
+        0,
+        3,
+        4,
+        7,
+        10,
+        0,
+        7,
+        0,
+        10,
+        0
+      ]
     },
     {
       "name": "Drew Adams",
       "pts": 40,
       "number": "98",
-      "bike": null,
-      "nat": null
+      "bike": "Kawasaki",
+      "manufacturer": "Kawasaki",
+      "team": "Monster Energy Pro Circuit Kawasaki",
+      "history": [
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14,
+        12
+      ]
     },
     {
       "name": "Tj Albright",
       "pts": 36,
       "number": "91",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Gizmo Racing Yamaha",
+      "history": [
+        8,
+        6,
+        8,
+        10,
+        3,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Ryder DiFrancesco",
       "pts": 35,
       "number": "25",
-      "bike": null,
-      "nat": null
+      "bike": "GASGAS",
+      "manufacturer": "GASGAS",
+      "team": "Rockstar Energy GASGAS",
+      "history": [
+        18,
+        17,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Jett Reynolds",
       "pts": 34,
       "number": "54",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "ClubMX Yamaha",
+      "history": [
+        0,
+        9,
+        9,
+        5,
+        12,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "adjustment": -1
     },
     {
       "name": "Avery Long",
       "pts": 29,
       "number": "134",
-      "bike": null,
-      "nat": null
+      "bike": "KTM",
+      "manufacturer": "KTM",
+      "team": "AEO Powersports KTM Racing",
+      "history": [
+        10,
+        0,
+        0,
+        0,
+        4,
+        0,
+        6,
+        0,
+        9,
+        0
+      ]
     },
     {
       "name": "Brad West",
       "pts": 17,
       "number": "334",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Toyota Redlands BarX",
+      "history": [
+        0,
+        8,
+        0,
+        2,
+        0,
+        0,
+        3,
+        0,
+        4,
+        0
+      ]
     },
     {
       "name": "Joshua Varize",
       "pts": 14,
       "number": "67",
-      "bike": null,
-      "nat": null
+      "bike": "KTM",
+      "manufacturer": "KTM",
+      "team": "Rides Unlimited KTM",
+      "history": [
+        1,
+        2,
+        3,
+        6,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Derek Kelley",
       "pts": 13,
       "number": "58",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Team Solitaire Yamaha",
+      "history": [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        5,
+        0,
+        3,
+        0
+      ],
+      "adjustment": 1
     },
     {
       "name": "Dominique Thury",
       "pts": 12,
       "number": "964",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Thuryracing by FXR/ Schilderwerk Beutha",
+      "history": [
+        0,
+        0,
+        6,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Marshal Weltin",
       "pts": 9,
       "number": "35",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Gizmo Racing Yamaha",
+      "history": [
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Max Miller",
       "pts": 8,
       "number": "79",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Miller Racing",
+      "history": [
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Dilan Schwartz",
       "pts": 7,
       "number": "44",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Toyota Redlands BarX",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Robbie Wageman",
       "pts": 7,
       "number": "64",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Team Solitaire Yamaha",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0
+      ]
     },
     {
       "name": "Nico Koch",
       "pts": 5,
       "number": "260",
-      "bike": null,
-      "nat": null
+      "bike": "KTM",
+      "manufacturer": "KTM",
+      "team": "Becker-Racing",
+      "history": [
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Stav Orland",
       "pts": 4,
       "number": "565",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Bar Aviation Racing",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Noah Viney",
       "pts": 4,
       "number": "943",
-      "bike": null,
-      "nat": null
+      "bike": "Honda",
+      "manufacturer": "Honda",
+      "team": "MCR Smartop Honda",
+      "history": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Collin Jurin",
       "pts": 2,
       "number": "476",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Experience Powersports",
+      "history": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Stilez Robertson",
       "pts": 2,
       "number": "325",
-      "bike": null,
-      "nat": null
+      "bike": "Triumph",
+      "manufacturer": "Triumph",
+      "team": "Triumph Racing Factory Team",
+      "history": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Preston Masciangelo",
       "pts": 1,
       "number": "800",
-      "bike": null,
-      "nat": null
+      "bike": "GASGAS",
+      "manufacturer": "GASGAS",
+      "team": "AJE/GasGas/Gas Monkey",
+      "history": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Billy Laninovich",
       "pts": 1,
       "number": "132",
-      "bike": null,
-      "nat": null
+      "bike": "Honda",
+      "manufacturer": "Honda",
+      "team": "Billy Laninovich",
+      "history": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Cj Benard",
       "pts": 1,
       "number": "775",
-      "bike": null,
-      "nat": null
+      "bike": "KTM",
+      "manufacturer": "KTM",
+      "team": "AEO Powersports KTM Racing",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
     },
     {
       "name": "Ty Masterpool",
       "pts": 1,
       "number": "26",
-      "bike": null,
-      "nat": null
+      "bike": "Kawasaki",
+      "manufacturer": "Kawasaki",
+      "team": "Monster Energy Pro Circuit Kawasaki",
+      "history": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Anton Nordstrom",
       "pts": 1,
       "number": "667",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "team": "Dream Chasers Racing",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Max Sanford",
       "pts": 0,
       "number": "85",
-      "bike": null,
-      "nat": null
+      "bike": "Kawasaki",
+      "manufacturer": "Kawasaki",
+      "team": "Grindstone Friesen Group Kawasaki",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Brandon Ray",
       "pts": 0,
       "number": "388",
-      "bike": null,
-      "nat": null
+      "bike": "Honda",
+      "manufacturer": "Honda",
+      "team": "Raylentless Racing",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     }
   ],
-  "constructors": [],
-  "teams": []
+  "constructors": [
+    {
+      "name": "Yamaha",
+      "pts": 229,
+      "history": [
+        17,
+        37,
+        62,
+        84,
+        109,
+        129,
+        154,
+        179,
+        204,
+        229
+      ],
+      "rider": "Haiden Deegan"
+    },
+    {
+      "name": "KTM",
+      "pts": 189,
+      "history": [
+        22,
+        47,
+        69,
+        87,
+        103,
+        117,
+        135,
+        145,
+        167,
+        189
+      ],
+      "rider": "Julien Beaumer"
+    },
+    {
+      "name": "Honda",
+      "pts": 164,
+      "history": [
+        25,
+        40,
+        56,
+        69,
+        87,
+        103,
+        120,
+        137,
+        150,
+        164
+      ],
+      "rider": "Jo Shimoda"
+    },
+    {
+      "name": "Kawasaki",
+      "pts": 159,
+      "history": [
+        13,
+        27,
+        41,
+        57,
+        74,
+        87,
+        109,
+        124,
+        144,
+        159
+      ],
+      "rider": "Garrett Marchbanks"
+    },
+    {
+      "name": "Triumph",
+      "pts": 126,
+      "history": [
+        20,
+        42,
+        60,
+        85,
+        85,
+        85,
+        95,
+        108,
+        126,
+        126
+      ],
+      "rider": "Jordon Smith"
+    },
+    {
+      "name": "GASGAS",
+      "pts": 36,
+      "history": [
+        18,
+        35,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ],
+      "rider": "Ryder DiFrancesco"
+    }
+  ],
+  "teams": [
+    {
+      "name": "Monster Energy Yamaha Star Racing",
+      "pts": 523,
+      "history": [
+        38,
+        89,
+        149,
+        208,
+        268,
+        312,
+        373,
+        424,
+        481,
+        523
+      ],
+      "rider": "Haiden Deegan"
+    },
+    {
+      "name": "Red Bull KTM Factory Racing",
+      "pts": 189,
+      "history": [
+        22,
+        47,
+        69,
+        87,
+        103,
+        117,
+        135,
+        145,
+        167,
+        189
+      ],
+      "rider": "Julien Beaumer"
+    },
+    {
+      "name": "Monster Energy Pro Circuit Kawasaki",
+      "pts": 186,
+      "history": [
+        13,
+        28,
+        42,
+        58,
+        75,
+        88,
+        110,
+        125,
+        159,
+        186
+      ],
+      "rider": "Garrett Marchbanks"
+    },
+    {
+      "name": "ClubMX Yamaha",
+      "pts": 180,
+      "history": [
+        16,
+        41,
+        67,
+        87,
+        121,
+        126,
+        140,
+        151,
+        167,
+        180
+      ],
+      "rider": "Coty Schock"
+    },
+    {
+      "name": "Honda HRC Progressive",
+      "pts": 163,
+      "history": [
+        25,
+        40,
+        56,
+        68,
+        86,
+        102,
+        119,
+        136,
+        149,
+        163
+      ],
+      "rider": "Jo Shimoda"
+    },
+    {
+      "name": "Toyota Redlands BarX",
+      "pts": 134,
+      "history": [
+        15,
+        34,
+        52,
+        68,
+        89,
+        89,
+        107,
+        116,
+        132,
+        134
+      ],
+      "rider": "Enzo Lopes"
+    },
+    {
+      "name": "Triumph Racing Factory Team",
+      "pts": 128,
+      "history": [
+        22,
+        44,
+        62,
+        87,
+        87,
+        87,
+        97,
+        110,
+        128,
+        128
+      ],
+      "rider": "Jordon Smith"
+    },
+    {
+      "name": "AEO Powersports KTM Racing",
+      "pts": 101,
+      "history": [
+        21,
+        21,
+        32,
+        43,
+        60,
+        66,
+        83,
+        83,
+        95,
+        101
+      ],
+      "rider": "Lux Turner"
+    },
+    {
+      "name": "Partzilla PRMX Racing",
+      "pts": 78,
+      "history": [
+        9,
+        21,
+        33,
+        41,
+        52,
+        56,
+        65,
+        68,
+        73,
+        78
+      ],
+      "rider": "Hunter Yoder"
+    },
+    {
+      "name": "Team Solitaire Yamaha",
+      "pts": 77,
+      "history": [
+        12,
+        22,
+        22,
+        29,
+        38,
+        38,
+        56,
+        56,
+        77,
+        77
+      ],
+      "rider": "Cole Thompson"
+    },
+    {
+      "name": "SLR Honda",
+      "pts": 57,
+      "history": [
+        5,
+        12,
+        22,
+        35,
+        43,
+        43,
+        51,
+        51,
+        57,
+        57
+      ],
+      "rider": "Parker Ross"
+    },
+    {
+      "name": "Phenix Racing Honda",
+      "pts": 46,
+      "history": [
+        3,
+        7,
+        14,
+        14,
+        19,
+        21,
+        33,
+        35,
+        43,
+        46
+      ],
+      "rider": "Gavin Towers"
+    },
+    {
+      "name": "Gizmo Racing Yamaha",
+      "pts": 45,
+      "history": [
+        8,
+        14,
+        22,
+        41,
+        44,
+        44,
+        45,
+        45,
+        45,
+        45
+      ],
+      "rider": "Tj Albright"
+    },
+    {
+      "name": "Grindstone Friesen Group Kawasaki",
+      "pts": 41,
+      "history": [
+        0,
+        3,
+        7,
+        14,
+        24,
+        24,
+        31,
+        31,
+        41,
+        41
+      ],
+      "rider": "Dylan Walsh"
+    },
+    {
+      "name": "Rockstar Energy GASGAS",
+      "pts": 35,
+      "history": [
+        18,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "rider": "Ryder DiFrancesco"
+    },
+    {
+      "name": "Rides Unlimited KTM",
+      "pts": 14,
+      "history": [
+        1,
+        3,
+        6,
+        12,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "rider": "Joshua Varize"
+    },
+    {
+      "name": "Thuryracing by FXR/ Schilderwerk Beutha",
+      "pts": 12,
+      "history": [
+        0,
+        0,
+        6,
+        6,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "rider": "Dominique Thury"
+    },
+    {
+      "name": "Miller Racing",
+      "pts": 8,
+      "history": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        8,
+        8,
+        8,
+        8
+      ],
+      "rider": "Max Miller"
+    },
+    {
+      "name": "Becker-Racing",
+      "pts": 5,
+      "history": [
+        0,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "rider": "Nico Koch"
+    },
+    {
+      "name": "Bar Aviation Racing",
+      "pts": 4,
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        4
+      ],
+      "rider": "Stav Orland"
+    },
+    {
+      "name": "MCR Smartop Honda",
+      "pts": 4,
+      "history": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "rider": "Noah Viney"
+    },
+    {
+      "name": "Experience Powersports",
+      "pts": 2,
+      "history": [
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "rider": "Collin Jurin"
+    },
+    {
+      "name": "AJE/GasGas/Gas Monkey",
+      "pts": 1,
+      "history": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rider": "Preston Masciangelo"
+    },
+    {
+      "name": "Billy Laninovich",
+      "pts": 1,
+      "history": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rider": "Billy Laninovich"
+    },
+    {
+      "name": "Dream Chasers Racing",
+      "pts": 1,
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rider": "Anton Nordstrom"
+    }
+  ]
 }

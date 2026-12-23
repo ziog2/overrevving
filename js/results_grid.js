@@ -93,7 +93,7 @@
       });
       if (model.riders.some(function (rd) { return rd.cells.some(function (x) { return x[2]; }); })) {
         text('S', lx, H - 33, '700 15px', '#f1c40f');
-        text(model.cat === 'sbk' ? 'Superpole Race winner' : 'Sprint winner', lx + 18, H - 33, '600 15px', '#bbb');
+        text(model.cat === 'sbk' ? 'Superpole Race winner' : ((window.siteOffroad && window.siteOffroad(model.cat)) || {}).shortRace ? 'Qualifying Race winner' : 'Sprint winner', lx + 18, H - 33, '600 15px', '#bbb');
       }
       var a = document.createElement('a');
       a.download = (model.cat || 'season') + '_season_at_a_glance' + (year ? '_' + year : '') + '.png';
@@ -106,7 +106,9 @@
     if (typeof el === 'string') el = document.getElementById(el);
     if (!el) return;
     if (!model || !model.rounds || !model.rounds.length) { el.innerHTML = '<div class="rg-empty">No race results yet</div>'; return; }
-    var h = '<div class="rg-wrap"><table class="rg-table"><thead><tr><th class="rg-sticky">' + esc(model.title || 'Rider') + '</th>';
+    // Motocross grids have up to 80 riders: they scroll inside the panel
+    var tall = window.siteOffroad && window.siteOffroad(model.cat) && model.riders.length > 25;
+    var h = '<div class="rg-wrap' + (tall ? ' rg-tall' : '') + '"><table class="rg-table"><thead><tr><th class="rg-sticky">' + esc(model.title || 'Rider') + '</th>';
     model.rounds.forEach(function (r) {
       var label = esc(r.label || String(r.code || '').slice(0, 3).toUpperCase());
       h += '<th class="rg-rnd" title="' + esc(r.name) + '">' + (r.href ? '<a href="' + esc(r.href) + '">' + label + '</a>' : label) + '</th>';

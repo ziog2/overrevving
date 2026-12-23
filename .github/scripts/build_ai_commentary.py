@@ -48,6 +48,11 @@ VERSION = 5  # raise it when the prompts or the facts change: every text is writ
 MAX_TRIES = 5
 BATCH = 4
 LABELS = {"motogp": "MotoGP", "moto2": "Moto2", "moto3": "Moto3", "sbk": "WorldSBK"}
+# Off-road championships: season in progress only and best riders only, after all the others, because
+# the free daily tokens are not enough for every rider of ten championships
+OFFROAD = {"mxgp": "MXGP (motocross)", "mx2": "MX2 (motocross)", "sx450": "Supercross 450SX", "sx250e": "Supercross 250SX East",
+           "sx250w": "Supercross 250SX West"}
+OFFROAD_RIDERS = 10
 
 SYSTEM = (
     "You write short commentary in English for a motorcycle racing statistics site. The readers already see the "
@@ -89,11 +94,11 @@ def ranks(riders, key):
     return {r["name"]: vals.index(r.get(key) or 0) + 1 for r in riders}
 
 
-def verdict(t, x, sprint):
+def verdict(t, x, sprint, race):
     """The comparison of rider x with the team-mate, in words whose direction cannot be misread."""
     mate, y = t["riders"][1 - x], 1 - x
     won, lost, level = [], [], []
-    for key, label in (("quali", "in qualifying"), ("sprint", f"in the {sprint}s both finished"), ("race", "in the main races both finished"), ("pts", "on points")):
+    for key, label in (("quali", "in qualifying"), ("sprint", f"in the {sprint}s both finished"), ("race", f"in the {race}s both finished"), ("pts", "on points")):
         if key not in t:
             continue
         a, b = t[key][x], t[key][y]
@@ -116,12 +121,16 @@ def facts(cat, year, live):
         return None
     cal = calendar_io.load_calendar(year).get("series", {}).get(cat, [])
     done, total = stats["rounds"], len(cal)
-    sprint = "Superpole Race" if cat == "sbk" else "sprint"
+    sprint = "Superpole Race" if cat == "sbk" else "Qualifying Race" if cat in ("mxgp", "mx2") else "sprint"
+    event = "Grand Prix" if cat in ("mxgp", "mx2") else "main event" if cat in OFFROAD else "main race"
+    race = "main event" if cat.startswith("sx") else "main race"
+    pole = "fastest qualifying time" if cat in OFFROAD else "pole"
+    start = {"mxgp": "Qualifying Race", "mx2": "Qualifying Race"}.get(cat, "qualifying" if cat in OFFROAD else "grid")
     names = [e.get("name") for e in cal]
     riders = sorted(riders, key=lambda r: -(r.get("pts") or 0))
     lead = riders[0]["pts"] or 0
     gained = {g[0]: (g[1], g[2]) for g in stats["gained"]}
-    mate = {t["riders"][x]: verdict(t, x, sprint) for t in stats["teammates"] for x in (0, 1)}
+    mate = {t["riders"][x]: verdict(t, x, sprint, race) for t in stats["teammates"] for x in (0, 1)}
     status = f"Season finished after {done} rounds." if done == total else f"{done} of {total} rounds done, {total - done} to go."
 
     spr_rank, race_rank = ranks(riders, "sprint_pts"), ranks(riders, "long_pts")
@@ -131,7 +140,7 @@ def facts(cat, year, live):
     for i, r in enumerate(riders):
         n, h = r["name"], (r.get("history") or [])[:done]
         pts = r.get("pts") or 0
-        if not h or (not pts and i >= 25):
+        if not h or (not pts and i >= 25) or (cat in OFFROAD and i >= OFFROAD_RIDERS):
             continue
         bits = [f"{n} ({r.get('team') or 'no team'}): number {i + 1} in the championship"]
         if i:
@@ -141,8 +150,8 @@ def facts(cat, year, live):
         if i < 5 and gap:
             bits.append(gap)
         won = [count(stats[key][n], label) for key, label in
-               (("wins", "main race win"), ("podiums", "main race podium"), ("sprintWins", f"{sprint} win"), ("poles", "pole")) if stats[key].get(n)]
-        bits.append(", ".join(won) if won else "no wins, podiums or poles")
+               (("wins", f"{event} win"), ("podiums", f"{event} podium"), ("sprintWins", f"{sprint} win"), ("poles", pole)) if stats[key].get(n)]
+        bits.append(", ".join(won) if won else f"no wins, podiums or {pole}s")
         if i < 6:
             top6.append("; ".join([f"{bits[0]} with {fmt(pts)} points"] + bits[1:]))
         a, b = spr_rank[n], race_rank[n]
@@ -151,9 +160,9 @@ def facts(cat, year, live):
             bits.append(f"stronger in {strong} (number {min(a, b)} of all riders on points) than in {weak} (number {max(a, b)})")
         zero = sum(stats["zeros"].get(n, []))
         if zero:
-            bits.append(f"left {count(zero, 'main race')} without points")
+            bits.append(f"left {count(zero, race)} without points")
         elif pts and gained.get(n, (0, 0))[1] >= done * 0.6:
-            bits.append("never left a main race started without points")
+            bits.append("never left a main event without points" if race == "main event" else "never left a main race started without points")
         first, second, half = split_points(h)
         if done >= 6 and first and second and max(first, second) >= 10:
             if 0.87 <= second / first <= 1.15:
@@ -168,7 +177,7 @@ def facts(cat, year, live):
             bits.append(f"number {form[n]} on points over the last {last} rounds, {'better' if form[n] < i + 1 else 'worse'} than the championship position")
         g, races = gained.get(n, (0, 0))
         if races >= 3 and abs(g) >= 1:
-            bits.append(f"{'gains' if g > 0 else 'loses'} {abs(g):g} positions per main race on average between grid and finish")
+            bits.append(f"{'gains' if g > 0 else 'loses'} {abs(g):g} positions per {race} on average between {start} and finish")
         if n in mate:
             bits.append(mate[n])
         lines[n] = "; ".join(bits)
@@ -188,11 +197,11 @@ def facts(cat, year, live):
         general.append(f"The championship lead changed hands {count(len(leaders) - 1, 'time')}, in this order: {led} until {'the end' if done == total else 'now'}")
     else:
         general.append(f"{leaders[0][0]} led the championship after every round")
-    if cons:
+    if cons and not cat.startswith("sx"):  # Supercross has no official points of the makes in each class
         cons = sorted(cons, key=lambda c: -(c["pts"] or 0))
         table = ", ".join(f"{c['name'].title() if len(c['name']) > 3 else c['name']} {fmt(c['pts'])} points" for c in cons)
         general.append(f"Constructors' championship, {'won by' if done == total else 'led by'} the first in this list: {table}")
-    general.append(f"{count(len(stats['wins']), 'different rider')} won main races over the season (all riders, not only those above)")
+    general.append(f"{count(len(stats['wins']), 'different rider')} won {event}s over the season (all riders, not only those above)")
     return done, status, "\n".join(general), lines
 
 
@@ -330,7 +339,7 @@ def update(cat, year, live):
     rnd, status, general, riders = data
     path = os.path.join(DATA, "commentary", str(year), f"{cat}.json")
     doc = read(path) or {"season": year, "category": cat, "general": None, "riders": {}}
-    title = f"{LABELS[cat]} {year}"
+    title = f"{(LABELS | OFFROAD)[cat]} {year}"
     text_schema = {"type": "string"}
     # Texts of an older version are dropped at once
     if (doc["general"] or {}).get("version") != VERSION:
@@ -382,8 +391,8 @@ def main():
     season = calendar_io.load_season()
     root = os.path.join(DATA, "season_stats")
     years = sorted((int(y) for y in os.listdir(root) if y.isdigit()), reverse=True)
-    live = {c: calendar_io.series_season(c, season) for c in LABELS}
-    jobs = [(c, live[c]) for c in LABELS] + [(c, y) for y in years for c in LABELS if y != live[c]]
+    live = {c: calendar_io.series_season(c, season) for c in (*LABELS, *OFFROAD)}
+    jobs = [(c, live[c]) for c in LABELS] + [(c, y) for y in years for c in LABELS if y != live[c]] + [(c, live[c]) for c in OFFROAD]
     if len(sys.argv) > 1:
         jobs = [j for j in jobs if j[0] == sys.argv[1]]
     try:

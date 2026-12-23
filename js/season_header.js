@@ -43,12 +43,13 @@
     if (metaEl) metaEl.innerHTML = meta.map(function (m) { return '<span>' + m + '</span>'; }).join('');
 
     var word = opts.roundWord || 'Races';
+    var words = (window.siteOffroad && window.siteOffroad(cat)) || {};
     var over = cal.length > 0 && done === cal.length;
     var gap = riders[1] ? ' · +' + fmt(num(riders[0].pts) - num(riders[1].pts)) : '';
     var tiles = [];
     tiles.push([word, done + ' / ' + cal.length, next ? (cal.length - done) + ' to go' : (cal.length ? 'Season complete' : '')]);
     if (riders[0]) tiles.push([over ? 'Champion' : 'Leader', shortName(riders[0].name, riders), fmt(riders[0].pts) + ' pts' + gap]);
-    if (cons[0]) tiles.push(['Constructors', makeName(cons[0].name), (over ? 'Champion · ' : '') + fmt(cons[0].pts) + ' pts']);
+    if (cons[0]) tiles.push(['Constructors', makeName(cons[0].name), (words.makers ? words.makers + ' · ' : over ? 'Champion · ' : '') + fmt(cons[0].pts) + ' pts']);
     else if (riders[1]) tiles.push(['Runner-up', shortName(riders[1].name, riders), fmt(riders[1].pts) + ' pts']);
 
     function draw(extra) {
@@ -74,8 +75,8 @@
       var w = most(st.wins), p = most(st.podiums);
       var extra = [['Different winners', Object.keys(st.wins).length, 'Most wins: ' + w.who + ' (' + w.n + ')'],
         ['Most podiums', p.who, p.n + ' podiums']];
-      var last = Object.keys(st.sprintWins).length ? [cat === 'sbk' ? 'Superpole Race wins' : 'Sprint wins', most(st.sprintWins), 'win']
-        : Object.keys(st.poles).length ? ['Most poles', most(st.poles), 'pole'] : null;
+      var last = Object.keys(st.sprintWins).length ? [cat === 'sbk' ? 'Superpole Race wins' : words.shortRace ? words.shortRace + ' wins' : 'Sprint wins', most(st.sprintWins), 'win']
+        : Object.keys(st.poles).length ? [words.poles || 'Most poles', most(st.poles), words.pole || 'pole'] : null;
       if (last) extra.push([last[0], last[1].who, last[1].n + ' ' + last[2] + (last[1].n === 1 ? '' : 's')]);
       draw(extra);
     }).catch(function () {});

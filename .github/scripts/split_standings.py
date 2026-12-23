@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calendar_io  # noqa: E402
 
 DATA = os.path.join(calendar_io.BASE_DIR, "data")
-CATS = ("motogp", "moto2", "moto3", "sbk")
+CATS = ("motogp", "moto2", "moto3", "sbk", "mxgp", "mx2", "sx450", "sx250e", "sx250w")
 
 
 def main():

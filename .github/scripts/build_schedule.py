@@ -238,7 +238,7 @@ def calendar_only_events(year, series_ids):
             out.append({"series": sid, "kind": "race", "name": e.get("name"), "short": str(e.get("round")),
                         "circuit": e.get("location") or e.get("circuit"), "country": e.get("country"),
                         "start": f"{day}T00:00:00Z", "end": end, "allDay": True, "sessions": [],
-                        "url": f"category.html?cat={sid}" if sid in ("sbk",) else None})
+                        "url": f"category.html?cat={sid}"})
     return out
 
 

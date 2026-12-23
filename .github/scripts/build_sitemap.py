@@ -29,6 +29,9 @@ TODAY = date.today().isoformat()
 MOTOGP_PAGES = {"motogp": "event.html", "moto2": "event_moto2.html", "moto3": "event_moto3.html"}
 
 
+OFFROAD = ("mxgp", "mx2", "sx450", "sx250e", "sx250w")
+
+
 def load(path):
     try:
         with open(os.path.join(BASE_DIR, path), encoding="utf-8") as f:
@@ -53,7 +56,8 @@ def day(s):
 
 def build():
     urls = [("", None), ("calendar.html", None), ("motogp.html", None), ("f1.html", None),
-            ("category.html?cat=moto2", None), ("category.html?cat=moto3", None), ("category.html?cat=sbk", None)]
+            ("category.html?cat=moto2", None), ("category.html?cat=moto3", None), ("category.html?cat=sbk", None),
+            *((f"category.html?cat={c}", None) for c in OFFROAD)]
     for year in seasons():
         cal = calendar_io.load_calendar(year)
         race_day = {cls: {r.get("round"): r.get("date") for r in cal.get("series", {}).get(cls, [])}
@@ -80,7 +84,8 @@ def build():
 
     # standings of past seasons (the current one is listed above without ?year)
     pages = (("motogp", "motogp.html?"), ("moto2", "category.html?cat=moto2&"), ("moto3", "category.html?cat=moto3&"),
-             ("sbk", "category.html?cat=sbk&"), ("f1", "f1.html?"))
+             ("sbk", "category.html?cat=sbk&"), ("f1", "f1.html?"),
+             *((c, f"category.html?cat={c}&") for c in OFFROAD))
     for year in seasons():
         urls += [(f"{page}year={year}", None) for cat, page in pages if year < calendar_io.series_season(cat, SEASON)]
     # static results pages (build_results_pages.py): lastmod = date of their last change in content

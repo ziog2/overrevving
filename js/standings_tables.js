@@ -29,7 +29,11 @@
     [/gasgas/i, '#e60012'],
     [/husqvarna/i, '#2f4b8f'],
     [/cfmoto/i, '#1aa7b8'],
-    [/triumph/i, '#9aa3ad']
+    [/triumph/i, '#9aa3ad'],
+    [/suzuki/i, '#f1c40f'],
+    [/beta/i, '#74b9ff'],
+    [/fantic/i, '#00cec9'],
+    [/tm moto/i, '#00b0ff']
   ];
   function brandColour(name) {
     for (var i = 0; i < BRANDS.length; i++) if (BRANDS[i][0].test(name || '')) return BRANDS[i][1];
@@ -75,7 +79,7 @@
       var r = x.r, key = opts.cat + ':' + r.name, fav = favs.has(key);
       var parts = String(r.name).trim().split(' ');
       var first = parts.length > 1 ? parts[0] : '', last = parts.length > 1 ? parts.slice(1).map(title).join(' ') : r.name;
-      var team = r.team || '';
+      var team = r.team || r.bike || ''; // off-road riders without a known team: their bike
       var col = (opts.colour && opts.colour(r.name)) || brandColour(team);
       h += '<tr class="pos-' + (i + 1) + (fav ? ' favorite' : '') + '" data-fav="' + esc(key) + '"><td>' + (i + 1) + '</td>' +
         '<td class="name"><span class="team-bar" style="background:' + esc(col) + '"></span><span>' +
@@ -120,7 +124,7 @@
     return null;
   };
 
-  // Constructors or teams. opts: { label, wins: { name: n }, colour(name) }
+  // Constructors or teams. opts: { label, wins: { name: n }, colour(name), visible: rows shown on computers }
   window.renderTeamStandings = function (el, rows, opts) {
     opts = opts || {};
     if (!rows.length) { el.innerHTML = '<div class="empty">No data available yet</div>'; return; }
@@ -130,12 +134,17 @@
     var h = '<table class="data-table"' + ptsWidth(rows) + '><thead><tr><th>Pos</th><th>' + esc(opts.label || 'Team') + '</th>' +
       (anyWins ? '<th class="r">Wins</th>' : '') + '<th class="pts-col">Pts</th></tr></thead><tbody>';
     rows.forEach(function (t, i) {
-      var name = /^[A-Z0-9 \-]+$/.test(t.name) ? t.name.split(' ').map(title).join(' ').replace(/^Ktm$/, 'KTM').replace(/^Bmw$/, 'BMW') : t.name;
+      var name = /^[A-Z0-9 \-]+$/.test(t.name) ? t.name.split(' ').map(title).join(' ').replace(/^Ktm$/, 'KTM').replace(/^Bmw$/, 'BMW').replace(/^Gasgas$/, 'GASGAS').replace(/^Jhl$/, 'JHL') : t.name;
       h += '<tr class="pos-' + (i + 1) + '"><td>' + (i + 1) + '</td><td class="name"><span class="team-bar" style="background:' +
         esc((opts.colour && opts.colour(t.name)) || brandColour(t.name)) + '"></span><span>' + esc(name) + '</span></td>' +
         (anyWins ? '<td class="r muted">' + (wins[t.name] || '') + '</td>' : '') + gapCell(i, lead, num(t.pts)) + '</tr>';
     });
-    el.innerHTML = h + '</tbody></table>';
+    h += '</tbody></table>';
+    var scroll = opts.visible && rows.length > opts.visible;
+    var old = el.querySelector('.rows-scroll');
+    var top = old ? old.scrollTop : 0;
+    el.innerHTML = scroll ? '<div class="rows-scroll" tabindex="0">' + h + '</div>' : h;
+    if (scroll) limitRows(el.querySelector('.rows-scroll'), opts.visible, top);
   };
 
   // Wins of a constructor/team: sum of its riders' wins, matching riders[field] with the table names
@@ -156,6 +165,10 @@
     if (!window.getResultsGridData) return Promise.resolve({});
     return window.getResultsGridData(cat, year).then(function (g) {
       var wins = {};
+      if ((g.rounds || []).some(function (r) { return r.winner; })) { // MXGP, MX2, Supercross
+        g.rounds.forEach(function (r) { (r.winner || []).forEach(function (n) { wins[n] = (wins[n] || 0) + 1; }); });
+        return wins;
+      }
       (g.riders || []).forEach(function (rd) {
         (rd.cells || []).forEach(function (c) {
           String(c && c[0] || '').split('·').forEach(function (p) { if (p === '1') wins[rd.name] = (wins[rd.name] || 0) + 1; });

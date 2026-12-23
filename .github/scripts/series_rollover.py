@@ -11,8 +11,8 @@ data/season.json:
 Runs right after season_rollover.js. When a championship starts its new season
 the final standings stay in data/<series>/<old year>.json and its live
 standings (data/standings_latest.json) are emptied, so old points are never
-saved under the new year. Supercross is not here: its season comes from the
-standings page (sx_season).
+saved under the new year. The three Supercross classes switch on their own too:
+450 and 250 West start in January, 250 East in February.
 
 For tests: ROLLOVER_TODAY=YYYY-MM-DD.
 """
@@ -26,8 +26,7 @@ import calendar_io  # noqa: E402
 
 DATA = os.path.join(calendar_io.BASE_DIR, "data")
 MOTO = ("motogp", "moto2", "moto3")
-OTHERS = ("sbk", "mxgp", "mx2", "f1")
-SUPERCROSS = ("sx450", "sx250e", "sx250w")
+OTHERS = ("sbk", "mxgp", "mx2", "f1", "sx450", "sx250e", "sx250w")
 TODAY = os.environ.get("ROLLOVER_TODAY") or date.today().isoformat()
 
 
@@ -91,9 +90,6 @@ def main():
         series[cat] = new
         switched = True
         print(f"→ {cat}: stagione {new}")
-        if cat == "motogp":
-            for sx in SUPERCROSS:
-                archive(season, current, sx)
 
     if switched:
         with open(standings_path, "w", encoding="utf-8") as f:

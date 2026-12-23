@@ -40,6 +40,8 @@ CREATE TABLE round_points (season INT, series TEXT, round INT, event TEXT, date 
   sprint_points REAL, race_points REAL, points REAL, cumulative_points REAL);
 CREATE TABLE session_results (season INT, series TEXT, gp TEXT, session TEXT, position INT, rider TEXT,
   laps INT, time TEXT, status TEXT, points REAL);
+CREATE TABLE offroad_results (season INT, series TEXT, round TEXT, format TEXT, session TEXT, position INT, number TEXT, rider TEXT,
+  nationality TEXT, bike TEXT, team TEXT, laps INT, time TEXT, gap TEXT, status TEXT, best_lap_s REAL, avg_speed REAL, points INT);
 CREATE TABLE session_weather (season INT, series TEXT, gp TEXT, session TEXT, track_condition TEXT, air_c REAL, track_c REAL);
 CREATE TABLE race_laps (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, lap INT, lap_time TEXT, lap_s REAL,
   s1 REAL, s2 REAL, s3 REAL, s4 REAL, top_speed REAL);
@@ -86,6 +88,7 @@ CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT);
 
 SERIES = {"motogp": "MotoGP", "moto2": "Moto2", "moto3": "Moto3", "sbk": "WorldSBK", "f1": "F1",
           "mxgp": "MXGP", "mx2": "MX2", "sx450": "SX 450", "sx250e": "SX 250 East", "sx250w": "SX 250 West"}
+OFFROAD = ("mxgp", "mx2", "sx450", "sx250e", "sx250w")
 CLASSES = ("motogp", "moto2", "moto3")
 
 
@@ -181,9 +184,8 @@ def main():
         ins("round_points", rows)
 
     st = load(os.path.join(DATA, "standings_latest.json"), {})
-    # Supercross live standings belong to their own season (sx_season)
-    # and every other championship changes year at its own first race
-    live_year = {sid: (int(st.get("sx_season") or SEASON) if sid.startswith("sx") else calendar_io.series_season(sid)) for sid in SERIES}
+    # Every championship changes year at its own first race
+    live_year = {sid: calendar_io.series_season(sid) for sid in SERIES}
     for sid in SERIES:
         y = live_year[sid]
         add_standings(y, sid, st.get(sid) or [], st.get(sid + "_constructors"), st.get(sid + "_teams"),
@@ -214,6 +216,10 @@ def main():
                     rows.append((y, cls, gp, sess, num(r.get("pos")), r.get("rider"), num(r.get("laps")),
                                  r.get("time"), r.get("status"), r.get("pts")))
         ins("session_results", rows)
+        if cls in OFFROAD:  # MXGP, MX2 and Supercross: every column of the official sheets
+            ins("offroad_results", [(y, cls, gp, doc.get("format"), sess, r.get("pos"), r.get("number"), r.get("rider"), r.get("nat"), r.get("bike"),
+                                     r.get("team"), r.get("laps"), r.get("time"), r.get("gap"), r.get("status"), r.get("best_lap_s"), r.get("avg_speed"),
+                                     r.get("pts")) for sess, lst in res.items() for r in lst])
         w = (g.get("SESSION_WEATHER_DATA") or {}).get(gp) or {}
         ins("session_weather", [(y, cls, gp, s) + weather(v) for s, v in w.items()])
         for key, sess in (("EVENT_LAPS_DATA", "race"), ("EVENT_SPR_LAPS_DATA", "sprint")):

@@ -164,7 +164,7 @@
         <div class="panel-head"><span>Constructors' standings</span><span class="count" id="constructors-count"></span></div>
         <div id="constructors-table"><div class="loading">⏳ Loading…</div></div>
       </div>
-      <div class="panel" style="margin-top:20px;">
+      <div class="panel" id="teams-panel" style="margin-top:20px;">
         <div class="panel-head"><span>Teams' standings</span><span class="count" id="teams-count"></span></div>
         <div id="teams-table"><div class="loading">⏳ Loading…</div></div>
       </div>
@@ -260,7 +260,12 @@ const CATEGORY_META = {
   sbk: {
     label: 'SBK', color: '#2980b9',
     officialUrl: 'https://www.worldsbk.com/en/standings/riders/{year}/SBK'
-  }
+  },
+  mxgp: { label: 'MXGP', color: '#ff6b00', officialUrl: 'https://results.mxgp.com/reslists.aspx' },
+  mx2: { label: 'MX2', color: '#f0a500', officialUrl: 'https://results.mxgp.com/reslists.aspx' },
+  sx450: { label: 'SX 450', fullName: 'Supercross 450SX', color: '#7d3c98', officialUrl: 'https://results.supercrosslive.com/' },
+  sx250e: { label: 'SX 250 East', fullName: 'Supercross 250SX East', color: '#00838f', officialUrl: 'https://results.supercrosslive.com/' },
+  sx250w: { label: 'SX 250 West', fullName: 'Supercross 250SX West', color: '#ad1457', officialUrl: 'https://results.supercrosslive.com/' }
 };
 
 // Season calendars of every series: data/calendars/<year>.json
@@ -305,7 +310,7 @@ async function init() {
   document.documentElement.style.setProperty('--series', meta.color);
 
   document.title = `${meta.label} · Motorsport Standings ${SEASON_YEAR}`;
-  const fullName = { motogp: 'MotoGP', moto2: 'Moto2', moto3: 'Moto3', sbk: 'WorldSBK' }[catId] || meta.label;
+  const fullName = { motogp: 'MotoGP', moto2: 'Moto2', moto3: 'Moto3', sbk: 'WorldSBK' }[catId] || meta.fullName || meta.label;
   if (window.SEO) SEO.update({
     title: `${fullName} ${SEASON_YEAR} standings: riders, teams & constructors · Overrevving`,
     description: `${fullName} ${SEASON_YEAR} championship standings for riders, constructors and teams, points progression and race calendar, updated after every session.`,
@@ -315,8 +320,8 @@ async function init() {
   document.getElementById('hero-sub').textContent = `${SEASON_YEAR} Season · Riders, constructors & calendar`;
   renderSeasonPicker(document.getElementById('season-picker'), catId, SEASON_YEAR);
   // RIDER_STYLES holds the GP colours of the season in progress: past seasons
-  // and WorldSBK get the colours of their own teams (js/team_colors.js).
-  if (catId === 'sbk' || SEASON_YEAR !== await siteCurrentSeason(catId)) await applySeasonRiderStyles(RIDER_STYLES, catId, SEASON_YEAR);
+  // WorldSBK and the off-road championships get the colours of their own teams (js/team_colors.js).
+  if (catId === 'sbk' || siteOffroad(catId) || SEASON_YEAR !== await siteCurrentSeason(catId)) await applySeasonRiderStyles(RIDER_STYLES, catId, SEASON_YEAR);
   document.getElementById('hero-band').style.background = meta.color;
   document.getElementById('hero-band').style.color = '#fff';
 
@@ -370,10 +375,14 @@ function getPtsForMode(rider, mode) {
 function setupStandingsToggle(riders) {
   const bar = document.getElementById('standings-toggle');
   const hasSprint = riders.some(r => r.sprint_pts > 0);
+  const words = siteOffroad(getCatId());
   bar.style.display = hasSprint ? '' : 'none';
   if (getCatId() === 'sbk') {
     bar.querySelector('[data-mode="sprint"]').textContent = 'Superpole Race';
     bar.querySelector('[data-mode="long"]').textContent = 'Race 1 + 2';
+  } else if (words && words.shortRace) {
+    bar.querySelector('[data-mode="sprint"]').textContent = words.shortRace;
+    bar.querySelector('[data-mode="long"]').textContent = words.mainTab;
   }
 }
 
@@ -389,20 +398,22 @@ function renderRidersTable(rows) {
   renderRiderStandings(document.getElementById('riders-table'), rows, {
     cat: getCatId(), mode: currentMode, pts: getPtsForMode, wins: RIDER_WINS,
     colour: n => (RIDER_STYLES[n] || {}).color,
-    visible: ['moto2', 'moto3', 'sbk'].includes(getCatId()) ? 20 : 0
+    visible: ['moto2', 'moto3', 'sbk'].includes(getCatId()) || siteOffroad(getCatId()) ? 20 : 0
   });
 }
 
 function renderConstructorsTable(rows) {
-  document.getElementById('constructors-count').textContent = rows.length ? rows.length + ' makes' : '';
+  document.getElementById('constructors-count').textContent = rows.length ? ((siteOffroad(getCatId()) || {}).makers || rows.length + ' makes') : '';
   renderTeamStandings(document.getElementById('constructors-table'), rows,
     { label: 'Constructor', wins: aggregateWins(STANDINGS.riders, RIDER_WINS, 'manufacturer', rows) });
 }
 
 function renderTeamsTable(rows) {
-  document.getElementById('teams-count').textContent = rows.length ? rows.length + ' teams' : '';
+  document.getElementById('teams-count').textContent = rows.length ? ((siteOffroad(getCatId()) || {}).teams || rows.length + ' teams') : '';
+  // Past MXGP, MX2 and Supercross seasons: no free source has the teams
+  document.getElementById('teams-panel').style.display = !rows.length && siteOffroad(getCatId()) ? 'none' : '';
   renderTeamStandings(document.getElementById('teams-table'), rows,
-    { label: 'Team', wins: aggregateWins(STANDINGS.riders, RIDER_WINS, 'team', rows),
+    { label: 'Team', visible: siteOffroad(getCatId()) ? 12 : 0, wins: aggregateWins(STANDINGS.riders, RIDER_WINS, 'team', rows),
       colour: name => teamRiderColour(name, STANDINGS.riders, RIDER_STYLES) });
 }
 
@@ -438,6 +449,8 @@ function renderCalendar() {
       return {
         num: ev.round || idx + 1, name: ev.name, date: ev.date,
         circuit: ev.circuit || (page && mgp ? mgp.circuit : ''),
+        start: (siteOffroad(catId) || {}).oneDay ? ev.date : undefined,
+        badge: ev.format === 'East/West Showdown' ? 'Showdown' : ev.format,
         weather: ev.weather, done: Boolean(ev.weather && ev.weather.includes('RACE')),
         href: catId === 'sbk' && ev.code ? `event_sbk.html?year=${SEASON_YEAR}&round=${ev.code}`
           : (page ? `${page}?year=${SEASON_YEAR}&round=${rNum}` : '')
@@ -566,8 +579,9 @@ function downloadCalendarICS(calendarData, catName) {
     const endStr = endDate.toISOString().split('T')[0].replace(/-/g, '');
 
     const eventUid = `${startStr}-${idx}@overrevving.com`;
-    const summary = `${categoryTitle} - GP ${ev.name}`;
-    const description = `${SEASON_YEAR} ${categoryTitle} Grand Prix at ${ev.name}. Track live standings and race statistics on Overrevving!`;
+    const gp = categoryTitle.startsWith('SX') ? '' : 'GP ';
+    const summary = `${categoryTitle} - ${gp}${ev.name}`;
+    const description = `${SEASON_YEAR} ${categoryTitle} ${gp ? 'Grand Prix' : 'round'} at ${ev.name}. Track live standings and race statistics on Overrevving!`;
 
     icsLines.push(
       'BEGIN:VEVENT',
@@ -616,7 +630,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <script src="js/site_tools.js" defer></script>
 <script src="js/stats.js" defer></script>
 <nav class="site-links" aria-label="Site">
-  <a href="/">Standings</a><a href="/motogp.html">MotoGP</a><a href="/category.html?cat=moto2">Moto2</a><a href="/category.html?cat=moto3">Moto3</a><a href="/category.html?cat=sbk">WorldSBK</a><a href="/f1.html">Formula 1</a><a href="/calendar.html">Race calendar</a><a href="/results/">Results archive</a>
+  <a href="/">Standings</a><a href="/motogp.html">MotoGP</a><a href="/category.html?cat=moto2">Moto2</a><a href="/category.html?cat=moto3">Moto3</a><a href="/category.html?cat=sbk">WorldSBK</a><a href="/category.html?cat=mxgp">MXGP</a><a href="/category.html?cat=mx2">MX2</a><a href="/category.html?cat=sx450">Supercross</a><a href="/f1.html">Formula 1</a><a href="/calendar.html">Race calendar</a><a href="/results/">Results archive</a>
 </nav>
 </body>
 </html>

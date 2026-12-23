@@ -69,9 +69,16 @@ jobs:
         run: |
           python3 .github/scripts/update_f1.py
 
-      - name: SBK (API ufficiale WorldSBK), MXGP/MX2 e SX (mxgpresults) - calendari, classifiche, risultati gara
+      - name: SBK (API ufficiale WorldSBK) - calendario, classifiche, risultati gara
         run: |
           python3 .github/scripts/update_series.py
+
+      - name: MXGP, MX2 e Supercross (siti ufficiali e mxgpresults) - calendari, classifiche, tutte le sessioni
+        # Se un sito non risponde restano i dati salvati e si riprova al run dopo
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          python3 .github/scripts/update_offroad.py
 
       - name: Pagine evento WorldSBK (tutte le sessioni, giri, settori e velocita' dai PDF ufficiali)
         continue-on-error: true
@@ -103,6 +110,7 @@ jobs:
         continue-on-error: true
         run: |
           python3 .github/scripts/build_season_stats.py
+          python3 .github/scripts/build_offroad_stats.py
           python3 .github/scripts/split_standings.py
 
       - name: Dati della home page (data/home.json, prossimi eventi e ultimi vincitori)

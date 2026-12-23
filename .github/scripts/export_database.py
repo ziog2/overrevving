@@ -34,9 +34,7 @@ CALENDARS = SEASON_CAL.get("series", {})
 
 def live_season(cat, record):
     """Season of a championship in standings_latest.json: each one changes year at
-    its own first race; Supercross has the season of the standings page (sx_season)."""
-    if cat.startswith("sx"):
-        return int(record.get("sx_season") or SEASON_YEAR)
+    its own first race."""
     return calendar_io.series_season(cat)
 
 
