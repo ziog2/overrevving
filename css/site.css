@@ -429,6 +429,8 @@ tbody tr.favorite td { background: transparent !important; }
 .data-table td { padding: 8px 10px; border-bottom: 1px solid #28282e; color: #ccc; white-space: nowrap; }
 .data-table .r, .data-table th.r { text-align: right; font-variant-numeric: tabular-nums; }
 .data-table .c { text-align: center; }
+.data-table .pts-col { text-align: left; font-variant-numeric: tabular-nums; width: 1%; }
+.data-table .pts-col b { display: inline-block; min-width: var(--pts-w, 0); }
 .data-table tr:last-child td { border-bottom: none; }
 .data-table tbody tr:hover td { background: rgba(255,255,255,0.02); }
 .data-table tr.pos-1 td:first-child { color: var(--accent-yellow); font-weight: 700; }
