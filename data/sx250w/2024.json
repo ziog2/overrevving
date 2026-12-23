@@ -1,283 +1,956 @@
 {
   "season": 2024,
   "category": "sx250w",
-  "lastUpdated": "2024 final standings · 2026-12-09",
-  "calendar": [],
+  "lastUpdated": "2024 final standings · 2026-12-23",
+  "calendar": [
+    {
+      "round": 1,
+      "name": "Anaheim 1",
+      "circuit": "Angel Stadium of Anaheim, CA",
+      "code": "A1",
+      "country": "United States",
+      "date": "2024-01-06"
+    },
+    {
+      "round": 2,
+      "name": "San Francisco",
+      "circuit": "Oracle Park, CA",
+      "code": "SF",
+      "country": "United States",
+      "date": "2024-01-13"
+    },
+    {
+      "round": 3,
+      "name": "San Diego",
+      "circuit": "Snapdragon Stadium",
+      "code": "SD",
+      "country": "United States",
+      "date": "2024-01-20"
+    },
+    {
+      "round": 4,
+      "name": "Anaheim 2",
+      "circuit": "Angel Stadium of Anaheim, CA",
+      "code": "A2",
+      "country": "United States",
+      "date": "2024-01-27",
+      "format": "Triple Crown"
+    },
+    {
+      "round": 5,
+      "name": "Glendale",
+      "circuit": "State Farm Stadium, AZ",
+      "code": "GLE",
+      "country": "United States",
+      "date": "2024-02-10"
+    },
+    {
+      "round": 6,
+      "name": "Seattle",
+      "circuit": "Lumen Field, WA",
+      "code": "SEA",
+      "country": "United States",
+      "date": "2024-03-23"
+    },
+    {
+      "round": 7,
+      "name": "St. Louis",
+      "circuit": "Dome at America's Center, MO",
+      "code": "STL",
+      "country": "United States",
+      "date": "2024-03-30",
+      "format": "Triple Crown"
+    },
+    {
+      "round": 8,
+      "name": "Nashville",
+      "circuit": "Nissan Stadium, TN",
+      "code": "NAS",
+      "country": "United States",
+      "date": "2024-04-20",
+      "format": "East/West Showdown"
+    },
+    {
+      "round": 9,
+      "name": "Denver",
+      "circuit": "Empower Field at Mile High, CO",
+      "code": "DEN",
+      "country": "United States",
+      "date": "2024-05-04"
+    },
+    {
+      "round": 10,
+      "name": "Salt Lake City",
+      "circuit": "Rice-Eccles Stadium, UT",
+      "code": "SLC",
+      "country": "United States",
+      "date": "2024-05-11",
+      "format": "East/West Showdown"
+    }
+  ],
   "riders": [
     {
       "name": "RJ Hampshire",
       "pts": 208,
       "number": "24",
-      "bike": null,
-      "nat": null
+      "bike": "Husqvarna",
+      "manufacturer": "Husqvarna",
+      "history": [
+        25,
+        13,
+        16,
+        22,
+        25,
+        22,
+        18,
+        25,
+        20,
+        22
+      ]
     },
     {
       "name": "Levi Kitchen",
       "pts": 203,
       "number": "47",
-      "bike": null,
-      "nat": null
+      "bike": "Kawasaki",
+      "manufacturer": "Kawasaki",
+      "history": [
+        20,
+        22,
+        17,
+        25,
+        22,
+        25,
+        25,
+        8,
+        22,
+        17
+      ]
     },
     {
       "name": "Jordon Smith",
       "pts": 185,
       "number": "31",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "history": [
+        22,
+        25,
+        20,
+        17,
+        18,
+        8,
+        20,
+        18,
+        17,
+        20
+      ]
     },
     {
       "name": "Jo Shimoda",
       "pts": 181,
       "number": "30",
-      "bike": null,
-      "nat": null
+      "bike": "Honda",
+      "manufacturer": "Honda",
+      "history": [
+        18,
+        0,
+        18,
+        18,
+        20,
+        20,
+        22,
+        22,
+        25,
+        18
+      ]
     },
     {
       "name": "Nate Thrasher",
       "pts": 123,
       "number": "57",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "history": [
+        1,
+        4,
+        25,
+        20,
+        0,
+        13,
+        17,
+        9,
+        18,
+        16
+      ]
     },
     {
       "name": "Garrett Marchbanks",
       "pts": 121,
       "number": "26",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "history": [
+        15,
+        20,
+        22,
+        13,
+        17,
+        18,
+        16,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Julien Beaumer",
       "pts": 118,
       "number": "929",
-      "bike": null,
-      "nat": null
+      "bike": "KTM",
+      "manufacturer": "KTM",
+      "history": [
+        16,
+        11,
+        6,
+        15,
+        15,
+        15,
+        15,
+        13,
+        12,
+        0
+      ]
     },
     {
       "name": "Anthony Bourdon",
       "pts": 106,
       "number": "100",
-      "bike": null,
-      "nat": null
+      "bike": "Suzuki",
+      "manufacturer": "Suzuki",
+      "history": [
+        11,
+        16,
+        12,
+        16,
+        10,
+        14,
+        11,
+        6,
+        6,
+        4
+      ]
     },
     {
       "name": "Phillip Nicoletti",
       "pts": 105,
       "number": "36",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "history": [
+        0,
+        18,
+        0,
+        12,
+        14,
+        11,
+        10,
+        12,
+        16,
+        12
+      ]
     },
     {
       "name": "Cole Thompson",
       "pts": 89,
       "number": "71",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "history": [
+        10,
+        7,
+        10,
+        7,
+        9,
+        12,
+        7,
+        5,
+        15,
+        7
+      ]
     },
     {
       "name": "Carson Mumford",
       "pts": 88,
       "number": "41",
-      "bike": null,
-      "nat": null
+      "bike": "Honda",
+      "manufacturer": "Honda",
+      "history": [
+        12,
+        17,
+        7,
+        11,
+        11,
+        17,
+        13,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Ryder DiFrancesco",
       "pts": 88,
       "number": "34",
-      "bike": null,
-      "nat": null
+      "bike": "GASGAS",
+      "manufacturer": "GASGAS",
+      "history": [
+        13,
+        1,
+        14,
+        14,
+        0,
+        9,
+        14,
+        3,
+        11,
+        9
+      ]
     },
     {
       "name": "Hunter Yoder",
       "pts": 79,
       "number": "85",
-      "bike": null,
-      "nat": null
+      "bike": "Kawasaki",
+      "manufacturer": "Kawasaki",
+      "history": [
+        9,
+        14,
+        13,
+        8,
+        12,
+        6,
+        9,
+        0,
+        8,
+        0
+      ]
     },
     {
       "name": "Robbie Wageman",
       "pts": 71,
       "number": "73",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "history": [
+        8,
+        0,
+        11,
+        9,
+        13,
+        10,
+        6,
+        0,
+        14,
+        0
+      ]
     },
     {
       "name": "Mitchell Oldenburg",
       "pts": 67,
       "number": "55",
-      "bike": null,
-      "nat": null
+      "bike": "Honda",
+      "manufacturer": "Honda",
+      "history": [
+        14,
+        12,
+        15,
+        10,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Joshua Varize",
       "pts": 54,
       "number": "78",
-      "bike": null,
-      "nat": null
+      "bike": "GASGAS",
+      "manufacturer": "GASGAS",
+      "history": [
+        7,
+        15,
+        9,
+        4,
+        6,
+        2,
+        2,
+        0,
+        9,
+        0
+      ]
     },
     {
       "name": "Talon Hawkins",
       "pts": 50,
       "number": "35",
-      "bike": null,
-      "nat": null
+      "bike": "KTM",
+      "manufacturer": "KTM",
+      "history": [
+        4,
+        0,
+        3,
+        3,
+        8,
+        7,
+        12,
+        0,
+        13,
+        0
+      ]
     },
     {
       "name": "Matti Jorgensen",
       "pts": 26,
       "number": "245",
-      "bike": null,
-      "nat": null
+      "bike": "GASGAS",
+      "manufacturer": "GASGAS",
+      "history": [
+        0,
+        9,
+        8,
+        5,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Max Sanford",
       "pts": 25,
       "number": "162",
-      "bike": null,
-      "nat": null
+      "bike": "Honda",
+      "manufacturer": "Honda",
+      "history": [
+        0,
+        10,
+        5,
+        1,
+        4,
+        1,
+        0,
+        0,
+        4,
+        0
+      ]
     },
     {
       "name": "Tj Albright",
       "pts": 22,
       "number": "116",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "history": [
+        6,
+        0,
+        2,
+        0,
+        5,
+        4,
+        0,
+        0,
+        5,
+        0
+      ]
     },
     {
       "name": "Maximus Vohland",
       "pts": 20,
       "number": "20",
-      "bike": null,
-      "nat": null
+      "bike": "Kawasaki",
+      "manufacturer": "Kawasaki",
+      "history": [
+        17,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Michael Mosiman",
       "pts": 20,
       "number": "76",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        4,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Max Miller",
       "pts": 20,
       "number": "87",
-      "bike": null,
-      "nat": null
+      "bike": "Suzuki",
+      "manufacturer": "Suzuki",
+      "history": [
+        0,
+        0,
+        0,
+        6,
+        7,
+        0,
+        5,
+        0,
+        0,
+        2
+      ]
     },
     {
       "name": "Lux Turner",
       "pts": 17,
       "number": "473",
-      "bike": null,
-      "nat": null
+      "bike": "KTM",
+      "manufacturer": "KTM",
+      "history": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        10,
+        0
+      ]
     },
     {
       "name": "Geran Stapleton",
       "pts": 16,
       "number": "114",
-      "bike": null,
-      "nat": null
+      "bike": "Kawasaki",
+      "manufacturer": "Kawasaki",
+      "history": [
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        7,
+        0
+      ]
     },
     {
       "name": "Slade Varola",
       "pts": 10,
       "number": "805",
-      "bike": null,
-      "nat": null
+      "bike": "Kawasaki",
+      "manufacturer": "Kawasaki",
+      "history": [
+        0,
+        8,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Lance Kobusch",
       "pts": 9,
       "number": "135",
-      "bike": null,
-      "nat": null
+      "bike": "Honda",
+      "manufacturer": "Honda",
+      "history": [
+        5,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Devin Simonson",
       "pts": 8,
       "number": "91",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Deegan Hepp",
       "pts": 5,
       "number": "942",
-      "bike": null,
-      "nat": null
+      "bike": "Honda",
+      "manufacturer": "Honda",
+      "history": [
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Julien Benek",
       "pts": 3,
       "number": "500",
-      "bike": null,
-      "nat": null
+      "bike": "Kawasaki",
+      "manufacturer": "Kawasaki",
+      "history": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Preston Taylor",
       "pts": 3,
       "number": "996",
-      "bike": null,
-      "nat": null
+      "bike": "Kawasaki",
+      "manufacturer": "Kawasaki",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ]
     },
     {
       "name": "Billy Laninovich",
       "pts": 3,
       "number": "132",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Carter Stephenson",
       "pts": 2,
       "number": "824",
-      "bike": null,
-      "nat": null
+      "bike": "KTM",
+      "manufacturer": "KTM",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
     },
     {
       "name": "Guillaume St-Cyr",
       "pts": 2,
       "number": "551",
-      "bike": null,
-      "nat": null
+      "bike": "KTM",
+      "manufacturer": "KTM",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Ty Freehill",
       "pts": 2,
       "number": "316",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "history": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Brad West",
       "pts": 1,
       "number": "334",
-      "bike": null,
-      "nat": null
+      "bike": "Yamaha",
+      "manufacturer": "Yamaha",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
     },
     {
       "name": "Blaine Silveira",
       "pts": 1,
       "number": "446",
-      "bike": null,
-      "nat": null
+      "bike": "Suzuki",
+      "manufacturer": "Suzuki",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Alex Nagy",
       "pts": 1,
       "number": "509",
-      "bike": null,
-      "nat": null
+      "bike": "KTM",
+      "manufacturer": "KTM",
+      "history": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "name": "Dylan Walsh",
       "pts": 0,
       "number": "88",
-      "bike": null,
-      "nat": null
+      "bike": "Kawasaki",
+      "manufacturer": "Kawasaki",
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     }
   ],
-  "constructors": [],
+  "constructors": [
+    {
+      "name": "Husqvarna",
+      "pts": 208,
+      "history": [
+        25,
+        38,
+        54,
+        76,
+        101,
+        123,
+        141,
+        166,
+        186,
+        208
+      ],
+      "rider": "RJ Hampshire"
+    },
+    {
+      "name": "Yamaha",
+      "pts": 204,
+      "history": [
+        22,
+        47,
+        72,
+        92,
+        110,
+        128,
+        148,
+        166,
+        184,
+        204
+      ],
+      "rider": "Jordon Smith"
+    },
+    {
+      "name": "Kawasaki",
+      "pts": 203,
+      "history": [
+        20,
+        42,
+        59,
+        84,
+        106,
+        131,
+        156,
+        164,
+        186,
+        203
+      ],
+      "rider": "Levi Kitchen"
+    },
+    {
+      "name": "Honda",
+      "pts": 198,
+      "history": [
+        18,
+        35,
+        53,
+        71,
+        91,
+        111,
+        133,
+        155,
+        180,
+        198
+      ],
+      "rider": "Jo Shimoda"
+    },
+    {
+      "name": "KTM",
+      "pts": 119,
+      "history": [
+        16,
+        27,
+        33,
+        48,
+        63,
+        78,
+        93,
+        106,
+        119,
+        119
+      ],
+      "rider": "Julien Beaumer"
+    },
+    {
+      "name": "GASGAS",
+      "pts": 108,
+      "history": [
+        13,
+        28,
+        42,
+        56,
+        62,
+        71,
+        85,
+        88,
+        99,
+        108
+      ],
+      "rider": "Ryder DiFrancesco"
+    },
+    {
+      "name": "Suzuki",
+      "pts": 106,
+      "history": [
+        11,
+        27,
+        39,
+        55,
+        65,
+        79,
+        90,
+        96,
+        102,
+        106
+      ],
+      "rider": "Anthony Bourdon"
+    }
+  ],
   "teams": []
 }

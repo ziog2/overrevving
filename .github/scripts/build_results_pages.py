@@ -223,7 +223,7 @@ def page(path, title, description, h1, sub, body, breadcrumb, series="motogp", o
 
 
 SITE_LINKS = """<nav class="site-links" aria-label="Site">
-  <a href="/">Standings</a><a href="/motogp.html">MotoGP</a><a href="/category.html?cat=moto2">Moto2</a><a href="/category.html?cat=moto3">Moto3</a><a href="/category.html?cat=sbk">WorldSBK</a><a href="/f1.html">Formula 1</a><a href="/calendar.html">Race calendar</a><a href="/results/">Results archive</a>
+  <a href="/">Standings</a><a href="/motogp.html">MotoGP</a><a href="/category.html?cat=moto2">Moto2</a><a href="/category.html?cat=moto3">Moto3</a><a href="/category.html?cat=sbk">WorldSBK</a><a href="/category.html?cat=mxgp">MXGP</a><a href="/category.html?cat=mx2">MX2</a><a href="/category.html?cat=sx450">Supercross</a><a href="/f1.html">Formula 1</a><a href="/calendar.html">Race calendar</a><a href="/results/">Results archive</a>
 </nav>"""
 
 

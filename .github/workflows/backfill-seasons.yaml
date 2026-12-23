@@ -7,8 +7,8 @@ name: Carica stagioni passate
 #   WorldSBK:           calendar, final standings, Race 1 / Superpole Race /
 #                       Race 2 results (backfill_sbk.py, under a minute) and the
 #                       event pages with every session lap by lap (update_sbk_events.py)
-#   F1, MXGP, MX2, SX:  F1 season with every session (Jolpica + OpenF1), final
-#                       standings of MXGP/MX2/Supercross (backfill_series.py)
+#   F1, MXGP, MX2, SX:  F1 season with every session (Jolpica + OpenF1); every
+#                       session and final standings of MXGP/MX2/Supercross (backfill_series.py)
 on:
   workflow_dispatch:
     inputs:
@@ -76,7 +76,9 @@ jobs:
             || echo "::warning::Stagioni F1/MX/SX non caricate (vedi log)"
 
       - name: Statistiche di stagione (data/season_stats/)
-        run: python3 .github/scripts/build_season_stats.py --all
+        run: |
+          python3 .github/scripts/build_season_stats.py --all
+          python3 .github/scripts/build_offroad_stats.py --all
 
       - name: Commit dei dati
         run: |

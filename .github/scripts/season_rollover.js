@@ -195,7 +195,7 @@ async function main() {
     fs.writeFileSync(calFile, dumpCalendar(calendar));
     console.log(`✓ Creato data/calendars/${nextYear}.json (${gps.length} GP, ${f1.length} gare F1)`);
   } else if (!TARGET) {
-    // update_series.py creates the file early, with the MXGP/MX2 calendar only:
+    // update_offroad.py creates the file early, with the MXGP/MX2/SX calendars:
     // keep what is there and fill in what is missing.
     const ready = JSON.parse(fs.readFileSync(calFile, 'utf8'));
     ready.series = ready.series || {};

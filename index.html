@@ -537,7 +537,6 @@ const CATEGORIES = [
   { id: 'sx250w', label: 'SX 250 West', cls: 'sx250w', url: 'https://mxgpresults.com/sx/standings/250sxw', pastUrl: 'https://mxgpresults.com/sx/standings/250sxw#{year}' },
   { id: 'f1',     label: 'F1',          cls: 'f1',     url: 'https://www.mclaren.com/racing/formula-1/standings/', pastUrl: 'https://www.formula1.com/en/results/{year}/drivers' },
 ];
-const SX_IDS = ['sx450', 'sx250e', 'sx250w'];
 
 // Season shown (year menu next to the title): link ?year= > season chosen
 // earlier on this browser > default season (js/season.js siteDefaultYear:
@@ -551,9 +550,8 @@ function getJsonOrNull(url) {
 }
 
 // Season in progress of a championship: each one changes year at its own first
-// race (data/season.json "series"); Supercross follows its standings (sx_season).
-let SX_SEASON = '';
-function seriesSeason(id) { return SX_IDS.includes(id) ? SX_SEASON || CURRENT_SEASON : siteSeriesSeason(SEASON_INFO, id); }
+// race (data/season.json "series").
+function seriesSeason(id) { return siteSeriesSeason(SEASON_INFO, id); }
 
 // Standings of `year` in the layout of data/standings_latest.json. For each championship:
 //   season in progress -> data/standings_latest.json
@@ -563,7 +561,6 @@ function seriesSeason(id) { return SX_IDS.includes(id) ? SX_SEASON || CURRENT_SE
 async function standingsFor(year) {
   const latest = await getJsonOrNull('data/standings_latest.json?t=' + Date.now());
   if (!latest && year === CURRENT_SEASON) throw new Error('Failed to load standings data');
-  SX_SEASON = String((latest && latest.sx_season) || '');
   const rec = { _years: {}, _updated: (latest && latest._updated) || '' };
   const ridersOf = async (id, y) => (y > seriesSeason(id) ? []
     : y === seriesSeason(id) ? (latest && latest[id]) || []
@@ -612,7 +609,6 @@ async function loadAndRender() {
     renderYearMenu();
     const [all, seasonCal, currentCal, home] = await Promise.all([standingsFor(YEAR), loadSeasonCalendar(YEAR),
       loadSeasonCalendar(CURRENT_SEASON), getJsonOrNull('data/home.json')]);
-    // Supercross 2027 is in the 2026 file until the MotoGP season starts
     SEASON_CALENDARS = { ...((YEAR > CURRENT_SEASON && currentCal && currentCal.series) || {}), ...((seasonCal && seasonCal.series) || {}) };
     HOME_DATA = home || {};
     renderAll(all);
@@ -663,7 +659,7 @@ function renderAll(all) {
     }
     // Detail pages of the season shown (past seasons: when they have data)
     const pastPage = colPast && ((SEASON_INFO.archive || {})[colYear] || []).includes(cat.id);
-    const hasDetailPage = ['motogp', 'moto2', 'moto3', 'sbk', 'f1'].includes(cat.id) && (!colPast || pastPage);
+    const hasDetailPage = !colPast || pastPage;
     const yq = colPast ? 'year=' + colYear : '';
     const detailUrl = cat.id === 'motogp' ? 'motogp.html' + (yq ? '?' + yq : '')
       : cat.id === 'f1' ? 'f1.html' + (yq ? '?' + yq : '')
@@ -1256,7 +1252,7 @@ initVisitorCounters();
 <script src="js/site_tools.js" defer></script>
 <script src="js/stats.js" defer></script>
 <nav class="site-links" aria-label="Site">
-  <a href="/">Standings</a><a href="/motogp.html">MotoGP</a><a href="/category.html?cat=moto2">Moto2</a><a href="/category.html?cat=moto3">Moto3</a><a href="/category.html?cat=sbk">WorldSBK</a><a href="/f1.html">Formula 1</a><a href="/calendar.html">Race calendar</a><a href="/results/">Results archive</a>
+  <a href="/">Standings</a><a href="/motogp.html">MotoGP</a><a href="/category.html?cat=moto2">Moto2</a><a href="/category.html?cat=moto3">Moto3</a><a href="/category.html?cat=sbk">WorldSBK</a><a href="/category.html?cat=mxgp">MXGP</a><a href="/category.html?cat=mx2">MX2</a><a href="/category.html?cat=sx450">Supercross</a><a href="/f1.html">Formula 1</a><a href="/calendar.html">Race calendar</a><a href="/results/">Results archive</a>
 </nav>
 </body>
 </html>

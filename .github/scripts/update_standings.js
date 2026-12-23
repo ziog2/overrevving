@@ -364,43 +364,7 @@ async function main() {
     }
   }
 
-  const parseMxgpResultsFirstTable = (html) => {
-    const firstTableMatch = html.match(/<table[\s\S]*?<\/table>/i);
-    const scope = firstTableMatch ? firstTableMatch[0] : html;
-    const rowRe = /<tr[^>]*>\s*<td[^>]*>\d+\s*<\/td>\s*<td[^>]*>#\d+\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>[\s\S]*?<td[^>]*>(\d+)\s*<\/td>\s*<\/tr>/g;
-    const riders = [];
-    let m;
-    while ((m = rowRe.exec(scope)) !== null) {
-      const name = m[1].replace(/<[^>]+>/g, '').trim();
-      const pts = parseInt(m[2], 10);
-      if (name && !isNaN(pts)) riders.push({ name, pts });
-    }
-    return riders;
-  };
-
-  // 3. AMA Supercross (450SX, 250SX East, 250SX West) via mxgpresults.com.
-  //    MXGP/MX2: update_series.py (checks which season the page shows).
-  const MXGP_RESULTS_SOURCES = [
-    { id: 'sx450',  label: 'SX 450',      url: 'https://mxgpresults.com/sx/standings/' },
-    { id: 'sx250e', label: 'SX 250 East', url: 'https://mxgpresults.com/sx/standings/250sxe' },
-    { id: 'sx250w', label: 'SX 250 West', url: 'https://mxgpresults.com/sx/standings/250sxw' },
-  ];
-
-  for (const src of MXGP_RESULTS_SOURCES) {
-    try {
-      const html = await httpsGet(src.url);
-      const riders = parseMxgpResultsFirstTable(html);
-      if (riders.length) {
-        results[src.id] = riders;
-        // Season of these standings, saved together with them
-        const season = src.id === 'sx450' && html.match(/<title>[^<]*?(\d{4})/);
-        if (season) results.sx_season = Number(season[1]);
-        console.log(`✓ ${src.label}: ${riders.length} piloti importati`);
-      }
-    } catch (err) {
-      console.warn(`Errore ${src.label}:`, err.message);
-    }
-  }
+  // 3. MXGP, MX2 and Supercross: update_offroad.py
 
   // 5. F1: drivers' and constructors' standings with per-round history are
   //    written by .github/scripts/update_f1.py (Jolpica + OpenF1).
@@ -412,10 +376,11 @@ async function main() {
 
   // 6. Unisci con il file esistente e salva.
   //    Si tengono TUTTE le chiavi esistenti (anche quelle scritte dopo da
-  //    update_series.py / update_f1.py, es. mxgp_constructors, sx_season):
+  //    update_series.py / update_offroad.py / update_f1.py, es. mxgp_constructors):
   //    toglierle faceva sembrare "cambiate" le classifiche a ogni run, il
   //    timestamp si spostava e ogni 5 minuti partivano commit e deploy inutili.
   const cleanCurrent = { ...current };
+  delete cleanCurrent.sx_season; // data/season.json has the season of every championship
   Object.assign(cleanCurrent, results);
   cleanCurrent['_season'] = SEASON_YEAR;
 
