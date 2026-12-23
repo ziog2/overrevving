@@ -74,7 +74,9 @@
     poles: 'Fastest qualifier', pole: 'time',
     zero: ' · rounds entered without points, main event missed included',
     gained: 'Average of qualifying place − finish, riders of the main event only',
-    makers: 'Best bike', teams: 'Sum of riders', oneDay: true
+    makers: 'Unofficial', teams: 'Unofficial', oneDay: true, // the official manufacturers' table is one for 450 + 250 together: these are per class, computed by the site
+    makersNote: 'Unofficial: calculated by Overrevving for this class only, best rider of each make in every round. The official Manufacturers Championship adds 450 and 250 together.',
+    teamsNote: 'Unofficial: calculated by Overrevving. Sum of the championship points of all the riders of each team.'
   };
   window.siteOffroad = function (cat) {
     return { mxgp: MX, mx2: MX, sx450: SX, sx250e: SX, sx250w: SX }[cat] || null;

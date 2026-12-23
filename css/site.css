@@ -337,6 +337,7 @@ tbody tr.favorite td { background: transparent !important; }
 .kpi-sub { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 2px; }
 
 /* ---------- "Season at a glance" results grid (js/results_grid.js) ---------- */
+.table-note { padding: 10px 16px; font-size: var(--fs-xs, 11px); line-height: 1.4; color: #999; border-bottom: 1px solid #2e2e34; }
 .rg-wrap { overflow-x: auto; }
 .rg-tall { max-height: min(780px, 80vh); overflow-y: auto; }
 .rg-tall th { position: sticky; top: 0; z-index: 2; background: #1c1c20; }
