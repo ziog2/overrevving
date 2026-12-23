@@ -162,10 +162,12 @@
     <div>
       <div class="panel">
         <div class="panel-head"><span>Constructors' standings</span><span class="count" id="constructors-count"></span></div>
+        <div class="table-note" id="constructors-note" hidden></div>
         <div id="constructors-table"><div class="loading">⏳ Loading…</div></div>
       </div>
       <div class="panel" id="teams-panel" style="margin-top:20px;">
         <div class="panel-head"><span>Teams' standings</span><span class="count" id="teams-count"></span></div>
+        <div class="table-note" id="teams-note" hidden></div>
         <div id="teams-table"><div class="loading">⏳ Loading…</div></div>
       </div>
     </div>
@@ -402,13 +404,22 @@ function renderRidersTable(rows) {
   });
 }
 
+// Supercross: standings worked out by the site say so under their title
+function showTableNote(id, text) {
+  const el = document.getElementById(id);
+  el.textContent = text || '';
+  el.hidden = !text;
+}
+
 function renderConstructorsTable(rows) {
+  showTableNote('constructors-note', (siteOffroad(getCatId()) || {}).makersNote);
   document.getElementById('constructors-count').textContent = rows.length ? ((siteOffroad(getCatId()) || {}).makers || rows.length + ' makes') : '';
   renderTeamStandings(document.getElementById('constructors-table'), rows,
     { label: 'Constructor', wins: aggregateWins(STANDINGS.riders, RIDER_WINS, 'manufacturer', rows) });
 }
 
 function renderTeamsTable(rows) {
+  showTableNote('teams-note', (siteOffroad(getCatId()) || {}).teamsNote);
   document.getElementById('teams-count').textContent = rows.length ? ((siteOffroad(getCatId()) || {}).teams || rows.length + ' teams') : '';
   // Past MXGP, MX2 and Supercross seasons: no free source has the teams
   document.getElementById('teams-panel').style.display = !rows.length && siteOffroad(getCatId()) ? 'none' : '';

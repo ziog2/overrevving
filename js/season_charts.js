@@ -97,9 +97,10 @@
     if (mounted) return;
     mounted = true;
     var lines = lineCharts();
+    var unofficial = (window.siteOffroad(S.cat) || {}).makersNote ? ' · unofficial, calculated by Overrevving' : '';
     document.getElementById('season-charts').innerHTML = lines.map(function (c) { return box(c[0], c[1], '', ['favs', 'top5']); }).join('');
-    document.getElementById('season-extra').innerHTML = '<div class="chart-pair">' + box('constructors', "Constructors' Points Progression", 'Best bike of each constructor in every race') +
-      box('teams', "Teams' Points Progression", 'Points of all the riders of each team', ['top5', 'all']) + '</div>' +
+    document.getElementById('season-extra').innerHTML = '<div class="chart-pair">' + box('constructors', "Constructors' Points Progression", 'Best bike of each constructor in every race' + unofficial) +
+      box('teams', "Teams' Points Progression", 'Points of all the riders of each team' + unofficial, ['top5', 'all']) + '</div>' +
       '<div class="chart-pair"><div class="panel" id="teammates-panel"><div class="panel-head"><span>Teammate battles</span>' +
       '<span class="count">Races: both riders classified</span></div><div id="teammates"></div></div>' +
       box('gained', 'Positions Gained per Race', (window.siteOffroad(S.cat) || {}).gained || 'Average of grid − finish, classified finishes only', ['favs', 'top5', 'all']) + '</div>';
