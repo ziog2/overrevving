@@ -165,6 +165,11 @@
         <div class="table-note" id="constructors-note" hidden></div>
         <div id="constructors-table"><div class="loading">⏳ Loading…</div></div>
       </div>
+      <div class="panel" id="official-panel" style="margin-top:20px;" hidden>
+        <div class="panel-head"><span>Manufacturers 450 + 250</span><span class="count">Official</span></div>
+        <div class="table-note">Official Manufacturers Championship: best 450 rider plus best 250 rider of each make in every round.</div>
+        <div id="official-table"></div>
+      </div>
       <div class="panel" id="teams-panel" style="margin-top:20px;">
         <div class="panel-head"><span>Teams' standings</span><span class="count" id="teams-count"></span></div>
         <div class="table-note" id="teams-note" hidden></div>
@@ -351,6 +356,7 @@ async function loadRidersData(catId) {
     renderConstructorsTable(constructors);
     renderTeamsTable(teams);
     loadWins(catId);
+    if ((siteOffroad(catId) || {}).official) loadOfficialManufacturers();
 
     renderCalendar(); // again, now with the race numbers of the winners
     showCharts();
@@ -416,6 +422,18 @@ function renderConstructorsTable(rows) {
   document.getElementById('constructors-count').textContent = rows.length ? ((siteOffroad(getCatId()) || {}).makers || rows.length + ' makes') : '';
   renderTeamStandings(document.getElementById('constructors-table'), rows,
     { label: 'Constructor', wins: aggregateWins(STANDINGS.riders, RIDER_WINS, 'manufacturer', rows) });
+}
+
+// Supercross: official Manufacturers Championship, one for 450 and 250 (published from 2026)
+async function loadOfficialManufacturers() {
+  if (SEASON_YEAR < 2026) return;
+  const res = await fetch(`data/sx_manufacturers/${SEASON_YEAR}.json`, { cache: 'no-cache' }).catch(() => null);
+  if (!res || !res.ok) return; // before the first round
+  const rows = (await res.json()).manufacturers;
+  const wins = {}; // 25 points = main event won
+  rows.forEach(m => { wins[m.name] = m.rounds.reduce((n, r) => n + ['450', '250'].filter(c => r[c] && r[c].pts === 25).length, 0); });
+  renderTeamStandings(document.getElementById('official-table'), rows, { label: 'Manufacturer', wins });
+  document.getElementById('official-panel').hidden = false;
 }
 
 function renderTeamsTable(rows) {

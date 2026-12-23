@@ -40,6 +40,8 @@ CREATE TABLE round_points (season INT, series TEXT, round INT, event TEXT, date 
   sprint_points REAL, race_points REAL, points REAL, cumulative_points REAL);
 CREATE TABLE session_results (season INT, series TEXT, gp TEXT, session TEXT, position INT, rider TEXT,
   laps INT, time TEXT, status TEXT, points REAL);
+CREATE TABLE sx_manufacturer_points (season INT, round_no INT, round TEXT, manufacturer TEXT, points INT, cumulative_points INT,
+  rider_450 TEXT, points_450 INT, rider_250 TEXT, points_250 INT);
 CREATE TABLE offroad_results (season INT, series TEXT, round TEXT, format TEXT, session TEXT, position INT, number TEXT, rider TEXT,
   nationality TEXT, bike TEXT, team TEXT, laps INT, time TEXT, gap TEXT, status TEXT, best_lap_s REAL, avg_speed REAL, points INT);
 CREATE TABLE session_weather (season INT, series TEXT, gp TEXT, session TEXT, track_condition TEXT, air_c REAL, track_c REAL);
@@ -312,6 +314,19 @@ def main():
         ins("season_teammate_stats", [(y, cls, t["team"], *t["riders"], *t["quali"], *t["race"], *t["pts"], *(t.get("sprint") or (None, None))) for t in d.get("teammates") or []])
         ins("season_constructor_points", [(y, cls, i, c["name"], p) for c in d.get("constructors") or [] for i, p in enumerate(c["pts"], 1)])
         ins("season_team_points", [(y, cls, i, t["name"], p) for t in d.get("teams") or [] for i, p in enumerate(t["pts"], 1)])
+    # Official Supercross Manufacturers Championship, rounds raced so far
+    for path in sorted(glob.glob(os.path.join(DATA, "sx_manufacturers", "*.json"))):
+        d = load(path, {})
+        makes = d.get("manufacturers") or []
+        done = max((i for m in makes for i, r in enumerate(m["rounds"], 1) if r["pts"]), default=0)
+        for m in makes:
+            run, rows = 0, []
+            for i, r in enumerate(m["rounds"][:done], 1):
+                run += r["pts"]
+                b450, b250 = r.get("450") or {}, r.get("250") or {}
+                rows.append((d.get("season"), i, d["rounds"][i - 1], m["name"], r["pts"], run,
+                             b450.get("rider"), b450.get("pts"), b250.get("rider"), b250.get("pts")))
+            ins("sx_manufacturer_points", rows)
     for path in sorted(glob.glob(os.path.join(DATA, "commentary", "*", "*.json"))):
         d = load(path, {})
         texts = [(None, d.get("general") or {})] + sorted((d.get("riders") or {}).items())
