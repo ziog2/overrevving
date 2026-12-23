@@ -119,12 +119,20 @@ function updateFavoriteHints(gpShort) {
   }
   const favText = 'Comparing favorite riders (★)';
   const topText = 'No favorite riders yet: showing the top 3 · tap ★ next to a name to pick yours';
+  // Sprint / Race of MotoGP, Moto2 and Moto3: the riders come from the Favorites / Top 5 choice (js/event_stats.js)
+  const top5Text = 'Comparing the top 5', top5Hint = 'No favorite riders yet: showing the top 5 · tap ★ next to a name to pick yours';
   document.querySelectorAll('.sector-subtitle').forEach(el => {
     const txt = el.textContent;
-    const rest = txt.startsWith(favText) ? txt.slice(favText.length)
-      : (txt.startsWith(topText) ? txt.slice(topText.length) : null);
-    if (rest === null) return;
-    el.textContent = (hasFav ? favText : topText) + rest;
+    const start = [favText, topText, top5Text, top5Hint].find(t => txt.startsWith(t));
+    if (!start) return;
+    const race = typeof racePickMode === 'function' && el.closest('#spr-progression-section, #rac-progression-section, #sector-section');
+    let head = hasFav ? favText : topText;
+    if (race) {
+      const list = ev[race.id === 'spr-progression-section' ? 'sprint' : 'race'];
+      const top = racePickMode((Array.isArray(list) ? list : []).map(it => it && it.rider)) === 'top5';
+      head = !top ? favText : hasFav ? top5Text : top5Hint;
+    }
+    el.textContent = head + txt.slice(start.length);
   });
 }
 
@@ -3856,6 +3864,19 @@ const PRACTICE_ANALYSIS_CONTROLLERS = {
     titleNoTyres: '\u23F1 FP2 - Free Practice 2 Analysis & Stints Strategy',
     minStorageKey: 'overrevving_fp2_analysis_minimized',
     heatmapStorageKey: 'overrevving_fp2_heatmap_mode'
+  }),
+  fp3: createPracticeAnalysisController({
+    prefix: 'fp3',
+    capPrefix: 'Fp3',
+    stintsGlobal: 'EVENT_FP3_STINTS_DATA',
+    sectorsGlobal: 'EVENT_FP3_SECTORS_DATA',
+    weatherKey: 'fp3',
+    staticKey: 'fp3',
+    degStripId: 'fp3-deg-stats-strip',
+    titleWithTyres: '\u23F1 FP3 - Free Practice 3 Analysis & Tyre Strategy',
+    titleNoTyres: '\u23F1 FP3 - Free Practice 3 Analysis & Stints Strategy',
+    minStorageKey: 'overrevving_fp3_analysis_minimized',
+    heatmapStorageKey: 'overrevving_fp3_heatmap_mode'
   })
 };
 
@@ -3886,10 +3907,22 @@ function setFp2DegFilter(c) { return PRACTICE_ANALYSIS_CONTROLLERS.fp2.setDegFil
 function setFp2SpeedMode(m) { return PRACTICE_ANALYSIS_CONTROLLERS.fp2.setSpeedMode(m); }
 function renderFp2AnalysisSection(cur) { return PRACTICE_ANALYSIS_CONTROLLERS.fp2.renderSection(cur); }
 
+function toggleFp3AnalysisMinimize() { return PRACTICE_ANALYSIS_CONTROLLERS.fp3.toggleMinimize(); }
+function setFp3DensityMode(m) { return PRACTICE_ANALYSIS_CONTROLLERS.fp3.setDensityMode(m); }
+function setFp3TruePaceK(k) { return PRACTICE_ANALYSIS_CONTROLLERS.fp3.setTruePaceK(k); }
+function setFp3SectorRiderMode(m) { return PRACTICE_ANALYSIS_CONTROLLERS.fp3.setSectorRiderMode(m); }
+function setFp3HeatmapMode(m) { return PRACTICE_ANALYSIS_CONTROLLERS.fp3.setHeatmapMode(m); }
+function setFp3DegFilter(c) { return PRACTICE_ANALYSIS_CONTROLLERS.fp3.setDegFilter(c); }
+function setFp3SpeedMode(m) { return PRACTICE_ANALYSIS_CONTROLLERS.fp3.setSpeedMode(m); }
+function renderFp3AnalysisSection(cur) { return PRACTICE_ANALYSIS_CONTROLLERS.fp3.renderSection(cur); }
+
 function renderAllPracticeAnalysisSections(cur) {
-  renderFp1AnalysisSection(cur);
-  renderPrAnalysisSection(cur);
-  renderFp2AnalysisSection(cur);
+  cur = cur || window.CURRENT_EVENT_SHORT;
+  Object.keys(PRACTICE_ANALYSIS_CONTROLLERS).forEach(p => {
+    if (!document.getElementById(p + '-analysis-section')) return;
+    PRACTICE_ANALYSIS_CONTROLLERS[p].renderSection(cur);
+    if (typeof renderIdealLapCard === 'function') renderIdealLapCard(cur, p);
+  });
 }
 
 let practiceAnalysisResizeTimer = null;
@@ -3898,7 +3931,9 @@ window.addEventListener('resize', () => {
   practiceAnalysisResizeTimer = setTimeout(() => {
     const cur = window.CURRENT_EVENT_SHORT || (typeof gp !== 'undefined' && gp ? gp.short : null);
     if (!cur) return;
-    Object.values(PRACTICE_ANALYSIS_CONTROLLERS).forEach(ctrl => ctrl.redrawCanvases(cur));
+    Object.keys(PRACTICE_ANALYSIS_CONTROLLERS).forEach(p => {
+      if (document.getElementById(p + '-analysis-section')) PRACTICE_ANALYSIS_CONTROLLERS[p].redrawCanvases(cur);
+    });
   }, 150);
 });
 
@@ -4067,6 +4102,7 @@ function raceSpeedLaps(sessionKey, gpShort) {
 }
 
 function raceSpeedFavorites(gpShort, sessionKey, names) {
+  if (typeof pickRaceRiders === 'function') return pickRaceRiders(names, gpShort, sessionKey === 'SPR' ? 'sprint' : 'race');
   const favs = names.filter(n => typeof isRiderFavorite === 'function' && isRiderFavorite(n));
   if (favs.length) return favs;
   const list = (typeof STATIC_EVENT_DATA !== 'undefined' && STATIC_EVENT_DATA[gpShort] && STATIC_EVENT_DATA[gpShort][sessionKey === 'SPR' ? 'sprint' : 'race']) || [];
@@ -4096,6 +4132,9 @@ function renderRaceSpeedCard(gpShort, sessionKey) {
   if (!document.getElementById(p + '-speed-container')) {
     host.innerHTML = speedRangeBlockHtml(p, st.mode, 'setRaceSpeedMode' + sessionKey, 'Min &ndash; Max Range &middot; Avg on Top 5 Laps &middot; Excludes Lap 1',
       'Lap 1 (standing start) and readings under 85% of the rider\'s best (crashes, slow laps) are left out');
+  }
+  if (typeof racePickMode === 'function') {
+    document.getElementById(p + '-speed-btn-favs').textContent = racePickMode(all.map(x => x.n)) === 'top5' ? 'Top 5' : 'Favorites (★)';
   }
   st.inst = speedRangeDraw(p, st.inst, all, st.mode, raceSpeedFavorites(gpShort, sessionKey, all.map(x => x.n)));
 }

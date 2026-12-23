@@ -36,7 +36,7 @@ const SHORT_TO_CAL_NAME = {
   AME: 'Americas', ARG: 'Argentina', EMI: 'Emilia Romagna', SLD: 'Solidarity', IND: 'India',
   KAZ: 'Kazakhstan', FIN: 'Finland',
 };
-const EVENT_FILES = ['event_data', 'fp1_data', 'fp1_sectors', 'pr_data', 'pr_sectors', 'fp2_data', 'fp2_sectors'];
+const EVENT_FILES = ['event_data', 'fp1_data', 'fp1_sectors', 'pr_data', 'pr_sectors', 'fp2_data', 'fp2_sectors', 'fp3_data', 'fp3_sectors'];
 const CLASSES = ['motogp', 'moto2', 'moto3'];
 const BY_SESSION = new Set(['EVENT_LAP_CHARTS_DATA']);
 
@@ -218,9 +218,11 @@ async function main() {
       if (name === 'event_data') {
         // update_event_data.py only fills GPs that already have an entry:
         // create an empty one for every GP of the new season.
-        const sessions = cls === 'motogp'
-          ? ['fp1', 'pr', 'fp2', 'q1', 'q2', 'grid', 'sprint', 'wup', 'race']
-          : ['fp1', 'pr', 'fp2', 'q1', 'q2', 'grid', 'race'];
+        // From 2027: FP3 instead of the Practice, Sprint Qualifying, no Warm Up.
+        const practice = nextYear >= 2027 ? ['fp1', 'fp2', 'fp3'] : ['fp1', 'pr', 'fp2'];
+        const sessions = cls !== 'motogp' ? [...practice, 'q1', 'q2', 'grid', 'race']
+          : nextYear >= 2027 ? [...practice, 'spq', 'q1', 'q2', 'grid', 'sprint', 'race']
+            : [...practice, 'q1', 'q2', 'grid', 'sprint', 'wup', 'race'];
         const entries = fill => '{\n' + gps.map(ev => `    "${ev.short_name}": ` +
           JSON.stringify(Object.fromEntries(sessions.map(k => [k, fill])))).join(',\n') + '\n}';
         src = src.replace(/const STATIC_EVENT_DATA\s*=\s*\{\}/, 'const STATIC_EVENT_DATA = ' + entries([]))
@@ -228,7 +230,7 @@ async function main() {
       }
       fs.writeFileSync(file, src);
     }
-    for (const sess of ['fp1', 'pr', 'fp2']) {
+    for (const sess of ['fp1', 'pr', 'fp2', 'fp3']) {
       for (const kind of ['stints', 'sectors', 'compact']) {
         const file = path.join(ROOT, 'data', `${cls}_${sess}_${kind}.json`);
         if (fs.existsSync(file)) fs.writeFileSync(file, '{}');

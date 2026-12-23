@@ -18,6 +18,7 @@ import os
 import re
 import sqlite3
 import sys
+import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calendar_io  # noqa: E402
@@ -55,7 +56,7 @@ CREATE TABLE practice_laps (season INT, series TEXT, gp TEXT, session TEXT, ride
 CREATE TABLE race_rider_stats (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, number TEXT, team TEXT,
   manufacturer TEXT, position INT, status TEXT, laps INT, points REAL, grid INT, positions_gained INT, lap1_position INT,
   lap1_gain INT, best_lap_s REAL, best_lap_no INT, top_speed REAL, top_speed_lap INT, avg_pace_s REAL, pace_std_s REAL,
-  clean_laps INT);
+  clean_laps INT, ideal_lap_s REAL, best_s1 REAL, best_s2 REAL, best_s3 REAL, best_s4 REAL);
 CREATE TABLE race_manufacturer_stats (season INT, series TEXT, gp TEXT, session TEXT, manufacturer TEXT, riders INT,
   finishers INT, best_position INT, points REAL, avg_pace_s REAL, best_lap_s REAL, top_speed REAL);
 CREATE TABLE race_teammate_stats (season INT, series TEXT, gp TEXT, session TEXT, team TEXT, manufacturer TEXT,
@@ -67,6 +68,9 @@ CREATE TABLE race_session_stats (season INT, series TEXT, gp TEXT, session TEXT,
 CREATE TABLE practice_rider_stats (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, laps INT,
   best_lap_s REAL, ideal_lap_s REAL, best5_avg_s REAL, best_s1 REAL, best_s2 REAL, best_s3 REAL, best_s4 REAL,
   max_speed REAL, min_speed REAL, top5_avg_speed REAL);
+CREATE TABLE practice_session_stats (season INT, series TEXT, gp TEXT, session TEXT, fastest_rider TEXT, fastest_lap_s REAL,
+  margin_s REAL, second_rider TEXT, ideal_lap_rider TEXT, ideal_lap_s REAL, top_speed_rider TEXT, top_speed REAL,
+  most_laps_rider TEXT, most_laps INT, riders_within_1s INT, riders INT);
 CREATE TABLE season_rider_stats (season INT, series TEXT, rider TEXT, race_wins INT, race_podiums INT, sprint_wins INT,
   poles INT, races_without_points INT, sprints_without_points INT, avg_positions_gained REAL, races_with_grid INT);
 CREATE TABLE season_teammate_stats (season INT, series TEXT, team TEXT, rider_a TEXT, rider_b TEXT, quali_a INT, quali_b INT,
@@ -74,6 +78,7 @@ CREATE TABLE season_teammate_stats (season INT, series TEXT, team TEXT, rider_a 
 CREATE TABLE season_constructor_points (season INT, series TEXT, round INT, constructor TEXT, cumulative_points REAL);
 CREATE TABLE season_team_points (season INT, series TEXT, round INT, team TEXT, cumulative_points REAL);
 CREATE TABLE ai_commentary (season INT, series TEXT, rider TEXT, after_round INT, model TEXT, text TEXT);
+CREATE TABLE ai_gp_commentary (season INT, series TEXT, gp TEXT, session TEXT, model TEXT, text TEXT);
 CREATE TABLE test_laps (season INT, test TEXT, test_code TEXT, session TEXT, rider TEXT, run INT, lap INT,
   lap_s REAL, s1 REAL, s2 REAL, s3 REAL, s4 REAL, top_speed REAL);
 CREATE TABLE test_stints (season INT, test TEXT, test_code TEXT, session TEXT, rider TEXT, number TEXT, run INT,
@@ -128,6 +133,11 @@ def weather(w):
     air = re.search(r"Air:\s*(-?[\d.]+)", w)
     trk = re.search(r"Track:\s*(-?[\d.]+)", w)
     return cond, (float(air.group(1)) if air else None), (float(trk.group(1)) if trk else None)
+
+
+def name_key(name):
+    text = unicodedata.normalize("NFD", str(name or ""))
+    return " ".join("".join(c for c in text if not unicodedata.combining(c)).lower().split())
 
 
 def num(v):
@@ -245,6 +255,7 @@ def main():
             gaps = ch.get("gaps") or {}
             ins("race_positions", [(y, cls, gp, sess, rider, i + 1, p, (gaps.get(rider) or [])[i] if i < len(gaps.get(rider) or []) else None)
                                    for rider, pos in (ch.get("riders") or {}).items() for i, p in enumerate(pos)])
+        practice = (g.get("EVENT_PRACTICE_STATS_DATA") or {}).get(gp) or {}
         for sess in ("FP1", "PR", "FP2", "FP3", "SP"):
             stints = (g.get(f"EVENT_{sess}_STINTS_DATA") or {}).get(gp) or {}
             rows = []
@@ -263,6 +274,8 @@ def main():
                                      num(lp.get("lap")), lp.get("time"), lp.get("sec"), lp.get("t1"), lp.get("t2"),
                                      lp.get("t3"), lp.get("t4"), 1 if lp.get("pit") else 0, lp.get("speed")))
             ins("practice_laps", rows)
+            # Ideal lap and best sectors computed by build_round_files.js, the same shown on the page
+            computed = {name_key(r.get("rider")): r for r in (practice.get(sess.lower()) or {}).get("riders") or [] if r.get("ideal")}
             # Computed per rider: best lap, ideal lap (sum of best sectors) and average of the 5 best laps
             rows = []
             for rider, d in secs.items():
@@ -274,6 +287,8 @@ def main():
                 best_sec = [min((lp.get(k) for lp in laps if isinstance(lp.get(k), (int, float)) and lp.get(k) > 0), default=None)
                             for k in ("t1", "t2", "t3", "t4")]
                 ideal = round(sum(best_sec), 3) if all(best_sec) else None
+                if name_key(rider) in computed:
+                    best_sec, ideal = computed[name_key(rider)]["sectors"], computed[name_key(rider)]["ideal"]
                 b5 = round(sum(times[:5]) / len(times[:5]), 3)
                 # Speed trap: max, min and average of the 5 highest readings (same as the page chart)
                 # (first lap of each run = out-lap from the pits, left out)
@@ -283,6 +298,14 @@ def main():
                 sp = (spd[0], spd[-1], round(sum(spd[:5]) / len(spd[:5]), 1)) if spd else (None, None, None)
                 rows.append((y, cls, gp, sess.lower(), rider, len(laps), round(times[0], 3), ideal, b5) + tuple(best_sec) + sp)
             ins("practice_rider_stats", rows)
+        rows = []
+        for sess, st in practice.items():
+            k = st.get("kpi") or {}
+            fast, idl, top, most = (k.get(x) or {} for x in ("fastest", "ideal", "topSpeed", "mostLaps"))
+            rows.append((y, cls, gp, sess, fast.get("rider"), fast.get("sec"), k.get("margin"), k.get("second"), idl.get("rider"),
+                         idl.get("sec"), top.get("rider"), top.get("kmh"), most.get("rider"), most.get("laps"),
+                         k.get("within1s"), k.get("riders")))
+        ins("practice_session_stats", rows)
         # Race / sprint statistics computed by build_round_files.js (the same numbers the event page shows)
         for sess, st in ((g.get("EVENT_STATS_DATA") or {}).get(gp) or {}).items():
             k = st.get("kpi") or {}
@@ -293,7 +316,8 @@ def main():
             ins("race_rider_stats", [(y, cls, gp, sess, r.get("rider"), r.get("number"), r.get("team"), r.get("manufacturer"),
                                       r.get("pos"), r.get("status"), r.get("laps"), r.get("pts"), r.get("grid"), r.get("gained"),
                                       r.get("lap1Pos"), r.get("lap1Gain"), r.get("bestLap"), r.get("bestLapNo"), r.get("topSpeed"),
-                                      r.get("topSpeedLap"), r.get("avgPace"), r.get("paceStd"), r.get("cleanLaps"))
+                                      r.get("topSpeedLap"), r.get("avgPace"), r.get("paceStd"), r.get("cleanLaps"),
+                                      r.get("ideal"), *(r.get("sectors") or [None] * 4))
                                      for r in st.get("riders") or []])
             ins("race_manufacturer_stats", [(y, cls, gp, sess, m.get("manufacturer"), m.get("riders"), m.get("finishers"),
                                              m.get("bestPos"), m.get("points"), m.get("avgPace"), m.get("bestLap"), m.get("topSpeed"))
@@ -331,6 +355,13 @@ def main():
         d = load(path, {})
         texts = [(None, d.get("general") or {})] + sorted((d.get("riders") or {}).items())
         ins("ai_commentary", [(d.get("season"), d.get("category"), n, e.get("round"), d.get("model"), e["text"]) for n, e in texts if e.get("text")])
+    # AI commentary of each Grand Prix (session = race or sprint)
+    for path in sorted(glob.glob(os.path.join(DATA, "commentary", "gp", "*", "*", "*.json"))):
+        if os.path.basename(path) == "index.json":
+            continue
+        d = load(path, {})
+        ins("ai_gp_commentary", [(d.get("season"), d.get("category"), d.get("gp"), sess, d.get("model"), e["text"])
+                                 for sess, e in (d.get("sessions") or {}).items() if e.get("text")])
 
     # MotoGP tests
     for path in sorted(glob.glob(os.path.join(DATA, "motogp_tests_sectors_*.json"))):

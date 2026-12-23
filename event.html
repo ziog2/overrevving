@@ -482,6 +482,8 @@
     .pr-header { background: #d35400; color: #fff; }
 
     .fp2-header { background: #16a085; color: #fff; }
+    .fp3-header { background: #27ae60; color: #fff; }
+    .spq-header { background: #f39c12; color: #fff; }
 
     .q1-header { background: #0984e3; color: #fff; }
 
@@ -978,20 +980,18 @@
     }
 
     .sector-section.minimized .sector-subtitle,
-
     .sector-section.minimized .sector-grid-2x2,
-
     .sector-section.minimized .sector-grid-1row,
-
     .sector-section.minimized #fp1-analysis-grid,
     .sector-section.minimized #pr-analysis-grid,
     .sector-section.minimized #fp2-analysis-grid,
+    .sector-section.minimized #fp3-analysis-grid,
     .sector-section.minimized .progression-grid-unified,
     .sector-section.minimized .progression-grid-2col,
-
     .sector-section.minimized .fp1-sectors-block,
     .sector-section.minimized .pr-sectors-block,
     .sector-section.minimized .fp2-sectors-block,
+    .sector-section.minimized .fp3-sectors-block,
     .sector-section.minimized .spr-sectors-block,
     .sector-section.minimized .rac-sectors-block {
 
@@ -1017,7 +1017,8 @@
 
     #fp1-analysis-grid,
     #pr-analysis-grid,
-    #fp2-analysis-grid {
+    #fp2-analysis-grid,
+    #fp3-analysis-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 14px;
@@ -1027,6 +1028,7 @@
     #fp1-sector-grid,
     #pr-sector-grid,
     #fp2-sector-grid,
+    #fp3-sector-grid,
     #spr-sector-grid,
     #rac-sector-grid,
     .sector-grid-1row {
@@ -1039,6 +1041,7 @@
     #fp1-sector-grid .sector-card,
     #pr-sector-grid .sector-card,
     #fp2-sector-grid .sector-card,
+    #fp3-sector-grid .sector-card,
     #spr-sector-grid .sector-card,
     #rac-sector-grid .sector-card,
     .sector-grid-1row .sector-card {
@@ -1061,14 +1064,16 @@
     @media (max-width: 1680px) {
       #fp1-analysis-grid,
       #pr-analysis-grid,
-      #fp2-analysis-grid {
+      #fp2-analysis-grid,
+      #fp3-analysis-grid {
         grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       }
     }
     @media (max-width: 768px) {
       #fp1-analysis-grid,
       #pr-analysis-grid,
-      #fp2-analysis-grid {
+      #fp2-analysis-grid,
+      #fp3-analysis-grid {
         grid-template-columns: 1fr !important;
       }
     }
@@ -1203,9 +1208,18 @@
 
     }
 
-    #fp1-tooltip, #fp1-heatmap-tooltip, #fp1-deg-tooltip,
-    #pr-tooltip, #pr-heatmap-tooltip, #pr-deg-tooltip,
-    #fp2-tooltip, #fp2-heatmap-tooltip, #fp2-deg-tooltip {
+    #fp1-tooltip,
+    #fp1-heatmap-tooltip,
+    #fp1-deg-tooltip,
+    #pr-tooltip,
+    #pr-heatmap-tooltip,
+    #pr-deg-tooltip,
+    #fp2-tooltip,
+    #fp3-tooltip,
+    #fp2-heatmap-tooltip,
+    #fp3-heatmap-tooltip,
+    #fp2-deg-tooltip,
+    #fp3-deg-tooltip {
 
       position: absolute;
 
@@ -1233,9 +1247,18 @@
 
     }
 
-    #fp1-tooltip .tt-title, #fp1-heatmap-tooltip .tt-title, #fp1-deg-tooltip .tt-title,
-    #pr-tooltip .tt-title, #pr-heatmap-tooltip .tt-title, #pr-deg-tooltip .tt-title,
-    #fp2-tooltip .tt-title, #fp2-heatmap-tooltip .tt-title, #fp2-deg-tooltip .tt-title {
+    #fp1-tooltip .tt-title,
+    #fp1-heatmap-tooltip .tt-title,
+    #fp1-deg-tooltip .tt-title,
+    #pr-tooltip .tt-title,
+    #pr-heatmap-tooltip .tt-title,
+    #pr-deg-tooltip .tt-title,
+    #fp2-tooltip .tt-title,
+    #fp3-tooltip .tt-title,
+    #fp2-heatmap-tooltip .tt-title,
+    #fp3-heatmap-tooltip .tt-title,
+    #fp2-deg-tooltip .tt-title,
+    #fp3-deg-tooltip .tt-title {
 
       font-weight: 800;
 
@@ -1255,9 +1278,18 @@
 
     }
 
-    #fp1-tooltip .tt-row, #fp1-heatmap-tooltip .tt-row, #fp1-deg-tooltip .tt-row,
-    #pr-tooltip .tt-row, #pr-heatmap-tooltip .tt-row, #pr-deg-tooltip .tt-row,
-    #fp2-tooltip .tt-row, #fp2-heatmap-tooltip .tt-row, #fp2-deg-tooltip .tt-row {
+    #fp1-tooltip .tt-row,
+    #fp1-heatmap-tooltip .tt-row,
+    #fp1-deg-tooltip .tt-row,
+    #pr-tooltip .tt-row,
+    #pr-heatmap-tooltip .tt-row,
+    #pr-deg-tooltip .tt-row,
+    #fp2-tooltip .tt-row,
+    #fp3-tooltip .tt-row,
+    #fp2-heatmap-tooltip .tt-row,
+    #fp3-heatmap-tooltip .tt-row,
+    #fp2-deg-tooltip .tt-row,
+    #fp3-deg-tooltip .tt-row {
 
       display: flex;
 
@@ -1271,9 +1303,18 @@
 
     }
 
-    #fp1-tooltip .tt-val, #fp1-heatmap-tooltip .tt-val, #fp1-deg-tooltip .tt-val,
-    #pr-tooltip .tt-val, #pr-heatmap-tooltip .tt-val, #pr-deg-tooltip .tt-val,
-    #fp2-tooltip .tt-val, #fp2-heatmap-tooltip .tt-val, #fp2-deg-tooltip .tt-val {
+    #fp1-tooltip .tt-val,
+    #fp1-heatmap-tooltip .tt-val,
+    #fp1-deg-tooltip .tt-val,
+    #pr-tooltip .tt-val,
+    #pr-heatmap-tooltip .tt-val,
+    #pr-deg-tooltip .tt-val,
+    #fp2-tooltip .tt-val,
+    #fp3-tooltip .tt-val,
+    #fp2-heatmap-tooltip .tt-val,
+    #fp3-heatmap-tooltip .tt-val,
+    #fp2-deg-tooltip .tt-val,
+    #fp3-deg-tooltip .tt-val {
 
       font-weight: 700;
 
@@ -1473,7 +1514,8 @@
 
     .fp1-weather-badge,
     .pr-weather-badge,
-    .fp2-weather-badge {
+    .fp2-weather-badge,
+    .fp3-weather-badge {
 
       display: inline-flex;
 
@@ -1987,6 +2029,7 @@
       }
       // Only this GP's data is downloaded (data/rounds/<year>/motogp/<SHORT>.json).
       await loadEventRoundData('motogp', year, gp.short);
+      watchEventRound('motogp', year, gp.short, gp.date, initEventPage);
       // Past seasons are complete in the GP file: no live API, final standings,
       // rider colours of that season's teams.
       const isCurrentSeason = String(year) === await siteCurrentSeason();
@@ -2031,6 +2074,8 @@
       let wupResults = [];
 
       let raceResults = [];
+      let fp3Results = [];   // 2027 format: third practice and Sprint Qualifying
+      let spqResults = [];
 
       let weatherInfo = { track: 'Dry', weather: 'Partly-Cloudy', air: '32°C', ground: '50°C', humidity: '45%' };
 
@@ -2057,6 +2102,8 @@
         if (evData.wup && evData.wup.length) wupResults = evData.wup;
 
         if (evData.race && evData.race.length) raceResults = evData.race;
+        fp3Results = evData.fp3 || [];
+        spqResults = evData.spq || [];
 
       }
 
@@ -2064,7 +2111,7 @@
 
       // RENDER INSTANTLY FROM EMBEDDED DATA (0ms DELAY)
 
-      renderPageLayout(year, gp, prevGp, nextGp, weatherInfo, fp1Results, prResults, fp2Results, q1Results, q2Results, gridResults, sprintResults, wupResults, raceResults);
+      renderPageLayout(year, gp, prevGp, nextGp, weatherInfo, fp1Results, prResults, fp2Results, q1Results, q2Results, gridResults, sprintResults, wupResults, raceResults, fp3Results, spqResults);
 
 
 
@@ -2216,7 +2263,21 @@
 
 
 
-          const qSessions = sessions.filter(s => s.type === 'Q' && s.status === 'FINISHED');
+          const finished = sessions.filter(s => s.status === 'FINISHED');
+          window.EVENT_LIVE = { url: sessionsUrl, signature: finished.map(s => s.id).sort().join() };
+          const classificationOf = async sess => {
+            try {
+              const data = await fetch(`https://api.motogp.pulselive.com/motogp/v1/results/session/${sess.id}/classification`).then(r => r.json());
+              return data.classification || [];
+            } catch (e) { return []; }
+          };
+          // 2027 format: Sprint Qualifying is "SPQ" or, if the API calls it "Q" too, the earliest of three
+          const byDate = sessions.filter(s => s.type === 'Q').sort((a, b) => String(a.date).localeCompare(String(b.date)));
+          const spqSession = finished.find(s => s.type === 'SPQ' || s.type === 'SQ') ||
+            (Number(year) >= 2027 && byDate.length >= 3 && byDate[0].status === 'FINISHED' ? byDate[0] : null);
+          if (fpSessions.length >= 3) { const c = await classificationOf(fpSessions[2]); if (c.length) fp3Results = c; }
+          if (spqSession) { const c = await classificationOf(spqSession); if (c.length) spqResults = c; }
+          const qSessions = byDate.filter(s => s !== spqSession && s.status === 'FINISHED');
 
           const sprSess = sessions.find(s => s.type === 'SPR' && s.status === 'FINISHED');
 
@@ -2429,7 +2490,7 @@
 
 
 
-      renderPageLayout(year, gp, prevGp, nextGp, weatherInfo, fp1Results, prResults, fp2Results, q1Results, q2Results, gridResults, sprintResults, wupResults, raceResults);
+      renderPageLayout(year, gp, prevGp, nextGp, weatherInfo, fp1Results, prResults, fp2Results, q1Results, q2Results, gridResults, sprintResults, wupResults, raceResults, fp3Results, spqResults);
 
     }
 
@@ -2444,6 +2505,8 @@
       { id: 'pr', label: 'PR', color: '#d35400', width: '350px' },
 
       { id: 'fp2', label: 'FP2', color: '#16a085', width: '350px' },
+      { id: 'spq', label: 'Sprint Qualifying', color: '#f39c12', width: '350px' },
+      { id: 'fp3', label: 'FP3', color: '#27ae60', width: '350px' },
 
       { id: 'q1', label: 'Q1', color: '#0984e3', width: '350px' },
 
@@ -2537,7 +2600,7 @@
 
       applySessionVisibility();
 
-      if (typeof renderFp1AnalysisSection === 'function') renderFp1AnalysisSection(gp.short); if (typeof renderPrAnalysisSection === 'function') renderPrAnalysisSection(gp.short); if (typeof renderFp2AnalysisSection === 'function') renderFp2AnalysisSection(gp.short); if (typeof renderSprLapChart === 'function') renderSprLapChart(gp.short);
+      renderAllPracticeAnalysisSections(gp.short); if (typeof renderSprLapChart === 'function') renderSprLapChart(gp.short);
 
       if (typeof renderRacLapChart === 'function') renderRacLapChart(gp.short);
 
@@ -2571,7 +2634,7 @@
 
       applySessionVisibility();
 
-      if (typeof renderFp1AnalysisSection === 'function') renderFp1AnalysisSection(gp.short); if (typeof renderPrAnalysisSection === 'function') renderPrAnalysisSection(gp.short); if (typeof renderFp2AnalysisSection === 'function') renderFp2AnalysisSection(gp.short); if (typeof renderSprLapChart === 'function') renderSprLapChart(gp.short);
+      renderAllPracticeAnalysisSections(gp.short); if (typeof renderSprLapChart === 'function') renderSprLapChart(gp.short);
 
       if (typeof renderRacLapChart === 'function') renderRacLapChart(gp.short);
 
@@ -2605,7 +2668,7 @@
 
       applySessionVisibility();
 
-      if (typeof renderFp1AnalysisSection === 'function') renderFp1AnalysisSection(gp.short); if (typeof renderPrAnalysisSection === 'function') renderPrAnalysisSection(gp.short); if (typeof renderFp2AnalysisSection === 'function') renderFp2AnalysisSection(gp.short); if (typeof renderSprLapChart === 'function') renderSprLapChart(gp.short);
+      renderAllPracticeAnalysisSections(gp.short); if (typeof renderSprLapChart === 'function') renderSprLapChart(gp.short);
 
       if (typeof renderRacLapChart === 'function') renderRacLapChart(gp.short);
 
@@ -3858,22 +3921,6 @@
 
 
     // FP1 / PR / FP2 analysis: shared controller in js/fp1_analysis.js (same code as Moto2 / Moto3)
-    // Riders shown in the race charts: the starred ones, or the top 3 of the classification when none is starred.
-    function getActiveRaceRiders(pool, gpShort, staticKey) {
-      const names = Array.from(pool || []);
-      const favs = names.filter(r => isRiderFavorite(r));
-      if (favs.length) return favs;
-      const norm = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-      const list = (typeof STATIC_EVENT_DATA !== 'undefined' && STATIC_EVENT_DATA[gpShort] && STATIC_EVENT_DATA[gpShort][staticKey]) || [];
-      const picked = [];
-      for (const item of list) {
-        const m = names.find(k => norm(k) === norm(item && item.rider));
-        if (m && !picked.includes(m)) picked.push(m);
-        if (picked.length >= 3) break;
-      }
-      return picked.length ? picked : names.slice(0, 3);
-    }
-
     function renderSprProgression(currentGpShort) {
 
       if (!currentGpShort) currentGpShort = (window.CURRENT_EVENT_SHORT || (typeof gp !== 'undefined' && gp ? gp.short : 'THA'));
@@ -3914,7 +3961,7 @@
 
 
 
-      const activeFavRiders = getActiveRaceRiders(ridersPool, currentGpShort, 'sprint');
+      const activeFavRiders = pickRaceRiders(ridersPool, currentGpShort, 'sprint');
 
 
 
@@ -4009,7 +4056,7 @@
 
 
 
-      const activeFavRiders = getActiveRaceRiders(ridersPool, currentGpShort, 'race');
+      const activeFavRiders = pickRaceRiders(ridersPool, currentGpShort, 'race');
 
 
 
@@ -4160,7 +4207,7 @@
 
       const favs = getFavoritesSet();
 
-      const activeFavRiders = getActiveRaceRiders(Object.keys(gpLaps), currentGpShort, 'sprint');
+      const activeFavRiders = pickRaceRiders(Object.keys(gpLaps), currentGpShort, 'sprint');
 
 
 
@@ -4571,7 +4618,7 @@
 
       const favs = getFavoritesSet();
 
-      const activeFavRiders = getActiveRaceRiders(Object.keys(gpLaps), currentGpShort, 'race');
+      const activeFavRiders = pickRaceRiders(Object.keys(gpLaps), currentGpShort, 'race');
 
 
 
@@ -5250,7 +5297,7 @@
 
       const allRiderNames = Object.keys(rawLapsData);
 
-      const activeFavRiders = getActiveRaceRiders(allRiderNames, currentGpShort, sessionKey === 'SPR' ? 'sprint' : 'race');
+      const activeFavRiders = pickRaceRiders(allRiderNames, currentGpShort, sessionKey === 'SPR' ? 'sprint' : 'race');
 
 
 
@@ -6128,7 +6175,7 @@
 
       const allRiderNames = Object.keys(rawLapsData);
 
-      const activeFavRiders = getActiveRaceRiders(allRiderNames, currentGpShort, sessionKey === 'SPR' ? 'sprint' : 'race');
+      const activeFavRiders = pickRaceRiders(allRiderNames, currentGpShort, sessionKey === 'SPR' ? 'sprint' : 'race');
 
 
 
@@ -6662,7 +6709,7 @@
 
       });
 
-      if (typeof renderFp1AnalysisSection === 'function') renderFp1AnalysisSection(); if (typeof renderPrAnalysisSection === 'function') renderPrAnalysisSection(); if (typeof renderFp2AnalysisSection === 'function') renderFp2AnalysisSection(); if (typeof renderSprLapChart === 'function') renderSprLapChart(); if (typeof renderRacLapChart === 'function') renderRacLapChart(); if (typeof renderSprGapChart === 'function') renderSprGapChart(); if (typeof renderRacGapChart === 'function') renderRacGapChart(); if (typeof renderSprPaceCharts === 'function') renderSprPaceCharts(); if (typeof renderRacPaceCharts === 'function') renderRacPaceCharts(); if (typeof renderSprDensityChart === 'function') renderSprDensityChart(); if (typeof renderRacDensityChart === 'function') renderRacDensityChart(); if (typeof renderSprSectorCharts === 'function') renderSprSectorCharts(); renderSectorCharts();
+      renderAllPracticeAnalysisSections(); if (typeof renderSprLapChart === 'function') renderSprLapChart(); if (typeof renderRacLapChart === 'function') renderRacLapChart(); if (typeof renderSprGapChart === 'function') renderSprGapChart(); if (typeof renderRacGapChart === 'function') renderRacGapChart(); if (typeof renderSprPaceCharts === 'function') renderSprPaceCharts(); if (typeof renderRacPaceCharts === 'function') renderRacPaceCharts(); if (typeof renderSprDensityChart === 'function') renderSprDensityChart(); if (typeof renderRacDensityChart === 'function') renderRacDensityChart(); if (typeof renderSprSectorCharts === 'function') renderSprSectorCharts(); renderSectorCharts();
 
     }
 
@@ -6744,7 +6791,7 @@
 
 
 
-    function renderPageLayout(year, gp, prevGp, nextGp, weather, fp1Results, prResults, fp2Results, q1Results, q2Results, gridResults, sprintResults, wupResults, raceResults) {
+    function renderPageLayout(year, gp, prevGp, nextGp, weather, fp1Results, prResults, fp2Results, q1Results, q2Results, gridResults, sprintResults, wupResults, raceResults, fp3Results, spqResults) {
 
       window.CURRENT_SPRINT_RESULTS = sprintResults;
 
@@ -6794,7 +6841,6 @@
 
       const mainEl = document.getElementById('main-content');
 
-      const pdfBase = isRaceCancelled ? `https://resources.motogp.com/files/results/${year}/${gp.short}/MotoGP/SPR` : `https://resources.motogp.com/files/results/${year}/${gp.short}/MotoGP/RAC`;
 
       const flagHtml = `<img src="https://flagcdn.com/w20/${gp.countryCode}.png" srcset="https://flagcdn.com/w40/${gp.countryCode}.png 2x" class="flag-img" alt="${gp.location}">`;
 
@@ -7181,6 +7227,8 @@
 
 
       const gridPosMap = (typeof buildGridPosMap === 'function') ? buildGridPosMap(gridResults) : {};
+      // From 2027 the Sprint has its own grid, set by Friday's Sprint Qualifying
+      const sprintGridMap = spqResults.length ? buildGridPosMap(spqResults) : gridPosMap;
       let sprintRows = '';
 
       if (sprintResults.length) {
@@ -7219,11 +7267,12 @@
 
             <td>
 
-              <div class="rider-name">${formatName(rawName)}</div>
+              <div class="rider-name">${formatName(rawName)}${fastestLapTag(gp.short, 'SPR', rawName)}</div>
 
             </td>
 
-            ${gridGainCell(gridPosMap, rawName, posNum, isDNF)}
+            ${gridGainCell(sprintGridMap, rawName, posNum, isDNF)}
+            ${raceTimeCells(gp.short, 'SPR', sprintResults, r, rawName, isDNF)}
             <td class="pts-scored" style="${isDNF ? 'color: #666;' : ''}">${pts}</td>
 
           </tr>`;
@@ -7232,7 +7281,7 @@
 
       } else {
 
-        sprintRows = `<tr><td colspan="5" style="text-align:center; padding: 24px; color: var(--text-sub);">No Sprint Race data available for this round.</td></tr>`;
+        sprintRows = `<tr><td colspan="7" style="text-align:center; padding: 24px; color: var(--text-sub);">No Sprint Race data available for this round.</td></tr>`;
 
       }
 
@@ -7358,11 +7407,12 @@
 
             <td>
 
-              <div class="rider-name">${formatName(rawName)}</div>
+              <div class="rider-name">${formatName(rawName)}${fastestLapTag(gp.short, 'RAC', rawName)}</div>
 
             </td>
 
             ${gridGainCell(gridPosMap, rawName, posNum, isDNF)}
+            ${raceTimeCells(gp.short, 'RAC', raceResults, r, rawName, isDNF)}
             <td class="pts-scored" style="${isDNF ? 'color: #666;' : ''}">${pts}</td>
 
           </tr>`;
@@ -7371,7 +7421,7 @@
 
       } else if (isRaceCancelled) {
 
-        raceRows = `<tr><td colspan="5" style="text-align:center; padding: 32px 16px;">
+        raceRows = `<tr><td colspan="7" style="text-align:center; padding: 32px 16px;">
 
           <div style="display:inline-block; padding: 6px 14px; background: rgba(231, 76, 60, 0.15); border: 1px solid rgba(231, 76, 60, 0.4); border-radius: 6px; color: #ff6b6b; font-weight: 600; font-size: 13px; margin-bottom: 6px;">
 
@@ -7389,7 +7439,7 @@
 
       } else {
 
-        raceRows = `<tr><td colspan="5" style="text-align:center; padding: 24px; color: var(--text-sub);">No Main Race data available for this round.</td></tr>`;
+        raceRows = `<tr><td colspan="7" style="text-align:center; padding: 24px; color: var(--text-sub);">No Main Race data available for this round.</td></tr>`;
 
       }
 
@@ -7614,47 +7664,7 @@
 
 
 
-        <div class="pdf-bar">
-
-          <div class="pdf-title">📄 Official Dorna PDF Documents:</div>
-
-          <div class="pdf-links">
-
-            ${isRaceCancelled ? `
-
-            <a href="${pdfBase}/Classification.pdf" target="_blank" class="pdf-btn">📊 Sprint Classification.pdf</a>
-
-            <a href="${pdfBase}/Analysis.pdf" target="_blank" class="pdf-btn">⏱️ Sprint Analysis.pdf</a>
-
-            <a href="${pdfBase}/MaximumSpeed.pdf" target="_blank" class="pdf-btn">🚀 TopSpeed.pdf</a>
-
-            <a href="${pdfBase}/Grid.pdf" target="_blank" class="pdf-btn">🏁 Grid.pdf</a>
-
-            <a href="https://resources.motogp.com/files/results/${year}/${gp.short}/MotoGP/WorldStanding.pdf" target="_blank" class="pdf-btn">🏆 WorldStanding.pdf</a>
-
-            <a href="https://resources.motogp.com/files/results/${year}/${gp.short}/CircuitInformation.pdf" target="_blank" class="pdf-btn">📍 CircuitInformation.pdf</a>
-
-            ` : `
-
-            <a href="${pdfBase}/Classification.pdf" target="_blank" class="pdf-btn">📊 Classification.pdf</a>
-
-            <a href="${pdfBase}/Analysis.pdf" target="_blank" class="pdf-btn">⏱️ Analysis.pdf</a>
-
-            <a href="${pdfBase}/MaximumSpeed.pdf" target="_blank" class="pdf-btn">🚀 TopSpeed.pdf</a>
-
-            <a href="${pdfBase}/Grid.pdf" target="_blank" class="pdf-btn">🏁 Grid.pdf</a>
-
-            <a href="https://resources.motogp.com/files/results/${year}/${gp.short}/MotoGP/WorldStanding.pdf" target="_blank" class="pdf-btn">🏆 WorldStanding.pdf</a>
-
-            <a href="https://resources.motogp.com/files/results/${year}/${gp.short}/CircuitInformation.pdf" target="_blank" class="pdf-btn">📍 CircuitInformation.pdf</a>
-
-            `}
-
-          </div>
-
-        </div>
-
-
+        <div class="pdf-bar" id="pdf-bar"></div>
 
         <div class="grid-wrapper-event">
 
@@ -7918,7 +7928,7 @@
 
             <table class="standings-table" style="table-layout: fixed;">
 
-              <colgroup><col style="width: 22px;"><col style="width: 24px;"><col style="width: 180px;"><col style="width: 34px;"><col style="width: 65px;"></colgroup>
+              <colgroup><col style="width: 22px;"><col style="width: 24px;"><col style="width: auto;"><col style="width: 34px;"><col style="width: 76px;"><col class="bl-col" style="width: 66px;"><col style="width: 40px;"></colgroup>
 
               <thead>
 
@@ -7931,6 +7941,8 @@
                   <th>Rider</th>
 
                   <th style="text-align:center" title="Places gained (▲) or lost (▼) from the grid">±</th>
+                  <th style="text-align:right" title="Gap to the winner">Gap</th>
+                  <th class="bl-cell" style="text-align:right" title="Best lap of each rider, fastest of the race in purple">Best lap</th>
                   <th style="text-align:right">Pts</th>
 
                 </tr>
@@ -7999,7 +8011,7 @@
 
             <table class="standings-table" style="table-layout: fixed;">
 
-              <colgroup><col style="width: 22px;"><col style="width: 24px;"><col style="width: 180px;"><col style="width: 34px;"><col style="width: 65px;"></colgroup>
+              <colgroup><col style="width: 22px;"><col style="width: 24px;"><col style="width: auto;"><col style="width: 34px;"><col style="width: 76px;"><col class="bl-col" style="width: 66px;"><col style="width: 40px;"></colgroup>
 
               <thead>
 
@@ -8012,6 +8024,8 @@
                   <th>Rider</th>
 
                   <th style="text-align:center" title="Places gained (▲) or lost (▼) from the grid">±</th>
+                  <th style="text-align:right" title="Gap to the winner">Gap</th>
+                  <th class="bl-cell" style="text-align:right" title="Best lap of each rider, fastest of the race in purple">Best lap</th>
                   <th style="text-align:right">Pts</th>
 
                 </tr>
@@ -9062,13 +9076,15 @@
 
 
 
+      setEventPdfs({ year, short: gp.short, cls: 'MotoGP', race: isRaceCancelled ? 'SPR' : 'RAC' });
+      addNewFormatSessions(year, gp.short, fp3Results, spqResults);
       buildSidebarList();
 
       applySessionVisibility();
 
       window.CURRENT_EVENT_SHORT = gp.short;
 
-      if (typeof renderFp1AnalysisSection === 'function') renderFp1AnalysisSection(gp.short); if (typeof renderPrAnalysisSection === 'function') renderPrAnalysisSection(gp.short); if (typeof renderFp2AnalysisSection === 'function') renderFp2AnalysisSection(gp.short); if (typeof renderSprLapChart === 'function') renderSprLapChart(gp.short);
+      renderAllPracticeAnalysisSections(gp.short); if (typeof renderSprLapChart === 'function') renderSprLapChart(gp.short);
 
       if (typeof renderRacLapChart === 'function') renderRacLapChart(gp.short);
 
@@ -9102,23 +9118,7 @@
 
       const cur = window.CURRENT_EVENT_SHORT || (typeof gp !== 'undefined' && gp ? gp.short : null);
 
-      if (cur && typeof renderFp1AnalysisSection === 'function') {
-
-        renderFp1AnalysisSection(cur);
-
-      }
-
-      if (cur && typeof renderPrAnalysisSection === 'function') {
-
-        renderPrAnalysisSection(cur);
-
-      }
-
-      if (cur && typeof renderFp2AnalysisSection === 'function') {
-
-        renderFp2AnalysisSection(cur);
-
-      }
+      if (cur) renderAllPracticeAnalysisSections(cur);
 
     });
 

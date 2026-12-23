@@ -148,6 +148,29 @@ def rider_for_number(num):
     return EVENT_NUM_TO_RIDER.get(num) or FULL_NUM_TO_RIDER.get(num)
 
 
+def sprint_quali_and_q(sessions):
+    """
+    (Sprint Qualifying or None, [Q1, Q2]) among the finished sessions.
+    From 2027 the Sprint has its own qualifying on Friday: "SPQ" in the calendar of the API. If the
+    results call it "Q" like the others, it is the earliest of the three.
+    """
+    done = sorted((s for s in sessions if s.get('status') == 'FINISHED'), key=lambda s: s.get('date') or '')
+    spq = next((s for s in done if s.get('type') in ('SPQ', 'SQ')), None)
+    q = [s for s in done if s.get('type') == 'Q']
+    planned = sorted((s for s in sessions if s.get('type') == 'Q'), key=lambda s: s.get('date') or '')
+    if not spq and SEASON_YEAR >= 2027 and len(planned) >= 3 and planned[0] in q:
+        spq = planned[0]
+        q = [s for s in q if s is not spq]
+    return spq, q[:2]
+
+
+def grid_from_quali(q1, q2):
+    """Starting grid: Q2 in order, then the riders of Q1 who did not go through (two until 2026, twelve from 2027)."""
+    in_q2 = {r['rider'] for r in q2}
+    return [{"pos": p, "rider": r['rider'], "laps": r['laps'], "time": r['time'], "status": "INSTND", "pts": None}
+            for p, r in enumerate(q2 + [r for r in q1 if r['rider'] not in in_q2], 1)]
+
+
 def format_class(sess_id):
     if not sess_id: return []
     url = f"https://api.motogp.pulselive.com/motogp/v1/results/session/{sess_id}/classification?categoryUuid={CAT_MOTOGP}"
@@ -865,7 +888,7 @@ def main():
 
         fp_sess = [s for s in sessions if s.get('type') == 'FP' and s.get('status') == 'FINISHED']
         pr_sess = next((s for s in sessions if s.get('type') == 'PR' and s.get('status') == 'FINISHED'), None)
-        q_sess  = sorted([s for s in sessions if s.get('type') == 'Q' and s.get('status') == 'FINISHED'], key=lambda s: s.get('date', ''))
+        spq_sess, q_sess = sprint_quali_and_q(sessions)
         spr_sess = next((s for s in sessions if s.get('type') == 'SPR' and s.get('status') == 'FINISHED'), None)
         wup_sess = next((s for s in sessions if s.get('type') == 'WUP' and s.get('status') == 'FINISHED'), None)
         rac_sessions = [s for s in sessions if str(s.get('type', '')).startswith('RAC') and s.get('status') == 'FINISHED']
@@ -874,6 +897,9 @@ def main():
         fp1 = format_class(fp_sess[0]['id']) if len(fp_sess) >= 1 else []
         pr  = format_class(pr_sess['id']) if pr_sess else []
         fp2 = format_class(fp_sess[1]['id']) if len(fp_sess) >= 2 else []
+        # 2027 format: third practice and Sprint Qualifying
+        fp3 = format_class(fp_sess[2]['id']) if len(fp_sess) >= 3 else []
+        spq = format_class(spq_sess['id']) if spq_sess else []
 
         q1_sess = q_sess[0] if len(q_sess) >= 1 else None
         q2_sess = q_sess[1] if len(q_sess) >= 2 else None
@@ -885,20 +911,7 @@ def main():
         rac = format_class(rac_sess['id']) if rac_sess else []
 
         # Build grid if Q1 & Q2 are available
-        grid = []
-        if q2:
-            promoted = set()
-            if len(q1) >= 2:
-                promoted.add(q1[0]['rider'])
-                promoted.add(q1[1]['rider'])
-            p = 1
-            for r in q2:
-                grid.append({"pos": p, "rider": r['rider'], "laps": r['laps'], "time": r['time'], "status": "INSTND", "pts": None})
-                p += 1
-            for r in q1:
-                if r['rider'] not in promoted:
-                    grid.append({"pos": p, "rider": r['rider'], "laps": r['laps'], "time": r['time'], "status": "INSTND", "pts": None})
-                    p += 1
+        grid = grid_from_quali(q1, q2) if q2 else []
 
         # 1. Update STATIC_EVENT_DATA using bounded brace matching
         idx_s_start = html_content.find('const STATIC_EVENT_DATA = {')
@@ -919,7 +932,7 @@ def main():
                 has_wup = bool(existing.get("wup") and isinstance(existing["wup"], list) and len(existing["wup"]) > 0)
                 has_race = bool(existing.get("race") and isinstance(existing["race"], list) and len(existing["race"]) > 0 and any((r.get("pts") or 0) > 0 for r in existing["race"]))
 
-                needs_update = False
+                needs_update = bool((fp3 and not existing.get("fp3")) or (spq and not existing.get("spq")))
                 if not has_fp1 and fp1:
                     needs_update = True
                 elif not has_pr and pr:
@@ -949,6 +962,9 @@ def main():
                         "wup": wup if wup else (existing.get("wup") if isinstance(existing.get("wup"), list) else []),
                         "race": rac if rac else (existing.get("race") if isinstance(existing.get("race"), list) else [])
                     }
+                    for key, new in (("fp3", fp3), ("spq", spq)):
+                        if new or existing.get(key):
+                            static_obj[key] = new or existing[key]
                     static_json = json.dumps(static_obj, separators=(',', ':'))
                     new_s_entry = f'"{short}": {static_json}'
                     new_s_slice = s_slice[:s_start] + new_s_entry + s_slice[s_end:]
@@ -979,6 +995,10 @@ def main():
                     "q2": format_cond(q2_sess),
                     "q1": format_cond(q1_sess)
                 }
+                if len(fp_sess) >= 3:
+                    weather_obj["fp3"] = format_cond(fp_sess[2])
+                if spq_sess:
+                    weather_obj["spq"] = format_cond(spq_sess)
                 has_w = any(isinstance(v, str) and ('°C' in v or 'Wet' in v or v == 'Cancelled') for v in weather_obj.values())
                 if has_w:
                     merged_w = dict(w_parsed) if isinstance(w_parsed, dict) else weather_obj
@@ -1392,6 +1412,11 @@ def update_light_class(cls, label, cat_uuid, default_laps):
                     fp2 = new_fp2
                     needs_update = True
 
+            fp3 = existing.get("fp3", [])
+            if len(fp_sess) >= 3 and not fp3:
+                fp3 = fmt_class_m2(fp_sess[2]['id'])
+                needs_update = needs_update or bool(fp3)
+
             if q1_sess and (not has_q1 or not existing):
                 new_q1 = fmt_class_m2(q1_sess['id'])
                 if new_q1:
@@ -1431,6 +1456,8 @@ def update_light_class(cls, label, cat_uuid, default_laps):
                     "fp1": fp1, "pr": pr, "fp2": fp2, "q1": q1, "q2": q2,
                     "grid": grid, "race": rac
                 }
+                if fp3:
+                    static_obj["fp3"] = fp3
                 static_json = json.dumps(static_obj, separators=(',', ':'))
                 if s_start is not None and s_end is not None:
                     new_s_entry = f'"{short}": {static_json}'
@@ -1459,6 +1486,8 @@ def update_light_class(cls, label, cat_uuid, default_laps):
                 "q2": format_cond(q2_sess),
                 "q1": format_cond(q1_sess)
             }
+            if len(fp_sess) >= 3:
+                weather_obj["fp3"] = format_cond(fp_sess[2])
             has_w = any(isinstance(v, str) and ('°C' in v or 'Wet' in v or v == 'Cancelled') for v in weather_obj.values())
             if has_w:
                 merged_w = dict(w_parsed) if isinstance(w_parsed, dict) else weather_obj
