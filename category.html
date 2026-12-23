@@ -389,7 +389,7 @@ function renderRidersTable(rows) {
   renderRiderStandings(document.getElementById('riders-table'), rows, {
     cat: getCatId(), mode: currentMode, pts: getPtsForMode, wins: RIDER_WINS,
     colour: n => (RIDER_STYLES[n] || {}).color,
-    visible: ['moto2', 'moto3'].includes(getCatId()) ? 20 : 0
+    visible: ['moto2', 'moto3', 'sbk'].includes(getCatId()) ? 20 : 0
   });
 }
 
