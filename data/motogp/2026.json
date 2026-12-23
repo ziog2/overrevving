@@ -1,7 +1,7 @@
 {
   "season": 2026,
   "category": "motogp",
-  "lastUpdated": "2026-12-20 16:16:06 · Auto-update",
+  "lastUpdated": "2026-12-23 10:39:12 · Auto-update",
   "calendar": [
     {
       "round": 1,
@@ -471,6 +471,15 @@
       "manufacturer": "Aprilia",
       "number": 79,
       "nat": "JP",
+      "other_teams": {
+        "0": "Trackhouse MotoGP Team",
+        "1": "Trackhouse MotoGP Team",
+        "2": "Trackhouse MotoGP Team",
+        "3": "Trackhouse MotoGP Team",
+        "4": "Trackhouse MotoGP Team",
+        "5": "Trackhouse MotoGP Team",
+        "6": "Trackhouse MotoGP Team"
+      },
       "pts": 325,
       "history": [
         17,
@@ -635,6 +644,15 @@
       "manufacturer": "Aprilia",
       "number": 25,
       "nat": "ES",
+      "other_teams": {
+        "0": "Trackhouse MotoGP Team",
+        "1": "Trackhouse MotoGP Team",
+        "2": "Trackhouse MotoGP Team",
+        "3": "Trackhouse MotoGP Team",
+        "4": "Trackhouse MotoGP Team",
+        "5": "Trackhouse MotoGP Team",
+        "6": "Trackhouse MotoGP Team"
+      },
       "pts": 308,
       "history": [
         23,
@@ -1783,6 +1801,13 @@
       "manufacturer": "Ducati",
       "number": 27,
       "nat": "ES",
+      "other_teams": {
+        "7": "BK8 Gresini Racing MotoGP",
+        "11": "BK8 Gresini Racing MotoGP",
+        "17": "BK8 Gresini Racing MotoGP",
+        "18": "BK8 Gresini Racing MotoGP",
+        "19": "BK8 Gresini Racing MotoGP"
+      },
       "pts": 25,
       "history": [
         0,
@@ -2111,6 +2136,12 @@
       "manufacturer": "Yamaha",
       "number": 47,
       "nat": "ES",
+      "other_teams": {
+        "3": "Yamaha Factory Racing",
+        "5": "Yamaha Factory Racing",
+        "9": "Yamaha Factory Racing",
+        "11": "Yamaha Factory Racing"
+      },
       "pts": 6,
       "history": [
         0,
@@ -2603,6 +2634,9 @@
       "manufacturer": "Aprilia",
       "number": 32,
       "nat": "IT",
+      "other_teams": {
+        "3": "Aprilia Racing"
+      },
       "pts": 0,
       "history": [
         0,

@@ -1,7 +1,7 @@
 {
   "season": 2026,
   "category": "moto2",
-  "lastUpdated": "2026-12-20 16:16:06 · Auto-update",
+  "lastUpdated": "2026-12-23 10:39:12 · Auto-update",
   "calendar": [
     {
       "round": 1,
@@ -307,6 +307,25 @@
       "manufacturer": "Kalex",
       "number": 4,
       "nat": "ES",
+      "other_teams": {
+        "0": "QJMOTOR - PONT GRUP - MSI",
+        "1": "QJMOTOR - PONT GRUP - MSI",
+        "2": "QJMOTOR - GALFER - MSI",
+        "3": "QJMOTOR - GALFER - MSI",
+        "4": "QJMOTOR - El Motorista - MSI",
+        "5": "QJMOTOR - Bordoy - MSI",
+        "6": "QJMOTOR - Green Power - MSI",
+        "7": "QJMOTOR - Exocom - MSI",
+        "8": "QJMOTOR - Exocom - MSI",
+        "9": "QJMOTOR - Xeramic - MSI",
+        "10": "QJMOTOR -R.O.M.E.A - MSI",
+        "11": "QJMOTOR - Biolec - MSI",
+        "12": "QJMOTOR - Reverte - MSI",
+        "13": "QJMOTOR - Green Power - MSI",
+        "14": "QJMOTOR - Campolor - MSI",
+        "15": "QJMOTOR - JP Financial - MSI",
+        "16": "QJMOTOR - JP Financial - MSI"
+      },
       "pts": 230.5,
       "history": [
         6.5,
@@ -389,6 +408,21 @@
       "manufacturer": "Kalex",
       "number": 96,
       "nat": "ES",
+      "other_teams": {
+        "2": "CFMOTO Power Electronics Aspar Team",
+        "3": "CFMOTO Gaviota Aspar Team",
+        "5": "CFMOTO Impulse Aspar Team",
+        "9": "CFMOTO Azul Marino Aspar Team",
+        "10": "CFMOTO Azul Marino Aspar Team",
+        "11": "CFMOTO Gaviota Aspar Team",
+        "13": "CFMOTO Aspar European Privilege Team",
+        "14": "CFMOTO Inde Team",
+        "15": "CFMOTO Power Electronics Aspar Team",
+        "16": "CFMOTO Power Electronics Aspar Team",
+        "18": "CFMOTO RCB Aspar Team",
+        "19": "CFMOTO Power Electronics Aspar Team",
+        "20": "CFMOTO Power Electronics Aspar Team"
+      },
       "pts": 225,
       "history": [
         8,
@@ -471,6 +505,21 @@
       "manufacturer": "Kalex",
       "number": 80,
       "nat": "CO",
+      "other_teams": {
+        "2": "CFMOTO Power Electronics Aspar Team",
+        "3": "CFMOTO Gaviota Aspar Team",
+        "5": "CFMOTO Impulse Aspar Team",
+        "9": "CFMOTO Azul Marino Aspar Team",
+        "10": "CFMOTO Azul Marino Aspar Team",
+        "11": "CFMOTO Gaviota Aspar Team",
+        "13": "CFMOTO Aspar European Privilege Team",
+        "14": "CFMOTO Inde Team",
+        "15": "CFMOTO Power Electronics Aspar Team",
+        "16": "CFMOTO Power Electronics Aspar Team",
+        "18": "CFMOTO RCB Aspar Team",
+        "19": "CFMOTO Power Electronics Aspar Team",
+        "20": "CFMOTO Power Electronics Aspar Team"
+      },
       "pts": 217,
       "history": [
         0,
@@ -717,6 +766,21 @@
       "manufacturer": "Boscoscuro",
       "number": 13,
       "nat": "IT",
+      "other_teams": {
+        "0": "SYNC Group SpeedRS Team",
+        "1": "HDR SpeedRS Team",
+        "2": "HDR SpeedRS Team",
+        "3": "Beta Tools SpeedRS Team",
+        "4": "Folladore SpeedRS Team",
+        "5": "Beta Tools SpeedRS Team",
+        "6": "MB Conveyors SpeedRS Team",
+        "7": "MB Conveyors SpeedRS Team",
+        "8": "HDR SpeedRS Team",
+        "9": "HDR SpeedRS Team",
+        "10": "MB Conveyors SpeedRS Team",
+        "11": "GT Trevisan SpeedRS Team",
+        "12": "Folladore SpeedRS Team"
+      },
       "pts": 156,
       "history": [
         5,
@@ -1619,6 +1683,19 @@
       "manufacturer": "Boscoscuro",
       "number": 32,
       "nat": "IT",
+      "other_teams": {
+        "0": "SYNC Group SpeedRS Team",
+        "3": "Beta Tools SpeedRS Team",
+        "4": "Folladore SpeedRS Team",
+        "5": "Beta Tools SpeedRS Team",
+        "6": "MB Conveyors SpeedRS Team",
+        "7": "MB Conveyors SpeedRS Team",
+        "8": "HDR SpeedRS Team",
+        "9": "HDR SpeedRS Team",
+        "10": "MB Conveyors SpeedRS Team",
+        "11": "GT Trevisan SpeedRS Team",
+        "12": "Folladore SpeedRS Team"
+      },
       "pts": 40,
       "history": [
         0,
@@ -1701,6 +1778,18 @@
       "manufacturer": "Kalex",
       "number": 36,
       "nat": "ES",
+      "other_teams": {
+        "0": "QJMOTOR - PONT GRUP - MSI",
+        "1": "QJMOTOR - PONT GRUP - MSI",
+        "2": "QJMOTOR - GALFER - MSI",
+        "8": "QJMOTOR - Exocom - MSI",
+        "9": "QJMOTOR - Xeramic - MSI",
+        "10": "QJMOTOR -R.O.M.E.A - MSI",
+        "11": "QJMOTOR - Biolec - MSI",
+        "12": "QJMOTOR - Reverte - MSI",
+        "13": "QJMOTOR - Green Power - MSI",
+        "16": "QJMOTOR - JP Financial - MSI"
+      },
       "pts": 27,
       "history": [
         0,
@@ -2439,6 +2528,10 @@
       "manufacturer": "Forward",
       "number": 24,
       "nat": "ES",
+      "other_teams": {
+        "3": "QJMOTOR - GALFER - MSI",
+        "4": "QJMOTOR - El Motorista - MSI"
+      },
       "pts": 0,
       "history": [
         0,
@@ -2521,6 +2614,11 @@
       "manufacturer": "Kalex",
       "number": 10,
       "nat": "ES",
+      "other_teams": {
+        "5": "QJMOTOR - Bordoy - MSI",
+        "6": "QJMOTOR - Green Power - MSI",
+        "15": "QJMOTOR - JP Financial - MSI"
+      },
       "pts": 0,
       "history": [
         0,
@@ -2603,6 +2701,13 @@
       "manufacturer": "Kalex",
       "number": 9,
       "nat": "ES",
+      "other_teams": {
+        "0": "KLINT Racing Team",
+        "1": "KLINT Racing Team",
+        "2": "KLINT Racing Team",
+        "3": "KLINT Racing Team",
+        "4": "KLINT Racing Team"
+      },
       "pts": 0,
       "history": [
         0,
@@ -2767,6 +2872,10 @@
       "manufacturer": "Boscoscuro",
       "number": 8,
       "nat": "IT",
+      "other_teams": {
+        "1": "HDR SpeedRS Team",
+        "2": "HDR SpeedRS Team"
+      },
       "pts": 0,
       "history": [
         0,
@@ -2849,6 +2958,9 @@
       "manufacturer": "Kalex",
       "number": 22,
       "nat": "AU",
+      "other_teams": {
+        "18": "ELF Marc VDS Racing Team"
+      },
       "pts": 0,
       "history": [
         0,
@@ -2931,6 +3043,11 @@
       "manufacturer": "Kalex",
       "number": 40,
       "nat": "PL",
+      "other_teams": {
+        "8": "ITALJET Gresini Moto2",
+        "9": "ITALJET Gresini Moto2",
+        "10": "ITALJET Gresini Moto2"
+      },
       "pts": 0,
       "history": [
         0,

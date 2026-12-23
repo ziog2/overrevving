@@ -1,7 +1,7 @@
 {
   "season": 2026,
   "category": "moto3",
-  "lastUpdated": "2026-12-20 16:16:06 · Auto-update",
+  "lastUpdated": "2026-12-23 10:39:12 · Auto-update",
   "calendar": [
     {
       "round": 1,
@@ -143,6 +143,27 @@
       "manufacturer": "KTM",
       "number": 28,
       "nat": "ES",
+      "other_teams": {
+        "0": "CFMOTO Gaviota Aspar Team",
+        "1": "CFMOTO Gaviota Aspar Team",
+        "2": "CFMOTO Gaviota Aspar Team",
+        "3": "CFMOTO Gaviota Aspar Team",
+        "4": "CFMOTO Gaviota Aspar Team",
+        "5": "CFMOTO Gaviota Aspar Team",
+        "6": "CFMOTO Gaviota Aspar Team",
+        "7": "CFMOTO Gaviota Aspar Team",
+        "8": "CFMOTO Gaviota Aspar Team",
+        "9": "CFMOTO Gaviota Aspar Team",
+        "10": "CFMOTO Gaviota Aspar Team",
+        "12": "CFMOTO Viel Aspar Team",
+        "13": "CFMOTO Gaviota Aspar Team",
+        "14": "CFMOTO Gaviota Aspar Team",
+        "15": "CFMOTO Gaviota Aspar Team",
+        "16": "CFMOTO Gaviota Aspar Team",
+        "18": "CFMOTO Gaviota Aspar Team",
+        "19": "CFMOTO Gaviota Aspar Team",
+        "20": "CFMOTO Gaviota Aspar Team"
+      },
       "pts": 433,
       "history": [
         20,
@@ -553,6 +574,27 @@
       "manufacturer": "KTM",
       "number": 97,
       "nat": "AR",
+      "other_teams": {
+        "0": "CFMOTO Gaviota Aspar Team",
+        "1": "CFMOTO Gaviota Aspar Team",
+        "2": "CFMOTO Gaviota Aspar Team",
+        "3": "CFMOTO Gaviota Aspar Team",
+        "4": "CFMOTO Gaviota Aspar Team",
+        "5": "CFMOTO Gaviota Aspar Team",
+        "6": "CFMOTO Gaviota Aspar Team",
+        "7": "CFMOTO Gaviota Aspar Team",
+        "8": "CFMOTO Gaviota Aspar Team",
+        "9": "CFMOTO Gaviota Aspar Team",
+        "10": "CFMOTO Gaviota Aspar Team",
+        "12": "CFMOTO Viel Aspar Team",
+        "13": "CFMOTO Gaviota Aspar Team",
+        "14": "CFMOTO Gaviota Aspar Team",
+        "15": "CFMOTO Gaviota Aspar Team",
+        "16": "CFMOTO Gaviota Aspar Team",
+        "18": "CFMOTO Gaviota Aspar Team",
+        "19": "CFMOTO Gaviota Aspar Team",
+        "20": "CFMOTO Gaviota Aspar Team"
+      },
       "pts": 151,
       "history": [
         8,
@@ -2029,6 +2071,12 @@
       "manufacturer": "KTM",
       "number": 88,
       "nat": "ES",
+      "other_teams": {
+        "2": "Liqui Moly Dynavolt Intact GP",
+        "8": "Liqui Moly Dynavolt Intact GP",
+        "9": "Liqui Moly Dynavolt Intact GP",
+        "10": "Liqui Moly Dynavolt Intact GP"
+      },
       "pts": 5,
       "history": [
         0,
@@ -2275,6 +2323,9 @@
       "manufacturer": "Honda",
       "number": 85,
       "nat": "TH",
+      "other_teams": {
+        "11": "Honda Team Asia"
+      },
       "pts": 1,
       "history": [
         0,
