@@ -45,7 +45,7 @@
     document.dispatchEvent(new CustomEvent('session-tab', { detail: { id: groups[active].id, built: built } }));
   }
 
-  var bar, track, panels = [], groups = [], active = -1, ro, observer, scrollTimer, building = false;
+  var bar, track, panels = [], groups = [], active = -1, ro, observer, scrollTimer, trackWidth = 0, building = false;
 
   function groupOf(id) {
     for (var i = 0; i < groups.length; i++) {
@@ -115,7 +115,14 @@
     });
     track.addEventListener('scroll', function () {
       clearTimeout(scrollTimer);
+      // The track changed width (phone turned, page hidden for a moment): not a swipe, stay on the session
+      if (track.clientWidth !== trackWidth) {
+        trackWidth = track.clientWidth;
+        if (trackWidth) track.scrollLeft = active * trackWidth;
+        return;
+      }
       scrollTimer = setTimeout(function () {
+        if (!track.clientWidth) return;
         var i = Math.round(track.scrollLeft / track.clientWidth);
         if (i !== active && i >= 0 && i < panels.length) select(i, false, false);
       }, 90);
@@ -142,6 +149,7 @@
     if (i < 0 || i >= panels.length) return;
     if (ro && panels[active]) ro.unobserve(panels[active]);
     active = i;
+    trackWidth = track.clientWidth;
     Array.prototype.forEach.call(bar.children, function (b, k) {
       b.classList.toggle('active', k === i);
       b.setAttribute('aria-selected', k === i ? 'true' : 'false');
@@ -188,7 +196,8 @@
 
   window.addEventListener('resize', function () {
     if (!track || active < 0) return;
-    track.scrollLeft = active * track.clientWidth;
+    trackWidth = track.clientWidth;
+    track.scrollLeft = active * trackWidth;
     fitHeight();
   });
 

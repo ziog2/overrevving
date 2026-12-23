@@ -1,0 +1,823 @@
+/* Event pages of MotoGP, Moto2, Moto3 and WorldSBK (event.html, event_moto2.html, event_moto3.html, event_sbk.html).
+   What changes per class is in each page: --class-accent, --class-accent-soft, --class-accent-text, --class-glow.
+   Shared with the rest of the site: css/site.css. */
+body { display: flex; flex-direction: column; }
+main { max-width: 3650px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  width: 100%;
+  flex: 1;
+}
+
+/* Hero Event Card */
+.hero-card {
+  background: linear-gradient(135deg, #1c1c24 0%, #252532 100%);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, var(--class-glow) 0%, rgba(0,0,0,0) 70%);
+  pointer-events: none;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.cat-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--class-accent);
+  color: #fff;
+  border-radius: 6px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  margin-right: 8px;
+}
+
+.round-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--class-accent-soft);
+  border: 1px solid var(--class-accent);
+  color: var(--class-accent-text);
+  border-radius: 20px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.event-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.event-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--text-sub);
+  font-size: 14px;
+  font-weight: 500;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.flag-img {
+  width: 22px;
+  height: 15px;
+  object-fit: cover;
+  border-radius: 3px;
+  vertical-align: middle;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.event-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-sub);
+  font-weight: 600;
+}
+
+.detail-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* Weather Strip */
+/* PDF Bar */
+.pdf-bar {
+  background: #202026;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.pdf-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-sub);
+  margin-right: 8px;
+}
+
+.pdf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #3498db;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.pdf-btn:hover {
+  background: rgba(52, 152, 219, 0.15);
+  border-color: #3498db;
+  color: #fff;
+}
+
+/* Three-Column Grid: Starting Grid wide, Sprint & Race matching index.html */
+/* Grid Wrapper & Five-Column Layout: FP1, FP2, STARTING GRID at 350px, SPRINT & MAIN RACE at 325px */
+.grid-wrapper-event {
+  overflow-x: auto;
+  padding: 0 0 16px 0;
+  width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.grid-event-col {
+  display: grid;
+  grid-template-columns: 350px 350px 350px 350px 350px 350px 325px 350px 325px 325px;
+  gap: 16px;
+  width: fit-content;
+  margin: 0 auto 32px;
+}
+
+.col-header {
+  padding: 10px 12px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.col-header-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.col-header-sub {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.88;
+  margin-top: 3px;
+  letter-spacing: 0.02em;
+}
+
+.fp1-header { background: #8e44ad; color: #fff; }
+.pr-header { background: #d35400; color: #fff; }
+.fp2-header { background: #16a085; color: #fff; }
+.fp3-header { background: #27ae60; color: #fff; }
+.spq-header { background: #f39c12; color: #fff; }
+.q1-header { background: #0984e3; color: #fff; }
+.q2-header { background: #6c5ce7; color: #fff; }
+.laps-cell {
+  text-align: center !important;
+  font-family: 'Inter', monospace;
+  font-size: 11px;
+  color: #aaa;
+}
+
+.grid-header { background: #2980b9; color: #fff; }
+.time-cell {
+  text-align: right !important;
+  font-family: 'Inter', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+.gap-cell {
+  text-align: right !important;
+  font-family: 'Inter', monospace;
+  font-size: 11px;
+  color: #999;
+}
+
+.pos-dnf {
+  color: #ff5555 !important;
+  background: rgba(255, 85, 85, 0.15);
+  border: 1px solid rgba(255, 85, 85, 0.3);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 10px;
+  display: inline-block;
+  line-height: 1.2;
+}
+
+.col-card {
+  background: #2c2c32;
+  border: 1px solid #3a3a42;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.col-header {
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #3a3a42;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 52px;
+  box-sizing: border-box;
+}
+
+.sprint-header { background: #e67e22; color: #fff; }
+.wup-header { background: #00b894; color: #fff; }
+.race-header { background: #c0392b; color: #fff; }
+.gp-header { background: #b8860b; color: #fff; }
+/* Standings Tables */
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.standings-table thead th {
+  padding: 7px 8px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #888;
+  border-bottom: 1px solid #3a3a42;
+  background: #252528;
+  height: 34px;
+  box-sizing: border-box;
+}
+
+.standings-table thead th.star-col { width: 28px; text-align: center; }
+.standings-table thead th:nth-child(2) { text-align: center; width: 34px; }
+.standings-table thead th:last-child { text-align: right; }
+.standings-table tbody tr {
+  border-bottom: 1px solid #3a3a42;
+  height: 38px;
+}
+
+.standings-table tbody tr:nth-child(even) {
+  background: #28282e;
+}
+
+.standings-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.standings-table tbody tr:hover {
+  background: #333340;
+}
+
+.standings-table tbody tr.favorite {
+  background: #2a1f3a !important;
+}
+
+.standings-table tbody tr.favorite:hover {
+  background: #332545 !important;
+}
+
+.standings-table tbody tr.favorite td {
+  background: transparent !important;
+}
+
+.standings-table tbody td {
+  padding: 6px 8px;
+  color: #ddd;
+  vertical-align: middle;
+  height: 38px;
+  box-sizing: border-box;
+}
+
+.star-col { width: 28px; text-align: center !important; }
+.fav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0 4px;
+  opacity: 0.3;
+  transition: opacity 0.15s, color 0.15s;
+  line-height: 1;
+  color: #999;
+}
+
+.fav-btn.active {
+  opacity: 1;
+  color: #ffd700;
+}
+
+.fav-btn:hover {
+  opacity: 0.8;
+}
+
+.pos-cell {
+  text-align: center !important;
+  font-weight: 700;
+  color: #aaa;
+  font-size: 12px;
+  width: 28px;
+}
+
+.pos-1 { color: #f1c40f; font-weight: 700; }
+.pos-2 { color: #bdc3c7; font-weight: 700; }
+.pos-3 { color: #e67e22; font-weight: 700; }
+.rider-name {
+  font-weight: 400;
+  color: #ddd;
+  font-size: 13px;
+}
+
+.pts-scored {
+  text-align: right !important;
+  font-weight: 700;
+  color: #f0c040;
+  font-size: 14px;
+}
+
+/* Bottom Round Navigation */
+.round-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  border-top: 1px solid var(--card-border);
+}
+
+/* Inline Social Links */
+.footer-social-inline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-social-title {
+  font-size: 11px;
+  color: var(--text-sub);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .round-nav-bar {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .nav-spacer { display: none; }
+}
+
+.loading-spinner {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--text-sub);
+  font-size: 16px;
+}
+
+.win-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid #444450;
+  background: #202026;
+  color: #bbb;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.win-btn:hover {
+  background: #33333e;
+  border-color: #666675;
+  color: #fff;
+}
+
+.sector-section.minimized {
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.sector-section.minimized .sector-header {
+  margin-bottom: 0;
+}
+
+.sector-section.minimized .sector-subtitle,
+.sector-section.minimized .sector-grid-1row,
+.sector-section.minimized #fp1-analysis-grid,
+.sector-section.minimized #pr-analysis-grid,
+.sector-section.minimized #fp2-analysis-grid,
+.sector-section.minimized #fp3-analysis-grid,
+.sector-section.minimized .progression-grid-unified,
+.sector-section.minimized .fp1-sectors-block,
+.sector-section.minimized .pr-sectors-block,
+.sector-section.minimized .fp2-sectors-block,
+.sector-section.minimized .fp3-sectors-block,
+.sector-section.minimized .spr-sectors-block,
+.sector-section.minimized .rac-sectors-block {
+  display: none !important;
+}
+
+/* 4-Quadrant Sector Times Comparison Section */
+/* RACE PROGRESSION, GAP, PACE DELTA & DENSITY UNIFIED SECTION */
+.progression-grid-unified {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 0.95fr);
+  gap: 14px;
+  width: 100%;
+}
+
+#fp1-analysis-grid,
+#pr-analysis-grid,
+#fp2-analysis-grid,
+#fp3-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.sector-grid-1row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+@media (max-width: 1300px) {
+  .sector-grid-1row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .sector-grid-1row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1680px) {
+  #fp1-analysis-grid,
+  #pr-analysis-grid,
+  #fp2-analysis-grid,
+  #fp3-analysis-grid {
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  #fp1-analysis-grid,
+  #pr-analysis-grid,
+  #fp2-analysis-grid,
+  #fp3-analysis-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.progression-grid-unified.no-pace {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+@media (max-width: 1400px) {
+  .progression-grid-unified {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .progression-grid-unified {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.progression-canvas-container {
+  position: relative;
+  height: 320px;
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* FP1 Analysis & Stints Styling */
+#fp1-tooltip,
+#fp1-heatmap-tooltip,
+#fp1-deg-tooltip,
+#pr-tooltip,
+#pr-heatmap-tooltip,
+#pr-deg-tooltip,
+#fp2-tooltip,
+#fp3-tooltip,
+#fp2-heatmap-tooltip,
+#fp3-heatmap-tooltip,
+#fp2-deg-tooltip,
+#fp3-deg-tooltip {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  z-index: 100;
+  background: #181c24;
+  border: 1px solid #384252;
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+  font-size: 11px;
+  color: #e6edf3;
+  min-width: 180px;
+}
+
+#fp1-tooltip .tt-title,
+#fp1-heatmap-tooltip .tt-title,
+#fp1-deg-tooltip .tt-title,
+#pr-tooltip .tt-title,
+#pr-heatmap-tooltip .tt-title,
+#pr-deg-tooltip .tt-title,
+#fp2-tooltip .tt-title,
+#fp3-tooltip .tt-title,
+#fp2-heatmap-tooltip .tt-title,
+#fp3-heatmap-tooltip .tt-title,
+#fp2-deg-tooltip .tt-title,
+#fp3-deg-tooltip .tt-title {
+  font-weight: 800;
+  font-size: 12px;
+  color: #fff;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #2d3542;
+  padding-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+#fp1-tooltip .tt-row,
+#fp1-heatmap-tooltip .tt-row,
+#fp1-deg-tooltip .tt-row,
+#pr-tooltip .tt-row,
+#pr-heatmap-tooltip .tt-row,
+#pr-deg-tooltip .tt-row,
+#fp2-tooltip .tt-row,
+#fp3-tooltip .tt-row,
+#fp2-heatmap-tooltip .tt-row,
+#fp3-heatmap-tooltip .tt-row,
+#fp2-deg-tooltip .tt-row,
+#fp3-deg-tooltip .tt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 3px;
+  color: #8b949e;
+}
+
+#fp1-tooltip .tt-val,
+#fp1-heatmap-tooltip .tt-val,
+#fp1-deg-tooltip .tt-val,
+#pr-tooltip .tt-val,
+#pr-heatmap-tooltip .tt-val,
+#pr-deg-tooltip .tt-val,
+#fp2-tooltip .tt-val,
+#fp3-tooltip .tt-val,
+#fp2-heatmap-tooltip .tt-val,
+#fp3-heatmap-tooltip .tt-val,
+#fp2-deg-tooltip .tt-val,
+#fp3-deg-tooltip .tt-val {
+  font-weight: 700;
+  color: #f0f6fc;
+}
+
+/* Stat strip for Card 3 (Tyre Degradation) */
+.deg-stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.deg-stat-pill {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 5px;
+  padding: 4px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.deg-stat-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  font-weight: 800;
+  color: #cbd5e1;
+}
+
+.deg-stat-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.deg-stat-val {
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffffff;
+  font-feature-settings: "tnum";
+}
+
+.deg-stat-sub {
+  font-size: 8px;
+  color: #8b949e;
+}
+
+.fp1-toggle-group {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.fp1-toggle-btn {
+  background: transparent;
+  border: none;
+  color: #8b949e;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: inherit;
+  padding: 2px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1.3;
+}
+
+.fp1-toggle-btn:hover {
+  color: #ffffff;
+}
+
+.fp1-toggle-btn.active {
+  background: #8e44ad;
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(142, 68, 173, 0.4);
+}
+
+.sector-section {
+  margin-top: 36px;
+  margin-bottom: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 24px 20px;
+}
+
+.sector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.sector-title {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #eee;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fp1-weather-badge,
+.pr-weather-badge,
+.fp2-weather-badge,
+.fp3-weather-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.sector-subtitle {
+  font-size: 12px;
+  color: var(--text-sub);
+  margin-top: 4px;
+}
+
+.sector-card {
+  background: #24242b;
+  border: 1px solid #33333d;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sector-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ccc;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sector-card-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.badge-t1 { background: rgba(142, 68, 173, 0.25); color: #c39bd3; border: 1px solid #8e44ad; }
+.badge-t2 { background: rgba(211, 84, 0, 0.25); color: #edbb99; border: 1px solid #d35400; }
+.badge-t3 { background: rgba(41, 128, 185, 0.25); color: #aed6f1; border: 1px solid #2980b9; }
+.badge-t4 { background: rgba(22, 160, 133, 0.25); color: #a3e4d7; border: 1px solid #16a085; }
+.sector-canvas-container {
+  position: relative;
+  height: 250px;
+  width: 100%;
+}
+
+/* Sidebar menu (Identical to index.html) */
+
+/* WorldSBK only */
+.sp-header { background: #2980b9; color: #fff; }
+.race1-header, .race2-header { background: #c0392b; color: #fff; }
+.spr-header { background: #d35400; color: #fff; }
+.sbk-sector-table { padding-top: 4px; }
+.progression-grid-unified.sbk-race-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.sbk-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.sbk-note { font-size: 11px; color: var(--text-muted); margin-top: 8px; }
