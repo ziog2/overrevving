@@ -119,16 +119,16 @@ function updateFavoriteHints(gpShort) {
   }
   const favText = 'Comparing favorite riders (★)';
   const topText = 'No favorite riders yet: showing the top 3 · tap ★ next to a name to pick yours';
-  // Sprint / Race of MotoGP, Moto2 and Moto3: the riders come from the Favorites / Top 5 choice (js/event_stats.js)
+  // Races: the riders come from the Favorites / Top 5 choice (js/event_stats.js)
   const top5Text = 'Comparing the top 5', top5Hint = 'No favorite riders yet: showing the top 5 · tap ★ next to a name to pick yours';
   document.querySelectorAll('.sector-subtitle').forEach(el => {
     const txt = el.textContent;
     const start = [favText, topText, top5Text, top5Hint].find(t => txt.startsWith(t));
     if (!start) return;
-    const race = typeof racePickMode === 'function' && el.closest('#spr-progression-section, #rac-progression-section, #sector-section');
+    const race = typeof racePickMode === 'function' && Object.values(RACE_SESSIONS).find(s => el.closest('#' + s.p + '-progression-section'));
     let head = hasFav ? favText : topText;
     if (race) {
-      const list = ev[race.id === 'spr-progression-section' ? 'sprint' : 'race'];
+      const list = ev[race.key];
       const top = racePickMode((Array.isArray(list) ? list : []).map(it => it && it.rider)) === 'top5';
       head = !top ? favText : hasFav ? top5Text : top5Hint;
     }

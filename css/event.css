@@ -467,6 +467,7 @@ main { max-width: 3650px;
 .sector-section.minimized #pr-analysis-grid,
 .sector-section.minimized #fp2-analysis-grid,
 .sector-section.minimized #fp3-analysis-grid,
+.sector-section.minimized #sp-analysis-grid,
 .sector-section.minimized .progression-grid-unified,
 .sector-section.minimized .fp1-sectors-block,
 .sector-section.minimized .pr-sectors-block,
@@ -489,7 +490,8 @@ main { max-width: 3650px;
 #fp1-analysis-grid,
 #pr-analysis-grid,
 #fp2-analysis-grid,
-#fp3-analysis-grid {
+#fp3-analysis-grid,
+#sp-analysis-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
@@ -519,7 +521,8 @@ main { max-width: 3650px;
   #fp1-analysis-grid,
   #pr-analysis-grid,
   #fp2-analysis-grid,
-  #fp3-analysis-grid {
+  #fp3-analysis-grid,
+  #sp-analysis-grid {
     grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
   }
 }
@@ -528,7 +531,8 @@ main { max-width: 3650px;
   #fp1-analysis-grid,
   #pr-analysis-grid,
   #fp2-analysis-grid,
-  #fp3-analysis-grid {
+  #fp3-analysis-grid,
+  #sp-analysis-grid {
     grid-template-columns: 1fr !important;
   }
 }
@@ -566,10 +570,13 @@ main { max-width: 3650px;
 #pr-deg-tooltip,
 #fp2-tooltip,
 #fp3-tooltip,
+#sp-tooltip,
 #fp2-heatmap-tooltip,
 #fp3-heatmap-tooltip,
+#sp-heatmap-tooltip,
 #fp2-deg-tooltip,
-#fp3-deg-tooltip {
+#fp3-deg-tooltip,
+#sp-deg-tooltip {
   position: absolute;
   display: none;
   pointer-events: none;
@@ -592,10 +599,13 @@ main { max-width: 3650px;
 #pr-deg-tooltip .tt-title,
 #fp2-tooltip .tt-title,
 #fp3-tooltip .tt-title,
+#sp-tooltip .tt-title,
 #fp2-heatmap-tooltip .tt-title,
 #fp3-heatmap-tooltip .tt-title,
+#sp-heatmap-tooltip .tt-title,
 #fp2-deg-tooltip .tt-title,
-#fp3-deg-tooltip .tt-title {
+#fp3-deg-tooltip .tt-title,
+#sp-deg-tooltip .tt-title {
   font-weight: 800;
   font-size: 12px;
   color: #fff;
@@ -614,10 +624,13 @@ main { max-width: 3650px;
 #pr-deg-tooltip .tt-row,
 #fp2-tooltip .tt-row,
 #fp3-tooltip .tt-row,
+#sp-tooltip .tt-row,
 #fp2-heatmap-tooltip .tt-row,
 #fp3-heatmap-tooltip .tt-row,
+#sp-heatmap-tooltip .tt-row,
 #fp2-deg-tooltip .tt-row,
-#fp3-deg-tooltip .tt-row {
+#fp3-deg-tooltip .tt-row,
+#sp-deg-tooltip .tt-row {
   display: flex;
   justify-content: space-between;
   gap: 12px;
@@ -633,10 +646,13 @@ main { max-width: 3650px;
 #pr-deg-tooltip .tt-val,
 #fp2-tooltip .tt-val,
 #fp3-tooltip .tt-val,
+#sp-tooltip .tt-val,
 #fp2-heatmap-tooltip .tt-val,
 #fp3-heatmap-tooltip .tt-val,
+#sp-heatmap-tooltip .tt-val,
 #fp2-deg-tooltip .tt-val,
-#fp3-deg-tooltip .tt-val {
+#fp3-deg-tooltip .tt-val,
+#sp-deg-tooltip .tt-val {
   font-weight: 700;
   color: #f0f6fc;
 }
@@ -817,7 +833,3 @@ main { max-width: 3650px;
 .sp-header { background: #2980b9; color: #fff; }
 .race1-header, .race2-header { background: #c0392b; color: #fff; }
 .spr-header { background: #d35400; color: #fff; }
-.sbk-sector-table { padding-top: 4px; }
-.progression-grid-unified.sbk-race-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.sbk-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
-.sbk-note { font-size: 11px; color: var(--text-muted); margin-top: 8px; }

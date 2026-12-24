@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
 Overrevving - season and Grand Prix commentary written by an AI model, for motogp.html,
-category.html and the MotoGP / Moto2 / Moto3 event pages.
+category.html and the MotoGP / Moto2 / Moto3 / WorldSBK event pages.
 
 Writes data/commentary/<year>/<category>.json:
   general   {round, version, hash, text}        the championship as a whole
   riders    name -> {the same}            one short text per rider: the page shows those of the
                                        visitor's favourite riders
 Writes data/commentary/gp/<year>/<class>/<GP>.json:
-  sessions  sprint | race -> {the same}   a short text on the Sprint and one on the race, from the
+  sessions  sprint | race -> {the same}   a short text on the Sprint and one on the race (WorldSBK:
+                                       race1 | spr | race2, <GP> = code of the round), from the
                                        numbers of build_round_files.js (index.json lists the GPs)
 The favourites are known only to the visitor's browser and an API key cannot go in a public
 page, so every text is written here once and the page picks the ones it needs.
@@ -79,7 +80,8 @@ CHECKER = (
     "every text is right."
 )
 
-GP_CLASSES = ("motogp", "moto2", "moto3")
+GP_CLASSES = ("motogp", "moto2", "moto3", "sbk")
+GP_SESSIONS = {"sprint": "Sprint", "race": "race", "race1": "Race 1", "spr": "Superpole Race", "race2": "Race 2"}
 GP_SYSTEM = (
     "You write short race reports in English for a motorcycle racing statistics site. The readers already see the "
     "classification: explain how the race went. Use ONLY the facts given: no outside knowledge (nationality, home race, "
@@ -412,15 +414,19 @@ def gp_facts(doc, sess):
     home = sorted((r for r in riders if isinstance(r.get("pos"), int)), key=lambda r: r["pos"])
     if len(home) < 3 or not home[0].get("avgPace"):
         return None
-    name = "Sprint" if sess == "sprint" else "race"
+    name = GP_SESSIONS[sess]
     win, second, third = home[:3]
 
     def start(r):
         return "from pole position" if r.get("grid") == 1 else f"from {r['grid']} on the grid" if r.get("grid") else ""
 
-    out = [f"{win['rider']} won the {name} {start(win)}".strip() + (f", {k['margin']:.3f} seconds ahead of {second['rider']}" if k.get("margin") is not None else ""),
+    out = [f"{win['rider']} won {name if name[-1].isdigit() else 'the ' + name} {start(win)}".strip() + (f", {k['margin']:.3f} seconds ahead of {second['rider']}" if k.get("margin") is not None else ""),
            f"Second: {second['rider']} {start(second)}".strip(), f"Third: {third['rider']} {start(third)}".strip(), f"Distance: {k['laps']} laps"]
-    chart = (((g.get("EVENT_LAP_CHARTS_DATA") or {}).get("SPR" if sess == "sprint" else "RAC") or {}).get(gp) or {}).get("riders") or {}
+    if doc.get("cls") == "sbk":
+        chart = ((g.get("EVENT_RACE_CHART_DATA") or {}).get(gp) or {}).get(sess) or {}
+    else:
+        chart = ((g.get("EVENT_LAP_CHARTS_DATA") or {}).get("SPR" if sess == "sprint" else "RAC") or {}).get(gp) or {}
+    chart = chart.get("riders") or {}
     led = []
     for i in range(k["laps"] or 0):
         first = next((n for n, pos in chart.items() if i < len(pos) and pos[i] == 1), None)
@@ -459,7 +465,7 @@ def update_gp(cat, year, path):
     """The texts of one Grand Prix that are missing or out of date."""
     src = read(path) or {}
     gp = src.get("short")
-    facts_of = {s: f for s in ("sprint", "race") if (f := gp_facts(src, s))}
+    facts_of = {s: f for s in GP_SESSIONS if (f := gp_facts(src, s))}
     folder = os.path.join(DATA, "commentary", "gp", str(year), cat)
     target = os.path.join(folder, f"{gp}.json")
     doc = read(target) or {"season": year, "category": cat, "gp": gp, "sessions": {}}
@@ -468,7 +474,8 @@ def update_gp(cat, year, path):
         todo = [s for s, f in facts_of.items() if due(doc["sessions"].get(s), digest(f))]
         if not todo:
             return
-        name = next((r.get("name") for r in calendar_io.load_calendar(year).get("motogp_rounds", []) if r.get("short") == gp), gp)
+        name = ((src["globals"].get("EVENT_SBK_INFO") or {}).get(gp) or {}).get("name") or next(
+            (r.get("name") for r in calendar_io.load_calendar(year).get("motogp_rounds", []) if r.get("short") == gp), gp)
         title = f"{LABELS[cat]} {name} {year}"
         listed = "\n\n".join(f"[{s}]\n{facts_of[s]}" for s in todo)
         out = ask(f"{title}. Facts of each session:\n{listed}\n\nFor each session write 45 to 70 words on how it went."
@@ -486,11 +493,13 @@ def update_gp(cat, year, path):
             f.write("\n")
 
 
-def gp_jobs(year):
-    """(class, year, GP file) of a season, latest round first and the three classes together."""
-    rounds = [r["short"] for r in calendar_io.load_calendar(year).get("motogp_rounds", [])]
-    return [(c, year, p) for short in reversed(rounds) for c in GP_CLASSES
-            if os.path.exists(p := os.path.join(DATA, "rounds", str(year), c, f"{short}.json"))]
+def gp_jobs(year, classes=GP_CLASSES):
+    """(class, year, GP file) of a season, latest round first and the MotoGP classes together."""
+    cal = calendar_io.load_calendar(year)
+    gps = [(r["short"], c) for r in reversed(cal.get("motogp_rounds", [])) for c in classes if c != "sbk"]
+    if "sbk" in classes:
+        gps += [(r["code"], "sbk") for r in reversed((cal.get("series") or {}).get("sbk", [])) if r.get("code")]
+    return [(c, year, p) for short, c in gps if os.path.exists(p := os.path.join(DATA, "rounds", str(year), c, f"{short}.json"))]
 
 
 def write_gp_indexes(years):

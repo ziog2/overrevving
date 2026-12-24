@@ -25,6 +25,7 @@ Practice runs (stints) are split at the pit stops and classified as race pace,
 time attack or other by js/stint_classifier.js (the same code as the MotoGP
 pages), through node.
 """
+import glob
 import io
 import json
 import os
@@ -38,6 +39,7 @@ import pypdf
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calendar_io  # noqa: E402
+from build_season_stats import make_of  # noqa: E402
 from update_series import (  # noqa: E402
     SBK_API, RACE_POINTS, SPRINT_POINTS, http, included_map, rel_id, title_name, sbk_clock, ms_to_time,
 )
@@ -55,6 +57,7 @@ SESSIONS = [
 ]
 PRACTICE = {"fp1": "FP1", "fp2": "FP2", "fp3": "FP3", "sp": "SP"}
 RACES = {"race1": RACE_POINTS, "spr": SPRINT_POINTS, "race2": RACE_POINTS}
+NO_TIME_MS = 600 * 60000  # the API gives 10000'39.999 to riders without a time
 UA = {"User-Agent": "Mozilla/5.0 (compatible; overrevving-updater/1.0; +https://overrevving.it)"}
 
 
@@ -247,50 +250,20 @@ def race_data(laps_by_rider, results):
     return laps_out, {"totalLaps": total, "riders": positions, "gaps": gaps}
 
 
-def race_stats(key, laps, chart, results, sp_grid):
-    """Numbers for the race insight tiles and the database."""
-    rows = []
-    best_lap = top_speed = None
+def fix_race_times(results, laps):
+    """Race stopped and restarted: the total times of the API do not match the order of arrival (2026 FRA
+    Race 2: the third 1.3 s "ahead" of the winner). The laps of the PDF give the times of the official
+    classification. True if the times were replaced."""
+    total = {n: round(sum(l["sec"] for l in ls) * 1000) for n, ls in laps.items() if ls}
+    win = next((r for r in results if r.get("pos") == 1), None)
+    if not win or not win.get("time_ms") or len(laps.get(win["rider"], [])) != win.get("laps"):
+        return False
+    if abs(total[win["rider"]] - win["time_ms"]) <= 1000:
+        return False
     for r in results:
-        name = r["rider"]
-        lr = [l for l in laps.get(name, []) if l.get("sec")]
-        clean = [l["sec"] for l in lr if l["lap"] > 1 and not l.get("pit")]
-        if clean:
-            clean_sorted = sorted(clean)
-            med = clean_sorted[len(clean_sorted) // 2]
-            clean = [s for s in clean if s <= med * 1.07]
-        avg = round(sum(clean) / len(clean), 3) if clean else None
-        std = round((sum((s - avg) ** 2 for s in clean) / len(clean)) ** 0.5, 3) if clean and len(clean) > 1 else None
-        bl = min((l for l in lr if not l.get("cancelled")), key=lambda l: l["sec"], default=None)
-        ts = max((l for l in lr if l.get("speed") and l["lap"] > 1), key=lambda l: l["speed"], default=None)
-        grid = sp_grid.get(name)
-        pos = r.get("pos")
-        rows.append({
-            "rider": name, "team": r.get("team"), "pos": pos, "grid": grid,
-            "gained": (grid - pos) if (grid and pos) else None,
-            "bestLap": bl["sec"] if bl else None, "bestLapNo": bl["lap"] if bl else None,
-            "topSpeed": ts["speed"] if ts else None, "topSpeedLap": ts["lap"] if ts else None,
-            "avgPace": avg, "paceStd": std, "laps": len(lr), "pts": r.get("pts"),
-        })
-        if bl and (best_lap is None or bl["sec"] < best_lap["sec"]):
-            best_lap = {"rider": name, "sec": bl["sec"], "lap": bl["lap"]}
-        if ts and (top_speed is None or ts["speed"] > top_speed["kmh"]):
-            top_speed = {"rider": name, "kmh": ts["speed"], "lap": ts["lap"]}
-    classified = [r for r in results if r.get("pos")]
-    margin = None
-    if len(classified) > 1 and classified[0].get("time_ms") and classified[1].get("time_ms"):
-        margin = round((classified[1]["time_ms"] - classified[0]["time_ms"]) / 1000, 3)
-    gainers = [x for x in rows if x["gained"] is not None]
-    most = max(gainers, key=lambda x: x["gained"], default=None)
-    kpi = {
-        "winner": classified[0]["rider"] if classified else None,
-        "laps": chart.get("totalLaps"), "margin": margin,
-        "fastestLap": best_lap, "topSpeed": top_speed,
-        "mostGained": ({"rider": most["rider"], "gained": most["gained"], "grid": most["grid"], "pos": most["pos"]}
-                       if most and most["gained"] > 0 else None),
-        "starters": len(results), "finishers": len(classified),
-    }
-    return {"kpi": kpi, "riders": rows}
+        r["time_ms"] = total.get(r["rider"])
+        r["time"] = ms_to_time(r["time_ms"]) if r is win else None
+    return True
 
 
 # ---- API --------------------------------------------------------------------
@@ -317,6 +290,7 @@ def session_results(year, code, sid, key, laps_total):
             "rider": title_name(rider.get("name"), rider.get("surname")),
             "nat": rider.get("country_iso"),
             "team": team.get("name"),
+            "manufacturer": make_of("sbk", {}, team.get("name")),
             "laps": at.get("laps"),
             "status": at.get("status"),
             "top_speed": at.get("speed"),
@@ -422,27 +396,14 @@ def build_round(year, rnd, old):
             g[f"EVENT_{PRACTICE[key]}_SECTORS_DATA"][code] = se
         elif key in RACES:
             laps, chart = race_data(laps_by_rider, results)
+            if fix_race_times(results, laps):
+                g["SESSION_INFO_DATA"][code][key]["timesFromLaps"] = True
             g["EVENT_RACE_LAPS_DATA"][code][key] = laps
             g["EVENT_RACE_CHART_DATA"][code][key] = chart
         elif key == "wup":
             pass  # results only
         done.add(key)
         print(f"SBK {year} {code} {key}: {len(results)} piloti, {sum(len(r['laps']) for r in parsed)} giri")
-    # Superpole = starting grid of Race 1 and Race 2 (the Superpole Race is on the same grid).
-    sp_grid = {r["rider"]: r["pos"] for r in static.get("sp", []) if r.get("pos")}
-    spr_grid = sp_grid
-    for key in RACES:
-        if key in static and key in g["EVENT_RACE_LAPS_DATA"][code]:
-            grid = sp_grid if key != "race2" else {}
-            if key == "race2":
-                # Race 2: grid = Superpole for places 10+, Superpole Race result for 1-9.
-                spr = {r["rider"]: r["pos"] for r in static.get("spr", []) if r.get("pos") and r["pos"] <= 9}
-                ordered = sorted(spr, key=lambda n: spr[n]) + [n for n in sorted(sp_grid, key=lambda n: sp_grid[n]) if n not in spr]
-                grid = {n: i + 1 for i, n in enumerate(ordered)} if spr else sp_grid
-            g["EVENT_STATS_DATA"][code][key] = race_stats(key, g["EVENT_RACE_LAPS_DATA"][code][key],
-                                                          g["EVENT_RACE_CHART_DATA"][code][key], static[key], grid)
-            g["EVENT_STATS_DATA"][code][key]["grid"] = grid
-    _ = spr_grid
     all_keys = [k for _, k in SESSIONS if k in sessions]
     complete = a.get("status") == "FINISHED" and bool(all_keys) and all(k in done for k in all_keys)
     return {"year": year, "cls": "sbk", "short": code, "version": SBK_EVENTS_VERSION, "roundStatus": a.get("status"),
@@ -479,6 +440,62 @@ for (const file of process.argv.slice(1)) {
         subprocess.run(["node", "-e", js, *paths], check=True, cwd=BASE_DIR)
     except Exception as e:  # noqa: BLE001
         print("SBK: classificazione stint non riuscita", e)
+
+
+def round_stats():
+    """Key numbers, grid, pace, ideal laps and manufacturers of every session (EVENT_STATS_DATA and
+    EVENT_PRACTICE_STATS_DATA): the same code as MotoGP, in build_round_files.js."""
+    subprocess.run(["node", os.path.join(BASE_DIR, ".github", "scripts", "build_round_files.js"), "--sbk"], check=True, cwd=BASE_DIR)
+
+
+def sync_race_times(year):
+    """The race times corrected by fix_race_times, also in data/sbk/results_<year>.json (written by
+    update_series.py, which has no lap times)."""
+    path = os.path.join(BASE_DIR, "data", "sbk", f"results_{year}.json")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    doc = json.loads(text)
+    for code, rnd in (doc.get("rounds") or {}).items():
+        rpath = os.path.join(ROOT_DIR, str(year), "sbk", f"{code}.json")
+        if not os.path.exists(rpath):
+            continue
+        with open(rpath, encoding="utf-8") as f:
+            g = json.load(f)["globals"]
+        for key, race in (rnd.get("races") or {}).items():
+            if not g["SESSION_INFO_DATA"][code].get(key, {}).get("timesFromLaps"):
+                continue
+            right = {r["number"]: r for r in g["STATIC_EVENT_DATA"][code].get(key, [])}
+            for r in race.get("rows") or []:
+                if r.get("number") in right:
+                    r["time_ms"], r["time"] = (right[r["number"]][k] for k in ("time_ms", "time"))
+    new = json.dumps(doc, ensure_ascii=False)
+    if new.strip() != text.strip():
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(new + ("\n" if text.endswith("\n") else ""))
+
+
+def repair_stored():
+    """--repair: brings the rounds already stored (every season) to what build_round writes now, without downloads."""
+    for path in sorted(glob.glob(os.path.join(ROOT_DIR, "*", "sbk", "*.json"))):
+        if os.path.basename(path) == "index.json":
+            continue
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        doc = json.loads(text)
+        g, code = doc["globals"], doc["short"]
+        for key, rows in g["STATIC_EVENT_DATA"][code].items():
+            for r in rows:
+                r["manufacturer"] = make_of("sbk", {}, r.get("team"))
+                if (r.get("time_ms") or 0) >= NO_TIME_MS:
+                    r["time"] = r["time_ms"] = None
+            if key in RACES and fix_race_times(rows, g["EVENT_RACE_LAPS_DATA"][code].get(key, {})):
+                g["SESSION_INFO_DATA"][code][key]["timesFromLaps"] = True
+        new = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
+        if new != text:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(new)
 
 
 def rome_now():
@@ -537,9 +554,18 @@ def update_year(year):
 
 
 def main():
+    if "--repair" in sys.argv:
+        repair_stored()
+        round_stats()
+        for y in sorted(d for d in os.listdir(ROOT_DIR) if d.isdigit()):
+            sync_race_times(y)
+        return
     years = [int(y) for y in sys.argv[1:]] or [calendar_io.series_season("sbk")]
     for y in years:
         update_year(y)
+    round_stats()
+    for y in years:
+        sync_race_times(y)
 
 
 if __name__ == "__main__":

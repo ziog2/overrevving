@@ -218,12 +218,12 @@ function computeSessionStats(cls, results, grid, laps, lapChart, weather) {
   Object.entries((lapChart && lapChart.riders) || {}).forEach(([k, v]) => { chartBy[normName(k)] = v; });
   const riders = results.map(r => {
     const key = normName(r.rider);
-    const t = teams[key] || {};
-    const rl = (lapsBy[key] || []).map(l => ({ lap: l.lap, sec: lapSec(l.time), speed: typeof l.speed === 'number' ? l.speed : null })).filter(l => l.sec > 0);
+    const t = teams[key] || (cls === 'sbk' ? { team: r.team, manufacturer: r.manufacturer, number: String(r.number || '') } : {});
+    const rl = (lapsBy[key] || []).map(l => ({ lap: l.lap, sec: lapSec(l.time), speed: typeof l.speed === 'number' ? l.speed : null, cancelled: l.cancelled })).filter(l => l.sec > 0);
     let best = null, top = null;
     rl.forEach(l => {
-      if (l.lap > 1 && (!best || l.sec < best.sec)) best = l;
-      if (l.speed && (!top || l.speed > top.speed)) top = l;
+      if (l.lap > 1 && !l.cancelled && (!best || l.sec < best.sec)) best = l;
+      if (l.speed && (l.lap > 1 || cls !== 'sbk') && (!top || l.speed > top.speed)) top = l;
     });
     // Clean laps: no lap 1, no last lap, nothing slower than 107% of the rider's median.
     const lastLap = rl.length ? Math.max(...rl.map(l => l.lap)) : 0;
@@ -416,7 +416,7 @@ function addIdealLaps(stats, lapsByRider) {
   if (!stats || !lapsByRider) return;
   const by = {};
   Object.entries(lapsByRider).forEach(([k, v]) => {
-    by[normName(k)] = (v || []).filter(l => l && l.lap > 1).map(l => ({ ...l, sec: lapSec(l.time) }));
+    by[normName(k)] = (v || []).filter(l => l && l.lap > 1 && !l.cancelled).map(l => ({ ...l, sec: lapSec(l.time) }));
   });
   const floor = sectorFloor(Object.values(by));
   // Laps with a stop in the middle (crash, red flag) are no lap times either
@@ -453,7 +453,7 @@ function practiceStats(results, sectors, weather) {
   if (!list.length) return null;
   const by = {};
   Object.entries(sectors || {}).forEach(([k, v]) => { by[normName(k)] = v; });
-  const flying = d => ((d && d.runs) || []).flatMap(run => run.laps || []).filter(l => !l.pit && l.sec > 0 && l.sec < 240);
+  const flying = d => ((d && d.runs) || []).flatMap(run => run.laps || []).filter(l => !l.pit && !l.cancelled && l.sec > 0 && l.sec < 240);
   const floor = sectorFloor(Object.values(by).map(flying));
   const riders = list.map(r => {
     const runs = (by[normName(r.rider)] || {}).runs || [];
@@ -461,7 +461,7 @@ function practiceStats(results, sectors, weather) {
     const speeds = runs.flatMap(run => (run.laps || []).slice(1)).map(l => l.speed).filter(v => isNum(v) && v > 0);
     return {
       rider: r.rider, pos: isNum(r.pos) ? r.pos : null, laps: r.laps || 0, bestLap: r3(totalSec(r.time)),
-      ...(bestSectors(flying(by[normName(r.rider)]), floor) || {}), ...(speeds.length ? { topSpeed: Math.max(...speeds) } : {}),
+      ...(bestSectors(flying(by[normName(r.rider)]), floor) || {}), ...(speeds.length ? { topSpeed: Math.max(...speeds) } : r.top_speed > 0 ? { topSpeed: r.top_speed } : {}),
     };
   });
   const timed = riders.filter(r => r.bestLap > 0).sort((a, b) => a.bestLap - b.bestLap);
@@ -497,6 +497,53 @@ function addPracticeStats(data, short) {
   if (Object.keys(out).length) data.EVENT_PRACTICE_STATS_DATA = { [short]: out };
 }
 
+// 6. WorldSBK (files written by update_sbk_events.py): the same numbers for Race 1, Superpole Race,
+//    Race 2 and every other session. "--sbk" does only this and is called by that script.
+const SBK_STATUS = { Classified: 'INSTND', Retired: 'OUTSTND', 'Not Started': 'NOTSTARTED' };
+function addSbkStats(data, short) {
+  const st = (data.STATIC_EVENT_DATA && data.STATIC_EVENT_DATA[short]) || {};
+  const laps = (data.EVENT_RACE_LAPS_DATA && data.EVENT_RACE_LAPS_DATA[short]) || {};
+  const charts = (data.EVENT_RACE_CHART_DATA && data.EVENT_RACE_CHART_DATA[short]) || {};
+  // Superpole = grid of Race 1 and of the Superpole Race. Race 2: the first nine of the
+  // Superpole Race, then the others in Superpole order.
+  const grid = (st.sp || []).filter(r => isNum(r.pos));
+  const first9 = (st.spr || []).filter(r => isNum(r.pos) && r.pos <= 9).sort((a, b) => a.pos - b.pos);
+  const ahead = new Set(first9.map(r => r.rider));
+  const grid2 = first9.length ? first9.concat(grid.filter(r => !ahead.has(r.rider))).map((r, i) => ({ rider: r.rider, pos: i + 1 })) : grid;
+  const races = {}, practice = {};
+  for (const [key, g] of [['race1', grid], ['spr', grid], ['race2', grid2]]) {
+    const rows = (st[key] || []).map(r => ({ ...r, status: SBK_STATUS[r.status] || r.status, time: r.time_ms ? `${Math.floor(r.time_ms / 60000)}:${(r.time_ms % 60000 / 1000).toFixed(3).padStart(6, '0')}` : '' }));
+    const stats = computeSessionStats('sbk', rows, g, laps[key], charts[key], '');
+    if (!stats) continue;
+    addIdealLaps(stats, laps[key]);
+    races[key] = stats;
+  }
+  for (const s of ['fp1', 'fp2', 'fp3', 'sp', 'wup']) {
+    const sec = data[`EVENT_${s.toUpperCase()}_SECTORS_DATA`];
+    const stats = practiceStats((st[s] || []).map(r => ({ ...r, time: String(r.time || '').replace("'", ':') })), sec && sec[short], '');
+    if (stats) practice[s] = stats;
+  }
+  data.EVENT_STATS_DATA = { [short]: races };
+  data.EVENT_PRACTICE_STATS_DATA = { [short]: practice };
+}
+function writeSbkStats() {
+  const base = path.join(ROOT, 'data', 'rounds');
+  let n = 0;
+  for (const year of fs.readdirSync(base)) {
+    const dir = path.join(base, year, 'sbk');
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir)) {
+      const file = path.join(dir, f), text = fs.readFileSync(file, 'utf8'), doc = JSON.parse(text);
+      if (f === 'index.json') doc.globals = [...new Set([...doc.globals, 'EVENT_STATS_DATA', 'EVENT_PRACTICE_STATS_DATA'])].sort();
+      else addSbkStats(doc.globals, doc.short);
+      if (JSON.stringify(JSON.parse(text)) === JSON.stringify(doc)) continue;
+      fs.writeFileSync(file, JSON.stringify(doc));
+      n++;
+    }
+  }
+  return n;
+}
+
 // Time of the last real change of a GP file (Rome time, like the other "_updated"
 // fields), shown on the event page. Kept as is when the data did not change.
 function romeNow() {
@@ -515,6 +562,11 @@ function writeRoundFile(file, obj) {
 }
 
 let written = 0;
+
+if (process.argv.includes('--sbk')) {
+  console.log(`WorldSBK: numbers updated in ${writeSbkStats()} files`);
+  process.exit(0);
+}
 
 // "--stats-only": adds the numbers of point 5 to the GP files already written, of every
 // season (the past ones have no working copy in js/). "updated" stays as it is.
