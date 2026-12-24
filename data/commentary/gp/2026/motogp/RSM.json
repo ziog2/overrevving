@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "RSM",
+ "sessions": {
+  "sprint": {
+   "round": "RSM",
+   "version": 5,
+   "hash": "11a404d0d15d",
+   "text": "The sprint was run over 13 laps on a dry circuit. Marc Marquez started from 2, led every lap and won, finishing 1.068 seconds clear of Marco Bezzecchi, who had pole position and claimed second. Jorge Martin, starting from 5, completed the podium in third. Brad Binder produced the best recovery, while Fabio Quartararo recorded the biggest drop."
+  },
+  "race": {
+   "round": "RSM",
+   "version": 5,
+   "hash": "e90b4a350ec3",
+   "text": "The race lasted 27 laps on a dry surface. Marc Marquez started from 2 and claimed victory, finishing 0.657 seconds ahead of Alex Marquez, who began from 9 and posted the best average race pace. Pedro Acosta, from 7, completed the podium. Marco Bezzecchi, on pole, did not finish. Toprak Razgatlioglu achieved the best recovery, while Franco Morbidelli suffered the biggest drop among finishers."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:13:37Z"
+}

@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "AUT",
+ "sessions": {
+  "sprint": {
+   "round": "AUT",
+   "version": 5,
+   "hash": "0ec32119600a",
+   "text": "Jorge Martin won the sprint from pole, 1.026 seconds ahead of Marc Marquez. Marc Marquez started second and finished runner-up, while Marco Bezzecchi took third from fourth on the grid. The 14-lap sprint saw Pedro Acosta lead early before Jorge Martin assumed control. Pedro Acosta set the fastest lap of 1'28.603. Enea Bastianini rose six places from seventeenth to eleventh. The track was dry."
+  },
+  "race": {
+   "round": "AUT",
+   "version": 5,
+   "hash": "58f13a9ea332",
+   "text": "Pedro Acosta won from third on the grid, 1.017 seconds ahead of Jorge Martin. Jorge Martin started from pole and finished second, while Marco Bezzecchi took third from fourth. The 28-lap race began with Jorge Martin leading before Pedro Acosta assumed control. Pedro Acosta set the fastest lap of 1'29.533. Enea Bastianini improved six places from seventeenth to eleventh. Fabio Quartararo dropped from ninth to seventeenth. The track was dry."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:11:47Z"
+}

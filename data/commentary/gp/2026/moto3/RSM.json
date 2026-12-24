@@ -1,0 +1,17 @@
+{
+ "season": 2026,
+ "category": "moto3",
+ "gp": "RSM",
+ "sessions": {
+  "race": {
+   "version": 5,
+   "round": "RSM",
+   "text": "",
+   "tries": 1,
+   "failed": "cf68c9212502",
+   "error": "Maximo Quiles turned the start from fifth on the grid into a win, finishing just 0.021 seconds ahead of pole-sitter David Almane."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:15:09Z"
+}

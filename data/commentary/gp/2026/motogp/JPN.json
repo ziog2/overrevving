@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "JPN",
+ "sessions": {
+  "sprint": {
+   "round": "JPN",
+   "version": 5,
+   "hash": "ce481d714ed6",
+   "text": "Marc Marquez took the sprint victory, starting from second on the grid and leading all 12 laps. He finished 2.754 seconds ahead of Diogo Moreira, who started ninth, while pole-sitter Jorge Martin ended third. Marquez set the fastest lap of 1'43.471 on lap nine. The dry track saw Fermin Aldeguer climb to tenth from eighteenth."
+  },
+  "race": {
+   "round": "JPN",
+   "version": 5,
+   "hash": "de771ada4451",
+   "text": "Marc Marquez claimed the race win, starting from second on the grid and finishing 1.363 seconds ahead of pole-sitter Jorge Martin. Martin completed the podium in second, while Marco Bezzecchi, who began fourth, took third. The dry event covered 24 laps, with Marquez posting the best average pace. Fermin Aldeguer improved to ninth from eighteenth."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:10:14Z"
+}
