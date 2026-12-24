@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto3",
+ "gp": "QAT",
+ "sessions": {
+  "race": {
+   "round": "QAT",
+   "version": 5,
+   "hash": "f4ef6857c890",
+   "text": "David Almansa won the race, finishing 2.516 seconds ahead of Adrian Fernandez. Almansa started second and led every lap, also setting the fastest lap of 2'03.249 on lap two. Maximo Quiles started from pole and took third. Joel Kelso recovered from fourteenth to sixth, gaining eight places, while Brian Uriarte fell from third to fourteenth. The dry track saw Joel Esteban retire."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:04:45Z"
+}
