@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "ITA",
+ "sessions": {
+  "sprint": {
+   "round": "ITA",
+   "version": 5,
+   "hash": "f73fce7a66de",
+   "text": "Raul Fernandez captured the sprint, starting from second and staying ahead for all 11 laps. He finished 1.289 seconds clear of Jorge Martin, who had begun from third, while Fabio Di Giannantonio took third from seventh. Marco Bezzecchi started on pole and ended fourth. The fastest lap was 1'44.712. Ai Ogura climbed from 13 on the grid to eight, the best recovery. The track was dry."
+  },
+  "race": {
+   "round": "ITA",
+   "version": 5,
+   "hash": "5004a051dcf2",
+   "text": "Marco Bezzecchi turned pole into victory, holding the lead for most of the 23 laps and finishing 3.559 seconds ahead of Jorge Martin, who started from third. Francesco Bagnaia secured third from sixth and set the fastest lap of 1'45.470. Ai Ogura delivered the best recovery, moving from 13 on the grid to fourth. The race ran on a dry surface."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:26:51Z"
+}

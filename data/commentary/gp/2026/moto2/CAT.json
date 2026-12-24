@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto2",
+ "gp": "CAT",
+ "sessions": {
+  "race": {
+   "round": "CAT",
+   "version": 5,
+   "hash": "d9930fc55337",
+   "text": "Manuel Gonzalez won the race, starting from 3 on the grid and beating Celestino Vietti by 0.203 seconds. Vietti, who started from pole, led from lap 1 until Gonzalez took over at lap 19. Izan Guevara completed the podium in third. Collin Veijer, a top-12 starter, did not finish. The track was dry."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:29:27Z"
+}

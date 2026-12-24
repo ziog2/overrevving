@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "CAT",
+ "sessions": {
+  "sprint": {
+   "round": "CAT",
+   "version": 5,
+   "hash": "94d5d1e2b7f5",
+   "text": "Alex Marquez took the Sprint win starting from 3 on the grid, edging Pedro Acosta by 0.041 seconds. The dry track saw 12 laps fought, with the fastest lap set by Marquez at 1'39.209. Pedro Acosta led early before Marquez seized the lead and held it to the finish."
+  },
+  "race": {
+   "round": "CAT",
+   "version": 5,
+   "hash": "b4b383306a11",
+   "text": "Fabio Di Giannantonio claimed victory after starting from 6 on the grid, finishing 1.466 seconds ahead of Fermin Aldeguer. The dry race covered 12 laps, with Di Giannantonio setting the fastest lap at 1'39.736. Pedro Acosta led early but retired, while Aldeguer rose to second and Francesco Bagnaia completed the podium."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:28:24Z"
+}

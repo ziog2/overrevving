@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto3",
+ "gp": "HUN",
+ "sessions": {
+  "race": {
+   "round": "HUN",
+   "version": 5,
+   "hash": "c520697352fe",
+   "text": "Maximo Quiles won after starting second, beating pole-sitter David Almansa by 3.147 seconds. Over the 19-lap distance Almansa led early before Quiles took the lead and kept it to the finish. Almansa recorded the fastest lap on lap 12. Alvaro Carpe rose from 18 on the grid to third, a gain of 15 places. Veda Pratama fell back, and Valentin Perrone did not finish."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:26:18Z"
+}
