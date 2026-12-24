@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "ARA",
+ "sessions": {
+  "sprint": {
+   "round": "ARA",
+   "version": 5,
+   "hash": "1707206d5ac0",
+   "text": "Marc Marquez took the sprint victory after starting from 2 on the grid, finishing 1.140 seconds ahead of brother Alex Marquez. The eleven-lap sprint saw Marquez lead every circuit lap and set the fastest lap of 1'46.486 on lap three. Toprak Razgatlioglu achieved the best recovery, gaining eight places."
+  },
+  "race": {
+   "round": "ARA",
+   "version": 5,
+   "hash": "f5100f2fe906",
+   "text": "Marc Marquez won the Grand Prix after starting from 2 on the grid, beating Pedro Acosta by 1.754 seconds. Over twenty-three laps Marquez took the lead from lap six and posted the fastest lap of 1'46.736 on lap fourteen. Enea Bastianini recorded the best recovery, climbing eight places, while Johann Zarco dropped from the top ten to fifteenth."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:16:45Z"
+}

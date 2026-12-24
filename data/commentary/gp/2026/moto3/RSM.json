@@ -4,14 +4,12 @@
  "gp": "RSM",
  "sessions": {
   "race": {
-   "version": 5,
    "round": "RSM",
-   "text": "",
-   "tries": 1,
-   "failed": "cf68c9212502",
-   "error": "Maximo Quiles turned the start from fifth on the grid into a win, finishing just 0.021 seconds ahead of pole-sitter David Almane."
+   "version": 5,
+   "hash": "cf68c9212502",
+   "text": "Maximo Quiles started from 5 on the grid and claimed victory after 20 laps, beating David Almansa by 0.021 seconds. Almansa had led from the start until Quiles seized the lead on the final lap. Quiles also set the fastest lap on lap 15. David Gonzalez made the best recovery, climbing many places from his start."
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-24T23:15:09Z"
+ "updated": "2026-12-24T23:16:15Z"
 }
