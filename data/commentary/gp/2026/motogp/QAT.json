@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "QAT",
+ "sessions": {
+  "sprint": {
+   "round": "QAT",
+   "version": 5,
+   "hash": "7414752a2dca",
+   "text": "Marc Marquez won the sprint, starting second and leading every lap of the 10-lap dry race. He finished 0.862 seconds ahead of Fabio Di Giannantonio, who had started third. Jorge Martin recovered from 11 on the grid to take third place. Marco Bezzecchi, on pole, did not finish. Marc set the fastest lap, 1'52.218 on lap 7, and posted the best average pace."
+  },
+  "race": {
+   "round": "QAT",
+   "version": 5,
+   "hash": "af0d17cb800e",
+   "text": "Marco Bezzecchi claimed victory, staying ahead for the whole dry race. He finished 3.083 seconds clear of Marc Marquez, who also recorded the fastest lap of 1'52.558 on lap thirteen. Enea Bastianini moved up five places to end in the points. The event spanned twenty-two laps and Brad Binder retired."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T12:52:05Z"
+}

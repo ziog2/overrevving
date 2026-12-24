@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto2",
+ "gp": "QAT",
+ "sessions": {
+  "race": {
+   "round": "QAT",
+   "version": 5,
+   "hash": "f97ed0935575",
+   "text": "Daniel Holgado took the win after moving up from third on the grid, finishing 2.265 seconds ahead of Ivan Ortola. Ortola, who started from the back half of the grid, claimed the fastest lap of 1'56.488 on lap 5 and climbed 12 places to second. Alex Escrig, pole sitter, ended third. The dry race covered 18 laps. Izan Guevara was the only early retiree among the first twelve starters."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T12:53:30Z"
+}

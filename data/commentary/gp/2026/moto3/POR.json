@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto3",
+ "gp": "POR",
+ "sessions": {
+  "race": {
+   "round": "POR",
+   "version": 5,
+   "hash": "a14cc7502b15",
+   "text": "Maximo Quiles took the win after starting from 7 on the grid, beating Rico Salmela by 0.457 seconds. Salmela had started from 6 and finished second, while Adrian Fernandez moved up from 14 to claim third. The wet race covered 12 laps. Pole-sitter David Almansa ended in fourth place."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T12:50:44Z"
+}
