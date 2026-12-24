@@ -7,6 +7,9 @@ on:
   workflow_run:
     workflows: ['Aggiorna classifiche Motorsport ed Eventi']
     types: [completed]
+  # Nei giorni senza gare l'aggiornamento dei dati gira poco: così si usa comunque la quota gratuita
+  schedule:
+    - cron: '23 1,7,13,19 * * *'
   workflow_dispatch:
 
 concurrency:

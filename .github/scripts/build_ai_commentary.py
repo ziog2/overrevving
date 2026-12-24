@@ -65,7 +65,8 @@ SYSTEM = (
     "age, experience, injuries, transfers) and no causes that are not in the facts. When you compare riders, keep the "
     "comparison exactly as the facts state it. Never calculate new numbers: every figure you write must appear in the "
     "facts, as digits. At most four figures per text. A race 'without points' was "
-    "ridden and finished outside the points or not finished, never missed. Repeat the surname instead of using pronouns. Plain, lively "
+    "ridden and finished outside the points or not finished, never missed. Use the surname instead of pronouns, once per sentence: 'the second half brought 50 points', not "
+    "'Smith saw Smith's second half bring 50 points'. Plain, lively "
     "sentences, no emojis, no markdown, no headings. Example of the style, on an invented rider: 'Smith qualified like "
     "a front-runner and raced like a midfielder. Beating team-mate Brown on Saturdays never turned into points, and "
     "the second part of the season brought far fewer than the first.'"
@@ -232,6 +233,10 @@ AHEAD = r"held (?:\w+ )?own|matched|beat|beating|beats|out-?\w+ed|out-?\w+ing|ah
 BEHIND = r"behind|beaten by|lost to|losing to|trailed|trailing|second to|out-?\w+ed by"
 
 
+MISSED = r"sat out|sitting out|absen\w+|miss(?:ed|ing) (?:\w+ ){0,2}(?:races?|rounds?|events?|weekends?)"  # those races were ridden
+INVENTED = r"last lap|final lap|last corner|final corner|fans|crowds?"
+
+
 def problems(text, source):
     """What the code itself can find wrong in a text."""
     out = []
@@ -243,6 +248,14 @@ def problems(text, source):
     found = re.search(rf"\b(?:{OUTSIDE})\b", text, re.I)
     if found:
         out.append(f"outside knowledge: {found.group(0)}")
+    for pattern, why in ((MISSED, "a race without points was ridden, not missed"), (INVENTED, "not in the facts")):
+        found = re.search(rf"\b(?:{pattern})\b", text, re.I)
+        if found and found.group(0).lower() not in source.lower():
+            out.append(f"{why}: {found.group(0)}")
+    if re.search(r"\w-point-\w", text):
+        out.append("figures with decimals must be written as digits")
+    if re.search(r"\b([A-Z][^\W\d_]{2,})\b[^.;]*\b\1['\u2019]s\b", text):
+        out.append("the same surname twice in a sentence")
     # Direction of the team-mate comparison, when the facts give only one
     won, lost = (re.search(rf"{w} team-mate ([^;]+?) (?:in|on) ", source) for w in ("beat", "beaten by"))
     if bool(won) != bool(lost) and "level with team-mate" not in source:
@@ -367,6 +380,11 @@ def update(cat, year, live):
         with open(path, "w", encoding="utf-8") as f:
             json.dump(doc, f, ensure_ascii=False, indent=1)
             f.write("\n")
+
+    # Texts written before a check was added: the old one stays on the page until the new one is ready
+    for e, source in [(doc["general"], f"{title}\n{general}")] + [(doc["riders"].get(n), f"{title}\n{status}\n{f}") for n, f in riders.items()]:
+        if e and e.get("text") and e.get("hash") and problems(e["text"], source):
+            e["hash"] = None
 
     h = digest(general)
     while due(doc["general"], h):
