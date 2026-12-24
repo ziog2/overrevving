@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "NED",
+ "sessions": {
+  "sprint": {
+   "round": "NED",
+   "version": 5,
+   "hash": "b14e9ed42c71",
+   "text": "Raul Fernandez won the sprint, finishing 0.362 seconds ahead of Ai Ogura. Ai Ogura was second and Fabio Di Giannantonio completed the podium. The 13-lap sprint began with Jorge Martin leading lap one before Fernandez took the lead on lap three. The track was dry throughout the session."
+  },
+  "race": {
+   "round": "NED",
+   "version": 5,
+   "hash": "479628606448",
+   "text": "Ai Ogura won the race, beating Raul Fernandez by 2.004 seconds. Raul Fernandez finished second and Jorge Martin took third after starting from pole. The 26-lap event saw Jorge Martin lead the first lap, Raul Fernandez take over on lap 17, and Ai Ogura claim the lead on lap 20. The track remained dry and three riders who started among the first twelve did not finish."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:22:11Z"
+}

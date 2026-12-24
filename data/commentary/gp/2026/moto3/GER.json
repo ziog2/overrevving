@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto3",
+ "gp": "GER",
+ "sessions": {
+  "race": {
+   "round": "GER",
+   "version": 5,
+   "hash": "01bea6ae0214",
+   "text": "Brian Uriarte claimed victory from pole, edging Maximo Quiles by 0.063 seconds after 23 laps on a dry track. Maximo Quiles set the fastest lap of 1'25.149 and recorded the best average race pace, yet could not keep the lead. Guido Pini showed the best recovery, climbing eight places, while Hakim Danish suffered the biggest drop, falling from third on the grid to twelfth."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:21:38Z"
+}

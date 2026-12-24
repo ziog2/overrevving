@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "CZE",
+ "sessions": {
+  "sprint": {
+   "round": "CZE",
+   "version": 5,
+   "hash": "ea3fcc7f134d",
+   "text": "Bagnaia won the ten-lap sprint, leading every lap, and finished 0.241 seconds ahead of Ogura, who started from pole. Marquez completed the podium from fifth on the grid. Binder made the best recovery, climbing from the back of the grid to ninth. The race was dry and two riders among the first twelve did not finish."
+  },
+  "race": {
+   "round": "CZE",
+   "version": 5,
+   "hash": "dcdcd36b87e9",
+   "text": "Marquez won the twenty-one-lap race by 0.421 seconds over Ogura, who started from pole. Bagnaia was third from third on the grid. The lead passed from Ogura to Bagnaia and then to Marquez. Fabio Di Giannantonio set the fastest lap on the final lap. Luca Marini rose from sixteenth to eighth, Diogo Moreira fell from sixth to eleventh; the dry race saw Pedro Acosta, among the first twelve, not finish."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:23:43Z"
+}
