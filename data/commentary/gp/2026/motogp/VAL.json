@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "VAL",
+ "sessions": {
+  "sprint": {
+   "round": "VAL",
+   "version": 5,
+   "hash": "3eee43ee4962",
+   "text": "Marco Bezzecchi won the sprint from pole, finishing 2.924 seconds ahead of Jorge Martin. Jorge Martin started from fifth and took second, while Enea Bastianini claimed third from seventh. The twelve-lap sprint was dry, with Bezzecchi leading every lap and setting the fastest lap of 1'28.888 on lap two. Ai Ogura climbed from eleventh to fourth, a gain of seven places, and Raul Fernandez dropped from third to twenty-first."
+  },
+  "race": {
+   "round": "VAL",
+   "version": 5,
+   "hash": "7f93ec0ccaff",
+   "text": "Raul Fernandez won the race after starting from 3 on the grid, finishing 2.200 seconds ahead of Marc Marquez, Marc Marquez was second. Fernandez took the lead on lap 2 and never looked back, also posting the fastest lap of 1'29.458. Pedro Acosta completed the podium in third. The dry contest covered 27 laps."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T09:05:06Z"
+}
