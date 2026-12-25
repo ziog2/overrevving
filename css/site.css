@@ -493,6 +493,7 @@ tbody tr.favorite td { background: transparent !important; }
   .season-page #teammates td.name { flex: 0 0 100%; padding-bottom: 0; }
   .season-page #teammates th.r, .season-page #teammates td.r { flex: 1 1 0; min-width: 0; padding-left: 4px; padding-right: 4px; text-align: center; }
   .season-page #teammates td { border-bottom: none; }
+  .season-page #teammates .has-gap :is(th, td).r:last-child { flex-grow: 1.4; } /* five columns in F1 */
 }
 /* Season standings: the name column takes the free width, long team names are cut with … */
 :is(#riders-table, #constructors-table, #teams-table) td.name { width: 100%; max-width: 0; }
@@ -702,7 +703,7 @@ body .round-nav-bar { justify-content: center; }
 /* The tabs replace the sidebar that chose which session columns to show */
 body.has-session-tabs .menu-btn, body.has-session-tabs #sidebar, body.has-session-tabs #sidebar-overlay { display: none !important; }
 
-/* ---------- Charts of the season pages (js/season_charts.js; motogp.html, category.html) ---------- */
+/* ---------- Charts of the season pages (js/season_charts.js; motogp.html, category.html, f1.html) ---------- */
 .season-page .charts-section { margin-top: 32px; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .season-page .charts-section .charts-section { margin-top: 0; }
 .season-page .charts-section.wide { margin-top: 24px; }
@@ -710,7 +711,7 @@ body.has-session-tabs .menu-btn, body.has-session-tabs #sidebar, body.has-sessio
 .season-page .chart-container {
   background: var(--card-bg); border-radius: 14px; border: 1px solid var(--card-border); padding: 20px; min-width: 0;
 }
-.season-page .chart-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 15px; }
+.season-page .chart-header { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 15px; }
 .season-page .chart-title { font-size: var(--fs-md); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #ccc; }
 .season-page .chart-hint { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 3px; }
 .season-page .chart-box { position: relative; height: 300px; }

@@ -110,6 +110,7 @@ jobs:
         continue-on-error: true
         run: |
           python3 .github/scripts/build_season_stats.py
+          python3 .github/scripts/build_f1_stats.py
           python3 .github/scripts/build_offroad_stats.py
           python3 .github/scripts/split_standings.py
 

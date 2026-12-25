@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Overrevving - season and Grand Prix commentary written by an AI model, for motogp.html,
-category.html and the MotoGP / Moto2 / Moto3 / WorldSBK event pages.
+category.html, f1.html and the MotoGP / Moto2 / Moto3 / WorldSBK event pages.
 
 Writes data/commentary/<year>/<category>.json:
   general   {round, version, hash, text}        the championship as a whole
@@ -52,7 +52,7 @@ TOKENS_PER_MINUTE = 8000
 VERSION = 5  # raise it when the prompts or the facts change: every text is written again
 MAX_TRIES = 5
 BATCH = 4
-LABELS = {"motogp": "MotoGP", "moto2": "Moto2", "moto3": "Moto3", "sbk": "WorldSBK"}
+LABELS = {"motogp": "MotoGP", "moto2": "Moto2", "moto3": "Moto3", "sbk": "WorldSBK", "f1": "Formula 1"}
 # Off-road championships: season in progress only and best riders only, after all the others, because
 # the free daily tokens are not enough for every rider of ten championships
 OFFROAD = {"mxgp": "MXGP (motocross)", "mx2": "MX2 (motocross)", "sx450": "Supercross 450SX", "sx250e": "Supercross 250SX East",
@@ -91,6 +91,15 @@ GP_SYSTEM = (
     "comparison exactly as the facts state it. A rider who 'did not finish' retired or crashed: do not say which. "
     "Repeat the surname instead of using pronouns. Plain, lively sentences, no emojis, no markdown, no headings."
 )
+
+
+def wording(cat, text):
+    """The instructions are written for motorcycles: the same ones for Formula 1."""
+    if cat != "f1":
+        return text
+    for a, b in (("motorcycle racing", "Formula 1"), ("was ridden and", "was started and"), ("rider", "driver")):
+        text = text.replace(a, b)
+    return text
 
 
 class Stop(Exception):
@@ -139,8 +148,9 @@ def facts(cat, year, live):
     cal = calendar_io.load_calendar(year).get("series", {}).get(cat, [])
     done, total = stats["rounds"], len(cal)
     sprint = "Superpole Race" if cat == "sbk" else "Qualifying Race" if cat in ("mxgp", "mx2") else "sprint"
-    event = "Grand Prix" if cat in ("mxgp", "mx2") else "main event" if cat in OFFROAD else "main race"
-    race = "main event" if cat.startswith("sx") else "main race"
+    event = "Grand Prix" if cat in ("mxgp", "mx2") else "main event" if cat in OFFROAD else "race" if cat == "f1" else "main race"
+    race = "main event" if cat.startswith("sx") else "race" if cat == "f1" else "main race"
+    long = "race" if cat == "f1" else "main race"
     pole = "fastest qualifying time" if cat in OFFROAD else "pole"
     start = {"mxgp": "Qualifying Race", "mx2": "Qualifying Race"}.get(cat, "qualifying" if cat in OFFROAD else "grid")
     names = [e.get("name") for e in cal]
@@ -148,6 +158,13 @@ def facts(cat, year, live):
     lead = riders[0]["pts"] or 0
     gained = {g[0]: (g[1], g[2]) for g in stats["gained"]}
     mate = {t["riders"][x]: verdict(t, x, sprint, race) for t in stats["teammates"] for x in (0, 1)}
+    for t in stats["teammates"]:  # F1: median qualifying gap, when it says the same as the head to head
+        gap, (a, b) = t.get("gap") or 0, t["quali"]
+        if gap and a != b and (gap < 0) == (a > b):
+            fast = 0 if gap < 0 else 1
+            for x in (0, 1):
+                mate[t["riders"][x]] += (f"; usually {abs(gap):.3f} seconds {'faster' if x == fast else 'slower'} than "
+                                         f"{t['riders'][1 - x]} in qualifying")
     status = f"Season finished after {done} rounds." if done == total else f"{done} of {total} rounds done, {total - done} to go."
 
     spr_rank, race_rank = ranks(riders, "sprint_pts"), ranks(riders, "long_pts")
@@ -173,13 +190,13 @@ def facts(cat, year, live):
             top6.append("; ".join([f"{bits[0]} with {fmt(pts)} points"] + bits[1:]))
         a, b = spr_rank[n], race_rank[n]
         if stats["sprintWins"] and pts and abs(a - b) >= 2 and min(a, b) <= 15:
-            strong, weak = (f"{sprint}s", "main races") if a < b else ("main races", f"{sprint}s")
-            bits.append(f"stronger in {strong} (number {min(a, b)} of all riders on points) than in {weak} (number {max(a, b)})")
+            strong, weak = (f"{sprint}s", f"{long}s") if a < b else (f"{long}s", f"{sprint}s")
+            bits.append(f"stronger in {strong} (number {min(a, b)} of all {wording(cat, "riders")} on points) than in {weak} (number {max(a, b)})")
         zero = sum(stats["zeros"].get(n, []))
         if zero:
             bits.append(f"left {count(zero, race)} without points")
         elif pts and gained.get(n, (0, 0))[1] >= done * 0.6:
-            bits.append("never left a main event without points" if race == "main event" else "never left a main race started without points")
+            bits.append("never left a main event without points" if race == "main event" else f"never left a {long} started without points")
         first, second, half = split_points(h)
         if done >= 6 and first and second and max(first, second) >= 10:
             if 0.87 <= second / first <= 1.15:
@@ -208,7 +225,7 @@ def facts(cat, year, live):
         top = max(run, key=run.get)
         if not leaders or leaders[-1][0] != top:
             leaders.append((top, f"{names[k]} (round {k + 1})"))
-    general = [status, "Best riders:"] + top6
+    general = [status, wording(cat, "Best riders:")] + top6
     if len(leaders) > 1:
         led = "; ".join(f"{n} from {g}" for n, g in leaders)
         general.append(f"The championship lead changed hands {count(len(leaders) - 1, 'time')}, in this order: {led} until {'the end' if done == total else 'now'}")
@@ -216,9 +233,9 @@ def facts(cat, year, live):
         general.append(f"{leaders[0][0]} led the championship after every round")
     if cons and not cat.startswith("sx"):  # Supercross has no official points of the makes in each class
         cons = sorted(cons, key=lambda c: -(c["pts"] or 0))
-        table = ", ".join(f"{c['name'].title() if len(c['name']) > 3 else c['name']} {fmt(c['pts'])} points" for c in cons)
+        table = ", ".join(f"{c['name'].title() if len(c['name']) > 3 and cat != 'f1' else c['name']} {fmt(c['pts'])} points" for c in cons)
         general.append(f"Constructors' championship, {'won by' if done == total else 'led by'} the first in this list: {table}")
-    general.append(f"{count(len(stats['wins']), 'different rider')} won {event}s over the season (all riders, not only those above)")
+    general.append(f"{count(len(stats['wins']), wording(cat, 'different rider'))} won {event}s over the season (all {wording(cat, 'riders')}, not only those above)")
     return done, status, "\n".join(general), lines
 
 
@@ -321,7 +338,7 @@ def clean(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def check(source, texts):
+def check(source, texts, cat):
     """name -> errors found by the model in its own texts, read again next to the facts."""
     item = {"type": "object", "properties": {"name": {"type": "string", "enum": list(texts)},
                                              "errors": {"type": "array", "items": {"type": "string"}}},
@@ -329,18 +346,18 @@ def check(source, texts):
     listed = "\n".join(f"[{n}] {t}" for n, t in texts.items())
     out = ask(f"Facts:\n{source}\n\nTexts to check:\n{listed}",
               {"type": "object", "properties": {"texts": {"type": "array", "items": item}}, "required": ["texts"], "additionalProperties": False},
-              system=CHECKER)
+              system=wording(cat, CHECKER))
     found = {x["name"]: x["errors"] for x in out["texts"]}
     return {n: found.get(n, []) for n in texts}
 
 
-def approve(source, facts_of, texts):
+def approve(source, facts_of, texts, cat):
     """(name -> text that passed every check, name -> why it was thrown away)."""
     texts = {n: clean(t) for n, t in texts.items()}
     bad = {n: found for n, t in texts.items() if (found := problems(t, facts_of[n]))}
     good = {n: t for n, t in texts.items() if n not in bad}
     if good:
-        bad.update({n: errors for n, errors in check(source, good).items() if errors})
+        bad.update({n: errors for n, errors in check(source, good, cat).items() if errors})
     for n, errors in bad.items():
         print(f"  rejected {n}: {texts[n]} {errors}")
     return {n: t for n, t in good.items() if n not in bad}, {n: "; ".join(e)[:300] for n, e in bad.items()}
@@ -392,9 +409,10 @@ def update(cat, year, live):
     while due(doc["general"], h):
         out = ask(f"{title} championship. Facts:\n{general}\n\nWrite 90 to 130 words on the championship as a whole: how the title "
                   "was decided, then the most telling stories behind it." + again("the championship", doc["general"]),
-                  {"type": "object", "properties": {"text": text_schema}, "required": ["text"], "additionalProperties": False})
+                  {"type": "object", "properties": {"text": text_schema}, "required": ["text"], "additionalProperties": False},
+                  system=wording(cat, SYSTEM))
         source = f"{title}\n{general}"
-        ok, bad = approve(source, {"championship": source}, {"championship": out.get("text")})
+        ok, bad = approve(source, {"championship": source}, {"championship": out.get("text")}, cat)
         doc["general"] = entry(doc["general"], ok.get("championship"), h, rnd, bad.get("championship", ""))
         save()
 
@@ -405,13 +423,13 @@ def update(cat, year, live):
         listed = "\n".join(riders[n] for n in names)
         item = {"type": "object", "properties": {"name": {"type": "string", "enum": names}, "text": text_schema},
                 "required": ["name", "text"], "additionalProperties": False}
-        out = ask(f"{title} championship. {status} Facts, one rider per line:\n{listed}\n\n"
-                  "For each rider write 35 to 55 words on that rider's season, using only that rider's line. Vary the "
-                  "opening and the angle from rider to rider." + "".join(again(n, doc["riders"].get(n)) for n in names),
+        out = ask(f"{title} championship. {status} Facts, one {wording(cat, 'rider')} per line:\n{listed}\n\n" +
+                  wording(cat, "For each rider write 35 to 55 words on that rider's season, using only that rider's line. Vary the "
+                               "opening and the angle from rider to rider.") + "".join(again(n, doc["riders"].get(n)) for n in names),
                   {"type": "object", "properties": {"riders": {"type": "array", "items": item}}, "required": ["riders"],
-                   "additionalProperties": False})
+                   "additionalProperties": False}, system=wording(cat, SYSTEM))
         texts = {x.get("name"): x.get("text") for x in out.get("riders") or [] if x.get("name") in names}
-        ok, bad = approve(f"{title}. {status}\n{listed}", {n: f"{title}\n{status}\n{riders[n]}" for n in names}, texts)
+        ok, bad = approve(f"{title}. {status}\n{listed}", {n: f"{title}\n{status}\n{riders[n]}" for n in names}, texts, cat)
         for n in names:
             doc["riders"][n] = entry(doc["riders"].get(n), ok.get(n), digest(riders[n]), rnd, bad.get(n, ""))
         save()
@@ -500,7 +518,7 @@ def update_gp(cat, year, path):
                   + "".join(again(s, doc["sessions"].get(s)) for s in todo),
                   {"type": "object", "properties": {s: {"type": "string"} for s in todo}, "required": todo, "additionalProperties": False},
                   system=GP_SYSTEM)
-        ok, bad = approve(f"{title}\n{listed}", {s: f"{title}\n{facts_of[s]}" for s in todo}, {s: out.get(s) for s in todo})
+        ok, bad = approve(f"{title}\n{listed}", {s: f"{title}\n{facts_of[s]}" for s in todo}, {s: out.get(s) for s in todo}, cat)
         for s in todo:
             doc["sessions"][s] = entry(doc["sessions"].get(s), ok.get(s), digest(facts_of[s]), gp, bad.get(s, ""))
         doc["model"] = MODEL.split("/")[-1]

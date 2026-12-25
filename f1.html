@@ -25,14 +25,13 @@
 <script src="js/seo.js"></script>
 <link rel="stylesheet" href="css/series.css">
 <style>body { --series: #e10600; }</style>
-<script src="js/chart.min.js" defer></script>
-<script src="js/chart_legend.js" defer></script>
 <script src="js/season.js" defer></script>
 <script src="js/f1_common.js" defer></script>
 <script src="js/results_grid.js" defer></script>
+<script src="js/season_charts.js" defer></script>
 <script src="js/f1_season.js" defer></script>
 </head>
-<body>
+<body class="season-page">
 
 <header class="site-header">
   <div class="nav-container">
@@ -53,9 +52,9 @@
   <div class="hero-meta" id="hero-meta"></div>
 </div>
 
-<div class="page-wrapper">
-  <div class="kpis" id="kpis"></div>
+<div class="kpis-wrap"><div class="kpis" id="kpis"></div></div>
 
+<div class="page-wrapper">
   <div class="layout">
     <div>
       <div class="panel">
@@ -63,7 +62,7 @@
         <div id="teams-table"><div class="loading">⏳ Loading…</div></div>
       </div>
     </div>
-    <div>
+    <div class="riders-col">
       <div class="panel">
         <div class="panel-head"><span>Drivers' standings</span><span class="count" id="drivers-count"></span></div>
         <div class="toggle-bar" id="drivers-mode">
@@ -88,108 +87,29 @@
     </div>
   </div>
 
-  <div class="charts-section">
-    <div class="chart-container" id="fav-charts-hint" style="display:none;">
-      <div class="chart-header"><div>
-        <h3 class="chart-title">Drivers' points progression</h3>
-        <div class="chart-hint">★ a driver in the drivers' standings to see their overall, Sprint and Grand Prix points progression here.</div>
-      </div></div>
-    </div>
+  <!-- Charts drawn by js/season_charts.js -->
+  <div class="charts-section" id="season-charts"></div>
 
-    <div class="chart-container" style="display:none;">
-      <div class="chart-header">
-        <div>
-          <h3 class="chart-title">Overall points progression</h3>
-          <div class="chart-hint">Favourite drivers · Grand Prix + Sprint. Dashed line = second driver of the team.</div>
-        </div>
-        <button class="icon-btn" data-png="chart-pts-total" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
-      </div>
-      <div class="chart-box tall"><canvas id="chart-pts-total"></canvas></div>
-    </div>
-
-    <div class="chart-container" style="display:none;">
-      <div class="chart-header">
-        <div>
-          <h3 class="chart-title">Sprint points progression</h3>
-          <div class="chart-hint">Favourite drivers · sprint weekends only</div>
-        </div>
-        <button class="icon-btn" data-png="chart-pts-spr" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
-      </div>
-      <div class="chart-box tall"><canvas id="chart-pts-spr"></canvas></div>
-    </div>
-
-    <div class="chart-container" style="display:none;">
-      <div class="chart-header">
-        <div>
-          <h3 class="chart-title">Grand Prix points progression</h3>
-          <div class="chart-hint">Favourite drivers · Sunday races only</div>
-        </div>
-        <button class="icon-btn" data-png="chart-pts-gp" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
-      </div>
-      <div class="chart-box tall"><canvas id="chart-pts-gp"></canvas></div>
-    </div>
-
-    <div class="chart-container">
-      <div class="chart-header">
-        <h3 class="chart-title">Constructors' points progression</h3>
-        <button class="icon-btn" data-png="chart-teams" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
-      </div>
-      <div class="chart-box"><canvas id="chart-teams"></canvas></div>
-    </div>
-
-    <div class="layout two">
-      <div class="panel">
-        <div class="panel-head"><span>Teammate battles</span><span class="count">Qualifying · Race (both classified)</span></div>
-        <div class="table-scroll" id="teammates"><div class="loading">⏳ Loading…</div></div>
-      </div>
-      <div class="chart-container">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title">Positions gained per race</h3>
-            <div class="chart-hint">Average of grid − finish, classified finishes only</div>
-          </div>
-          <button class="icon-btn" data-png="chart-gained" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
-        </div>
-        <div class="chart-box tall"><canvas id="chart-gained"></canvas></div>
-      </div>
-    </div>
-
-    <div class="chart-container" style="display:none;">
-      <div class="chart-header">
-        <div>
-          <h3 class="chart-title">Zero-point finishes (Sprint)</h3>
-          <div class="chart-hint">Favourite drivers · sprint weekends only</div>
-        </div>
-        <button class="icon-btn" data-png="chart-zero-spr" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
-      </div>
-      <div class="chart-box"><canvas id="chart-zero-spr"></canvas></div>
-    </div>
-
-    <div class="chart-container" style="display:none;">
-      <div class="chart-header">
-        <div>
-          <h3 class="chart-title">Zero-point finishes (Grand Prix)</h3>
-          <div class="chart-hint">Favourite drivers · Grand Prix finished without points, round by round</div>
-        </div>
-        <button class="icon-btn" data-png="chart-zero-gp" title="Download PNG"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>PNG</span></button>
-      </div>
-      <div class="chart-box"><canvas id="chart-zero-gp"></canvas></div>
-    </div>
-
-    <div class="ai-insight-card" id="ai-insight-card" style="display:none;">
-      <div class="ai-insight-header">
-        <div class="ai-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
-          <span>SEASON INSIGHT</span>
-        </div>
-        <span class="ai-subtitle">Your favourite drivers</span>
-      </div>
-      <div class="ai-insight-body" id="ai-insight-body"></div>
-    </div>
+  <div class="charts-section wide">
+    <div class="charts-section" id="season-extra"></div>
 
     <div class="panel">
       <div class="panel-head"><span>Season at a glance</span><span class="count">Race finishing position · S = sprint winner</span></div>
       <div id="results-grid"><div class="loading">⏳ Loading…</div></div>
+    </div>
+
+    <!-- Commentary written by an AI model (js/season_charts.js) -->
+    <div class="ai-insight-card" id="ai-insight-card" style="display:none;">
+      <div class="ai-insight-header">
+        <div class="ai-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/>
+          </svg>
+          <span>AI COMMENTARY</span>
+        </div>
+        <span class="ai-subtitle"></span>
+      </div>
+      <div class="ai-insight-body"></div>
     </div>
   </div>
 </div>
