@@ -80,6 +80,16 @@ CREATE TABLE season_constructor_points (season INT, series TEXT, round INT, cons
 CREATE TABLE season_team_points (season INT, series TEXT, round INT, team TEXT, cumulative_points REAL);
 CREATE TABLE ai_commentary (season INT, series TEXT, rider TEXT, after_round INT, model TEXT, text TEXT);
 CREATE TABLE ai_gp_commentary (season INT, series TEXT, gp TEXT, session TEXT, model TEXT, text TEXT);
+-- MotoGP tyres of every run, races included (S soft, M medium, H hard, W wet, I intermediate)
+CREATE TABLE motogp_tyre_runs (season INT, gp TEXT, session TEXT, rider TEXT, manufacturer TEXT, run INT, front TEXT, rear TEXT, laps INT);
+-- Forecast of Sprint and race after each completed session, with the real result once known
+CREATE TABLE motogp_forecast (season INT, gp TEXT, round TEXT, target TEXT, after_session TEXT, rider TEXT, position INT,
+  front TEXT, rear TEXT, front_sure REAL, rear_sure REAL, pace_gap_pct REAL, pace_s REAL, grid INT, grid_effect_s REAL,
+  win_chance REAL, podium_chance REAL, top10_chance REAL, real_position INT, real_pace_s REAL, real_tyres TEXT);
+CREATE TABLE motogp_forecast_errors (season INT, gp TEXT, target TEXT, after_session TEXT, avg_places REAL, within_3 REAL,
+  podium_riders_right INT, winner_right INT, avg_pace_s REAL, front_right REAL, rear_right REAL);
+-- How riders and manufacturers work in practice: value and average of the field in the same sessions
+CREATE TABLE motogp_practice_methods (season INT, kind TEXT, name TEXT, gps INT, metric TEXT, value REAL, field_value REAL);
 CREATE TABLE test_laps (season INT, test TEXT, test_code TEXT, session TEXT, rider TEXT, run INT, lap INT,
   lap_s REAL, s1 REAL, s2 REAL, s3 REAL, s4 REAL, top_speed REAL);
 CREATE TABLE test_stints (season INT, test TEXT, test_code TEXT, session TEXT, rider TEXT, number TEXT, run INT,
@@ -409,6 +419,33 @@ def main():
         d = load(path, {})
         ins("ai_gp_commentary", [(d.get("season"), d.get("category"), d.get("gp"), sess, d.get("model"), e["text"])
                                  for sess, e in (d.get("sessions") or {}).items() if e.get("text")])
+
+    # MotoGP tyres, forecasts and practice methods
+    for path in sorted(glob.glob(os.path.join(DATA, "tyres", "motogp", "*.json"))):
+        d = load(path, {})
+        for gp, sessions in (d.get("rounds") or {}).items():
+            makers = (d.get("makers") or {}).get(gp) or {}
+            ins("motogp_tyre_runs", [(d["season"], gp, sess, rider, makers.get(rider), i, *run)
+                                     for sess, riders in sessions.items() for rider, runs in riders.items()
+                                     for i, run in enumerate(runs, 1)])
+    for path in sorted(glob.glob(os.path.join(DATA, "forecast", "motogp", "*", "*.json"))):
+        d = load(path, {})
+        for target, t in (d.get("targets") or {}).items():
+            real = t.get("actual") or {}
+            for st in t["stages"]:
+                ins("motogp_forecast", [
+                    (d["season"], d["gp"], d["round"], target, st["after"], r["rider"], r["pos"], r["tyres"][0], r["tyres"][1],
+                     *r["sure"], r["gap"], r.get("pace"), r.get("grid"), r.get("bonus"), r["win"], r["podium"], r["top10"],
+                     *((real.get(r["rider"]) or {}).get(k) for k in ("pos", "pace", "tyres"))) for r in st["riders"]])
+                e = st.get("error")
+                if e:
+                    ins("motogp_forecast_errors", [(d["season"], d["gp"], target, st["after"], *(e.get(k) for k in (
+                        "places", "within3", "podium", "winner", "pace", "front", "rear")))])
+    for path in sorted(glob.glob(os.path.join(DATA, "practice_methods", "motogp", "*.json"))):
+        d = load(path, {})
+        ins("motogp_practice_methods", [(d["season"], kind, name, g["gps"], metric, *v)
+                                        for kind, groups in (("manufacturer", d["makers"]), ("rider", d["riders"]))
+                                        for name, g in groups.items() for metric, v in g["values"].items()])
 
     # MotoGP tests
     for path in sorted(glob.glob(os.path.join(DATA, "motogp_tests_sectors_*.json"))):

@@ -59,9 +59,10 @@
         getJson('data/rounds/' + year + '/' + cls + '/' + short + '.json').then(function (f) { return JSON.stringify(f) !== loaded; }, function () { return false; }),
         live ? getJson(live.url).then(function (list) {
           return list.filter(function (s) { return s.status === 'FINISHED'; }).map(function (s) { return s.id; }).sort().join() !== live.signature;
-        }).catch(function () { return false; }) : false
+        }).catch(function () { return false; }) : false,
+        window.eventForecastChanged ? eventForecastChanged() : false  // js/event_forecast.js
       ]).then(function (changed) {
-        if (!changed[0] && !changed[1]) return null;
+        if (!changed.some(Boolean)) return null;
         var y = window.scrollY, tab = window.sessionTabsCurrent && window.sessionTabsCurrent();
         if (tab) {
           var q = new URLSearchParams(location.search);

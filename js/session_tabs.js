@@ -7,6 +7,7 @@
 
   // Order of the tabs. cards = data-session of the classification columns, sections = ids of the analysis blocks.
   var GROUPS = [
+    { id: 'forecast', label: 'Forecast', cards: ['forecast'], sections: [] },
     { id: 'fp1', label: 'FP1', cards: ['fp1'], sections: ['fp1-analysis-section'] },
     { id: 'pr', label: 'Practice', cards: ['pr'], sections: ['pr-analysis-section'] },
     { id: 'fp2', label: 'FP2', cards: ['fp2'], sections: ['fp2-analysis-section'] },

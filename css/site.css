@@ -776,3 +776,10 @@ body.has-session-tabs .menu-btn, body.has-session-tabs #sidebar, body.has-sessio
     border-top: 1px solid #2e2e34; color: var(--text-main); font: 600 var(--fs-sm) var(--font-body); cursor: pointer;
   }
 }
+
+/* Link to a page of the same championship, under the key numbers */
+.page-link {
+  display: block; padding: 11px 14px; background: var(--panel-bg); border: 1px solid #2e2e34; border-radius: var(--radius);
+  color: var(--text-main); font-size: var(--fs-md); font-weight: 600; text-decoration: none; margin-bottom: 20px;
+}
+.page-link:hover { background: var(--hover-bg); color: var(--text-strong); }

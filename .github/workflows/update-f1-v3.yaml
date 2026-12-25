@@ -51,7 +51,7 @@ jobs:
       - name: Installa dipendenze
         run: |
           npm install --quiet pdfjs-dist@3.11.174
-          pip install --quiet pypdf==6.21.2 openpyxl pillow
+          pip install --quiet pypdf==6.21.2 openpyxl pillow numpy
 
       - name: Controlla se è iniziata una nuova stagione (cambio anno automatico)
         run: |
@@ -100,6 +100,21 @@ jobs:
       - name: Dividi i dati evento in un file per GP (pagine evento leggere)
         run: |
           node .github/scripts/build_round_files.js
+
+      - name: Gomme MotoGP di ogni sessione, gare comprese (data/tyres)
+        continue-on-error: true
+        run: |
+          python3 .github/scripts/update_motogp_tyres.py
+
+      - name: Forecast Sprint e gara MotoGP, dopo ogni sessione conclusa (data/forecast)
+        continue-on-error: true
+        run: |
+          python3 .github/scripts/build_forecast.py
+
+      - name: Metodo di lavoro di piloti e case nelle prove (data/practice_methods)
+        continue-on-error: true
+        run: |
+          python3 .github/scripts/build_practice_methods.py
 
       - name: Tabella "Season at a glance" (data/grid/<anno>/<categoria>.json)
         continue-on-error: true
