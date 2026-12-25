@@ -116,6 +116,11 @@ jobs:
         run: |
           python3 .github/scripts/build_practice_methods.py
 
+      - name: Abitudini di piloti e case in gara e legami tra le statistiche (data/race_habits)
+        continue-on-error: true
+        run: |
+          python3 .github/scripts/build_race_habits.py
+
       - name: Tabella "Season at a glance" (data/grid/<anno>/<categoria>.json)
         continue-on-error: true
         run: |
