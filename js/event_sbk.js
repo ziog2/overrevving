@@ -3,8 +3,9 @@
 // .github/scripts/update_sbk_events.py from the official WorldSBK API and the
 // "Chronological Analysis" PDF of every session, loaded by js/event_round_data.js.
 // Practice and Superpole analysis reuse js/fp1_analysis.js (same charts as the
-// MotoGP / Moto2 / Moto3 pages); the races (Race 1, Superpole Race, Race 2) have
-// lap chart, gap to leader, lap times, best sectors and top speed.
+// MotoGP / Moto2 / Moto3 pages); the races (Race 1, Superpole Race, Race 2) have lap chart
+// and gap to leader here, the other charts in js/race_charts.js, js/race_laptimes.js and
+// js/fp1_analysis.js. Key numbers, PDFs, rider picker and tables: js/event_stats.js.
 
 var RIDER_STYLES = {};
 var LINE_COLORS = ['#3498db', '#e74c3c', '#2ecc71', '#f1c40f', '#9b59b6', '#e67e22', '#1abc9c', '#e84393', '#00cec9', '#fdcb6e'];
@@ -29,19 +30,25 @@ var SBK_SESSIONS = [
   { key: 'fp2', label: 'FP2', title: 'Free Practice 2', kind: 'practice' },
   { key: 'fp3', label: 'FP3', title: 'Free Practice 3', kind: 'practice' },
   { key: 'sp', label: 'SUPERPOLE', title: 'Superpole', kind: 'practice' },
-  { key: 'race1', label: 'RACE 1', title: 'Race 1', kind: 'race', p: 'r1' },
-  { key: 'spr', label: 'SUPERPOLE RACE', title: 'Superpole Race', kind: 'race', p: 'spr' },
-  { key: 'race2', label: 'RACE 2', title: 'Race 2', kind: 'race', p: 'r2' }
+  { key: 'race1', label: 'RACE 1', title: 'Race 1', kind: 'race', id: 'R1' },
+  { key: 'wup', label: 'WARM UP', title: 'Warm Up', kind: 'practice' },
+  { key: 'spr', label: 'SUPERPOLE RACE', title: 'Superpole Race', kind: 'race', id: 'SR' },
+  { key: 'race2', label: 'RACE 2', title: 'Race 2', kind: 'race', id: 'R2' }
 ];
-var SBK_RACES = SBK_SESSIONS.filter(function (s) { return s.kind === 'race'; });
+// Races, read also by js/race_charts.js, js/event_stats.js and js/fp1_analysis.js
+var RACE_SESSIONS = {
+  R1: { p: 'r1', key: 'race1', name: 'Race 1', sectors: 'r1-sector-section', sectorCanvas: 'chart-r1-sector-' },
+  SR: { p: 'spr', key: 'spr', name: 'Superpole Race', sectors: 'spr-sector-section', sectorCanvas: 'chart-spr-sector-' },
+  R2: { p: 'r2', key: 'race2', name: 'Race 2', sectors: 'r2-sector-section', sectorCanvas: 'chart-r2-sector-' }
+};
+var RACE_RESULTS = {};        // classifications of the races, for js/race_charts.js
 var ISO3_TO_2 = { AUS: 'au', PRT: 'pt', NLD: 'nl', HUN: 'hu', CZE: 'cz', ESP: 'es', ITA: 'it', GBR: 'gb', FRA: 'fr',
   IDN: 'id', ARG: 'ar', DEU: 'de', GER: 'de', USA: 'us', JPN: 'jp', THA: 'th', QAT: 'qa', BEL: 'be', AUT: 'at', SVK: 'sk', POL: 'pl', TUR: 'tr', SMR: 'sm' };
 
 var SBK_GP = null;            // current round (calendar entry)
 var SBK_YEAR = null;
 var SBK_ROUNDS = [];
-var SBK_RACE_STATE = {};      // per race: { charts: [], speedMode, speedInst }
-var SBK_INSIGHT = null;       // race shown in the key numbers bar
+var SBK_SPEED = {};           // top speed chart of each race: { mode, inst }
 
 // ---- Helpers -----------------------------------------------------------------
 function esc(s) {
@@ -49,10 +56,10 @@ function esc(s) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
   });
 }
-function lapStr(sec) {
-  if (sec == null || !isFinite(sec)) return '–';
-  var m = Math.floor(sec / 60), s = (sec - m * 60).toFixed(3);
-  return (m ? m + "'" + (s.length < 6 ? '0' : '') : '') + s;
+function msStr(ms) {        // race time: 32:49.765
+  if (!ms) return '';
+  var s = (ms % 60000 / 1000).toFixed(3);
+  return Math.floor(ms / 60000) + ':' + (s.length < 6 ? '0' : '') + s;
 }
 function timeToSec(t) {
   if (!t || t === '-') return null;
@@ -81,6 +88,20 @@ function roundData(name) {
   return (g && SBK_GP && g[SBK_GP.code]) || {};
 }
 function results(key) { return roundData('STATIC_EVENT_DATA')[key] || []; }
+function raceLaps(id) { return roundData('EVENT_RACE_LAPS_DATA')[RACE_SESSIONS[id].key] || null; }
+function eachRace(fn) { Object.keys(RACE_SESSIONS).forEach(function (id) { fn(id, RACE_SESSIONS[id]); }); }
+// The round data under the names the shared charts use
+function shareRaceData() {
+  window.EVENT_LAP_CHARTS_DATA = {};
+  eachRace(function (id, r) {
+    var chart = roundData('EVENT_RACE_CHART_DATA')[r.key];
+    EVENT_LAP_CHARTS_DATA[id] = {};
+    if (chart) EVENT_LAP_CHARTS_DATA[id][SBK_GP.code] = chart;
+    RACE_RESULTS[id] = results(r.key).map(function (x) {
+      return { rider: x.rider, pos: x.pos || 'NC', laps: x.laps, time: msStr(x.time_ms), dnf: !x.pos };
+    });
+  });
+}
 
 // ---- Favourites (same storage as the other event pages, series "sbk") -------
 function getFavoritesSet() { try { return siteLoadFavs(); } catch (e) { return new Set(); } }
@@ -107,20 +128,8 @@ function toggleFav(btn, name) {
     }
   });
   renderAllPracticeAnalysisSections(SBK_GP.code);
-  SBK_RACES.forEach(function (r) { renderRaceSection(r); });
+  eachRace(renderRaceSession);
 }
-// Riders shown in the race charts: favourites in the race, else the top 3.
-function chartRiders(key, pool) {
-  var favs = pool.filter(isRiderFavorite);
-  if (favs.length) return favs;
-  var out = [];
-  results(key).forEach(function (r) {
-    var m = pool.find(function (k) { return normKey(k) === normKey(r.rider); });
-    if (m && out.length < 3 && out.indexOf(m) < 0) out.push(m);
-  });
-  return out.length ? out : pool.slice(0, 3);
-}
-
 // ---- Practice / Superpole analysis (js/fp1_analysis.js) ----------------------
 // The FP1, FP2 and FP3 controllers already exist there; Superpole is added here.
 PRACTICE_ANALYSIS_CONTROLLERS.sp = createPracticeAnalysisController({
@@ -142,11 +151,6 @@ PRACTICE_ANALYSIS_CONTROLLERS.sp = createPracticeAnalysisController({
   window['render' + cap + 'AnalysisSection'] = function (cur) { return c.renderSection(cur); };
 });
 delete PRACTICE_ANALYSIS_CONTROLLERS.pr;  // no "Practice" session in WorldSBK
-window.renderAllPracticeAnalysisSections = function (cur) {
-  cur = cur || window.CURRENT_EVENT_SHORT;
-  ['fp1', 'fp2', 'fp3', 'sp'].forEach(function (k) { PRACTICE_ANALYSIS_CONTROLLERS[k].renderSection(cur); });
-};
-
 function practiceSectionHtml(p, title) {
   var cap = p.charAt(0).toUpperCase() + p.slice(1);
   var strip = p === 'fp1' ? 'deg-stats-strip' : p + '-deg-stats-strip';
@@ -195,30 +199,38 @@ function practiceSectionHtml(p, title) {
 }
 
 // ---- Races ---------------------------------------------------------------------
-function raceSectionHtml(r) {
-  var p = r.p;
-  return '<div class="sector-section" id="' + p + '-race-section" style="display: none;">' +
-    '<div class="sector-header"><div><div class="sector-title"><span>&#x1F4CA; ' + r.label + ' - Progression, Gap to Leader, Lap Times &amp; Sectors</span></div>' +
-    '<div class="sector-subtitle">Comparing favorite riders (&#x2605;) &middot; Lap Chart, Gap to Leader, Lap Times &amp; Best Sectors &middot; Positions from the official crossing times</div></div>' +
-    '<button class="win-btn" onclick="toggleSbkRace(\'' + p + '\')" title="Minimize / Expand"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" id="' + p + '-race-min-icon"><path d="M2 6H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>' +
-    '<div class="progression-grid-unified sbk-race-grid">' +
-      '<div class="sector-card"><div class="sector-card-title"><span>Position Progression (Lap Chart)</span></div><div class="progression-canvas-container"><canvas id="chart-' + p + '-lapchart"></canvas></div></div>' +
-      '<div class="sector-card"><div class="sector-card-title"><span>Gap to Leader</span><span class="sector-card-badge">Seconds &middot; End of Each Lap</span></div><div class="progression-canvas-container"><canvas id="chart-' + p + '-gap"></canvas></div></div>' +
-      '<div class="sector-card"><div class="sector-card-title"><span>Lap Times</span><span class="sector-card-badge">Excludes Lap 1 &amp; Pit Laps</span></div><div class="progression-canvas-container"><canvas id="chart-' + p + '-laps"></canvas></div></div>' +
-      '<div class="sector-card"><div class="sector-card-title"><span>Best Sectors &amp; Ideal Lap</span><span class="sector-card-badge">Best of Each Sector &middot; All Laps</span></div><div class="sbk-sector-table" id="' + p + '-sectors"></div></div>' +
+function raceSectionHtml(id) {
+  var r = RACE_SESSIONS[id], p = r.p;
+  var card = function (title, chart, badge) {
+    return '<div class="sector-card" id="' + p + '-' + chart + '-card"><div class="sector-card-title"><span>' + title + '</span>' +
+      (badge ? '<span class="sector-card-badge" id="' + p + '-' + chart + '-badge">' + badge + '</span>' : '') + '</div>' +
+      '<div class="progression-canvas-container"><canvas id="chart-' + p + '-' + chart + '"></canvas></div></div>';
+  };
+  return '<div class="sector-section" id="' + p + '-progression-section" style="display: none;">' +
+    '<div class="sector-header"><div><div class="sector-title"><span>&#x1F4CA; ' + r.name + ' - Progression, Gap to Leader, Pace Delta, Lap Times Density &amp; Track Sectors</span></div>' +
+    '<div class="sector-subtitle">Comparing favorite riders (&#x2605;) &middot; Lap Chart, Gap to Leader, 3-Part Pace Delta, Lap Time Distribution &amp; Sectors T1-T4</div></div>' +
+    '<button class="win-btn" onclick="toggleSbkRace(\'' + id + '\')" title="Minimize / Expand"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" id="' + p + '-race-min-icon"><path d="M2 6H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>' +
+    '<div class="progression-grid-unified" id="' + p + '-progression-grid">' +
+      card('Position Progression (Lap Chart)', 'lapchart') +
+      card('Gap to Leader', 'gap', 'Seconds &middot; End of Each Lap') +
+      card('Pace Delta [3 Part Race]', 'pace', '1/3 &middot; 2/3 &middot; 3/3') +
+      card('Lap Times Range &amp; Density', 'density', 'L2 - End &middot; Excludes Lap 1') +
     '</div>' +
+    '<div class="laptimes-block" id="' + p + '-laptimes"></div>' +
     '<div class="speed-block" id="' + p + '-speed"></div>' +
+    '<div class="ins-man-block" id="' + p + '-manufacturers"></div>' +
+    sectorsBlock('rac-sectors-block', r.sectors, true, 'Lap-by-Lap Sector Times &middot; Excludes Lap 1 &amp; Final Lap', '', sectorCards(p + '-sector-grid', r.sectorCanvas)) +
     '</div>';
 }
 
-window.toggleSbkRace = function (p) {
-  var s = document.getElementById(p + '-race-section');
+window.toggleSbkRace = function (id) {
+  var p = RACE_SESSIONS[id].p, s = document.getElementById(p + '-progression-section');
   if (!s) return;
   var min = s.classList.toggle('minimized');
   try { localStorage.setItem('overrevving_sbk_' + p + '_minimized', min ? '1' : '0'); } catch (e) { /* ignore */ }
   var icon = document.getElementById(p + '-race-min-icon');
   if (icon) icon.innerHTML = min ? '<rect x="2" y="2" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.6" fill="none"/>' : '<path d="M2 6H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
-  if (!min) renderRaceSection(SBK_RACES.find(function (r) { return r.p === p; }));
+  if (!min) renderRaceSession(id);
 };
 
 function baseLineOptions(yOpts, tooltipLabel) {
@@ -239,28 +251,24 @@ function baseLineOptions(yOpts, tooltipLabel) {
 }
 function lineDataset(name, idx, data) {
   var st = riderStyle(name, idx);
-  var ds = { label: formatName(name), data: data, borderColor: st.color, backgroundColor: st.color + '15', borderWidth: 3,
+  var ds = { label: getRiderCode(name), data: data, borderColor: st.color, backgroundColor: st.color + '15', borderWidth: 3,
     tension: 0, pointRadius: 3, pointHoverRadius: 6, fill: false, spanGaps: false };
   if (st.borderDash) ds.borderDash = st.borderDash;
   return ds;
 }
 
-function renderRaceSection(r) {
-  if (!r) return;
-  var p = r.p, el = document.getElementById(p + '-race-section');
+// All the charts of a race (id = R1, SR, R2)
+function renderRaceSession(id) {
+  var r = RACE_SESSIONS[id], p = r.p, code = SBK_GP.code, el = document.getElementById(p + '-progression-section');
   if (!el) return;
-  var chart = roundData('EVENT_RACE_CHART_DATA')[r.key];
-  var laps = roundData('EVENT_RACE_LAPS_DATA')[r.key];
-  var st = SBK_RACE_STATE[p] || (SBK_RACE_STATE[p] = { charts: [], speedMode: 'favs', speedInst: null });
-  st.charts.forEach(function (c) { try { c.destroy(); } catch (e) { /* ignore */ } });
-  st.charts = [];
+  if (typeof updateFavoriteHints === 'function') updateFavoriteHints(code);
+  renderManufacturersCard(code, id);
+  var chart = roundData('EVENT_RACE_CHART_DATA')[r.key], laps = raceLaps(id);
   if (!chart || !laps || !Object.keys(laps).length) { el.style.display = 'none'; return; }
   el.style.display = 'block';
-  if (localStorage.getItem('overrevving_sbk_' + p + '_minimized') === '1' && !el.classList.contains('minimized')) { toggleSbkRace(p); return; }
+  if (localStorage.getItem('overrevving_sbk_' + p + '_minimized') === '1' && !el.classList.contains('minimized')) { toggleSbkRace(id); return; }
   if (el.classList.contains('minimized')) return;
-  if (typeof updateFavoriteHints === 'function') updateFavoriteHints(SBK_GP.code);
-  var pool = Object.keys(laps);
-  var riders = chartRiders(r.key, pool);
+  var riders = pickRaceRiders(Object.keys(laps), code, r.key);
   var total = chart.totalLaps || 0;
   var labels = []; for (var i = 1; i <= total; i++) labels.push('L' + i);
 
@@ -273,115 +281,57 @@ function renderRaceSection(r) {
   });
   maxPos = Math.min(maxPos + 1, Object.keys(chart.riders).length || maxPos + 1);
   var pad = Math.min(0.5, Math.max(0.12, (maxPos - 1) * 0.04));
-  st.charts.push(new Chart(document.getElementById('chart-' + p + '-lapchart').getContext('2d'), {
+  dropRaceChart(id, 'lap');
+  RACE_CHARTS[id].lap = new Chart(document.getElementById('chart-' + p + '-lapchart').getContext('2d'), {
     type: 'line', data: { labels: labels, datasets: posSets }, plugins: [watermarkPlugin],
     options: baseLineOptions({
       reverse: true, min: 1 - pad, max: maxPos + pad,
       afterBuildTicks: function (axis) { var t = []; for (var k = 1; k <= maxPos; k++) t.push({ value: k }); axis.ticks = t; },
       ticks: { autoSkip: false, color: '#999', font: { family: 'Inter', size: 11, weight: '600' }, callback: function (v) { return 'P' + v; } }
     }, function (c) { return c.parsed.y == null ? ' ' + c.dataset.label + ': OUT' : ' ' + c.dataset.label + ': P' + c.parsed.y; })
-  }));
+  });
 
   // 2. Gap to leader
   var gapSets = riders.map(function (n, i) { return lineDataset(n, i, (chart.gaps[n] || []).slice(0, total)); });
-  st.charts.push(new Chart(document.getElementById('chart-' + p + '-gap').getContext('2d'), {
+  dropRaceChart(id, 'gap');
+  RACE_CHARTS[id].gap = new Chart(document.getElementById('chart-' + p + '-gap').getContext('2d'), {
     type: 'line', data: { labels: labels, datasets: gapSets }, plugins: [watermarkPlugin],
     options: baseLineOptions({ reverse: true, beginAtZero: true,
       ticks: { color: '#999', font: { family: 'Inter', size: 11, weight: '600' }, callback: function (v) { return '+' + Number(v).toFixed(1) + 's'; } }
     }, function (c) { return ' ' + c.dataset.label + ': ' + (c.parsed.y === 0 ? 'Leader' : '+' + c.parsed.y.toFixed(3) + 's'); })
-  }));
+  });
 
-  // 3. Lap times (no lap 1, no pit laps, nothing slower than 107% of the rider's median)
-  var lapSets = riders.map(function (n, i) {
-    var rows = laps[n] || [];
-    var secs = rows.filter(function (l) { return l.lap > 1 && !l.pit; }).map(function (l) { return l.sec; }).sort(function (a, b) { return a - b; });
-    var med = secs.length ? secs[secs.length >> 1] : 0;
-    var d = labels.map(function (_, k) {
-      var l = rows.find(function (x) { return x.lap === k + 1; });
-      return l && l.lap > 1 && !l.pit && l.sec <= med * 1.07 ? l.sec : null;
-    });
-    return lineDataset(n, i, d);
-  });
-  st.charts.push(new Chart(document.getElementById('chart-' + p + '-laps').getContext('2d'), {
-    type: 'line', data: { labels: labels, datasets: lapSets }, plugins: [watermarkPlugin],
-    options: baseLineOptions({ ticks: { color: '#999', font: { family: 'Inter', size: 11, weight: '600' }, callback: function (v) { return lapStr(v); } } },
-      function (c) { return c.parsed.y == null ? '' : ' ' + c.dataset.label + ': ' + lapStr(c.parsed.y); })
-  }));
-
-  // 4. Best sectors and ideal lap
-  var rowsHtml = '', best = [Infinity, Infinity, Infinity, Infinity];
-  var secRows = riders.map(function (n) {
-    var bs = [Infinity, Infinity, Infinity, Infinity], bl = Infinity;
-    (laps[n] || []).forEach(function (l) {
-      ['t1', 't2', 't3', 't4'].forEach(function (t, k) { if (l[t] > 0 && l.lap > 1 && !l.pit && l[t] < bs[k]) bs[k] = l[t]; });
-      if (!l.cancelled && l.sec < bl) bl = l.sec;
-    });
-    return { n: n, bs: bs, bl: bl };
-  });
-  Object.keys(laps).forEach(function (n) {
-    (laps[n] || []).forEach(function (l) {
-      ['t1', 't2', 't3', 't4'].forEach(function (t, k) { if (l[t] > 0 && l.lap > 1 && !l.pit && l[t] < best[k]) best[k] = l[t]; });
-    });
-  });
-  secRows.forEach(function (x, i) {
-    var ideal = x.bs.every(isFinite) ? x.bs.reduce(function (a, b) { return a + b; }, 0) : null;
-    var st2 = riderStyle(x.n, i);
-    rowsHtml += '<tr><td><span class="sbk-dot" style="background:' + st2.color + '"></span>' + esc(formatName(x.n)) + '</td>' +
-      x.bs.map(function (v, k) { return '<td class="r' + (v === best[k] ? ' best' : '') + '">' + (isFinite(v) ? v.toFixed(3) : '–') + '</td>'; }).join('') +
-      '<td class="r">' + lapStr(isFinite(x.bl) ? x.bl : null) + '</td><td class="r"><b>' + lapStr(ideal) + '</b></td></tr>';
-  });
-  document.getElementById(p + '-sectors').innerHTML = '<div class="ins-scroll"><table class="data-table ins-table"><thead><tr><th>Rider</th><th class="r">T1</th><th class="r">T2</th><th class="r">T3</th><th class="r">T4</th><th class="r">Best lap</th><th class="r" title="Sum of the rider\'s best four sectors">Ideal</th></tr></thead><tbody>' +
-    rowsHtml + '</tbody></table></div><div class="sbk-note">Purple = best of the race in that sector (laps after the start, no pit laps).</div>';
-
-  // 5. Top speed (shared chart of js/fp1_analysis.js), lap 1 left out
-  var host = document.getElementById(p + '-speed');
-  var towGaps = slipstreamGaps(laps, 'SBK_' + window.CURRENT_EVENT_SHORT, roundData('STATIC_EVENT_DATA')[r.key]);
+  // 3. Shared charts
+  renderPaceSection(id, code);
+  renderDensitySection(id, code);
+  renderRaceLapTimesBlock(p, laps, riders);
+  renderRaceSectors(id, code);
+  renderSbkSpeed(id, laps, riders);
+}
+// Top speed (chart of js/fp1_analysis.js), lap 1 left out
+function renderSbkSpeed(id, laps, riders) {
+  var r = RACE_SESSIONS[id], p = r.p, host = document.getElementById(p + '-speed');
+  var st = SBK_SPEED[id] || (SBK_SPEED[id] = { mode: 'favs', inst: null });
+  var towGaps = slipstreamGaps(laps, 'SBK_' + SBK_GP.code, results(r.key));
   var all = Object.keys(laps).map(function (n) {
     return { n: n, st: speedRangeStats([(laps[n] || []).filter(function (l) { return l.lap !== 1; })], towGaps && (towGaps[n] || {})) };
   }).filter(function (x) { return x.st; });
   if (!all.length) { host.innerHTML = ''; return; }
   if (!document.getElementById(p + '-speed-container')) {
-    host.innerHTML = speedRangeBlockHtml(p, st.speedMode, 'sbkSpeedMode_' + p, SPEED_RACE_BADGE,
+    host.innerHTML = speedRangeBlockHtml(p, st.mode, 'sbkSpeedMode_' + id, SPEED_RACE_BADGE,
       'Lap 1 (standing start) and readings under 85% of the rider\'s best (crashes, slow laps) are left out. ' + SPEED_TOW_NOTE);
   }
-  st.speedInst = speedRangeDraw(p, st.speedInst, all, st.speedMode, riders);
+  document.getElementById(p + '-speed-btn-favs').textContent = racePickMode(Object.keys(laps)) === 'top5' ? 'Top 5' : 'Favorites (★)';
+  st.inst = speedRangeDraw(p, st.inst, all, st.mode, riders);
 }
-SBK_RACES.forEach(function (r) {
-  window['sbkSpeedMode_' + r.p] = function (m) {
-    var st = SBK_RACE_STATE[r.p];
-    if (!st) return;
-    st.speedMode = m;
+eachRace(function (id, r) {
+  window['sbkSpeedMode_' + id] = function (m) {
+    if (!SBK_SPEED[id]) return;
+    SBK_SPEED[id].mode = m;
     speedRangeSetActive(r.p, m);
-    renderRaceSection(r);
+    renderRaceSession(id);
   };
 });
-
-// ---- Key numbers of the races --------------------------------------------------
-function insightsHtml() {
-  var stats = roundData('EVENT_STATS_DATA');
-  var avail = SBK_RACES.filter(function (r) { return stats[r.key] && stats[r.key].kpi && stats[r.key].kpi.winner; });
-  if (!avail.length) return '';
-  if (!SBK_INSIGHT || !avail.some(function (r) { return r.key === SBK_INSIGHT; })) SBK_INSIGHT = avail[avail.length - 1].key;
-  var cur = SBK_RACES.find(function (r) { return r.key === SBK_INSIGHT; });
-  var k = stats[SBK_INSIGHT].kpi;
-  var items = [];
-  if (k.winner) items.push(['Winner', formatName(k.winner), k.margin != null ? 'by ' + k.margin.toFixed(3) + 's' : '']);
-  if (k.fastestLap) items.push(['Fastest lap', lapStr(k.fastestLap.sec), formatName(k.fastestLap.rider) + ' · lap ' + k.fastestLap.lap]);
-  if (k.topSpeed) items.push(['Top speed', k.topSpeed.kmh.toFixed(1) + ' km/h', formatName(k.topSpeed.rider) + ' · lap ' + k.topSpeed.lap]);
-  if (k.mostGained) items.push(['Most places gained', '+' + k.mostGained.gained, formatName(k.mostGained.rider) + ' · P' + k.mostGained.grid + ' → P' + k.mostGained.pos]);
-  if (k.laps) items.push(['Laps', k.laps, k.finishers + ' of ' + k.starters + ' finished']);
-  var toggle = avail.length > 1 ? '<div class="fp1-toggle-group">' + avail.map(function (r) {
-    return '<button type="button" class="fp1-toggle-btn' + (r.key === SBK_INSIGHT ? ' active' : '') + '" onclick="setSbkInsight(\'' + r.key + '\')">' + esc(r.title) + '</button>';
-  }).join('') + '</div>' : '';
-  return '<div class="ins-kpi-bar" id="insights-section"><div class="ins-kpi-head"><span class="ins-kpi-title">&#x1F3C1; ' + esc(cur.title) + ' &middot; key numbers</span>' + toggle + '</div>' +
-    '<div class="kpis ins-kpis">' + items.map(function (x) {
-      return '<div class="kpi"><div class="kpi-label">' + esc(x[0]) + '</div><div class="kpi-value" title="' + esc(x[1]) + '">' + esc(x[1]) + '</div><div class="kpi-sub">' + esc(x[2]) + '</div></div>';
-    }).join('') + '</div></div>';
-}
-window.setSbkInsight = function (key) {
-  SBK_INSIGHT = key;
-  document.getElementById('race-insights').innerHTML = insightsHtml();
-};
 
 // ---- Result columns ------------------------------------------------------------
 function favCell(name) {
@@ -398,27 +348,50 @@ function practiceRows(items) {
     var t = timeToSec(r.time);
     var gap = (p1 && t && t - p1 > 0.0001) ? '+' + (t - p1).toFixed(3) : '-';
     return '<tr class="' + (isRiderFavorite(r.rider) ? 'favorite' : '') + '" data-rider-name="' + esc(r.rider) + '">' + favCell(r.rider) +
-      posCell(r.pos || i + 1, r.pos ? null : 'NC') + '<td><div class="rider-name">' + esc(formatName(r.rider)) + '</div></td>' +
+      posCell(r.pos || i + 1, r.pos && r.time ? null : 'NC') + '<td><div class="rider-name">' + esc(formatName(r.rider)) + '</div></td>' +
       '<td class="laps-cell">' + (r.laps != null ? r.laps : '-') + '</td><td class="time-cell">' + esc(r.time || '-') + '</td><td class="gap-cell">' + gap + '</td></tr>';
   }).join('');
 }
-function raceRows(key) {
-  var items = results(key);
-  if (!items.length) return '<tr><td colspan="5" style="text-align:center; padding: 24px; color: var(--text-sub);">No race data available yet.</td></tr>';
-  var st = roundData('EVENT_STATS_DATA')[key];
-  var grid = {};
-  Object.keys((st && st.grid) || {}).forEach(function (n) { grid[normKey(n)] = st.grid[n]; });
-  return items.map(function (r) {
-    var dnf = r.pos ? null : (r.status && /^(DNS|DSQ|EXC)/i.test(r.status) ? r.status.toUpperCase().slice(0, 3) : 'DNF');
-    var g = grid[normKey(r.rider)], gain = '<td class="gain-cell"></td>';
-    if (!dnf && g) {
-      var d = g - r.pos;
-      gain = d > 0 ? '<td class="gain-cell ins-up" title="Grid P' + g + '">▲' + d + '</td>' : d < 0 ? '<td class="gain-cell ins-down" title="Grid P' + g + '">▼' + (-d) + '</td>' : '<td class="gain-cell muted" title="Grid P' + g + '">=</td>';
-    }
+function raceRows(id) {
+  var key = RACE_SESSIONS[id].key, items = results(key), code = SBK_GP.code;
+  if (!items.length) return '<tr><td colspan="7" style="text-align:center; padding: 24px; color: var(--text-sub);">No race data available yet.</td></tr>';
+  var grid = {}, st = roundData('EVENT_STATS_DATA')[key];
+  ((st && st.riders) || []).forEach(function (x) { if (x.grid) grid[normKey(x.rider)] = x.grid; });
+  return items.map(function (r, i) {
+    var dnf = r.pos ? null : (r.status && /^(DNS|DSQ|EXC)/i.test(r.status) ? r.status.toUpperCase().slice(0, 3) : r.status === 'Not Started' ? 'DNS' : 'DNF');
     return '<tr class="' + (isRiderFavorite(r.rider) ? 'favorite' : '') + '" data-rider-name="' + esc(r.rider) + '">' + favCell(r.rider) +
-      posCell(r.pos, dnf) + '<td><div class="rider-name">' + esc(formatName(r.rider)) + '</div></td>' + gain +
+      posCell(r.pos, dnf) + '<td><div class="rider-name">' + esc(formatName(r.rider)) + fastestLapTag(code, id, r.rider) + '</div></td>' + gridGainCell(grid, r.rider, r.pos, dnf) +
+      raceTimeCells(code, id, RACE_RESULTS[id], RACE_RESULTS[id][i], r.rider, Boolean(dnf)) +
       '<td class="pts-scored" style="' + (dnf ? 'color: #666;' : '') + '">' + (dnf ? '-' : (r.pts != null ? r.pts : 0)) + '</td></tr>';
   }).join('');
+}
+// Points of the weekend: the races held so far
+function pointsRows() {
+  var by = {}, list = [];
+  SBK_SESSIONS.forEach(function (s) {
+    if (s.kind !== 'race') return;
+    results(s.key).forEach(function (r) {
+      var e = by[r.rider];
+      if (!e) { e = by[r.rider] = { rider: r.rider, total: 0, best: 99, race1: '–', spr: '–', race2: '–' }; list.push(e); }
+      e.total += r.pts || 0;
+      e[s.key] = r.pos ? r.pts || 0 : '–';
+      if (r.pos && r.pos < e.best) e.best = r.pos;
+    });
+  });
+  if (!list.length) return '<tr><td colspan="7" style="text-align:center; padding: 24px; color: var(--text-sub);">No race data available yet.</td></tr>';
+  list.sort(function (a, b) { return b.total - a.total || a.best - b.best; });
+  return list.map(function (e, i) {
+    return '<tr class="' + (isRiderFavorite(e.rider) ? 'favorite' : '') + '" data-rider-name="' + esc(e.rider) + '">' + favCell(e.rider) + posCell(i + 1) +
+      '<td><div class="rider-name">' + esc(formatName(e.rider)) + '</div></td>' +
+      ['race1', 'spr', 'race2'].map(function (k) { return '<td class="gap-cell">' + e[k] + '</td>'; }).join('') +
+      '<td class="pts-scored" style="' + (e.total ? '' : 'color: #666;') + '">' + e.total + '</td></tr>';
+  }).join('');
+}
+function pointsColumnHtml() {
+  return '<div class="col-card" data-session="points"><div class="col-header gp-header"><div class="col-header-title">&#x1F3C6; ROUND POINTS</div><div class="col-header-sub">R1 + SP + R2</div></div>' +
+    '<table class="standings-table" style="table-layout: fixed;"><colgroup><col style="width: 22px;"><col style="width: 24px;"><col style="width: auto;"><col style="width: 38px;"><col style="width: 38px;"><col style="width: 38px;"><col style="width: 44px;"></colgroup>' +
+    '<thead><tr><th class="star-col"></th><th style="text-align:center">#</th><th>Rider</th><th style="text-align:right" title="Race 1">R1</th><th style="text-align:right" title="Superpole Race">SP</th><th style="text-align:right" title="Race 2">R2</th><th style="text-align:right">Pts</th></tr></thead>' +
+    '<tbody>' + pointsRows() + '</tbody></table></div>';
 }
 function sessionSub(key) {
   var info = roundData('SESSION_INFO_DATA')[key];
@@ -439,9 +412,20 @@ function columnHtml(s) {
       '<tbody>' + practiceRows(results(s.key)) + '</tbody></table></div>';
   }
   return '<div class="col-card" data-session="' + s.key + '">' + head + '<table class="standings-table" style="table-layout: fixed;">' +
-    '<colgroup><col style="width: 22px;"><col style="width: 24px;"><col style="width: 180px;"><col style="width: 34px;"><col style="width: 65px;"></colgroup>' +
-    '<thead><tr><th class="star-col"></th><th style="text-align:center">#</th><th>Rider</th><th style="text-align:center" title="Places gained (▲) or lost (▼) from the grid">±</th><th style="text-align:right">Pts</th></tr></thead>' +
-    '<tbody>' + raceRows(s.key) + '</tbody></table></div>';
+    '<colgroup><col style="width: 22px;"><col style="width: 24px;"><col style="width: auto;"><col style="width: 34px;"><col style="width: 76px;"><col class="bl-col" style="width: 66px;"><col style="width: 40px;"></colgroup>' +
+    '<thead><tr><th class="star-col"></th><th style="text-align:center">#</th><th>Rider</th><th style="text-align:center" title="Places gained (▲) or lost (▼) from the grid">±</th><th style="text-align:right" title="Gap to the winner">Gap</th>' +
+    '<th class="bl-cell" style="text-align:right" title="Best lap of each rider, fastest of the race in purple">Best lap</th><th style="text-align:right">Pts</th></tr></thead>' +
+    '<tbody>' + raceRows(s.id) + '</tbody></table></div>';
+}
+
+// Official PDFs of a session (tabs of js/session_tabs.js), drawn by js/event_stats.js
+function officialPdfs(key) {
+  var sess = roundData('SESSION_INFO_DATA')[key];
+  if (!sess || !sess.sid || !results(key).length) return [];
+  var base = 'https://resources.worldsbk.com/files/results/' + SBK_YEAR + '/' + SBK_GP.code + '/SBK/' + sess.sid;
+  var links = [['📊 Classification', base + '/CLA/Results.pdf'], ['⏱️ Analysis', base + '/LAP/' + (sess.pdf || 'ChronologicalAnalysis.pdf')]];
+  if (SBK_SESSIONS.some(function (s) { return s.key === key && s.kind === 'race'; })) links.push(['🏆 Standings', base + '/STD/ChampionshipStandings.pdf']);
+  return links;
 }
 
 // ---- Page --------------------------------------------------------------------------
@@ -456,14 +440,7 @@ function renderPage() {
   var dist = len && r1 && r1.laps ? (r1.laps * len).toFixed(1) + ' km · ' + r1.laps + ' laps' : '–';
   var days = (info.start && info.end) ? new Date(info.start + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', timeZone: 'UTC' }) + '–' +
     new Date(info.end + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : (gp.date || '');
-  var pdfBase = 'https://resources.worldsbk.com/files/results/' + year + '/' + gp.code + '/SBK/';
-  var pdfLinks = SBK_RACES.filter(function (r) { return sess[r.key] && sess[r.key].sid; }).map(function (r) {
-    var b = pdfBase + sess[r.key].sid;
-    return '<a href="' + b + '/CLA/Results.pdf" target="_blank" rel="noopener" class="pdf-btn">📊 ' + r.title + ' Results</a>' +
-      '<a href="' + b + '/LAP/' + (sess[r.key].pdf || 'ChronologicalAnalysis.pdf') + '" target="_blank" rel="noopener" class="pdf-btn">⏱️ ' + r.title + ' Analysis</a>';
-  }).join('');
-  var last = SBK_RACES.slice().reverse().find(function (r) { return sess[r.key] && sess[r.key].sid && sess[r.key].status === 'FINISHED'; });
-  if (last) pdfLinks += '<a href="' + pdfBase + sess[last.key].sid + '/STD/ChampionshipStandings.pdf" target="_blank" rel="noopener" class="pdf-btn">🏆 Standings</a>';
+  shareRaceData();
 
   var main = document.getElementById('event-main');
   main.innerHTML =
@@ -480,21 +457,22 @@ function renderPage() {
       '<div class="event-details-grid">' +
         '<div class="detail-item"><span class="detail-label">Circuit Length</span><span class="detail-val">' + (len ? len.toFixed(3) + ' km' : '–') + '</span></div>' +
         '<div class="detail-item"><span class="detail-label">Race 1 Distance</span><span class="detail-val">' + dist + '</span></div>' +
-        '<div class="detail-item"><span class="detail-label">Sessions</span><span class="detail-val">FP1-3 &middot; Superpole &middot; 3 races</span></div>' +
+        '<div class="detail-item"><span class="detail-label">Sessions</span><span class="detail-val">FP1-3 &middot; Superpole &middot; Warm Up &middot; 3 races</span></div>' +
         '<div class="detail-item"><span class="detail-label">Category</span><span class="detail-val">FIM Superbike World Championship</span></div>' +
       '</div>' +
     '</div>' +
-    (pdfLinks ? '<div class="pdf-bar"><div class="pdf-title">📄 Official WorldSBK PDF Documents:</div><div class="pdf-links">' + pdfLinks + '</div></div>' : '') +
-    '<div class="grid-wrapper-event"><div class="grid-event-col">' + SBK_SESSIONS.map(columnHtml).join('') + '</div></div>' +
-    '<div id="race-insights">' + insightsHtml() + '</div>' +
+    '<div class="pdf-bar" id="pdf-bar"></div>' +
+    '<div class="grid-wrapper-event"><div class="grid-event-col">' + SBK_SESSIONS.map(columnHtml).join('') + pointsColumnHtml() + '</div></div>' +
+    '<div id="race-insights"></div>' +
     practiceSectionHtml('fp1', 'FP1 - Free Practice 1') +
     practiceSectionHtml('fp2', 'FP2 - Free Practice 2') +
     practiceSectionHtml('fp3', 'FP3 - Free Practice 3') +
     practiceSectionHtml('sp', 'SUPERPOLE') +
-    SBK_RACES.map(raceSectionHtml).join('');
+    Object.keys(RACE_SESSIONS).map(raceSectionHtml).join('');
 
+  setEventPdfs({ year: year, short: gp.code, cls: 'SBK', links: officialPdfs });
   renderAllPracticeAnalysisSections(gp.code);
-  SBK_RACES.forEach(renderRaceSection);
+  eachRace(renderRaceSession);
   if (typeof updateFavoriteHints === 'function') updateFavoriteHints(gp.code);
 }
 

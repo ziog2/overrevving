@@ -87,6 +87,8 @@ def sbk_clock(v):
         return None
     v = int(v)
     minutes, rest = divmod(v, 100000)
+    if minutes >= 600:  # 10000'39.999 = no time set
+        return None
     return minutes * 60000 + rest
 
 

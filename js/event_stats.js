@@ -1,4 +1,5 @@
-// Numbers of a Grand Prix on the MotoGP / Moto2 / Moto3 event pages.
+// Numbers of a Grand Prix on the MotoGP / Moto2 / Moto3 / WorldSBK event pages.
+// The races of the page are in its RACE_SESSIONS (js/event_gp.js, js/event_sbk.js).
 // They are computed by .github/scripts/build_round_files.js and stored in each GP file
 // (the same values go to the database), so this file only draws them:
 //   EVENT_STATS_DATA           Sprint / Race
@@ -64,8 +65,11 @@
     var g = window[name];
     return (g && g[gpShort]) || {};
   }
+  function raceOfTab(id) {
+    return Object.keys(RACE_SESSIONS).filter(function (k) { return RACE_SESSIONS[k].key === id; })[0];
+  }
   function raceStats(gpShort, sessionKey) {
-    var st = globalOf('EVENT_STATS_DATA', gpShort)[sessionKey === 'SPR' ? 'sprint' : 'race'];
+    var st = globalOf('EVENT_STATS_DATA', gpShort)[RACE_SESSIONS[sessionKey].key];
     return st && st.riders && st.riders.length ? st : null;
   }
 
@@ -101,31 +105,35 @@
     weatherItem(items, (st.q2 || st.q1 || { kpi: {} }).kpi.weather);
     return items;
   }
-  var TAB_NAMES = { fp1: 'FP1', pr: 'Practice', fp2: 'FP2', fp3: 'FP3', spq: 'Sprint Qualifying', q: 'Qualifying', sprint: 'Sprint', wup: 'Warm Up', race: 'Race' };
+  var TAB_NAMES = { fp1: 'FP1', pr: 'Practice', fp2: 'FP2', fp3: 'FP3', spq: 'Sprint Qualifying', q: 'Qualifying', sprint: 'Sprint', wup: 'Warm Up', sp: 'Superpole' };
 
   function render(gpShort) {
     renderPdfs();
     var host = document.getElementById('race-insights');
     if (!host || !tab) return;
     var practice = globalOf('EVENT_PRACTICE_STATS_DATA', gpShort), items = [];
-    if (tab === 'race' || tab === 'sprint') {
-      var st = raceStats(gpShort, tab === 'sprint' ? 'SPR' : 'RAC');
+    var race = raceOfTab(tab);
+    if (race) {
+      var st = raceStats(gpShort, race);
       if (st) items = raceItems(st.kpi || {});
     } else if (tab === 'q') items = qualifyingItems(practice);
     else if (practice[tab]) {
-      items = tab === 'spq' ? gridItems(practice.spq, 'Sprint pole') : practiceItems(practice[tab].kpi);
-      if (tab === 'spq') weatherItem(items, practice.spq.kpi.weather);
+      var k = practice[tab].kpi, grid = { spq: 'Sprint pole', sp: 'Superpole' }[tab];
+      items = grid ? gridItems(practice[tab], grid) : practiceItems(k);
+      if (tab === 'sp') items = items.concat(practiceItems(k).slice(2));
+      if (tab === 'spq') weatherItem(items, k.weather);
     }
     host.innerHTML = !items.length ? '' : '<div class="ins-kpi-bar" id="insights-section"><div class="ins-kpi-head"><span class="ins-kpi-title">&#x1F3C1; ' +
-      TAB_NAMES[tab] + ' &middot; key numbers</span></div>' + kpiHtml(items) + '</div>';
+      (race ? RACE_SESSIONS[race].name : TAB_NAMES[tab]) + ' &middot; key numbers</span></div>' + kpiHtml(items) + '</div>';
   }
 
   // ---- Official PDFs of the open tab ----
-  var pdf = null;          // { year, short, cls, race } from the page
+  var pdf = null;          // from the page: { year, short, cls, race }; WorldSBK has links(tab) in place of race
   window.setEventPdfs = function (opts) { pdf = opts; renderPdfs(); };
   function renderPdfs() {
     var host = document.getElementById('pdf-bar');
     if (!host || !pdf) return;
+    if (pdf.links) { drawPdfs(host, pdf.links(tab)); return; }
     var base = 'https://resources.motogp.com/files/results/' + pdf.year + '/' + pdf.short + '/';
     var cls = base + pdf.cls + '/';
     var old = String(pdf.year) === '2024' && pdf.cls !== 'MotoGP'; // Moto2 and Moto3 had FP, P1 and P2
@@ -144,7 +152,10 @@
     } else if (tab && folder[tab] && has(tab)) session(folder[tab], '', tab === 'race' || tab === 'sprint');
     if (tab === 'race' && has('race')) links.push(['🏆 Standings', cls + 'WorldStanding.pdf']);
     links.push(['📍 Circuit', base + 'CircuitInformation.pdf']);
-    host.innerHTML = '<div class="pdf-title">📄 Official PDFs</div><div class="pdf-links">' + links.map(function (l) {
+    drawPdfs(host, links);
+  }
+  function drawPdfs(host, links) {
+    host.innerHTML = !links.length ? '' : '<div class="pdf-title">📄 Official PDFs</div><div class="pdf-links">' + links.map(function (l) {
       return '<a href="' + l[1] + '" target="_blank" rel="noopener" class="pdf-btn">' + l[0] + '</a>';
     }).join('') + '</div>';
   }
@@ -193,12 +204,10 @@
   };
   window.setRacePick = function (mode) {
     pick = mode;
-    if (typeof renderSprProgression === 'function') renderSprProgression();
-    if (typeof renderRacProgression === 'function') renderRacProgression();
-    if (typeof renderSectorCharts === 'function') renderSectorCharts(window.CURRENT_EVENT_SHORT);
+    Object.keys(RACE_SESSIONS).forEach(function (k) { renderRaceSession(k); });
   };
   function renderPicker(gpShort, sessionKey) {
-    var section = document.getElementById(sessionKey === 'SPR' ? 'spr-progression-section' : 'rac-progression-section');
+    var section = document.getElementById(RACE_SESSIONS[sessionKey].p + '-progression-section');
     var head = section && section.querySelector('.sector-header');
     if (!head) return;
     var box = head.querySelector('.race-pick');
@@ -207,7 +216,7 @@
       box.className = 'fp1-toggle-group race-pick';
       head.insertBefore(box, head.querySelector('.win-btn'));
     }
-    var names = (globalOf('STATIC_EVENT_DATA', gpShort)[sessionKey === 'SPR' ? 'sprint' : 'race'] || []).map(function (r) { return r.rider; });
+    var names = (globalOf('STATIC_EVENT_DATA', gpShort)[RACE_SESSIONS[sessionKey].key] || []).map(function (r) { return r.rider; });
     var mode = window.racePickMode(names), favs = names.some(function (n) { return isRiderFavorite(n); });
     box.innerHTML = [['favs', 'Favorites (&#x2605;)'], ['top5', 'Top 5']].map(function (m) {
       return '<button type="button" class="fp1-toggle-btn' + (m[0] === mode ? ' active' : '') + '" onclick="setRacePick(\'' + m[0] + '\')"' +
@@ -241,7 +250,7 @@
   // Consistency (σ of the clean laps) computed by build_round_files.js, shown in the
   // "Lap times range & density" charts of the Sprint / Race. Falls back to the laps given.
   window.getRiderConsistency = function (gpShort, sessionKey, rName, laps) {
-    var sess = sessionKey === 'SPR' ? 'sprint' : 'race';
+    var sess = RACE_SESSIONS[sessionKey].key;
     var st = (typeof EVENT_STATS_DATA !== 'undefined' && EVENT_STATS_DATA && EVENT_STATS_DATA[gpShort] && EVENT_STATS_DATA[gpShort][sess]) || null;
     if (st && st.riders) {
       var key = normName(rName);
@@ -291,12 +300,12 @@
   // Manufacturers comparison and ideal lap inside the Sprint / Race sections (#spr-manufacturers, #rac-manufacturers).
   window.renderManufacturersCard = function (gpShort, sessionKey) {
     renderPicker(gpShort, sessionKey);
-    var host = document.getElementById(sessionKey === 'SPR' ? 'spr-manufacturers' : 'rac-manufacturers');
+    var host = document.getElementById(RACE_SESSIONS[sessionKey].p + '-manufacturers');
     if (!host) return;
     var st = raceStats(gpShort, sessionKey);
     var man = st ? manufacturersHtml(st) : '', ideal = st ? idealHtml(st.riders, 'All laps except lap 1 and laps cut short') : '';
     host.innerHTML = man || ideal ? '<div class="ins-pair">' + (man ? '<div class="sector-card"><div class="sector-card-title"><span>Manufacturers</span>' +
-      '<span class="sector-card-badge">Avg pace · best result · ' + (sessionKey === 'SPR' ? 'Sprint' : 'Race') + '</span></div>' + man + '</div>' : '') +
+      '<span class="sector-card-badge">Avg pace · best result · ' + RACE_SESSIONS[sessionKey].name + '</span></div>' + man + '</div>' : '') +
       (ideal ? '<div class="sector-card ideal-card">' + ideal + '</div>' : '') + '</div>' : '';
   };
 
@@ -355,11 +364,11 @@
   // ---- AI commentary of the GP (build_ai_commentary.py), one text for the Sprint and one for the Race ----
   var comment = { key: '', data: null };
   function renderCommentary() {
-    ['sprint', 'race'].forEach(function (s) {
-      var host = document.getElementById('gp-ai-' + s), e = comment.data && comment.data.sessions && comment.data.sessions[s];
+    Object.keys(RACE_SESSIONS).forEach(function (k) {
+      var s = RACE_SESSIONS[k].key, host = document.getElementById('gp-ai-' + s), e = comment.data && comment.data.sessions && comment.data.sessions[s];
       if (!host) return;
       host.innerHTML = !(e && e.text) ? '' : '<div class="ai-insight-card"><div class="ai-insight-header"><div class="ai-badge"><span>AI COMMENTARY</span></div>' +
-        '<span class="ai-subtitle">' + (s === 'sprint' ? 'Sprint' : 'Race') + '</span></div><div class="ai-insight-body"><p>' + esc(e.text) + '</p>' +
+        '<span class="ai-subtitle">' + RACE_SESSIONS[k].name + '</span></div><div class="ai-insight-body"><p>' + esc(e.text) + '</p>' +
         '<p class="ai-note">Written by an AI model (' + esc(comment.data.model) + ') from the results on this page.</p></div></div>';
     });
   }

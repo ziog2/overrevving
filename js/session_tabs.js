@@ -14,12 +14,12 @@
     { id: 'fp3', label: 'FP3', cards: ['fp3'], sections: ['fp3-analysis-section'] },
     { id: 'q', label: 'Qualifying', cards: ['q1', 'q2', 'grid'], sections: [] },
     { id: 'sp', label: 'Superpole', cards: ['sp'], sections: ['sp-analysis-section'] },
-    { id: 'sprint', label: 'Sprint', cards: ['sprint'], sections: ['spr-progression-section'] },
+    { id: 'sprint', label: 'Sprint', cards: ['sprint'], sections: ['spr-progression-section'], race: true },
+    { id: 'race1', label: 'Race 1', cards: ['race1'], sections: ['r1-progression-section'], race: true },
     { id: 'wup', label: 'Warm Up', cards: ['wup'], sections: [] },
-    { id: 'race1', label: 'Race 1', cards: ['race1'], sections: ['r1-race-section'] },
-    { id: 'spr', label: 'SP Race', cards: ['spr'], sections: ['spr-race-section'] },
-    { id: 'race2', label: 'Race 2', cards: ['race2'], sections: ['r2-race-section'] },
-    { id: 'race', label: 'Race', cards: ['race', 'gp'], sections: ['rac-progression-section', 'sector-section'] }
+    { id: 'spr', label: 'SP Race', cards: ['spr'], sections: ['spr-progression-section'], race: true },
+    { id: 'race2', label: 'Race 2', cards: ['race2', 'points'], sections: ['r2-progression-section'], race: true },
+    { id: 'race', label: 'Race', cards: ['race', 'gp'], sections: ['rac-progression-section', 'sector-section'], race: true }
   ];
 
   // On a computer the classification stands beside the first charts of its section
@@ -87,7 +87,7 @@
         panel.appendChild(box);
       }
       sections.forEach(function (s) { if (!panel.contains(s)) panel.appendChild(s); });
-      if (g.id === 'sprint' || g.id === 'race') {  // AI commentary, filled by js/event_stats.js
+      if (g.race) {  // AI commentary, filled by js/event_stats.js
         var note = document.createElement('div');
         note.className = 'gp-ai';
         note.id = 'gp-ai-' + g.id;
