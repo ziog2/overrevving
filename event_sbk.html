@@ -62,6 +62,18 @@
     <div class="loading-spinner">Loading WorldSBK round details...</div>
   </main>
 
+  <script>
+    // WorldSBK settings used by js/event_page.js
+    const EVENT_CLASS = {
+      id: 'sbk',
+      label: 'WorldSBK',
+      page: 'event_sbk.html',
+      standings: 'category.html?cat=sbk',
+      ownFavorites: true,    // stars of the MotoGP classes do not count here
+      trapPrefix: 'SBK_'     // speed trap points of js/fp1_analysis.js
+    };
+  </script>
+  <script src="js/event_page.js"></script>
   <script src="js/event_sbk.js"></script>
 <script src="js/session_tabs.js" defer></script>
 <script src="js/site_tools.js" defer></script>

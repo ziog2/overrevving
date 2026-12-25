@@ -3647,7 +3647,7 @@ function createPracticeAnalysisController(cfg) {
     block = document.createElement('div');
     block.className = 'speed-block';
     block.id = p + '-speed-block';
-    block.innerHTML = speedRangeBlockHtml(p, currentSpeedMode, 'set' + cfg.capPrefix + 'SpeedMode', 'Thicker = More Laps &middot; Dot = 1 Lap &middot; White Mark = Avg on Top 5 Laps',
+    block.innerHTML = speedRangeBlockHtml(p, currentSpeedMode, 'set' + cfg.capPrefix + 'SpeedMode' + '(', 'Thicker = More Laps &middot; Dot = 1 Lap &middot; White Mark = Avg on Top 5 Laps',
       'Out-laps and readings under 85% of the rider\'s best (red flags, slow laps) are left out');
     const sectors = document.getElementById(p + '-sectors-container');
     if (sectors && sectors.parentNode === section) sectors.insertAdjacentElement('afterend', block);
@@ -4004,13 +4004,14 @@ function speedRangeStats(lapGroups, gaps) {
 const SPEED_RACE_BADGE = 'Thicker = More Laps &middot; Dot = 1 Lap &middot; <span class="speed-tow-key"><span style="color:#ffe600">Yellow = Slipstream</span> &middot; </span>White Mark = Avg on Top 5 Laps &middot; Excludes Lap 1';
 const SPEED_TOW_NOTE = 'Slipstream: less than 0.2 s behind the rider ahead at the last timing point before the speed trap.';
 
-function speedRangeBlockHtml(p, mode, setter, badge, badgeTitle) {
+// call = start of the onclick, up to the mode: "setFp1SpeedMode("
+function speedRangeBlockHtml(p, mode, call, badge, badgeTitle) {
   return '<div class="sector-card-title speed-block-head">' +
       '<div class="speed-block-title"><span>&#x1F680; Top Speed Analysis (km/h)</span>' +
       '<span class="sector-card-badge" title="' + badgeTitle + '">' + badge + '</span></div>' +
       '<div class="fp1-toggle-group">' +
         ['favs', 'top10', 'all'].map(m => '<button type="button" class="fp1-toggle-btn' + (m === mode ? ' active' : '') +
-          '" id="' + p + '-speed-btn-' + m + '" onclick="' + setter + '(\'' + m + '\')">' +
+          '" id="' + p + '-speed-btn-' + m + '" onclick="' + call + '\'' + m + '\')">' +
           (m === 'favs' ? 'Favorites (&#x2605;)' : m === 'top10' ? 'Top 10' : 'All Riders') + '</button>').join('') +
       '</div>' +
     '</div>' +
@@ -4196,41 +4197,19 @@ function speedRangeDraw(p, prevInst, all, mode, favList) {
   return inst;
 }
 
-// ---- Sprint / Race top speed (placeholders #spr-speed and #rac-speed in the event pages) ----
+// ---- Top speed of the races (placeholder #<p>-speed, p from RACE_SESSIONS of the page) ----
 // Lap 1 is left out: the speed trap comes right after a standing start, so it is not a top-speed reading.
-const RACE_SPEED_STATE = { SPR: { mode: 'favs', inst: null }, RAC: { mode: 'favs', inst: null } };
-
-function raceSpeedLaps(sessionKey, gpShort) {
-  const root = sessionKey === 'SPR'
-    ? (typeof EVENT_SPR_LAPS_DATA !== 'undefined' ? EVENT_SPR_LAPS_DATA : null)
-    : (typeof EVENT_LAPS_DATA !== 'undefined' ? EVENT_LAPS_DATA : null);
-  return (root && root[gpShort]) || null;
-}
-
-function raceSpeedFavorites(gpShort, sessionKey, names) {
-  if (typeof pickRaceRiders === 'function') return pickRaceRiders(names, gpShort, sessionKey === 'SPR' ? 'sprint' : 'race');
-  const favs = names.filter(n => typeof isRiderFavorite === 'function' && isRiderFavorite(n));
-  if (favs.length) return favs;
-  const list = (typeof STATIC_EVENT_DATA !== 'undefined' && STATIC_EVENT_DATA[gpShort] && STATIC_EVENT_DATA[gpShort][sessionKey === 'SPR' ? 'sprint' : 'race']) || [];
-  const picked = [];
-  for (const item of list) {
-    const rName = item && (typeof item.rider === 'string' ? item.rider : (item.rider && item.rider.full_name));
-    const m = rName && names.find(k => normalizeFp1RiderKey(k) === normalizeFp1RiderKey(rName));
-    if (m && !picked.includes(m)) picked.push(m);
-    if (picked.length >= 3) break;
-  }
-  return picked;
-}
+const RACE_SPEED_STATE = {};   // race -> { mode, inst }
 
 function renderRaceSpeedCard(gpShort, sessionKey) {
-  const p = sessionKey === 'SPR' ? 'spr' : 'rac';
+  const { p, key } = RACE_SESSIONS[sessionKey];
   const host = document.getElementById(p + '-speed');
   if (!host) return;
   gpShort = gpShort || window.CURRENT_EVENT_SHORT;
-  const st = RACE_SPEED_STATE[sessionKey];
-  const laps = gpShort ? raceSpeedLaps(sessionKey, gpShort) : null;
+  const st = RACE_SPEED_STATE[sessionKey] || (RACE_SPEED_STATE[sessionKey] = { mode: 'favs', inst: null });
+  const laps = gpShort ? raceLaps(sessionKey, gpShort) : null;
   const event = (typeof STATIC_EVENT_DATA !== 'undefined' && STATIC_EVENT_DATA[gpShort]) || {};
-  const gaps = laps ? slipstreamGaps(laps, gpShort, event[sessionKey === 'SPR' ? 'sprint' : 'race']) : null;
+  const gaps = laps ? slipstreamGaps(laps, (EVENT_CLASS.trapPrefix || '') + gpShort, event[key]) : null;
   const all = laps ? Object.keys(laps).map(n => ({ n, st: speedRangeStats([(laps[n] || []).filter(l => l && l.lap !== 1)], gaps && (gaps[n] || {})) })).filter(x => x.st) : [];
   if (!all.length) {
     if (st.inst) { try { st.inst.destroy(); } catch (e) {} st.inst = null; }
@@ -4238,19 +4217,16 @@ function renderRaceSpeedCard(gpShort, sessionKey) {
     return;
   }
   if (!document.getElementById(p + '-speed-container')) {
-    host.innerHTML = speedRangeBlockHtml(p, st.mode, 'setRaceSpeedMode' + sessionKey, SPEED_RACE_BADGE,
+    host.innerHTML = speedRangeBlockHtml(p, st.mode, `setRaceSpeedMode('${sessionKey}', `, SPEED_RACE_BADGE,
       'Lap 1 (standing start) and readings under 85% of the rider\'s best (crashes, slow laps) are left out. ' + SPEED_TOW_NOTE);
   }
-  if (typeof racePickMode === 'function') {
-    document.getElementById(p + '-speed-btn-favs').textContent = racePickMode(all.map(x => x.n)) === 'top5' ? 'Top 5' : 'Favorites (★)';
-  }
-  st.inst = speedRangeDraw(p, st.inst, all, st.mode, raceSpeedFavorites(gpShort, sessionKey, all.map(x => x.n)));
+  const names = all.map(x => x.n);
+  document.getElementById(p + '-speed-btn-favs').textContent = racePickMode(names) === 'top5' ? 'Top 5' : 'Favorites (★)';
+  st.inst = speedRangeDraw(p, st.inst, all, st.mode, pickRaceRiders(names, gpShort, key));
 }
 
 function setRaceSpeedMode(sessionKey, mode) {
   RACE_SPEED_STATE[sessionKey].mode = mode;
-  speedRangeSetActive(sessionKey === 'SPR' ? 'spr' : 'rac', mode);
-  renderRaceSpeedCard(window.CURRENT_EVENT_SHORT || (typeof gp !== 'undefined' && gp ? gp.short : null), sessionKey);
+  speedRangeSetActive(RACE_SESSIONS[sessionKey].p, mode);
+  renderRaceSpeedCard(null, sessionKey);
 }
-function setRaceSpeedModeSPR(m) { return setRaceSpeedMode('SPR', m); }
-function setRaceSpeedModeRAC(m) { return setRaceSpeedMode('RAC', m); }

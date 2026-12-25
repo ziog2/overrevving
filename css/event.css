@@ -282,7 +282,7 @@ main { max-width: 3650px;
 .sprint-header { background: #e67e22; color: #fff; }
 .wup-header { background: #00b894; color: #fff; }
 .race-header { background: #c0392b; color: #fff; }
-.gp-header { background: #b8860b; color: #fff; }
+.gp-header, .points-header { background: #b8860b; color: #fff; }
 /* Standings Tables */
 .standings-table {
   width: 100%;
