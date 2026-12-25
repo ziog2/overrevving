@@ -1,0 +1,1800 @@
+Season,Round,Event,Session,Session_Start,Team,Driver_A,Driver_B,Position_A,Position_B,Quali_Gap_s,Race_Pace_Gap_s
+2024,1,Bahrain,Qualifying,2024-03-01T16:00:00Z,Red Bull,VER,PER,1,5,-0.358,
+2024,1,Bahrain,Qualifying,2024-03-01T16:00:00Z,Ferrari,LEC,SAI,2,4,-0.1,
+2024,1,Bahrain,Qualifying,2024-03-01T16:00:00Z,Mercedes,RUS,HAM,3,9,-0.225,
+2024,1,Bahrain,Qualifying,2024-03-01T16:00:00Z,Aston Martin,ALO,STR,6,12,-0.399,
+2024,1,Bahrain,Qualifying,2024-03-01T16:00:00Z,McLaren,NOR,PIA,7,8,-0.069,
+2024,1,Bahrain,Qualifying,2024-03-01T16:00:00Z,Haas F1 Team,HUL,MAG,10,15,-0.678,
+2024,1,Bahrain,Qualifying,2024-03-01T16:00:00Z,RB F1 Team,TSU,RIC,11,14,-0.149,
+2024,1,Bahrain,Qualifying,2024-03-01T16:00:00Z,Williams,ALB,SAR,13,18,-0.373,
+2024,1,Bahrain,Qualifying,2024-03-01T16:00:00Z,Sauber,BOT,ZHO,16,17,-0.001,
+2024,1,Bahrain,Qualifying,2024-03-01T16:00:00Z,Alpine F1 Team,OCO,GAS,19,20,-0.155,
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,Red Bull,VER,PER,1,2,,-0.386
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,Ferrari,SAI,LEC,3,4,,-0.265
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,Mercedes,RUS,HAM,5,7,,-0.021
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,McLaren,NOR,PIA,6,8,,-0.108
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,Aston Martin,ALO,STR,9,10,,-0.184
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,Sauber,ZHO,BOT,11,19,,-0.312
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,Haas F1 Team,MAG,HUL,12,16,,0.61
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,RB F1 Team,RIC,TSU,13,14,,-0.057
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,Williams,ALB,SAR,15,20,,-0.03
+2024,1,Bahrain,Race,2024-03-02T15:00:00Z,Alpine F1 Team,OCO,GAS,17,18,,0.506
+2024,2,Saudi Arabia,Qualifying,2024-03-08T17:00:00Z,Red Bull,VER,PER,1,3,-0.335,
+2024,2,Saudi Arabia,Qualifying,2024-03-08T17:00:00Z,Ferrari,LEC,BEA,2,11,-0.53,
+2024,2,Saudi Arabia,Qualifying,2024-03-08T17:00:00Z,Aston Martin,ALO,STR,4,10,-0.726,
+2024,2,Saudi Arabia,Qualifying,2024-03-08T17:00:00Z,McLaren,PIA,NOR,5,6,-0.043,
+2024,2,Saudi Arabia,Qualifying,2024-03-08T17:00:00Z,Mercedes,RUS,HAM,7,8,-0.144,
+2024,2,Saudi Arabia,Qualifying,2024-03-08T17:00:00Z,RB F1 Team,TSU,RIC,9,14,-0.461,
+2024,2,Saudi Arabia,Qualifying,2024-03-08T17:00:00Z,Williams,ALB,SAR,12,19,-0.419,
+2024,2,Saudi Arabia,Qualifying,2024-03-08T17:00:00Z,Haas F1 Team,MAG,HUL,13,15,0.014,
+2024,2,Saudi Arabia,Qualifying,2024-03-08T17:00:00Z,Alpine F1 Team,OCO,GAS,17,18,-0.004,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,Red Bull,VER,PER,1,2,,-0.196
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,Ferrari,LEC,BEA,3,7,,-0.655
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,McLaren,PIA,NOR,4,8,,0.069
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,Aston Martin,ALO,STR,5,,,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,Mercedes,RUS,HAM,6,9,,0.175
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,Haas F1 Team,HUL,MAG,10,12,,-0.54
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,Williams,ALB,SAR,11,14,,-0.352
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,Alpine F1 Team,OCO,GAS,13,,,
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,RB F1 Team,TSU,RIC,15,16,,-0.161
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,Sauber,BOT,ZHO,17,18,,0.284
+2024,3,Australia,Qualifying,2024-03-23T05:00:00Z,Red Bull,VER,PER,1,3,-0.359,
+2024,3,Australia,Qualifying,2024-03-23T05:00:00Z,Ferrari,SAI,LEC,2,5,-0.25,
+2024,3,Australia,Qualifying,2024-03-23T05:00:00Z,McLaren,NOR,PIA,4,6,-0.257,
+2024,3,Australia,Qualifying,2024-03-23T05:00:00Z,Mercedes,RUS,HAM,7,11,-0.059,
+2024,3,Australia,Qualifying,2024-03-23T05:00:00Z,RB F1 Team,TSU,RIC,8,18,-0.729,
+2024,3,Australia,Qualifying,2024-03-23T05:00:00Z,Aston Martin,STR,ALO,9,10,-0.48,
+2024,3,Australia,Qualifying,2024-03-23T05:00:00Z,Sauber,BOT,ZHO,13,19,-0.645,
+2024,3,Australia,Qualifying,2024-03-23T05:00:00Z,Haas F1 Team,MAG,HUL,14,16,-0.267,
+2024,3,Australia,Qualifying,2024-03-23T05:00:00Z,Alpine F1 Team,OCO,GAS,15,17,-0.365,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,Ferrari,SAI,LEC,1,2,,-0.033
+2024,3,Australia,Race,2024-03-24T04:00:00Z,McLaren,NOR,PIA,3,4,,-0.316
+2024,3,Australia,Race,2024-03-24T04:00:00Z,Red Bull,PER,VER,5,,,
+2024,3,Australia,Race,2024-03-24T04:00:00Z,Aston Martin,STR,ALO,6,8,,0.109
+2024,3,Australia,Race,2024-03-24T04:00:00Z,RB F1 Team,TSU,RIC,7,12,,-0.235
+2024,3,Australia,Race,2024-03-24T04:00:00Z,Haas F1 Team,HUL,MAG,9,10,,-0.019
+2024,3,Australia,Race,2024-03-24T04:00:00Z,Alpine F1 Team,GAS,OCO,13,16,,0.316
+2024,3,Australia,Race,2024-03-24T04:00:00Z,Sauber,BOT,ZHO,14,15,,-0.085
+2024,3,Australia,Race,2024-03-24T04:00:00Z,Mercedes,RUS,HAM,17,,,
+2024,4,Japan,Qualifying,2024-04-06T06:00:00Z,Red Bull,VER,PER,1,2,-0.066,
+2024,4,Japan,Qualifying,2024-04-06T06:00:00Z,McLaren,NOR,PIA,3,6,-0.271,
+2024,4,Japan,Qualifying,2024-04-06T06:00:00Z,Ferrari,SAI,LEC,4,8,-0.104,
+2024,4,Japan,Qualifying,2024-04-06T06:00:00Z,Aston Martin,ALO,STR,5,16,-0.77,
+2024,4,Japan,Qualifying,2024-04-06T06:00:00Z,Mercedes,HAM,RUS,7,9,-0.242,
+2024,4,Japan,Qualifying,2024-04-06T06:00:00Z,RB F1 Team,TSU,RIC,10,11,-0.055,
+2024,4,Japan,Qualifying,2024-04-06T06:00:00Z,Haas F1 Team,HUL,MAG,12,18,-0.31,
+2024,4,Japan,Qualifying,2024-04-06T06:00:00Z,Sauber,BOT,ZHO,13,20,-0.541,
+2024,4,Japan,Qualifying,2024-04-06T06:00:00Z,Williams,ALB,SAR,14,19,-0.176,
+2024,4,Japan,Qualifying,2024-04-06T06:00:00Z,Alpine F1 Team,OCO,GAS,15,17,-0.308,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,Red Bull,VER,PER,1,2,,-0.281
+2024,4,Japan,Race,2024-04-07T05:00:00Z,Ferrari,SAI,LEC,3,4,,-0.477
+2024,4,Japan,Race,2024-04-07T05:00:00Z,McLaren,NOR,PIA,5,8,,-0.33
+2024,4,Japan,Race,2024-04-07T05:00:00Z,Aston Martin,ALO,STR,6,12,,-0.805
+2024,4,Japan,Race,2024-04-07T05:00:00Z,Mercedes,RUS,HAM,7,9,,-0.069
+2024,4,Japan,Race,2024-04-07T05:00:00Z,RB F1 Team,TSU,RIC,10,,,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,Haas F1 Team,HUL,MAG,11,13,,-0.68
+2024,4,Japan,Race,2024-04-07T05:00:00Z,Sauber,BOT,ZHO,14,,,
+2024,4,Japan,Race,2024-04-07T05:00:00Z,Alpine F1 Team,OCO,GAS,15,16,,-0.225
+2024,4,Japan,Race,2024-04-07T05:00:00Z,Williams,SAR,ALB,17,,,
+2024,5,China,Sprint Qualifying,2024-04-19T07:30:00Z,McLaren,NOR,PIA,1,8,-3.05,
+2024,5,China,Sprint Qualifying,2024-04-19T07:30:00Z,Mercedes,HAM,RUS,2,11,-0.058,
+2024,5,China,Sprint Qualifying,2024-04-19T07:30:00Z,Aston Martin,ALO,STR,3,15,-0.558,
+2024,5,China,Sprint Qualifying,2024-04-19T07:30:00Z,Red Bull,VER,PER,4,6,-0.347,
+2024,5,China,Sprint Qualifying,2024-04-19T07:30:00Z,Ferrari,SAI,LEC,5,7,-0.352,
+2024,5,China,Sprint Qualifying,2024-04-19T07:30:00Z,Sauber,BOT,ZHO,9,10,-2.493,
+2024,5,China,Sprint Qualifying,2024-04-19T07:30:00Z,Haas F1 Team,MAG,HUL,12,13,-0.005,
+2024,5,China,Sprint Qualifying,2024-04-19T07:30:00Z,RB F1 Team,RIC,TSU,14,19,-0.571,
+2024,5,China,Sprint Qualifying,2024-04-19T07:30:00Z,Alpine F1 Team,GAS,OCO,16,17,-0.088,
+2024,5,China,Sprint Qualifying,2024-04-19T07:30:00Z,Williams,ALB,SAR,18,20,-0.111,
+2024,5,China,Sprint,2024-04-20T03:00:00Z,Red Bull,VER,PER,1,3,,-0.785
+2024,5,China,Sprint,2024-04-20T03:00:00Z,Mercedes,HAM,RUS,2,8,,-0.305
+2024,5,China,Sprint,2024-04-20T03:00:00Z,Ferrari,LEC,SAI,4,5,,-0.246
+2024,5,China,Sprint,2024-04-20T03:00:00Z,McLaren,NOR,PIA,6,7,,-0.096
+2024,5,China,Sprint,2024-04-20T03:00:00Z,Sauber,ZHO,BOT,9,12,,-0.305
+2024,5,China,Sprint,2024-04-20T03:00:00Z,Haas F1 Team,MAG,HUL,10,19,,-0.593
+2024,5,China,Sprint,2024-04-20T03:00:00Z,RB F1 Team,RIC,TSU,11,16,,-0.09
+2024,5,China,Sprint,2024-04-20T03:00:00Z,Alpine F1 Team,OCO,GAS,13,15,,-0.027
+2024,5,China,Sprint,2024-04-20T03:00:00Z,Aston Martin,STR,ALO,14,20,,1.065
+2024,5,China,Sprint,2024-04-20T03:00:00Z,Williams,ALB,SAR,17,18,,-0.149
+2024,5,China,Qualifying,2024-04-20T07:00:00Z,Red Bull,VER,PER,1,2,-0.322,
+2024,5,China,Qualifying,2024-04-20T07:00:00Z,Aston Martin,ALO,STR,3,11,-0.186,
+2024,5,China,Qualifying,2024-04-20T07:00:00Z,McLaren,NOR,PIA,4,5,-0.108,
+2024,5,China,Qualifying,2024-04-20T07:00:00Z,Ferrari,LEC,SAI,6,7,-0.008,
+2024,5,China,Qualifying,2024-04-20T07:00:00Z,Mercedes,RUS,HAM,8,18,-0.489,
+2024,5,China,Qualifying,2024-04-20T07:00:00Z,Haas F1 Team,HUL,MAG,9,17,-0.448,
+2024,5,China,Qualifying,2024-04-20T07:00:00Z,Sauber,BOT,ZHO,10,16,-0.336,
+2024,5,China,Qualifying,2024-04-20T07:00:00Z,RB F1 Team,RIC,TSU,12,19,-0.303,
+2024,5,China,Qualifying,2024-04-20T07:00:00Z,Alpine F1 Team,OCO,GAS,13,15,-0.24,
+2024,5,China,Qualifying,2024-04-20T07:00:00Z,Williams,ALB,SAR,14,20,-0.974,
+2024,5,China,Race,2024-04-21T07:00:00Z,Red Bull,VER,PER,1,3,,-0.815
+2024,5,China,Race,2024-04-21T07:00:00Z,McLaren,NOR,PIA,2,8,,-0.929
+2024,5,China,Race,2024-04-21T07:00:00Z,Ferrari,LEC,SAI,4,5,,-0.224
+2024,5,China,Race,2024-04-21T07:00:00Z,Mercedes,RUS,HAM,6,9,,-0.698
+2024,5,China,Race,2024-04-21T07:00:00Z,Aston Martin,ALO,STR,7,15,,-0.594
+2024,5,China,Race,2024-04-21T07:00:00Z,Haas F1 Team,HUL,MAG,10,16,,-0.725
+2024,5,China,Race,2024-04-21T07:00:00Z,Alpine F1 Team,OCO,GAS,11,13,,0.414
+2024,5,China,Race,2024-04-21T07:00:00Z,Williams,ALB,SAR,12,17,,-0.487
+2024,5,China,Race,2024-04-21T07:00:00Z,Sauber,ZHO,BOT,14,,,
+2024,5,China,Race,2024-04-21T07:00:00Z,RB F1 Team,RIC,TSU,,,,
+2024,6,Miami,Sprint Qualifying,2024-05-03T20:30:00Z,Red Bull,VER,PER,1,3,-0.235,
+2024,6,Miami,Sprint Qualifying,2024-05-03T20:30:00Z,Ferrari,LEC,SAI,2,5,-0.354,
+2024,6,Miami,Sprint Qualifying,2024-05-03T20:30:00Z,RB F1 Team,RIC,TSU,4,15,0.013,
+2024,6,Miami,Sprint Qualifying,2024-05-03T20:30:00Z,McLaren,PIA,NOR,6,9,-0.311,
+2024,6,Miami,Sprint Qualifying,2024-05-03T20:30:00Z,Aston Martin,STR,ALO,7,8,-0.044,
+2024,6,Miami,Sprint Qualifying,2024-05-03T20:30:00Z,Haas F1 Team,HUL,MAG,10,14,-0.284,
+2024,6,Miami,Sprint Qualifying,2024-05-03T20:30:00Z,Mercedes,RUS,HAM,11,12,-0.028,
+2024,6,Miami,Sprint Qualifying,2024-05-03T20:30:00Z,Alpine F1 Team,OCO,GAS,13,16,-0.312,
+2024,6,Miami,Sprint Qualifying,2024-05-03T20:30:00Z,Sauber,ZHO,BOT,17,18,-0.093,
+2024,6,Miami,Sprint Qualifying,2024-05-03T20:30:00Z,Williams,SAR,ALB,19,20,-0.307,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,Red Bull,VER,PER,1,3,,-0.216
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,Ferrari,LEC,SAI,2,5,,-0.65
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,RB F1 Team,RIC,TSU,4,8,,-0.726
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,McLaren,PIA,NOR,6,,,
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,Haas F1 Team,HUL,MAG,7,18,,-0.521
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,Alpine F1 Team,GAS,OCO,9,15,,-0.173
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,Williams,SAR,ALB,10,13,,0.015
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,Sauber,ZHO,BOT,11,14,,-0.045
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,Mercedes,RUS,HAM,12,16,,0.254
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,Aston Martin,ALO,STR,17,,,
+2024,6,Miami,Qualifying,2024-05-04T20:00:00Z,Red Bull,VER,PER,1,4,-0.219,
+2024,6,Miami,Qualifying,2024-05-04T20:00:00Z,Ferrari,LEC,SAI,2,3,-0.073,
+2024,6,Miami,Qualifying,2024-05-04T20:00:00Z,McLaren,NOR,PIA,5,6,-0.081,
+2024,6,Miami,Qualifying,2024-05-04T20:00:00Z,Mercedes,RUS,HAM,7,8,-0.04,
+2024,6,Miami,Qualifying,2024-05-04T20:00:00Z,Haas F1 Team,HUL,MAG,9,19,-0.236,
+2024,6,Miami,Qualifying,2024-05-04T20:00:00Z,RB F1 Team,TSU,RIC,10,18,-0.293,
+2024,6,Miami,Qualifying,2024-05-04T20:00:00Z,Aston Martin,STR,ALO,11,15,-0.205,
+2024,6,Miami,Qualifying,2024-05-04T20:00:00Z,Alpine F1 Team,GAS,OCO,12,13,-0.047,
+2024,6,Miami,Qualifying,2024-05-04T20:00:00Z,Williams,ALB,SAR,14,17,-0.144,
+2024,6,Miami,Qualifying,2024-05-04T20:00:00Z,Sauber,BOT,ZHO,16,20,-0.361,
+2024,6,Miami,Race,2024-05-05T20:00:00Z,McLaren,NOR,PIA,1,13,,-0.342
+2024,6,Miami,Race,2024-05-05T20:00:00Z,Red Bull,VER,PER,2,4,,-0.232
+2024,6,Miami,Race,2024-05-05T20:00:00Z,Ferrari,LEC,SAI,3,5,,-0.079
+2024,6,Miami,Race,2024-05-05T20:00:00Z,Mercedes,HAM,RUS,6,8,,-0.37
+2024,6,Miami,Race,2024-05-05T20:00:00Z,RB F1 Team,TSU,RIC,7,15,,-0.604
+2024,6,Miami,Race,2024-05-05T20:00:00Z,Aston Martin,ALO,STR,9,17,,0.116
+2024,6,Miami,Race,2024-05-05T20:00:00Z,Alpine F1 Team,OCO,GAS,10,12,,0.011
+2024,6,Miami,Race,2024-05-05T20:00:00Z,Haas F1 Team,HUL,MAG,11,19,,-0.153
+2024,6,Miami,Race,2024-05-05T20:00:00Z,Sauber,ZHO,BOT,14,16,,0.258
+2024,6,Miami,Race,2024-05-05T20:00:00Z,Williams,ALB,SAR,18,,,
+2024,7,Imola,Qualifying,2024-05-18T14:00:00Z,Red Bull,VER,PER,1,11,-0.53,
+2024,7,Imola,Qualifying,2024-05-18T14:00:00Z,McLaren,PIA,NOR,2,3,-0.017,
+2024,7,Imola,Qualifying,2024-05-18T14:00:00Z,Ferrari,LEC,SAI,4,5,-0.263,
+2024,7,Imola,Qualifying,2024-05-18T14:00:00Z,Mercedes,RUS,HAM,6,8,-0.27,
+2024,7,Imola,Qualifying,2024-05-18T14:00:00Z,RB F1 Team,TSU,RIC,7,9,-0.209,
+2024,7,Imola,Qualifying,2024-05-18T14:00:00Z,Haas F1 Team,HUL,MAG,10,18,-1.013,
+2024,7,Imola,Qualifying,2024-05-18T14:00:00Z,Alpine F1 Team,OCO,GAS,12,15,-0.475,
+2024,7,Imola,Qualifying,2024-05-18T14:00:00Z,Aston Martin,STR,ALO,13,19,-0.459,
+2024,7,Imola,Qualifying,2024-05-18T14:00:00Z,Sauber,BOT,ZHO,16,17,-0.208,
+2024,7,Imola,Race,2024-05-19T13:00:00Z,Red Bull,VER,PER,1,8,,-0.789
+2024,7,Imola,Race,2024-05-19T13:00:00Z,McLaren,NOR,PIA,2,4,,-0.213
+2024,7,Imola,Race,2024-05-19T13:00:00Z,Ferrari,LEC,SAI,3,5,,-0.24
+2024,7,Imola,Race,2024-05-19T13:00:00Z,Mercedes,HAM,RUS,6,7,,0.273
+2024,7,Imola,Race,2024-05-19T13:00:00Z,Aston Martin,STR,ALO,9,19,,-0.229
+2024,7,Imola,Race,2024-05-19T13:00:00Z,RB F1 Team,TSU,RIC,10,13,,-0.122
+2024,7,Imola,Race,2024-05-19T13:00:00Z,Haas F1 Team,HUL,MAG,11,12,,0.09
+2024,7,Imola,Race,2024-05-19T13:00:00Z,Alpine F1 Team,OCO,GAS,14,16,,0.376
+2024,7,Imola,Race,2024-05-19T13:00:00Z,Sauber,ZHO,BOT,15,18,,-0.228
+2024,7,Imola,Race,2024-05-19T13:00:00Z,Williams,SAR,ALB,17,,,0.749
+2024,8,Monaco,Qualifying,2024-05-25T14:00:00Z,Ferrari,LEC,SAI,1,3,-0.248,
+2024,8,Monaco,Qualifying,2024-05-25T14:00:00Z,McLaren,PIA,NOR,2,4,-0.118,
+2024,8,Monaco,Qualifying,2024-05-25T14:00:00Z,Mercedes,RUS,HAM,5,7,-0.078,
+2024,8,Monaco,Qualifying,2024-05-25T14:00:00Z,Red Bull,VER,PER,6,16,-0.349,
+2024,8,Monaco,Qualifying,2024-05-25T14:00:00Z,RB F1 Team,TSU,RIC,8,12,-0.376,
+2024,8,Monaco,Qualifying,2024-05-25T14:00:00Z,Williams,ALB,SAR,9,15,-0.397,
+2024,8,Monaco,Qualifying,2024-05-25T14:00:00Z,Alpine F1 Team,GAS,OCO,10,11,-0.389,
+2024,8,Monaco,Qualifying,2024-05-25T14:00:00Z,Aston Martin,STR,ALO,13,14,-0.291,
+2024,8,Monaco,Qualifying,2024-05-25T14:00:00Z,Sauber,BOT,ZHO,17,18,-0.516,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,Ferrari,LEC,SAI,1,3,,-0.08
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,McLaren,PIA,NOR,2,4,,-0.005
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,Mercedes,RUS,HAM,5,7,,0.255
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,Red Bull,VER,PER,6,,,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,RB F1 Team,TSU,RIC,8,12,,-0.652
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,Williams,ALB,SAR,9,15,,-0.202
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,Alpine F1 Team,GAS,OCO,10,,,
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,Aston Martin,ALO,STR,11,14,,0.624
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,Sauber,BOT,ZHO,13,16,,-0.585
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,Haas F1 Team,HUL,MAG,,,,
+2024,9,Canada,Qualifying,2024-06-08T20:00:00Z,Mercedes,RUS,HAM,1,7,-0.28,
+2024,9,Canada,Qualifying,2024-06-08T20:00:00Z,Red Bull,VER,PER,2,16,-0.966,
+2024,9,Canada,Qualifying,2024-06-08T20:00:00Z,McLaren,NOR,PIA,3,4,-0.082,
+2024,9,Canada,Qualifying,2024-06-08T20:00:00Z,RB F1 Team,RIC,TSU,5,8,-0.236,
+2024,9,Canada,Qualifying,2024-06-08T20:00:00Z,Aston Martin,ALO,STR,6,9,-0.473,
+2024,9,Canada,Qualifying,2024-06-08T20:00:00Z,Williams,ALB,SAR,10,13,-0.251,
+2024,9,Canada,Qualifying,2024-06-08T20:00:00Z,Ferrari,LEC,SAI,11,12,-0.037,
+2024,9,Canada,Qualifying,2024-06-08T20:00:00Z,Haas F1 Team,MAG,HUL,14,19,-0.761,
+2024,9,Canada,Qualifying,2024-06-08T20:00:00Z,Alpine F1 Team,GAS,OCO,15,18,-0.146,
+2024,9,Canada,Qualifying,2024-06-08T20:00:00Z,Sauber,BOT,ZHO,17,20,-0.926,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,Red Bull,VER,PER,1,,,-4.112
+2024,9,Canada,Race,2024-06-09T18:00:00Z,McLaren,NOR,PIA,2,5,,-0.151
+2024,9,Canada,Race,2024-06-09T18:00:00Z,Mercedes,RUS,HAM,3,4,,0.454
+2024,9,Canada,Race,2024-06-09T18:00:00Z,Aston Martin,ALO,STR,6,7,,-0.335
+2024,9,Canada,Race,2024-06-09T18:00:00Z,RB F1 Team,RIC,TSU,8,14,,-0.518
+2024,9,Canada,Race,2024-06-09T18:00:00Z,Alpine F1 Team,GAS,OCO,9,10,,-0.344
+2024,9,Canada,Race,2024-06-09T18:00:00Z,Haas F1 Team,HUL,MAG,11,12,,-0.906
+2024,9,Canada,Race,2024-06-09T18:00:00Z,Sauber,BOT,ZHO,13,15,,-0.899
+2024,9,Canada,Race,2024-06-09T18:00:00Z,Ferrari,SAI,LEC,,,,
+2024,9,Canada,Race,2024-06-09T18:00:00Z,Williams,ALB,SAR,,,,
+2024,10,Spain,Qualifying,2024-06-22T14:00:00Z,McLaren,NOR,PIA,1,10,-0.139,
+2024,10,Spain,Qualifying,2024-06-22T14:00:00Z,Red Bull,VER,PER,2,8,-0.658,
+2024,10,Spain,Qualifying,2024-06-22T14:00:00Z,Mercedes,HAM,RUS,3,4,-0.002,
+2024,10,Spain,Qualifying,2024-06-22T14:00:00Z,Ferrari,LEC,SAI,5,6,-0.005,
+2024,10,Spain,Qualifying,2024-06-22T14:00:00Z,Alpine F1 Team,GAS,OCO,7,9,-0.268,
+2024,10,Spain,Qualifying,2024-06-22T14:00:00Z,Aston Martin,ALO,STR,11,14,-0.244,
+2024,10,Spain,Qualifying,2024-06-22T14:00:00Z,Sauber,BOT,ZHO,12,15,-0.511,
+2024,10,Spain,Qualifying,2024-06-22T14:00:00Z,Haas F1 Team,HUL,MAG,13,16,-0.229,
+2024,10,Spain,Qualifying,2024-06-22T14:00:00Z,RB F1 Team,TSU,RIC,17,18,-0.09,
+2024,10,Spain,Qualifying,2024-06-22T14:00:00Z,Williams,ALB,SAR,19,20,-0.356,
+2024,10,Spain,Race,2024-06-23T13:00:00Z,Red Bull,VER,PER,1,8,,-0.499
+2024,10,Spain,Race,2024-06-23T13:00:00Z,McLaren,NOR,PIA,2,7,,-0.382
+2024,10,Spain,Race,2024-06-23T13:00:00Z,Mercedes,HAM,RUS,3,4,,-0.012
+2024,10,Spain,Race,2024-06-23T13:00:00Z,Ferrari,LEC,SAI,5,6,,-0.113
+2024,10,Spain,Race,2024-06-23T13:00:00Z,Alpine F1 Team,GAS,OCO,9,10,,-0.198
+2024,10,Spain,Race,2024-06-23T13:00:00Z,Haas F1 Team,HUL,MAG,11,17,,-0.848
+2024,10,Spain,Race,2024-06-23T13:00:00Z,Aston Martin,ALO,STR,12,14,,-0.159
+2024,10,Spain,Race,2024-06-23T13:00:00Z,Sauber,ZHO,BOT,13,16,,-0.681
+2024,10,Spain,Race,2024-06-23T13:00:00Z,RB F1 Team,RIC,TSU,15,19,,0.02
+2024,10,Spain,Race,2024-06-23T13:00:00Z,Williams,ALB,SAR,18,20,,-0.623
+2024,11,Austria,Sprint Qualifying,2024-06-28T14:30:00Z,Red Bull,VER,PER,1,7,-1.322,
+2024,11,Austria,Sprint Qualifying,2024-06-28T14:30:00Z,McLaren,NOR,PIA,2,3,-0.208,
+2024,11,Austria,Sprint Qualifying,2024-06-28T14:30:00Z,Mercedes,RUS,HAM,4,6,-0.216,
+2024,11,Austria,Sprint Qualifying,2024-06-28T14:30:00Z,Ferrari,SAI,LEC,5,10,-0.091,
+2024,11,Austria,Sprint Qualifying,2024-06-28T14:30:00Z,Alpine F1 Team,OCO,GAS,8,9,-0.523,
+2024,11,Austria,Sprint Qualifying,2024-06-28T14:30:00Z,Haas F1 Team,MAG,HUL,11,17,-0.196,
+2024,11,Austria,Sprint Qualifying,2024-06-28T14:30:00Z,Aston Martin,STR,ALO,12,13,-0.031,
+2024,11,Austria,Sprint Qualifying,2024-06-28T14:30:00Z,RB F1 Team,TSU,RIC,14,16,-0.024,
+2024,11,Austria,Sprint Qualifying,2024-06-28T14:30:00Z,Williams,SAR,ALB,15,19,-0.236,
+2024,11,Austria,Sprint Qualifying,2024-06-28T14:30:00Z,Sauber,BOT,ZHO,18,20,-0.472,
+2024,11,Austria,Sprint,2024-06-29T10:00:00Z,Red Bull,VER,PER,1,8,,-0.612
+2024,11,Austria,Sprint,2024-06-29T10:00:00Z,McLaren,PIA,NOR,2,3,,-0.07
+2024,11,Austria,Sprint,2024-06-29T10:00:00Z,Mercedes,RUS,HAM,4,6,,-0.111
+2024,11,Austria,Sprint,2024-06-29T10:00:00Z,Ferrari,SAI,LEC,5,7,,-0.1
+2024,11,Austria,Sprint,2024-06-29T10:00:00Z,Haas F1 Team,MAG,HUL,9,19,,-0.547
+2024,11,Austria,Sprint,2024-06-29T10:00:00Z,Aston Martin,STR,ALO,10,15,,-0.536
+2024,11,Austria,Sprint,2024-06-29T10:00:00Z,Alpine F1 Team,OCO,GAS,11,12,,0.016
+2024,11,Austria,Sprint,2024-06-29T10:00:00Z,RB F1 Team,TSU,RIC,13,14,,-0.113
+2024,11,Austria,Sprint,2024-06-29T10:00:00Z,Williams,SAR,ALB,16,17,,0.09
+2024,11,Austria,Sprint,2024-06-29T10:00:00Z,Sauber,BOT,ZHO,18,20,,-0.279
+2024,11,Austria,Qualifying,2024-06-29T14:00:00Z,Red Bull,VER,PER,1,8,-0.888,
+2024,11,Austria,Qualifying,2024-06-29T14:00:00Z,McLaren,NOR,PIA,2,7,-0.33,
+2024,11,Austria,Qualifying,2024-06-29T14:00:00Z,Mercedes,RUS,HAM,3,5,-0.063,
+2024,11,Austria,Qualifying,2024-06-29T14:00:00Z,Ferrari,SAI,LEC,4,6,-0.193,
+2024,11,Austria,Qualifying,2024-06-29T14:00:00Z,Haas F1 Team,HUL,MAG,9,12,-0.085,
+2024,11,Austria,Qualifying,2024-06-29T14:00:00Z,Alpine F1 Team,OCO,GAS,10,13,-0.085,
+2024,11,Austria,Qualifying,2024-06-29T14:00:00Z,RB F1 Team,RIC,TSU,11,14,-0.123,
+2024,11,Austria,Qualifying,2024-06-29T14:00:00Z,Aston Martin,ALO,STR,15,17,-0.163,
+2024,11,Austria,Qualifying,2024-06-29T14:00:00Z,Williams,ALB,SAR,16,19,-0.12,
+2024,11,Austria,Qualifying,2024-06-29T14:00:00Z,Sauber,BOT,ZHO,18,20,-0.214,
+2024,11,Austria,Race,2024-06-30T13:00:00Z,Mercedes,RUS,HAM,1,4,,-0.328
+2024,11,Austria,Race,2024-06-30T13:00:00Z,McLaren,PIA,NOR,2,20,,0.224
+2024,11,Austria,Race,2024-06-30T13:00:00Z,Ferrari,SAI,LEC,3,11,,-0.093
+2024,11,Austria,Race,2024-06-30T13:00:00Z,Red Bull,VER,PER,5,7,,-0.977
+2024,11,Austria,Race,2024-06-30T13:00:00Z,Haas F1 Team,HUL,MAG,6,8,,-0.128
+2024,11,Austria,Race,2024-06-30T13:00:00Z,RB F1 Team,RIC,TSU,9,14,,-0.27
+2024,11,Austria,Race,2024-06-30T13:00:00Z,Alpine F1 Team,GAS,OCO,10,12,,-0.105
+2024,11,Austria,Race,2024-06-30T13:00:00Z,Aston Martin,STR,ALO,13,18,,0.02
+2024,11,Austria,Race,2024-06-30T13:00:00Z,Williams,ALB,SAR,15,19,,-0.559
+2024,11,Austria,Race,2024-06-30T13:00:00Z,Sauber,BOT,ZHO,16,17,,-0.331
+2024,12,Great Britain,Qualifying,2024-07-06T14:00:00Z,Mercedes,RUS,HAM,1,2,-0.171,
+2024,12,Great Britain,Qualifying,2024-07-06T14:00:00Z,McLaren,NOR,PIA,3,5,-0.207,
+2024,12,Great Britain,Qualifying,2024-07-06T14:00:00Z,Red Bull,VER,PER,4,19,-7.006,
+2024,12,Great Britain,Qualifying,2024-07-06T14:00:00Z,Haas F1 Team,HUL,MAG,6,17,-0.976,
+2024,12,Great Britain,Qualifying,2024-07-06T14:00:00Z,Ferrari,SAI,LEC,7,11,-0.254,
+2024,12,Great Britain,Qualifying,2024-07-06T14:00:00Z,Aston Martin,STR,ALO,8,10,-0.332,
+2024,12,Great Britain,Qualifying,2024-07-06T14:00:00Z,Williams,ALB,SAR,9,12,-0.242,
+2024,12,Great Britain,Qualifying,2024-07-06T14:00:00Z,RB F1 Team,TSU,RIC,13,15,-0.68,
+2024,12,Great Britain,Qualifying,2024-07-06T14:00:00Z,Sauber,ZHO,BOT,14,16,-1.241,
+2024,12,Great Britain,Qualifying,2024-07-06T14:00:00Z,Alpine F1 Team,OCO,GAS,18,20,-5.247,
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,Mercedes,HAM,RUS,1,,,-0.964
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,Red Bull,VER,PER,2,17,,-0.942
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,McLaren,NOR,PIA,3,4,,0.439
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,Ferrari,SAI,LEC,5,14,,0.182
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,Haas F1 Team,HUL,MAG,6,12,,-0.159
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,Aston Martin,STR,ALO,7,8,,0.01
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,Williams,ALB,SAR,9,11,,-0.346
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,RB F1 Team,TSU,RIC,10,13,,-0.695
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,Sauber,BOT,ZHO,15,18,,0.47
+2024,12,Great Britain,Race,2024-07-07T14:00:00Z,Alpine F1 Team,OCO,GAS,16,,,
+2024,13,Hungary,Qualifying,2024-07-20T14:00:00Z,McLaren,NOR,PIA,1,2,-0.022,
+2024,13,Hungary,Qualifying,2024-07-20T14:00:00Z,Red Bull,VER,PER,3,16,-0.799,
+2024,13,Hungary,Qualifying,2024-07-20T14:00:00Z,Ferrari,SAI,LEC,4,6,-0.209,
+2024,13,Hungary,Qualifying,2024-07-20T14:00:00Z,Mercedes,HAM,RUS,5,17,-0.881,
+2024,13,Hungary,Qualifying,2024-07-20T14:00:00Z,Aston Martin,ALO,STR,7,8,-0.201,
+2024,13,Hungary,Qualifying,2024-07-20T14:00:00Z,RB F1 Team,RIC,TSU,9,10,-0.03,
+2024,13,Hungary,Qualifying,2024-07-20T14:00:00Z,Haas F1 Team,HUL,MAG,11,15,-0.231,
+2024,13,Hungary,Qualifying,2024-07-20T14:00:00Z,Sauber,BOT,ZHO,12,18,-0.55,
+2024,13,Hungary,Qualifying,2024-07-20T14:00:00Z,Williams,ALB,SAR,13,14,-0.114,
+2024,13,Hungary,Qualifying,2024-07-20T14:00:00Z,Alpine F1 Team,OCO,GAS,19,20,-0.117,
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,McLaren,PIA,NOR,1,2,,-0.039
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,Mercedes,HAM,RUS,3,8,,-0.382
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,Ferrari,LEC,SAI,4,6,,-0.034
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,Red Bull,VER,PER,5,7,,-0.119
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,RB F1 Team,TSU,RIC,9,12,,-0.123
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,Aston Martin,STR,ALO,10,11,,-0.153
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,Haas F1 Team,HUL,MAG,13,15,,-0.202
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,Williams,ALB,SAR,14,17,,0.103
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,Sauber,BOT,ZHO,16,19,,-0.218
+2024,13,Hungary,Race,2024-07-21T13:00:00Z,Alpine F1 Team,OCO,GAS,18,,,-0.624
+2024,14,Belgium,Qualifying,2024-07-27T14:00:00Z,Red Bull,VER,PER,1,3,-0.606,
+2024,14,Belgium,Qualifying,2024-07-27T14:00:00Z,Ferrari,LEC,SAI,2,8,-0.723,
+2024,14,Belgium,Qualifying,2024-07-27T14:00:00Z,Mercedes,HAM,RUS,4,7,-0.349,
+2024,14,Belgium,Qualifying,2024-07-27T14:00:00Z,McLaren,NOR,PIA,5,6,-0.046,
+2024,14,Belgium,Qualifying,2024-07-27T14:00:00Z,Aston Martin,ALO,STR,9,15,-1.458,
+2024,14,Belgium,Qualifying,2024-07-27T14:00:00Z,Alpine F1 Team,OCO,GAS,10,12,-0.175,
+2024,14,Belgium,Qualifying,2024-07-27T14:00:00Z,Williams,ALB,SAR,11,19,-1.508,
+2024,14,Belgium,Qualifying,2024-07-27T14:00:00Z,RB F1 Team,RIC,TSU,13,18,-1.142,
+2024,14,Belgium,Qualifying,2024-07-27T14:00:00Z,Sauber,BOT,ZHO,14,20,-2.244,
+2024,14,Belgium,Qualifying,2024-07-27T14:00:00Z,Haas F1 Team,HUL,MAG,16,17,-0.192,
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,Mercedes,HAM,RUS,1,20,,-0.409
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,McLaren,PIA,NOR,2,5,,-0.256
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,Ferrari,LEC,SAI,3,6,,-0.216
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,Red Bull,VER,PER,4,7,,-0.34
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,Aston Martin,ALO,STR,8,11,,-0.216
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,Alpine F1 Team,OCO,GAS,9,13,,-0.212
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,RB F1 Team,RIC,TSU,10,16,,-0.913
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,Williams,ALB,SAR,12,17,,-0.372
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,Haas F1 Team,MAG,HUL,14,18,,-0.063
+2024,14,Belgium,Race,2024-07-28T13:00:00Z,Sauber,BOT,ZHO,15,,,
+2024,15,Netherlands,Qualifying,2024-08-24T13:00:00Z,McLaren,NOR,PIA,1,3,-0.499,
+2024,15,Netherlands,Qualifying,2024-08-24T13:00:00Z,Red Bull,VER,PER,2,5,-0.387,
+2024,15,Netherlands,Qualifying,2024-08-24T13:00:00Z,Mercedes,RUS,HAM,4,11,-0.396,
+2024,15,Netherlands,Qualifying,2024-08-24T13:00:00Z,Ferrari,LEC,SAI,6,10,-0.225,
+2024,15,Netherlands,Qualifying,2024-08-24T13:00:00Z,Aston Martin,ALO,STR,7,8,-0.224,
+2024,15,Netherlands,Qualifying,2024-08-24T13:00:00Z,Alpine F1 Team,GAS,OCO,9,16,-0.277,
+2024,15,Netherlands,Qualifying,2024-08-24T13:00:00Z,RB F1 Team,TSU,RIC,12,15,-0.34,
+2024,15,Netherlands,Qualifying,2024-08-24T13:00:00Z,Haas F1 Team,HUL,MAG,13,14,-0.08,
+2024,15,Netherlands,Qualifying,2024-08-24T13:00:00Z,Sauber,BOT,ZHO,17,18,-1.093,
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,McLaren,NOR,PIA,1,4,,-0.375
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,Red Bull,VER,PER,2,6,,-0.15
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,Ferrari,LEC,SAI,3,5,,-0.045
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,Mercedes,RUS,HAM,7,8,,0.001
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,Alpine F1 Team,GAS,OCO,9,15,,-0.529
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,Aston Martin,ALO,STR,10,13,,-0.122
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,Haas F1 Team,HUL,MAG,11,18,,-0.487
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,RB F1 Team,RIC,TSU,12,17,,-0.346
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,Williams,ALB,SAR,14,16,,-0.601
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,Sauber,BOT,ZHO,19,20,,-0.407
+2024,16,Monza,Qualifying,2024-08-31T14:00:00Z,McLaren,NOR,PIA,1,2,-0.109,
+2024,16,Monza,Qualifying,2024-08-31T14:00:00Z,Mercedes,RUS,HAM,3,6,-0.073,
+2024,16,Monza,Qualifying,2024-08-31T14:00:00Z,Ferrari,LEC,SAI,4,5,-0.006,
+2024,16,Monza,Qualifying,2024-08-31T14:00:00Z,Red Bull,VER,PER,7,8,-0.04,
+2024,16,Monza,Qualifying,2024-08-31T14:00:00Z,Williams,ALB,COL,9,18,-0.519,
+2024,16,Monza,Qualifying,2024-08-31T14:00:00Z,Haas F1 Team,HUL,MAG,10,13,-0.287,
+2024,16,Monza,Qualifying,2024-08-31T14:00:00Z,Aston Martin,ALO,STR,11,17,-0.396,
+2024,16,Monza,Qualifying,2024-08-31T14:00:00Z,RB F1 Team,RIC,TSU,12,16,-0.044,
+2024,16,Monza,Qualifying,2024-08-31T14:00:00Z,Alpine F1 Team,GAS,OCO,14,15,-0.028,
+2024,16,Monza,Qualifying,2024-08-31T14:00:00Z,Sauber,BOT,ZHO,19,20,-0.344,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,Ferrari,LEC,SAI,1,4,,-0.287
+2024,16,Monza,Race,2024-09-01T13:00:00Z,McLaren,PIA,NOR,2,3,,-0.066
+2024,16,Monza,Race,2024-09-01T13:00:00Z,Mercedes,HAM,RUS,5,7,,-0.087
+2024,16,Monza,Race,2024-09-01T13:00:00Z,Red Bull,VER,PER,6,8,,-0.375
+2024,16,Monza,Race,2024-09-01T13:00:00Z,Williams,ALB,COL,9,12,,-0.197
+2024,16,Monza,Race,2024-09-01T13:00:00Z,Haas F1 Team,MAG,HUL,10,17,,-0.095
+2024,16,Monza,Race,2024-09-01T13:00:00Z,Aston Martin,ALO,STR,11,19,,-0.53
+2024,16,Monza,Race,2024-09-01T13:00:00Z,RB F1 Team,RIC,TSU,13,,,
+2024,16,Monza,Race,2024-09-01T13:00:00Z,Alpine F1 Team,OCO,GAS,14,15,,0.441
+2024,16,Monza,Race,2024-09-01T13:00:00Z,Sauber,BOT,ZHO,16,18,,-0.157
+2024,17,Azerbaijan,Qualifying,2024-09-14T12:00:00Z,Ferrari,LEC,SAI,1,3,-0.44,
+2024,17,Azerbaijan,Qualifying,2024-09-14T12:00:00Z,McLaren,PIA,NOR,2,16,-0.576,
+2024,17,Azerbaijan,Qualifying,2024-09-14T12:00:00Z,Red Bull,PER,VER,4,6,-0.21,
+2024,17,Azerbaijan,Qualifying,2024-09-14T12:00:00Z,Mercedes,RUS,HAM,5,7,-0.415,
+2024,17,Azerbaijan,Qualifying,2024-09-14T12:00:00Z,Aston Martin,ALO,STR,8,14,-0.978,
+2024,17,Azerbaijan,Qualifying,2024-09-14T12:00:00Z,Williams,COL,ALB,9,10,-0.329,
+2024,17,Azerbaijan,Qualifying,2024-09-14T12:00:00Z,Haas F1 Team,BEA,HUL,11,13,-0.223,
+2024,17,Azerbaijan,Qualifying,2024-09-14T12:00:00Z,RB F1 Team,TSU,RIC,12,15,-0.21,
+2024,17,Azerbaijan,Qualifying,2024-09-14T12:00:00Z,Sauber,BOT,ZHO,17,18,-0.628,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,McLaren,PIA,NOR,1,4,,-0.291
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,Ferrari,LEC,SAI,2,18,,0.132
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,Mercedes,RUS,HAM,3,9,,-0.642
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,Red Bull,VER,PER,5,17,,0.324
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,Aston Martin,ALO,STR,6,19,,-0.649
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,Williams,ALB,COL,7,8,,-0.211
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,Haas F1 Team,BEA,HUL,10,11,,0.119
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,Alpine F1 Team,GAS,OCO,12,15,,-0.859
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,RB F1 Team,RIC,TSU,13,,,
+2024,17,Azerbaijan,Race,2024-09-15T11:00:00Z,Sauber,ZHO,BOT,14,16,,-0.159
+2024,18,Singapore,Qualifying,2024-09-21T13:00:00Z,McLaren,NOR,PIA,1,5,-0.428,
+2024,18,Singapore,Qualifying,2024-09-21T13:00:00Z,Red Bull,VER,PER,2,13,-0.899,
+2024,18,Singapore,Qualifying,2024-09-21T13:00:00Z,Mercedes,HAM,RUS,3,4,-0.026,
+2024,18,Singapore,Qualifying,2024-09-21T13:00:00Z,Haas F1 Team,HUL,MAG,6,14,-0.503,
+2024,18,Singapore,Qualifying,2024-09-21T13:00:00Z,Aston Martin,ALO,STR,7,17,-0.41,
+2024,18,Singapore,Qualifying,2024-09-21T13:00:00Z,RB F1 Team,TSU,RIC,8,16,-0.369,
+2024,18,Singapore,Qualifying,2024-09-21T13:00:00Z,Ferrari,LEC,SAI,9,10,-0.361,
+2024,18,Singapore,Qualifying,2024-09-21T13:00:00Z,Williams,ALB,COL,11,12,-0.007,
+2024,18,Singapore,Qualifying,2024-09-21T13:00:00Z,Alpine F1 Team,OCO,GAS,15,18,-0.354,
+2024,18,Singapore,Qualifying,2024-09-21T13:00:00Z,Sauber,BOT,ZHO,19,20,-0.482,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,McLaren,NOR,PIA,1,3,,-0.653
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,Red Bull,VER,PER,2,10,,-1.319
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,Mercedes,RUS,HAM,4,6,,-0.402
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,Ferrari,LEC,SAI,5,7,,-0.533
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,Aston Martin,ALO,STR,8,14,,-0.666
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,Haas F1 Team,HUL,MAG,9,19,,-0.651
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,Williams,COL,ALB,11,,,
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,RB F1 Team,TSU,RIC,12,18,,-0.377
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,Alpine F1 Team,OCO,GAS,13,17,,-0.168
+2024,18,Singapore,Race,2024-09-22T12:00:00Z,Sauber,ZHO,BOT,15,16,,-0.022
+2024,19,United States,Sprint Qualifying,2024-10-18T21:30:00Z,Red Bull,VER,PER,1,11,-0.954,
+2024,19,United States,Sprint Qualifying,2024-10-18T21:30:00Z,Mercedes,RUS,HAM,2,7,-0.533,
+2024,19,United States,Sprint Qualifying,2024-10-18T21:30:00Z,Ferrari,LEC,SAI,3,5,-0.03,
+2024,19,United States,Sprint Qualifying,2024-10-18T21:30:00Z,McLaren,NOR,PIA,4,16,-0.962,
+2024,19,United States,Sprint Qualifying,2024-10-18T21:30:00Z,Haas F1 Team,HUL,MAG,6,8,-0.215,
+2024,19,United States,Sprint Qualifying,2024-10-18T21:30:00Z,RB F1 Team,TSU,LAW,9,15,0.029,
+2024,19,United States,Sprint Qualifying,2024-10-18T21:30:00Z,Williams,COL,ALB,10,18,-0.448,
+2024,19,United States,Sprint Qualifying,2024-10-18T21:30:00Z,Alpine F1 Team,GAS,OCO,12,17,-0.052,
+2024,19,United States,Sprint Qualifying,2024-10-18T21:30:00Z,Aston Martin,STR,ALO,13,14,-0.112,
+2024,19,United States,Sprint Qualifying,2024-10-18T21:30:00Z,Sauber,BOT,ZHO,19,20,-1.324,
+2024,19,United States,Sprint,2024-10-19T18:00:00Z,Red Bull,VER,PER,1,9,,-1.334
+2024,19,United States,Sprint,2024-10-19T18:00:00Z,Ferrari,SAI,LEC,2,4,,-0.194
+2024,19,United States,Sprint,2024-10-19T18:00:00Z,McLaren,NOR,PIA,3,10,,-1.059
+2024,19,United States,Sprint,2024-10-19T18:00:00Z,Mercedes,RUS,HAM,5,6,,-0.059
+2024,19,United States,Sprint,2024-10-19T18:00:00Z,Haas F1 Team,MAG,HUL,7,8,,-0.009
+2024,19,United States,Sprint,2024-10-19T18:00:00Z,RB F1 Team,TSU,LAW,11,16,,-0.112
+2024,19,United States,Sprint,2024-10-19T18:00:00Z,Williams,COL,ALB,12,17,,-0.012
+2024,19,United States,Sprint,2024-10-19T18:00:00Z,Aston Martin,STR,ALO,13,18,,-0.189
+2024,19,United States,Sprint,2024-10-19T18:00:00Z,Alpine F1 Team,GAS,OCO,14,15,,0.072
+2024,19,United States,Sprint,2024-10-19T18:00:00Z,Sauber,ZHO,BOT,19,20,,-0.128
+2024,19,United States,Qualifying,2024-10-19T22:00:00Z,McLaren,NOR,PIA,1,5,-0.62,
+2024,19,United States,Qualifying,2024-10-19T22:00:00Z,Red Bull,VER,PER,2,10,-0.436,
+2024,19,United States,Qualifying,2024-10-19T22:00:00Z,Ferrari,SAI,LEC,3,4,-0.088,
+2024,19,United States,Qualifying,2024-10-19T22:00:00Z,Mercedes,RUS,HAM,6,19,-0.618,
+2024,19,United States,Qualifying,2024-10-19T22:00:00Z,Alpine F1 Team,GAS,OCO,7,13,-0.435,
+2024,19,United States,Qualifying,2024-10-19T22:00:00Z,Aston Martin,ALO,STR,8,14,-0.33,
+2024,19,United States,Qualifying,2024-10-19T22:00:00Z,Haas F1 Team,MAG,HUL,9,12,-0.07,
+2024,19,United States,Qualifying,2024-10-19T22:00:00Z,RB F1 Team,TSU,LAW,11,15,0.456,
+2024,19,United States,Qualifying,2024-10-19T22:00:00Z,Williams,ALB,COL,16,17,-0.011,
+2024,19,United States,Qualifying,2024-10-19T22:00:00Z,Sauber,BOT,ZHO,18,20,-0.076,
+2024,19,United States,Race,2024-10-20T19:00:00Z,Ferrari,LEC,SAI,1,2,,-0.167
+2024,19,United States,Race,2024-10-20T19:00:00Z,Red Bull,VER,PER,3,7,,-0.774
+2024,19,United States,Race,2024-10-20T19:00:00Z,McLaren,NOR,PIA,4,5,,-0.153
+2024,19,United States,Race,2024-10-20T19:00:00Z,Mercedes,RUS,HAM,6,,,
+2024,19,United States,Race,2024-10-20T19:00:00Z,Haas F1 Team,HUL,MAG,8,11,,-0.021
+2024,19,United States,Race,2024-10-20T19:00:00Z,RB F1 Team,LAW,TSU,9,14,,-0.359
+2024,19,United States,Race,2024-10-20T19:00:00Z,Williams,COL,ALB,10,16,,-0.876
+2024,19,United States,Race,2024-10-20T19:00:00Z,Alpine F1 Team,GAS,OCO,12,18,,-0.511
+2024,19,United States,Race,2024-10-20T19:00:00Z,Aston Martin,ALO,STR,13,15,,-0.246
+2024,19,United States,Race,2024-10-20T19:00:00Z,Sauber,BOT,ZHO,17,19,,0.423
+2024,20,Mexico,Qualifying,2024-10-26T21:00:00Z,Ferrari,SAI,LEC,1,4,-0.319,
+2024,20,Mexico,Qualifying,2024-10-26T21:00:00Z,Red Bull,VER,PER,2,18,-0.808,
+2024,20,Mexico,Qualifying,2024-10-26T21:00:00Z,McLaren,NOR,PIA,3,17,-1.092,
+2024,20,Mexico,Qualifying,2024-10-26T21:00:00Z,Mercedes,RUS,HAM,5,6,-0.295,
+2024,20,Mexico,Qualifying,2024-10-26T21:00:00Z,Haas F1 Team,MAG,HUL,7,10,-0.479,
+2024,20,Mexico,Qualifying,2024-10-26T21:00:00Z,Alpine F1 Team,GAS,OCO,8,19,-0.468,
+2024,20,Mexico,Qualifying,2024-10-26T21:00:00Z,Williams,ALB,COL,9,16,-0.369,
+2024,20,Mexico,Qualifying,2024-10-26T21:00:00Z,RB F1 Team,TSU,LAW,11,12,-0.033,
+2024,20,Mexico,Qualifying,2024-10-26T21:00:00Z,Aston Martin,ALO,STR,13,14,-0.126,
+2024,20,Mexico,Qualifying,2024-10-26T21:00:00Z,Sauber,BOT,ZHO,15,20,-0.679,
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,Ferrari,SAI,LEC,1,3,,-0.157
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,McLaren,NOR,PIA,2,8,,-0.84
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,Mercedes,HAM,RUS,4,5,,-0.061
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,Red Bull,VER,PER,6,17,,-0.906
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,Haas F1 Team,MAG,HUL,7,9,,-0.346
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,Alpine F1 Team,GAS,OCO,10,13,,-0.256
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,Aston Martin,STR,ALO,11,,,
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,Williams,COL,ALB,12,,,
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,Sauber,BOT,ZHO,14,15,,-0.263
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,RB F1 Team,LAW,TSU,16,,,
+2024,21,Brazil,Sprint Qualifying,2024-11-01T18:30:00Z,McLaren,PIA,NOR,1,2,-0.029,
+2024,21,Brazil,Sprint Qualifying,2024-11-01T18:30:00Z,Ferrari,LEC,SAI,3,5,-0.104,
+2024,21,Brazil,Sprint Qualifying,2024-11-01T18:30:00Z,Red Bull,VER,PER,4,13,-0.535,
+2024,21,Brazil,Sprint Qualifying,2024-11-01T18:30:00Z,Mercedes,RUS,HAM,6,11,-0.258,
+2024,21,Brazil,Sprint Qualifying,2024-11-01T18:30:00Z,Alpine F1 Team,GAS,OCO,7,17,-0.422,
+2024,21,Brazil,Sprint Qualifying,2024-11-01T18:30:00Z,RB F1 Team,LAW,TSU,8,18,-0.545,
+2024,21,Brazil,Sprint Qualifying,2024-11-01T18:30:00Z,Williams,ALB,COL,9,14,-0.431,
+2024,21,Brazil,Sprint Qualifying,2024-11-01T18:30:00Z,Haas F1 Team,BEA,HUL,10,12,-0.335,
+2024,21,Brazil,Sprint Qualifying,2024-11-01T18:30:00Z,Sauber,BOT,ZHO,15,20,-2.117,
+2024,21,Brazil,Sprint Qualifying,2024-11-01T18:30:00Z,Aston Martin,ALO,STR,16,19,-0.302,
+2024,21,Brazil,Sprint,2024-11-02T14:00:00Z,McLaren,NOR,PIA,1,2,,0.002
+2024,21,Brazil,Sprint,2024-11-02T14:00:00Z,Ferrari,LEC,SAI,3,5,,-0.028
+2024,21,Brazil,Sprint,2024-11-02T14:00:00Z,Red Bull,VER,PER,4,8,,-0.63
+2024,21,Brazil,Sprint,2024-11-02T14:00:00Z,Mercedes,RUS,HAM,6,11,,-0.664
+2024,21,Brazil,Sprint,2024-11-02T14:00:00Z,Alpine F1 Team,GAS,OCO,7,13,,-0.554
+2024,21,Brazil,Sprint,2024-11-02T14:00:00Z,RB F1 Team,LAW,TSU,9,15,,-0.714
+2024,21,Brazil,Sprint,2024-11-02T14:00:00Z,Williams,ALB,COL,10,12,,-0.254
+2024,21,Brazil,Sprint,2024-11-02T14:00:00Z,Haas F1 Team,BEA,HUL,14,,,0.044
+2024,21,Brazil,Sprint,2024-11-02T14:00:00Z,Sauber,BOT,ZHO,16,17,,-0.175
+2024,21,Brazil,Sprint,2024-11-02T14:00:00Z,Aston Martin,ALO,STR,18,19,,0.056
+2024,21,Brazil,Qualifying,2024-11-03T10:30:00Z,McLaren,NOR,PIA,1,8,-1.281,
+2024,21,Brazil,Qualifying,2024-11-03T10:30:00Z,Mercedes,RUS,HAM,2,16,-2.029,
+2024,21,Brazil,Qualifying,2024-11-03T10:30:00Z,RB F1 Team,TSU,LAW,3,5,-0.373,
+2024,21,Brazil,Qualifying,2024-11-03T10:30:00Z,Alpine F1 Team,OCO,GAS,4,15,-3.408,
+2024,21,Brazil,Qualifying,2024-11-03T10:30:00Z,Ferrari,LEC,SAI,6,14,-3.309,
+2024,21,Brazil,Qualifying,2024-11-03T10:30:00Z,Williams,ALB,COL,7,18,-2.198,
+2024,21,Brazil,Qualifying,2024-11-03T10:30:00Z,Aston Martin,ALO,STR,9,10,-1.299,
+2024,21,Brazil,Qualifying,2024-11-03T10:30:00Z,Sauber,BOT,ZHO,11,20,-1.63,
+2024,21,Brazil,Qualifying,2024-11-03T10:30:00Z,Red Bull,VER,PER,12,13,-0.387,
+2024,21,Brazil,Qualifying,2024-11-03T10:30:00Z,Haas F1 Team,BEA,HUL,17,19,-0.394,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,Red Bull,VER,PER,1,11,,-1.081
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,Alpine F1 Team,OCO,GAS,2,3,,-0.137
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,Mercedes,RUS,HAM,4,10,,-0.63
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,Ferrari,LEC,SAI,5,,,-1.755
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,McLaren,NOR,PIA,6,8,,-0.468
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,RB F1 Team,TSU,LAW,7,9,,-0.283
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,Haas F1 Team,BEA,HUL,12,,,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,Sauber,BOT,ZHO,13,15,,-0.657
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,Aston Martin,ALO,STR,14,,,
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,Williams,COL,ALB,,,,
+2024,22,Las Vegas,Qualifying,2024-11-23T06:00:00Z,Mercedes,RUS,HAM,1,10,-15.794,
+2024,22,Las Vegas,Qualifying,2024-11-23T06:00:00Z,Ferrari,SAI,LEC,2,4,-0.373,
+2024,22,Las Vegas,Qualifying,2024-11-23T06:00:00Z,Alpine F1 Team,GAS,OCO,3,11,-0.342,
+2024,22,Las Vegas,Qualifying,2024-11-23T06:00:00Z,Red Bull,VER,PER,5,16,-0.856,
+2024,22,Las Vegas,Qualifying,2024-11-23T06:00:00Z,McLaren,NOR,PIA,6,8,-0.025,
+2024,22,Las Vegas,Qualifying,2024-11-23T06:00:00Z,RB F1 Team,TSU,LAW,7,15,-1.168,
+2024,22,Las Vegas,Qualifying,2024-11-23T06:00:00Z,Haas F1 Team,HUL,MAG,9,12,-0.183,
+2024,22,Las Vegas,Qualifying,2024-11-23T06:00:00Z,Sauber,ZHO,BOT,13,19,-0.351,
+2024,22,Las Vegas,Qualifying,2024-11-23T06:00:00Z,Williams,COL,ALB,14,18,-0.679,
+2024,22,Las Vegas,Qualifying,2024-11-23T06:00:00Z,Aston Martin,ALO,STR,17,20,-0.226,
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,Mercedes,RUS,HAM,1,2,,-0.018
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,Ferrari,SAI,LEC,3,4,,-0.032
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,Red Bull,VER,PER,5,10,,-0.742
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,McLaren,NOR,PIA,6,7,,-0.368
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,Haas F1 Team,HUL,MAG,8,12,,-0.519
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,RB F1 Team,TSU,LAW,9,16,,-0.467
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,Aston Martin,ALO,STR,11,15,,0.053
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,Sauber,ZHO,BOT,13,18,,-0.664
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,Williams,COL,ALB,14,,,-0.575
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,Alpine F1 Team,OCO,GAS,17,,,
+2024,23,Qatar,Sprint Qualifying,2024-11-29T17:30:00Z,McLaren,NOR,PIA,1,3,-0.159,
+2024,23,Qatar,Sprint Qualifying,2024-11-29T17:30:00Z,Mercedes,RUS,HAM,2,7,-0.399,
+2024,23,Qatar,Sprint Qualifying,2024-11-29T17:30:00Z,Ferrari,SAI,LEC,4,5,-0.027,
+2024,23,Qatar,Sprint Qualifying,2024-11-29T17:30:00Z,Red Bull,VER,PER,6,16,-0.685,
+2024,23,Qatar,Sprint Qualifying,2024-11-29T17:30:00Z,Alpine F1 Team,GAS,OCO,8,18,-0.32,
+2024,23,Qatar,Sprint Qualifying,2024-11-29T17:30:00Z,Haas F1 Team,HUL,MAG,9,15,-0.42,
+2024,23,Qatar,Sprint Qualifying,2024-11-29T17:30:00Z,RB F1 Team,LAW,TSU,10,17,-0.017,
+2024,23,Qatar,Sprint Qualifying,2024-11-29T17:30:00Z,Aston Martin,ALO,STR,11,14,-0.166,
+2024,23,Qatar,Sprint Qualifying,2024-11-29T17:30:00Z,Williams,ALB,COL,12,20,-0.718,
+2024,23,Qatar,Sprint Qualifying,2024-11-29T17:30:00Z,Sauber,BOT,ZHO,13,19,-0.442,
+2024,23,Qatar,Sprint,2024-11-30T14:00:00Z,McLaren,PIA,NOR,1,2,,-0.022
+2024,23,Qatar,Sprint,2024-11-30T14:00:00Z,Mercedes,RUS,HAM,3,6,,-0.203
+2024,23,Qatar,Sprint,2024-11-30T14:00:00Z,Ferrari,SAI,LEC,4,5,,-0.126
+2024,23,Qatar,Sprint,2024-11-30T14:00:00Z,Haas F1 Team,HUL,MAG,7,10,,-0.27
+2024,23,Qatar,Sprint,2024-11-30T14:00:00Z,Red Bull,VER,PER,8,20,,-0.839
+2024,23,Qatar,Sprint,2024-11-30T14:00:00Z,Alpine F1 Team,GAS,OCO,9,14,,-0.729
+2024,23,Qatar,Sprint,2024-11-30T14:00:00Z,Aston Martin,ALO,STR,11,13,,-0.214
+2024,23,Qatar,Sprint,2024-11-30T14:00:00Z,Sauber,BOT,ZHO,12,19,,-0.906
+2024,23,Qatar,Sprint,2024-11-30T14:00:00Z,Williams,ALB,COL,15,18,,0.252
+2024,23,Qatar,Sprint,2024-11-30T14:00:00Z,RB F1 Team,LAW,TSU,16,17,,0.01
+2024,23,Qatar,Qualifying,2024-11-30T18:00:00Z,Red Bull,VER,PER,1,9,-0.905,
+2024,23,Qatar,Qualifying,2024-11-30T18:00:00Z,Mercedes,RUS,HAM,2,6,-0.436,
+2024,23,Qatar,Qualifying,2024-11-30T18:00:00Z,McLaren,NOR,PIA,3,4,-0.057,
+2024,23,Qatar,Qualifying,2024-11-30T18:00:00Z,Ferrari,LEC,SAI,5,7,-0.189,
+2024,23,Qatar,Qualifying,2024-11-30T18:00:00Z,Aston Martin,ALO,STR,8,15,-0.703,
+2024,23,Qatar,Qualifying,2024-11-30T18:00:00Z,Haas F1 Team,MAG,HUL,10,18,-0.551,
+2024,23,Qatar,Qualifying,2024-11-30T18:00:00Z,Alpine F1 Team,GAS,OCO,11,20,-0.871,
+2024,23,Qatar,Qualifying,2024-11-30T18:00:00Z,Sauber,ZHO,BOT,12,13,-0.23,
+2024,23,Qatar,Qualifying,2024-11-30T18:00:00Z,RB F1 Team,TSU,LAW,14,17,-0.047,
+2024,23,Qatar,Qualifying,2024-11-30T18:00:00Z,Williams,ALB,COL,16,19,-0.204,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,Red Bull,VER,PER,1,,,-1.62
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,Ferrari,LEC,SAI,2,6,,-0.325
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,McLaren,PIA,NOR,3,10,,0.217
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,Mercedes,RUS,HAM,4,12,,-0.776
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,Alpine F1 Team,GAS,OCO,5,,,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,Aston Martin,ALO,STR,7,,,
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,Sauber,ZHO,BOT,8,11,,-0.993
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,Haas F1 Team,MAG,HUL,9,,,-1.26
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,RB F1 Team,TSU,LAW,13,14,,0.156
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,Williams,ALB,COL,15,,,
+2024,24,Abu Dhabi,Qualifying,2024-12-07T14:00:00Z,McLaren,NOR,PIA,1,2,-0.209,
+2024,24,Abu Dhabi,Qualifying,2024-12-07T14:00:00Z,Ferrari,SAI,LEC,3,14,-0.848,
+2024,24,Abu Dhabi,Qualifying,2024-12-07T14:00:00Z,Haas F1 Team,HUL,MAG,4,15,-0.837,
+2024,24,Abu Dhabi,Qualifying,2024-12-07T14:00:00Z,Red Bull,VER,PER,5,10,-0.319,
+2024,24,Abu Dhabi,Qualifying,2024-12-07T14:00:00Z,Alpine F1 Team,GAS,DOO,6,20,-0.557,
+2024,24,Abu Dhabi,Qualifying,2024-12-07T14:00:00Z,Mercedes,RUS,HAM,7,18,-0.209,
+2024,24,Abu Dhabi,Qualifying,2024-12-07T14:00:00Z,Aston Martin,ALO,STR,8,13,-0.516,
+2024,24,Abu Dhabi,Qualifying,2024-12-07T14:00:00Z,Sauber,BOT,ZHO,9,17,-0.399,
+2024,24,Abu Dhabi,Qualifying,2024-12-07T14:00:00Z,RB F1 Team,TSU,LAW,11,12,-0.053,
+2024,24,Abu Dhabi,Qualifying,2024-12-07T14:00:00Z,Williams,ALB,COL,16,19,-0.091,
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,McLaren,NOR,PIA,1,10,,-0.53
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,Ferrari,SAI,LEC,2,3,,-0.356
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,Mercedes,HAM,RUS,4,5,,-0.144
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,Red Bull,VER,PER,6,,,
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,Alpine F1 Team,GAS,DOO,7,15,,-0.55
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,Haas F1 Team,HUL,MAG,8,16,,-0.084
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,Aston Martin,ALO,STR,9,14,,-0.355
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,Williams,ALB,COL,11,,,
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,RB F1 Team,TSU,LAW,12,17,,0.209
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,Sauber,ZHO,BOT,13,,,-0.568
+2025,1,Australia,Qualifying,2025-03-15T05:00:00Z,McLaren,NOR,PIA,1,2,-0.084,
+2025,1,Australia,Qualifying,2025-03-15T05:00:00Z,Red Bull,VER,LAW,3,18,-1.076,
+2025,1,Australia,Qualifying,2025-03-15T05:00:00Z,Mercedes,RUS,ANT,4,16,-0.554,
+2025,1,Australia,Qualifying,2025-03-15T05:00:00Z,RB F1 Team,TSU,HAD,5,11,-0.166,
+2025,1,Australia,Qualifying,2025-03-15T05:00:00Z,Williams,ALB,SAI,6,10,-0.325,
+2025,1,Australia,Qualifying,2025-03-15T05:00:00Z,Ferrari,LEC,HAM,7,8,-0.218,
+2025,1,Australia,Qualifying,2025-03-15T05:00:00Z,Alpine F1 Team,GAS,DOO,9,14,-0.751,
+2025,1,Australia,Qualifying,2025-03-15T05:00:00Z,Aston Martin,ALO,STR,12,13,-0.03,
+2025,1,Australia,Qualifying,2025-03-15T05:00:00Z,Sauber,BOR,HUL,15,17,-0.063,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,McLaren,NOR,PIA,1,9,,-0.185
+2025,1,Australia,Race,2025-03-16T04:00:00Z,Red Bull,VER,LAW,2,,,-2.466
+2025,1,Australia,Race,2025-03-16T04:00:00Z,Mercedes,RUS,ANT,3,4,,-0.662
+2025,1,Australia,Race,2025-03-16T04:00:00Z,Williams,ALB,SAI,5,,,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,Aston Martin,STR,ALO,6,,,-0.178
+2025,1,Australia,Race,2025-03-16T04:00:00Z,Sauber,HUL,BOR,7,,,0.126
+2025,1,Australia,Race,2025-03-16T04:00:00Z,Ferrari,LEC,HAM,8,10,,-0.516
+2025,1,Australia,Race,2025-03-16T04:00:00Z,Alpine F1 Team,GAS,DOO,11,,,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,RB F1 Team,TSU,HAD,12,,,
+2025,1,Australia,Race,2025-03-16T04:00:00Z,Haas F1 Team,OCO,BEA,13,14,,0.511
+2025,2,China,Sprint Qualifying,2025-03-21T07:30:00Z,Ferrari,HAM,LEC,1,4,-0.208,
+2025,2,China,Sprint Qualifying,2025-03-21T07:30:00Z,Red Bull,VER,LAW,2,20,-0.813,
+2025,2,China,Sprint Qualifying,2025-03-21T07:30:00Z,McLaren,PIA,NOR,3,6,-0.464,
+2025,2,China,Sprint Qualifying,2025-03-21T07:30:00Z,Mercedes,RUS,ANT,5,7,-0.569,
+2025,2,China,Sprint Qualifying,2025-03-21T07:30:00Z,RB F1 Team,TSU,HAD,8,15,0.145,
+2025,2,China,Sprint Qualifying,2025-03-21T07:30:00Z,Williams,ALB,SAI,9,13,-0.786,
+2025,2,China,Sprint Qualifying,2025-03-21T07:30:00Z,Aston Martin,STR,ALO,10,11,-0.073,
+2025,2,China,Sprint Qualifying,2025-03-21T07:30:00Z,Haas F1 Team,BEA,OCO,12,18,-0.382,
+2025,2,China,Sprint Qualifying,2025-03-21T07:30:00Z,Sauber,BOR,HUL,14,19,-0.136,
+2025,2,China,Sprint Qualifying,2025-03-21T07:30:00Z,Alpine F1 Team,DOO,GAS,16,17,-0.065,
+2025,2,China,Sprint,2025-03-22T03:00:00Z,Ferrari,HAM,LEC,1,5,,-0.474
+2025,2,China,Sprint,2025-03-22T03:00:00Z,McLaren,PIA,NOR,2,8,,-0.699
+2025,2,China,Sprint,2025-03-22T03:00:00Z,Red Bull,VER,LAW,3,14,,-1.392
+2025,2,China,Sprint,2025-03-22T03:00:00Z,Mercedes,RUS,ANT,4,7,,-0.55
+2025,2,China,Sprint,2025-03-22T03:00:00Z,RB F1 Team,TSU,HAD,6,13,,-0.85
+2025,2,China,Sprint,2025-03-22T03:00:00Z,Aston Martin,STR,ALO,9,10,,-0.673
+2025,2,China,Sprint,2025-03-22T03:00:00Z,Williams,ALB,SAI,11,17,,0.764
+2025,2,China,Sprint,2025-03-22T03:00:00Z,Alpine F1 Team,GAS,DOO,12,20,,-0.302
+2025,2,China,Sprint,2025-03-22T03:00:00Z,Haas F1 Team,BEA,OCO,15,16,,0.095
+2025,2,China,Sprint,2025-03-22T03:00:00Z,Sauber,BOR,HUL,18,19,,-0.049
+2025,2,China,Qualifying,2025-03-22T07:00:00Z,McLaren,PIA,NOR,1,3,-0.152,
+2025,2,China,Qualifying,2025-03-22T07:00:00Z,Mercedes,RUS,ANT,2,8,-0.38,
+2025,2,China,Qualifying,2025-03-22T07:00:00Z,Red Bull,VER,LAW,4,20,-0.75,
+2025,2,China,Qualifying,2025-03-22T07:00:00Z,Ferrari,HAM,LEC,5,6,-0.094,
+2025,2,China,Qualifying,2025-03-22T07:00:00Z,RB F1 Team,HAD,TSU,7,9,-0.559,
+2025,2,China,Qualifying,2025-03-22T07:00:00Z,Williams,ALB,SAI,10,15,-0.245,
+2025,2,China,Qualifying,2025-03-22T07:00:00Z,Haas F1 Team,OCO,BEA,11,17,-0.142,
+2025,2,China,Qualifying,2025-03-22T07:00:00Z,Sauber,HUL,BOR,12,19,-0.22,
+2025,2,China,Qualifying,2025-03-22T07:00:00Z,Aston Martin,ALO,STR,13,14,-0.085,
+2025,2,China,Qualifying,2025-03-22T07:00:00Z,Alpine F1 Team,GAS,DOO,16,18,-0.1,
+2025,2,China,Race,2025-03-23T07:00:00Z,McLaren,PIA,NOR,1,2,,-0.189
+2025,2,China,Race,2025-03-23T07:00:00Z,Mercedes,RUS,ANT,3,6,,-0.678
+2025,2,China,Race,2025-03-23T07:00:00Z,Red Bull,VER,LAW,4,12,,-0.625
+2025,2,China,Race,2025-03-23T07:00:00Z,Haas F1 Team,OCO,BEA,5,8,,-0.17
+2025,2,China,Race,2025-03-23T07:00:00Z,Williams,ALB,SAI,7,10,,-0.365
+2025,2,China,Race,2025-03-23T07:00:00Z,Aston Martin,STR,ALO,9,,,
+2025,2,China,Race,2025-03-23T07:00:00Z,RB F1 Team,HAD,TSU,11,16,,0.091
+2025,2,China,Race,2025-03-23T07:00:00Z,Alpine F1 Team,DOO,GAS,13,,,0.182
+2025,2,China,Race,2025-03-23T07:00:00Z,Sauber,BOR,HUL,14,15,,-0.757
+2025,2,China,Race,2025-03-23T07:00:00Z,Ferrari,LEC,HAM,,,,0.378
+2025,3,Japan,Qualifying,2025-04-05T06:00:00Z,Red Bull,VER,TSU,1,15,-0.498,
+2025,3,Japan,Qualifying,2025-04-05T06:00:00Z,McLaren,NOR,PIA,2,3,-0.032,
+2025,3,Japan,Qualifying,2025-04-05T06:00:00Z,Ferrari,LEC,HAM,4,8,-0.311,
+2025,3,Japan,Qualifying,2025-04-05T06:00:00Z,Mercedes,RUS,ANT,5,6,-0.237,
+2025,3,Japan,Qualifying,2025-04-05T06:00:00Z,RB F1 Team,HAD,LAW,7,14,-0.131,
+2025,3,Japan,Qualifying,2025-04-05T06:00:00Z,Williams,ALB,SAI,9,12,-0.053,
+2025,3,Japan,Qualifying,2025-04-05T06:00:00Z,Haas F1 Team,BEA,OCO,10,18,-0.468,
+2025,3,Japan,Qualifying,2025-04-05T06:00:00Z,Alpine F1 Team,GAS,DOO,11,19,-0.691,
+2025,3,Japan,Qualifying,2025-04-05T06:00:00Z,Aston Martin,ALO,STR,13,20,-0.934,
+2025,3,Japan,Qualifying,2025-04-05T06:00:00Z,Sauber,HUL,BOR,16,17,-0.052,
+2025,3,Japan,Race,2025-04-06T05:00:00Z,Red Bull,VER,TSU,1,12,,-0.972
+2025,3,Japan,Race,2025-04-06T05:00:00Z,McLaren,NOR,PIA,2,3,,-0.029
+2025,3,Japan,Race,2025-04-06T05:00:00Z,Ferrari,LEC,HAM,4,7,,-0.213
+2025,3,Japan,Race,2025-04-06T05:00:00Z,Mercedes,RUS,ANT,5,6,,0.04
+2025,3,Japan,Race,2025-04-06T05:00:00Z,RB F1 Team,HAD,LAW,8,17,,-0.863
+2025,3,Japan,Race,2025-04-06T05:00:00Z,Williams,ALB,SAI,9,14,,-0.676
+2025,3,Japan,Race,2025-04-06T05:00:00Z,Haas F1 Team,BEA,OCO,10,18,,-0.506
+2025,3,Japan,Race,2025-04-06T05:00:00Z,Aston Martin,ALO,STR,11,20,,-0.494
+2025,3,Japan,Race,2025-04-06T05:00:00Z,Alpine F1 Team,GAS,DOO,13,15,,-0.43
+2025,3,Japan,Race,2025-04-06T05:00:00Z,Sauber,HUL,BOR,16,19,,0.041
+2025,4,Bahrain,Qualifying,2025-04-12T16:00:00Z,McLaren,PIA,NOR,1,6,-0.426,
+2025,4,Bahrain,Qualifying,2025-04-12T16:00:00Z,Mercedes,RUS,ANT,2,4,-0.204,
+2025,4,Bahrain,Qualifying,2025-04-12T16:00:00Z,Ferrari,LEC,HAM,3,9,-0.597,
+2025,4,Bahrain,Qualifying,2025-04-12T16:00:00Z,Alpine F1 Team,GAS,DOO,5,11,-0.602,
+2025,4,Bahrain,Qualifying,2025-04-12T16:00:00Z,Red Bull,VER,TSU,7,10,-0.88,
+2025,4,Bahrain,Qualifying,2025-04-12T16:00:00Z,Williams,SAI,ALB,8,15,-0.449,
+2025,4,Bahrain,Qualifying,2025-04-12T16:00:00Z,RB F1 Team,HAD,LAW,12,17,-0.574,
+2025,4,Bahrain,Qualifying,2025-04-12T16:00:00Z,Aston Martin,ALO,STR,13,19,-0.649,
+2025,4,Bahrain,Qualifying,2025-04-12T16:00:00Z,Haas F1 Team,OCO,BEA,14,20,-0.779,
+2025,4,Bahrain,Qualifying,2025-04-12T16:00:00Z,Sauber,HUL,BOR,16,18,-0.119,
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,McLaren,PIA,NOR,1,3,,-0.388
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,Mercedes,RUS,ANT,2,11,,-0.737
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,Ferrari,LEC,HAM,4,5,,-0.311
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,Red Bull,VER,TSU,6,9,,-0.514
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,Alpine F1 Team,GAS,DOO,7,14,,-0.498
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,Haas F1 Team,OCO,BEA,8,10,,-0.397
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,Williams,ALB,SAI,12,,,-0.489
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,RB F1 Team,HAD,LAW,13,16,,-0.07
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,Aston Martin,ALO,STR,15,17,,-0.201
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,Sauber,BOR,HUL,18,,,0.521
+2025,5,Saudi Arabia,Qualifying,2025-04-19T17:00:00Z,Red Bull,VER,TSU,1,8,-0.91,
+2025,5,Saudi Arabia,Qualifying,2025-04-19T17:00:00Z,McLaren,PIA,NOR,2,10,0.064,
+2025,5,Saudi Arabia,Qualifying,2025-04-19T17:00:00Z,Mercedes,RUS,ANT,3,5,-0.459,
+2025,5,Saudi Arabia,Qualifying,2025-04-19T17:00:00Z,Ferrari,LEC,HAM,4,7,-0.531,
+2025,5,Saudi Arabia,Qualifying,2025-04-19T17:00:00Z,Williams,SAI,ALB,6,11,-0.085,
+2025,5,Saudi Arabia,Qualifying,2025-04-19T17:00:00Z,Alpine F1 Team,GAS,DOO,9,17,-0.318,
+2025,5,Saudi Arabia,Qualifying,2025-04-19T17:00:00Z,RB F1 Team,LAW,HAD,12,14,-0.227,
+2025,5,Saudi Arabia,Qualifying,2025-04-19T17:00:00Z,Aston Martin,ALO,STR,13,16,-0.097,
+2025,5,Saudi Arabia,Qualifying,2025-04-19T17:00:00Z,Haas F1 Team,BEA,OCO,15,19,-0.556,
+2025,5,Saudi Arabia,Qualifying,2025-04-19T17:00:00Z,Sauber,HUL,BOR,18,20,-0.68,
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,McLaren,PIA,NOR,1,4,,-0.197
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,Red Bull,VER,TSU,2,,,
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,Ferrari,LEC,HAM,3,7,,-0.602
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,Mercedes,RUS,ANT,5,6,,-0.077
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,Williams,SAI,ALB,8,9,,-0.07
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,RB F1 Team,HAD,LAW,10,12,,0.025
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,Aston Martin,ALO,STR,11,16,,-0.534
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,Haas F1 Team,BEA,OCO,13,14,,-0.864
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,Sauber,HUL,BOR,15,18,,-0.658
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,Alpine F1 Team,DOO,GAS,17,,,
+2025,6,Miami,Sprint Qualifying,2025-05-02T20:30:00Z,Mercedes,ANT,RUS,1,5,-0.309,
+2025,6,Miami,Sprint Qualifying,2025-05-02T20:30:00Z,McLaren,PIA,NOR,2,3,-0.055,
+2025,6,Miami,Sprint Qualifying,2025-05-02T20:30:00Z,Red Bull,VER,TSU,4,18,-1.293,
+2025,6,Miami,Sprint Qualifying,2025-05-02T20:30:00Z,Ferrari,LEC,HAM,6,7,-0.222,
+2025,6,Miami,Sprint Qualifying,2025-05-02T20:30:00Z,Williams,ALB,SAI,8,15,-0.04,
+2025,6,Miami,Sprint Qualifying,2025-05-02T20:30:00Z,RB F1 Team,HAD,LAW,9,14,-0.602,
+2025,6,Miami,Sprint Qualifying,2025-05-02T20:30:00Z,Aston Martin,ALO,STR,10,16,-0.573,
+2025,6,Miami,Sprint Qualifying,2025-05-02T20:30:00Z,Sauber,HUL,BOR,11,19,-0.77,
+2025,6,Miami,Sprint Qualifying,2025-05-02T20:30:00Z,Haas F1 Team,OCO,BEA,12,20,-1.522,
+2025,6,Miami,Sprint Qualifying,2025-05-02T20:30:00Z,Alpine F1 Team,GAS,DOO,13,17,-0.826,
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,McLaren,NOR,PIA,1,2,,0.006
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,Ferrari,HAM,LEC,3,,,
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,Mercedes,RUS,ANT,4,7,,0.281
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,Aston Martin,STR,ALO,5,,,0.052
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,Red Bull,TSU,VER,6,17,,0.951
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,Alpine F1 Team,GAS,DOO,8,16,,-0.099
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,Sauber,HUL,BOR,9,15,,-0.297
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,RB F1 Team,HAD,LAW,10,13,,0.431
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,Williams,ALB,SAI,11,,,-0.646
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,Haas F1 Team,OCO,BEA,12,14,,0.497
+2025,6,Miami,Qualifying,2025-05-03T20:00:00Z,Red Bull,VER,TSU,1,10,-0.739,
+2025,6,Miami,Qualifying,2025-05-03T20:00:00Z,McLaren,NOR,PIA,2,4,-0.106,
+2025,6,Miami,Qualifying,2025-05-03T20:00:00Z,Mercedes,ANT,RUS,3,5,-0.114,
+2025,6,Miami,Qualifying,2025-05-03T20:00:00Z,Williams,SAI,ALB,6,7,-0.113,
+2025,6,Miami,Qualifying,2025-05-03T20:00:00Z,Ferrari,LEC,HAM,8,12,-0.058,
+2025,6,Miami,Qualifying,2025-05-03T20:00:00Z,Haas F1 Team,OCO,BEA,9,20,-0.549,
+2025,6,Miami,Qualifying,2025-05-03T20:00:00Z,RB F1 Team,HAD,LAW,11,15,-0.376,
+2025,6,Miami,Qualifying,2025-05-03T20:00:00Z,Sauber,BOR,HUL,13,16,-0.13,
+2025,6,Miami,Qualifying,2025-05-03T20:00:00Z,Alpine F1 Team,DOO,GAS,14,18,-0.288,
+2025,6,Miami,Qualifying,2025-05-03T20:00:00Z,Aston Martin,ALO,STR,17,19,-0.226,
+2025,6,Miami,Race,2025-05-04T20:00:00Z,McLaren,PIA,NOR,1,2,,0.082
+2025,6,Miami,Race,2025-05-04T20:00:00Z,Mercedes,RUS,ANT,3,6,,-0.262
+2025,6,Miami,Race,2025-05-04T20:00:00Z,Red Bull,VER,TSU,4,10,,-0.347
+2025,6,Miami,Race,2025-05-04T20:00:00Z,Williams,ALB,SAI,5,9,,-0.173
+2025,6,Miami,Race,2025-05-04T20:00:00Z,Ferrari,LEC,HAM,7,8,,-0.012
+2025,6,Miami,Race,2025-05-04T20:00:00Z,RB F1 Team,HAD,LAW,11,,,
+2025,6,Miami,Race,2025-05-04T20:00:00Z,Haas F1 Team,OCO,BEA,12,,,
+2025,6,Miami,Race,2025-05-04T20:00:00Z,Alpine F1 Team,GAS,DOO,13,,,
+2025,6,Miami,Race,2025-05-04T20:00:00Z,Sauber,HUL,BOR,14,,,
+2025,6,Miami,Race,2025-05-04T20:00:00Z,Aston Martin,ALO,STR,15,16,,-0.055
+2025,7,Imola,Qualifying,2025-05-17T14:00:00Z,McLaren,PIA,NOR,1,4,-0.292,
+2025,7,Imola,Qualifying,2025-05-17T14:00:00Z,Mercedes,RUS,ANT,3,13,-0.438,
+2025,7,Imola,Qualifying,2025-05-17T14:00:00Z,Aston Martin,ALO,STR,5,8,-0.15,
+2025,7,Imola,Qualifying,2025-05-17T14:00:00Z,Williams,SAI,ALB,6,7,-0.041,
+2025,7,Imola,Qualifying,2025-05-17T14:00:00Z,RB F1 Team,HAD,LAW,9,16,-0.126,
+2025,7,Imola,Qualifying,2025-05-17T14:00:00Z,Alpine F1 Team,GAS,COL,10,15,-0.319,
+2025,7,Imola,Qualifying,2025-05-17T14:00:00Z,Ferrari,LEC,HAM,11,12,-0.161,
+2025,7,Imola,Qualifying,2025-05-17T14:00:00Z,Sauber,BOR,HUL,14,17,-0.178,
+2025,7,Imola,Qualifying,2025-05-17T14:00:00Z,Haas F1 Team,OCO,BEA,18,19,-0.305,
+2025,7,Imola,Race,2025-05-18T13:00:00Z,Red Bull,VER,TSU,1,10,,-1.618
+2025,7,Imola,Race,2025-05-18T13:00:00Z,McLaren,NOR,PIA,2,3,,-0.054
+2025,7,Imola,Race,2025-05-18T13:00:00Z,Ferrari,HAM,LEC,4,6,,0.356
+2025,7,Imola,Race,2025-05-18T13:00:00Z,Williams,ALB,SAI,5,8,,-0.196
+2025,7,Imola,Race,2025-05-18T13:00:00Z,Mercedes,RUS,ANT,7,,,-0.747
+2025,7,Imola,Race,2025-05-18T13:00:00Z,RB F1 Team,HAD,LAW,9,14,,-0.216
+2025,7,Imola,Race,2025-05-18T13:00:00Z,Aston Martin,ALO,STR,11,15,,-0.132
+2025,7,Imola,Race,2025-05-18T13:00:00Z,Sauber,HUL,BOR,12,18,,0.153
+2025,7,Imola,Race,2025-05-18T13:00:00Z,Alpine F1 Team,GAS,COL,13,16,,-0.32
+2025,7,Imola,Race,2025-05-18T13:00:00Z,Haas F1 Team,BEA,OCO,17,,,
+2025,8,Monaco,Qualifying,2025-05-24T14:00:00Z,McLaren,NOR,PIA,1,3,-0.175,
+2025,8,Monaco,Qualifying,2025-05-24T14:00:00Z,Ferrari,LEC,HAM,2,4,-0.319,
+2025,8,Monaco,Qualifying,2025-05-24T14:00:00Z,Red Bull,VER,TSU,5,12,-0.54,
+2025,8,Monaco,Qualifying,2025-05-24T14:00:00Z,RB F1 Team,HAD,LAW,6,9,-0.206,
+2025,8,Monaco,Qualifying,2025-05-24T14:00:00Z,Aston Martin,ALO,STR,7,19,-0.889,
+2025,8,Monaco,Qualifying,2025-05-24T14:00:00Z,Haas F1 Team,OCO,BEA,8,17,-0.14,
+2025,8,Monaco,Qualifying,2025-05-24T14:00:00Z,Williams,ALB,SAI,10,11,-0.63,
+2025,8,Monaco,Qualifying,2025-05-24T14:00:00Z,Sauber,HUL,BOR,13,16,-0.031,
+2025,8,Monaco,Qualifying,2025-05-24T14:00:00Z,Mercedes,RUS,ANT,14,15,-0.373,
+2025,8,Monaco,Qualifying,2025-05-24T14:00:00Z,Alpine F1 Team,GAS,COL,18,20,-0.603,
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,McLaren,NOR,PIA,1,3,,0.017
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,Ferrari,LEC,HAM,2,5,,-0.56
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,Red Bull,VER,TSU,4,17,,-3.06
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,RB F1 Team,HAD,LAW,6,8,,0.125
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,Haas F1 Team,OCO,BEA,7,12,,-0.642
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,Williams,ALB,SAI,9,10,,-0.111
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,Mercedes,RUS,ANT,11,18,,-0.918
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,Alpine F1 Team,COL,GAS,13,,,
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,Sauber,BOR,HUL,14,16,,-0.617
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,Aston Martin,STR,ALO,15,,,
+2025,9,Spain,Qualifying,2025-05-31T14:00:00Z,McLaren,PIA,NOR,1,2,-0.209,
+2025,9,Spain,Qualifying,2025-05-31T14:00:00Z,Red Bull,VER,TSU,3,20,-0.587,
+2025,9,Spain,Qualifying,2025-05-31T14:00:00Z,Mercedes,RUS,ANT,4,6,-0.263,
+2025,9,Spain,Qualifying,2025-05-31T14:00:00Z,Ferrari,HAM,LEC,5,7,-0.086,
+2025,9,Spain,Qualifying,2025-05-31T14:00:00Z,Alpine F1 Team,GAS,COL,8,19,-0.253,
+2025,9,Spain,Qualifying,2025-05-31T14:00:00Z,RB F1 Team,HAD,LAW,9,13,-0.302,
+2025,9,Spain,Qualifying,2025-05-31T14:00:00Z,Aston Martin,ALO,STR,10,14,-0.535,
+2025,9,Spain,Qualifying,2025-05-31T14:00:00Z,Williams,ALB,SAI,11,18,-0.159,
+2025,9,Spain,Qualifying,2025-05-31T14:00:00Z,Sauber,BOR,HUL,12,16,-0.145,
+2025,9,Spain,Qualifying,2025-05-31T14:00:00Z,Haas F1 Team,BEA,OCO,15,17,-0.127,
+2025,9,Spain,Race,2025-06-01T13:00:00Z,McLaren,PIA,NOR,1,2,,-0.06
+2025,9,Spain,Race,2025-06-01T13:00:00Z,Ferrari,LEC,HAM,3,6,,-0.285
+2025,9,Spain,Race,2025-06-01T13:00:00Z,Mercedes,RUS,ANT,4,,,-0.749
+2025,9,Spain,Race,2025-06-01T13:00:00Z,Sauber,HUL,BOR,5,12,,-0.523
+2025,9,Spain,Race,2025-06-01T13:00:00Z,RB F1 Team,HAD,LAW,7,11,,-0.477
+2025,9,Spain,Race,2025-06-01T13:00:00Z,Alpine F1 Team,GAS,COL,8,15,,-0.684
+2025,9,Spain,Race,2025-06-01T13:00:00Z,Red Bull,VER,TSU,10,13,,-1.524
+2025,9,Spain,Race,2025-06-01T13:00:00Z,Williams,SAI,ALB,14,,,
+2025,9,Spain,Race,2025-06-01T13:00:00Z,Haas F1 Team,OCO,BEA,16,17,,0.138
+2025,10,Canada,Qualifying,2025-06-14T20:00:00Z,Mercedes,RUS,ANT,1,4,-0.492,
+2025,10,Canada,Qualifying,2025-06-14T20:00:00Z,Red Bull,VER,TSU,2,11,-0.464,
+2025,10,Canada,Qualifying,2025-06-14T20:00:00Z,McLaren,PIA,NOR,3,7,-0.505,
+2025,10,Canada,Qualifying,2025-06-14T20:00:00Z,Ferrari,HAM,LEC,5,8,-0.156,
+2025,10,Canada,Qualifying,2025-06-14T20:00:00Z,Aston Martin,ALO,STR,6,18,-0.444,
+2025,10,Canada,Qualifying,2025-06-14T20:00:00Z,RB F1 Team,HAD,LAW,9,19,-0.314,
+2025,10,Canada,Qualifying,2025-06-14T20:00:00Z,Williams,ALB,SAI,10,17,-0.308,
+2025,10,Canada,Qualifying,2025-06-14T20:00:00Z,Alpine F1 Team,COL,GAS,12,20,-0.433,
+2025,10,Canada,Qualifying,2025-06-14T20:00:00Z,Sauber,HUL,BOR,13,16,-0.062,
+2025,10,Canada,Qualifying,2025-06-14T20:00:00Z,Haas F1 Team,BEA,OCO,14,15,-0.294,
+2025,10,Canada,Race,2025-06-15T18:00:00Z,Mercedes,RUS,ANT,1,3,,-0.041
+2025,10,Canada,Race,2025-06-15T18:00:00Z,Red Bull,VER,TSU,2,12,,-1.776
+2025,10,Canada,Race,2025-06-15T18:00:00Z,McLaren,PIA,NOR,4,18,,-0.001
+2025,10,Canada,Race,2025-06-15T18:00:00Z,Ferrari,LEC,HAM,5,6,,-0.317
+2025,10,Canada,Race,2025-06-15T18:00:00Z,Aston Martin,ALO,STR,7,17,,-0.364
+2025,10,Canada,Race,2025-06-15T18:00:00Z,Sauber,HUL,BOR,8,14,,-0.493
+2025,10,Canada,Race,2025-06-15T18:00:00Z,Haas F1 Team,OCO,BEA,9,11,,-0.156
+2025,10,Canada,Race,2025-06-15T18:00:00Z,Williams,SAI,ALB,10,,,-0.48
+2025,10,Canada,Race,2025-06-15T18:00:00Z,Alpine F1 Team,COL,GAS,13,15,,-0.011
+2025,10,Canada,Race,2025-06-15T18:00:00Z,RB F1 Team,HAD,LAW,16,,,-0.376
+2025,11,Austria,Qualifying,2025-06-28T14:00:00Z,McLaren,NOR,PIA,1,3,-0.583,
+2025,11,Austria,Qualifying,2025-06-28T14:00:00Z,Ferrari,LEC,HAM,2,4,-0.09,
+2025,11,Austria,Qualifying,2025-06-28T14:00:00Z,Mercedes,RUS,ANT,5,9,-0.513,
+2025,11,Austria,Qualifying,2025-06-28T14:00:00Z,RB F1 Team,LAW,HAD,6,13,-0.185,
+2025,11,Austria,Qualifying,2025-06-28T14:00:00Z,Red Bull,VER,TSU,7,18,-0.263,
+2025,11,Austria,Qualifying,2025-06-28T14:00:00Z,Sauber,BOR,HUL,8,20,-0.483,
+2025,11,Austria,Qualifying,2025-06-28T14:00:00Z,Alpine F1 Team,GAS,COL,10,14,-0.442,
+2025,11,Austria,Qualifying,2025-06-28T14:00:00Z,Aston Martin,ALO,STR,11,16,-0.132,
+2025,11,Austria,Qualifying,2025-06-28T14:00:00Z,Williams,ALB,SAI,12,19,-0.439,
+2025,11,Austria,Qualifying,2025-06-28T14:00:00Z,Haas F1 Team,BEA,OCO,15,17,-0.146,
+2025,11,Austria,Race,2025-06-29T13:00:00Z,McLaren,NOR,PIA,1,2,,-0.026
+2025,11,Austria,Race,2025-06-29T13:00:00Z,Ferrari,LEC,HAM,3,4,,-0.177
+2025,11,Austria,Race,2025-06-29T13:00:00Z,Mercedes,RUS,ANT,5,,,
+2025,11,Austria,Race,2025-06-29T13:00:00Z,RB F1 Team,LAW,HAD,6,12,,-0.451
+2025,11,Austria,Race,2025-06-29T13:00:00Z,Aston Martin,ALO,STR,7,14,,-0.118
+2025,11,Austria,Race,2025-06-29T13:00:00Z,Sauber,BOR,HUL,8,9,,-0.095
+2025,11,Austria,Race,2025-06-29T13:00:00Z,Haas F1 Team,OCO,BEA,10,11,,-0.285
+2025,11,Austria,Race,2025-06-29T13:00:00Z,Alpine F1 Team,GAS,COL,13,15,,0.049
+2025,11,Austria,Race,2025-06-29T13:00:00Z,Red Bull,TSU,VER,16,,,
+2025,11,Austria,Race,2025-06-29T13:00:00Z,Williams,ALB,SAI,,,,
+2025,12,Great Britain,Qualifying,2025-07-05T14:00:00Z,Red Bull,VER,TSU,1,12,-0.51,
+2025,12,Great Britain,Qualifying,2025-07-05T14:00:00Z,McLaren,PIA,NOR,2,3,-0.015,
+2025,12,Great Britain,Qualifying,2025-07-05T14:00:00Z,Mercedes,RUS,ANT,4,7,-0.345,
+2025,12,Great Britain,Qualifying,2025-07-05T14:00:00Z,Ferrari,HAM,LEC,5,6,-0.026,
+2025,12,Great Britain,Qualifying,2025-07-05T14:00:00Z,Haas F1 Team,BEA,OCO,8,15,-0.416,
+2025,12,Great Britain,Qualifying,2025-07-05T14:00:00Z,Aston Martin,ALO,STR,9,18,-0.396,
+2025,12,Great Britain,Qualifying,2025-07-05T14:00:00Z,Alpine F1 Team,GAS,COL,10,20,-0.732,
+2025,12,Great Britain,Qualifying,2025-07-05T14:00:00Z,Williams,SAI,ALB,11,14,-0.143,
+2025,12,Great Britain,Qualifying,2025-07-05T14:00:00Z,RB F1 Team,HAD,LAW,13,16,-0.263,
+2025,12,Great Britain,Qualifying,2025-07-05T14:00:00Z,Sauber,BOR,HUL,17,19,-0.128,
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,McLaren,NOR,PIA,1,2,,-0.134
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,Sauber,HUL,BOR,3,,,
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,Ferrari,HAM,LEC,4,14,,-0.519
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,Red Bull,VER,TSU,5,15,,-1.609
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,Alpine F1 Team,GAS,COL,6,,,
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,Aston Martin,STR,ALO,7,9,,0.055
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,Williams,ALB,SAI,8,12,,-0.658
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,Mercedes,RUS,ANT,10,,,
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,Haas F1 Team,BEA,OCO,11,13,,-0.658
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,RB F1 Team,HAD,LAW,,,,
+2025,13,Belgium,Sprint Qualifying,2025-07-25T14:30:00Z,McLaren,PIA,NOR,1,3,-0.618,
+2025,13,Belgium,Sprint Qualifying,2025-07-25T14:30:00Z,Red Bull,VER,TSU,2,12,-0.601,
+2025,13,Belgium,Sprint Qualifying,2025-07-25T14:30:00Z,Ferrari,LEC,HAM,4,18,-0.645,
+2025,13,Belgium,Sprint Qualifying,2025-07-25T14:30:00Z,Haas F1 Team,OCO,BEA,5,7,-0.292,
+2025,13,Belgium,Sprint Qualifying,2025-07-25T14:30:00Z,Williams,SAI,ALB,6,16,-0.436,
+2025,13,Belgium,Sprint Qualifying,2025-07-25T14:30:00Z,Alpine F1 Team,GAS,COL,8,19,-0.416,
+2025,13,Belgium,Sprint Qualifying,2025-07-25T14:30:00Z,RB F1 Team,HAD,LAW,9,11,-0.081,
+2025,13,Belgium,Sprint Qualifying,2025-07-25T14:30:00Z,Sauber,BOR,HUL,10,17,-0.411,
+2025,13,Belgium,Sprint Qualifying,2025-07-25T14:30:00Z,Mercedes,RUS,ANT,13,20,-2.744,
+2025,13,Belgium,Sprint Qualifying,2025-07-25T14:30:00Z,Aston Martin,ALO,STR,14,15,-0.379,
+2025,13,Belgium,Sprint,2025-07-26T10:00:00Z,Red Bull,VER,TSU,1,11,,-1.275
+2025,13,Belgium,Sprint,2025-07-26T10:00:00Z,McLaren,PIA,NOR,2,3,,0.047
+2025,13,Belgium,Sprint,2025-07-26T10:00:00Z,Ferrari,LEC,HAM,4,15,,-0.863
+2025,13,Belgium,Sprint,2025-07-26T10:00:00Z,Haas F1 Team,OCO,BEA,5,7,,-0.243
+2025,13,Belgium,Sprint,2025-07-26T10:00:00Z,Williams,SAI,ALB,6,16,,-0.799
+2025,13,Belgium,Sprint,2025-07-26T10:00:00Z,RB F1 Team,HAD,LAW,8,10,,-0.186
+2025,13,Belgium,Sprint,2025-07-26T10:00:00Z,Sauber,BOR,HUL,9,18,,-0.522
+2025,13,Belgium,Sprint,2025-07-26T10:00:00Z,Mercedes,RUS,ANT,12,17,,-0.248
+2025,13,Belgium,Sprint,2025-07-26T10:00:00Z,Aston Martin,STR,ALO,13,14,,-0.147
+2025,13,Belgium,Sprint,2025-07-26T10:00:00Z,Alpine F1 Team,COL,GAS,19,,,0.537
+2025,13,Belgium,Qualifying,2025-07-26T14:00:00Z,McLaren,NOR,PIA,1,2,-0.085,
+2025,13,Belgium,Qualifying,2025-07-26T14:00:00Z,Ferrari,LEC,HAM,3,16,-0.304,
+2025,13,Belgium,Qualifying,2025-07-26T14:00:00Z,Red Bull,VER,TSU,4,7,-0.381,
+2025,13,Belgium,Qualifying,2025-07-26T14:00:00Z,Williams,ALB,SAI,5,15,-0.253,
+2025,13,Belgium,Qualifying,2025-07-26T14:00:00Z,Mercedes,RUS,ANT,6,18,-0.355,
+2025,13,Belgium,Qualifying,2025-07-26T14:00:00Z,RB F1 Team,HAD,LAW,8,9,-0.018,
+2025,13,Belgium,Qualifying,2025-07-26T14:00:00Z,Sauber,BOR,HUL,10,14,-0.371,
+2025,13,Belgium,Qualifying,2025-07-26T14:00:00Z,Haas F1 Team,OCO,BEA,11,12,-0.092,
+2025,13,Belgium,Qualifying,2025-07-26T14:00:00Z,Alpine F1 Team,GAS,COL,13,17,-0.222,
+2025,13,Belgium,Qualifying,2025-07-26T14:00:00Z,Aston Martin,ALO,STR,19,20,-0.117,
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,McLaren,PIA,NOR,1,2,,0.328
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,Ferrari,LEC,HAM,3,7,,-0.632
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,Red Bull,VER,TSU,4,13,,-1.134
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,Mercedes,RUS,ANT,5,16,,-0.452
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,Williams,ALB,SAI,6,18,,-0.292
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,RB F1 Team,LAW,HAD,8,20,,-1.129
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,Sauber,BOR,HUL,9,12,,-0.123
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,Alpine F1 Team,GAS,COL,10,19,,0.224
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,Haas F1 Team,BEA,OCO,11,15,,0.216
+2025,13,Belgium,Race,2025-07-27T13:00:00Z,Aston Martin,STR,ALO,14,17,,-0.09
+2025,14,Hungary,Qualifying,2025-08-02T14:00:00Z,Ferrari,LEC,HAM,1,12,-0.247,
+2025,14,Hungary,Qualifying,2025-08-02T14:00:00Z,McLaren,PIA,NOR,2,3,-0.015,
+2025,14,Hungary,Qualifying,2025-08-02T14:00:00Z,Mercedes,RUS,ANT,4,15,-1.185,
+2025,14,Hungary,Qualifying,2025-08-02T14:00:00Z,Aston Martin,ALO,STR,5,6,-0.017,
+2025,14,Hungary,Qualifying,2025-08-02T14:00:00Z,Sauber,BOR,HUL,7,19,-0.495,
+2025,14,Hungary,Qualifying,2025-08-02T14:00:00Z,Red Bull,VER,TSU,8,16,-0.163,
+2025,14,Hungary,Qualifying,2025-08-02T14:00:00Z,RB F1 Team,LAW,HAD,9,10,-0.094,
+2025,14,Hungary,Qualifying,2025-08-02T14:00:00Z,Haas F1 Team,BEA,OCO,11,18,-0.273,
+2025,14,Hungary,Qualifying,2025-08-02T14:00:00Z,Williams,SAI,ALB,13,20,-0.571,
+2025,14,Hungary,Qualifying,2025-08-02T14:00:00Z,Alpine F1 Team,COL,GAS,14,17,-0.091,
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,McLaren,NOR,PIA,1,2,,0.224
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,Mercedes,RUS,ANT,3,10,,-1.156
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,Ferrari,LEC,HAM,4,12,,-0.927
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,Aston Martin,ALO,STR,5,7,,-0.141
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,Sauber,BOR,HUL,6,13,,-0.15
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,RB F1 Team,LAW,HAD,8,11,,-0.316
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,Red Bull,VER,TSU,9,17,,-0.679
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,Williams,SAI,ALB,14,15,,0.006
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,Haas F1 Team,OCO,BEA,16,,,-0.349
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,Alpine F1 Team,COL,GAS,18,19,,-0.521
+2025,15,Netherlands,Qualifying,2025-08-30T13:00:00Z,McLaren,PIA,NOR,1,2,-0.012,
+2025,15,Netherlands,Qualifying,2025-08-30T13:00:00Z,Red Bull,VER,TSU,3,12,-0.5,
+2025,15,Netherlands,Qualifying,2025-08-30T13:00:00Z,RB F1 Team,HAD,LAW,4,8,-0.292,
+2025,15,Netherlands,Qualifying,2025-08-30T13:00:00Z,Mercedes,RUS,ANT,5,11,-0.18,
+2025,15,Netherlands,Qualifying,2025-08-30T13:00:00Z,Ferrari,LEC,HAM,6,7,-0.05,
+2025,15,Netherlands,Qualifying,2025-08-30T13:00:00Z,Williams,SAI,ALB,9,15,-0.18,
+2025,15,Netherlands,Qualifying,2025-08-30T13:00:00Z,Sauber,BOR,HUL,13,17,-0.158,
+2025,15,Netherlands,Qualifying,2025-08-30T13:00:00Z,Alpine F1 Team,GAS,COL,14,16,-0.21,
+2025,15,Netherlands,Qualifying,2025-08-30T13:00:00Z,Haas F1 Team,OCO,BEA,18,19,-0.065,
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,McLaren,PIA,NOR,1,18,,-0.183
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,Red Bull,VER,TSU,2,9,,-1.273
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,RB F1 Team,HAD,LAW,3,12,,-0.752
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,Mercedes,RUS,ANT,4,16,,-0.075
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,Williams,ALB,SAI,5,13,,-0.175
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,Haas F1 Team,BEA,OCO,6,10,,-0.159
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,Aston Martin,STR,ALO,7,8,,0.041
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,Alpine F1 Team,COL,GAS,11,17,,-0.265
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,Sauber,HUL,BOR,14,15,,-0.128
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,Ferrari,LEC,HAM,,,,
+2025,16,Monza,Qualifying,2025-09-06T14:00:00Z,Red Bull,VER,TSU,1,10,-0.727,
+2025,16,Monza,Qualifying,2025-09-06T14:00:00Z,McLaren,NOR,PIA,2,3,-0.113,
+2025,16,Monza,Qualifying,2025-09-06T14:00:00Z,Ferrari,LEC,HAM,4,5,-0.117,
+2025,16,Monza,Qualifying,2025-09-06T14:00:00Z,Mercedes,RUS,ANT,6,7,-0.043,
+2025,16,Monza,Qualifying,2025-09-06T14:00:00Z,Sauber,BOR,HUL,8,12,-0.175,
+2025,16,Monza,Qualifying,2025-09-06T14:00:00Z,Aston Martin,ALO,STR,9,17,-0.29,
+2025,16,Monza,Qualifying,2025-09-06T14:00:00Z,Haas F1 Team,BEA,OCO,11,15,-0.261,
+2025,16,Monza,Qualifying,2025-09-06T14:00:00Z,Williams,SAI,ALB,13,14,-0.055,
+2025,16,Monza,Qualifying,2025-09-06T14:00:00Z,RB F1 Team,HAD,LAW,16,20,-0.362,
+2025,16,Monza,Qualifying,2025-09-06T14:00:00Z,Alpine F1 Team,COL,GAS,18,19,-0.111,
+2025,16,Monza,Race,2025-09-07T13:00:00Z,Red Bull,VER,TSU,1,13,,-1.446
+2025,16,Monza,Race,2025-09-07T13:00:00Z,McLaren,NOR,PIA,2,3,,-0.116
+2025,16,Monza,Race,2025-09-07T13:00:00Z,Ferrari,LEC,HAM,4,6,,-0.193
+2025,16,Monza,Race,2025-09-07T13:00:00Z,Mercedes,RUS,ANT,5,9,,-0.391
+2025,16,Monza,Race,2025-09-07T13:00:00Z,Williams,ALB,SAI,7,11,,-0.114
+2025,16,Monza,Race,2025-09-07T13:00:00Z,Sauber,BOR,HUL,8,,,
+2025,16,Monza,Race,2025-09-07T13:00:00Z,RB F1 Team,HAD,LAW,10,14,,-0.343
+2025,16,Monza,Race,2025-09-07T13:00:00Z,Haas F1 Team,BEA,OCO,12,15,,-0.426
+2025,16,Monza,Race,2025-09-07T13:00:00Z,Alpine F1 Team,GAS,COL,16,17,,-0.011
+2025,16,Monza,Race,2025-09-07T13:00:00Z,Aston Martin,STR,ALO,18,,,
+2025,17,Azerbaijan,Qualifying,2025-09-20T12:00:00Z,Red Bull,VER,TSU,1,6,-1.026,
+2025,17,Azerbaijan,Qualifying,2025-09-20T12:00:00Z,Williams,SAI,ALB,2,19,-1.143,
+2025,17,Azerbaijan,Qualifying,2025-09-20T12:00:00Z,RB F1 Team,LAW,HAD,3,8,-0.665,
+2025,17,Azerbaijan,Qualifying,2025-09-20T12:00:00Z,Mercedes,ANT,RUS,4,5,-0.353,
+2025,17,Azerbaijan,Qualifying,2025-09-20T12:00:00Z,McLaren,NOR,PIA,7,9,-0.018,
+2025,17,Azerbaijan,Qualifying,2025-09-20T12:00:00Z,Ferrari,LEC,HAM,10,12,-0.664,
+2025,17,Azerbaijan,Qualifying,2025-09-20T12:00:00Z,Aston Martin,ALO,STR,11,14,-1.204,
+2025,17,Azerbaijan,Qualifying,2025-09-20T12:00:00Z,Sauber,BOR,HUL,13,17,-0.405,
+2025,17,Azerbaijan,Qualifying,2025-09-20T12:00:00Z,Alpine F1 Team,COL,GAS,16,18,-0.36,
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,Red Bull,VER,TSU,1,6,,-0.682
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,Mercedes,RUS,ANT,2,4,,-0.055
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,Williams,SAI,ALB,3,13,,-0.661
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,RB F1 Team,LAW,HAD,5,10,,-0.134
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,McLaren,NOR,PIA,7,,,
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,Ferrari,HAM,LEC,8,9,,0.043
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,Sauber,BOR,HUL,11,16,,-0.277
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,Haas F1 Team,BEA,OCO,12,14,,-0.64
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,Aston Martin,ALO,STR,15,17,,-0.454
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,Alpine F1 Team,GAS,COL,18,19,,0.217
+2025,18,Singapore,Qualifying,2025-10-04T13:00:00Z,Mercedes,RUS,ANT,1,4,-0.379,
+2025,18,Singapore,Qualifying,2025-10-04T13:00:00Z,Red Bull,VER,TSU,2,13,-0.781,
+2025,18,Singapore,Qualifying,2025-10-04T13:00:00Z,McLaren,PIA,NOR,3,5,-0.062,
+2025,18,Singapore,Qualifying,2025-10-04T13:00:00Z,Ferrari,HAM,LEC,6,7,-0.096,
+2025,18,Singapore,Qualifying,2025-10-04T13:00:00Z,RB F1 Team,HAD,LAW,8,12,-0.304,
+2025,18,Singapore,Qualifying,2025-10-04T13:00:00Z,Haas F1 Team,BEA,OCO,9,17,-0.569,
+2025,18,Singapore,Qualifying,2025-10-04T13:00:00Z,Aston Martin,ALO,STR,10,15,-0.204,
+2025,18,Singapore,Qualifying,2025-10-04T13:00:00Z,Sauber,HUL,BOR,11,14,-0.105,
+2025,18,Singapore,Qualifying,2025-10-04T13:00:00Z,Alpine F1 Team,COL,GAS,16,18,-0.279,
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,Mercedes,RUS,ANT,1,5,,-0.494
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,Red Bull,VER,TSU,2,12,,-1.629
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,McLaren,NOR,PIA,3,4,,0.06
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,Ferrari,LEC,HAM,6,8,,0.487
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,Aston Martin,ALO,STR,7,13,,-0.786
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,Haas F1 Team,BEA,OCO,9,18,,-0.773
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,Williams,SAI,ALB,10,14,,-0.106
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,RB F1 Team,HAD,LAW,11,15,,-0.096
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,Alpine F1 Team,COL,GAS,16,19,,0.404
+2025,18,Singapore,Race,2025-10-05T12:00:00Z,Sauber,BOR,HUL,17,20,,0.58
+2025,19,United States,Sprint Qualifying,2025-10-17T21:30:00Z,Red Bull,VER,TSU,1,18,-1.896,
+2025,19,United States,Sprint Qualifying,2025-10-17T21:30:00Z,McLaren,NOR,PIA,2,3,-0.309,
+2025,19,United States,Sprint Qualifying,2025-10-17T21:30:00Z,Mercedes,RUS,ANT,5,11,-0.556,
+2025,19,United States,Sprint Qualifying,2025-10-17T21:30:00Z,Aston Martin,ALO,STR,6,14,-0.443,
+2025,19,United States,Sprint Qualifying,2025-10-17T21:30:00Z,Williams,SAI,ALB,7,9,-0.188,
+2025,19,United States,Sprint Qualifying,2025-10-17T21:30:00Z,Ferrari,HAM,LEC,8,10,-0.069,
+2025,19,United States,Sprint Qualifying,2025-10-17T21:30:00Z,RB F1 Team,HAD,LAW,12,15,-0.36,
+2025,19,United States,Sprint Qualifying,2025-10-17T21:30:00Z,Alpine F1 Team,GAS,COL,13,17,-0.102,
+2025,19,United States,Sprint Qualifying,2025-10-17T21:30:00Z,Haas F1 Team,BEA,OCO,16,19,-0.844,
+2025,19,United States,Sprint,2025-10-18T17:00:00Z,Red Bull,VER,TSU,1,7,,-1.286
+2025,19,United States,Sprint,2025-10-18T17:00:00Z,Mercedes,RUS,ANT,2,8,,-1.031
+2025,19,United States,Sprint,2025-10-18T17:00:00Z,Williams,SAI,ALB,3,6,,-0.73
+2025,19,United States,Sprint,2025-10-18T17:00:00Z,Ferrari,HAM,LEC,4,5,,-0.202
+2025,19,United States,Sprint,2025-10-18T17:00:00Z,RB F1 Team,LAW,HAD,9,12,,-0.437
+2025,19,United States,Sprint,2025-10-18T17:00:00Z,Alpine F1 Team,GAS,COL,10,14,,-0.342
+2025,19,United States,Sprint,2025-10-18T17:00:00Z,Sauber,BOR,HUL,11,13,,0.016
+2025,19,United States,Sprint,2025-10-18T17:00:00Z,Haas F1 Team,BEA,OCO,15,,,-0.476
+2025,19,United States,Sprint,2025-10-18T17:00:00Z,Aston Martin,STR,ALO,,,,
+2025,19,United States,Sprint,2025-10-18T17:00:00Z,McLaren,NOR,PIA,,,,
+2025,19,United States,Qualifying,2025-10-18T21:00:00Z,Red Bull,VER,TSU,1,13,-0.765,
+2025,19,United States,Qualifying,2025-10-18T21:00:00Z,McLaren,NOR,PIA,2,6,-0.283,
+2025,19,United States,Qualifying,2025-10-18T21:00:00Z,Ferrari,LEC,HAM,3,5,-0.105,
+2025,19,United States,Qualifying,2025-10-18T21:00:00Z,Mercedes,RUS,ANT,4,7,-0.288,
+2025,19,United States,Qualifying,2025-10-18T21:00:00Z,Haas F1 Team,BEA,OCO,8,17,-0.215,
+2025,19,United States,Qualifying,2025-10-18T21:00:00Z,Williams,SAI,ALB,9,19,-0.951,
+2025,19,United States,Qualifying,2025-10-18T21:00:00Z,Aston Martin,ALO,STR,10,18,-0.799,
+2025,19,United States,Qualifying,2025-10-18T21:00:00Z,Sauber,HUL,BOR,11,16,-0.574,
+2025,19,United States,Qualifying,2025-10-18T21:00:00Z,Alpine F1 Team,GAS,COL,14,15,-0.393,
+2025,19,United States,Race,2025-10-19T19:00:00Z,Red Bull,VER,TSU,1,7,,-0.8
+2025,19,United States,Race,2025-10-19T19:00:00Z,McLaren,NOR,PIA,2,5,,-0.377
+2025,19,United States,Race,2025-10-19T19:00:00Z,Ferrari,LEC,HAM,3,4,,-0.226
+2025,19,United States,Race,2025-10-19T19:00:00Z,Mercedes,RUS,ANT,6,13,,-0.167
+2025,19,United States,Race,2025-10-19T19:00:00Z,Sauber,HUL,BOR,8,18,,-0.464
+2025,19,United States,Race,2025-10-19T19:00:00Z,Haas F1 Team,BEA,OCO,9,15,,-0.217
+2025,19,United States,Race,2025-10-19T19:00:00Z,Aston Martin,ALO,STR,10,12,,-0.085
+2025,19,United States,Race,2025-10-19T19:00:00Z,RB F1 Team,LAW,HAD,11,16,,-0.327
+2025,19,United States,Race,2025-10-19T19:00:00Z,Williams,ALB,SAI,14,,,
+2025,19,United States,Race,2025-10-19T19:00:00Z,Alpine F1 Team,COL,GAS,17,19,,-0.076
+2025,20,Mexico,Qualifying,2025-10-25T21:00:00Z,McLaren,NOR,PIA,1,8,-0.588,
+2025,20,Mexico,Qualifying,2025-10-25T21:00:00Z,Ferrari,LEC,HAM,2,3,-0.09,
+2025,20,Mexico,Qualifying,2025-10-25T21:00:00Z,Mercedes,RUS,ANT,4,6,-0.084,
+2025,20,Mexico,Qualifying,2025-10-25T21:00:00Z,Red Bull,VER,TSU,5,11,-0.211,
+2025,20,Mexico,Qualifying,2025-10-25T21:00:00Z,Williams,SAI,ALB,7,17,-0.319,
+2025,20,Mexico,Qualifying,2025-10-25T21:00:00Z,RB F1 Team,HAD,LAW,9,15,-1.268,
+2025,20,Mexico,Qualifying,2025-10-25T21:00:00Z,Haas F1 Team,BEA,OCO,10,12,-0.05,
+2025,20,Mexico,Qualifying,2025-10-25T21:00:00Z,Sauber,HUL,BOR,13,16,-0.161,
+2025,20,Mexico,Qualifying,2025-10-25T21:00:00Z,Aston Martin,ALO,STR,14,19,-0.374,
+2025,20,Mexico,Qualifying,2025-10-25T21:00:00Z,Alpine F1 Team,GAS,COL,18,20,-0.124,
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,McLaren,NOR,PIA,1,5,,-0.258
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,Ferrari,LEC,HAM,2,8,,0.142
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,Red Bull,VER,TSU,3,11,,-0.632
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,Haas F1 Team,BEA,OCO,4,9,,-0.769
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,Mercedes,ANT,RUS,6,7,,0.007
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,Sauber,BOR,HUL,10,,,
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,Williams,ALB,SAI,12,17,,0.644
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,RB F1 Team,HAD,LAW,13,,,
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,Aston Martin,STR,ALO,14,,,-0.623
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,Alpine F1 Team,GAS,COL,15,16,,0.04
+2025,21,Brazil,Sprint Qualifying,2025-11-07T18:30:00Z,McLaren,NOR,PIA,1,3,-0.185,
+2025,21,Brazil,Sprint Qualifying,2025-11-07T18:30:00Z,Mercedes,ANT,RUS,2,4,-0.155,
+2025,21,Brazil,Sprint Qualifying,2025-11-07T18:30:00Z,Aston Martin,ALO,STR,5,7,-0.175,
+2025,21,Brazil,Sprint Qualifying,2025-11-07T18:30:00Z,Red Bull,VER,TSU,6,18,-0.717,
+2025,21,Brazil,Sprint Qualifying,2025-11-07T18:30:00Z,Ferrari,LEC,HAM,8,11,-0.079,
+2025,21,Brazil,Sprint Qualifying,2025-11-07T18:30:00Z,RB F1 Team,HAD,LAW,9,17,-0.571,
+2025,21,Brazil,Sprint Qualifying,2025-11-07T18:30:00Z,Sauber,HUL,BOR,10,14,-0.188,
+2025,21,Brazil,Sprint Qualifying,2025-11-07T18:30:00Z,Williams,ALB,SAI,12,20,-0.845,
+2025,21,Brazil,Sprint Qualifying,2025-11-07T18:30:00Z,Alpine F1 Team,GAS,COL,13,16,-0.344,
+2025,21,Brazil,Sprint Qualifying,2025-11-07T18:30:00Z,Haas F1 Team,BEA,OCO,15,19,-0.806,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,McLaren,NOR,PIA,1,,,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,Mercedes,ANT,RUS,2,3,,-0.164
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,Red Bull,VER,TSU,4,13,,-1.46
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,Ferrari,LEC,HAM,5,7,,-0.086
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,Aston Martin,ALO,STR,6,9,,-0.204
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,Alpine F1 Team,GAS,COL,8,,,
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,RB F1 Team,HAD,LAW,10,16,,-0.257
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,Haas F1 Team,OCO,BEA,11,12,,0.063
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,Williams,SAI,ALB,14,17,,0.5
+2025,21,Brazil,Sprint,2025-11-08T14:00:00Z,Sauber,HUL,BOR,15,18,,-0.212
+2025,21,Brazil,Qualifying,2025-11-08T18:00:00Z,McLaren,NOR,PIA,1,4,-0.375,
+2025,21,Brazil,Qualifying,2025-11-08T18:00:00Z,Mercedes,ANT,RUS,2,6,-0.257,
+2025,21,Brazil,Qualifying,2025-11-08T18:00:00Z,Ferrari,LEC,HAM,3,13,-0.299,
+2025,21,Brazil,Qualifying,2025-11-08T18:00:00Z,RB F1 Team,HAD,LAW,5,7,-0.031,
+2025,21,Brazil,Qualifying,2025-11-08T18:00:00Z,Haas F1 Team,BEA,OCO,8,17,-0.547,
+2025,21,Brazil,Qualifying,2025-11-08T18:00:00Z,Alpine F1 Team,GAS,COL,9,18,-0.747,
+2025,21,Brazil,Qualifying,2025-11-08T18:00:00Z,Aston Martin,ALO,STR,11,14,-0.16,
+2025,21,Brazil,Qualifying,2025-11-08T18:00:00Z,Williams,ALB,SAI,12,15,-0.419,
+2025,21,Brazil,Qualifying,2025-11-08T18:00:00Z,Red Bull,VER,TSU,16,19,-0.308,
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,McLaren,NOR,PIA,1,5,,-0.086
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,Mercedes,ANT,RUS,2,4,,-0.138
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,Red Bull,VER,TSU,3,17,,-0.656
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,Haas F1 Team,BEA,OCO,6,12,,-0.339
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,RB F1 Team,LAW,HAD,7,8,,0.357
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,Sauber,HUL,BOR,9,,,
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,Alpine F1 Team,GAS,COL,10,15,,0.038
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,Williams,ALB,SAI,11,13,,0.022
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,Aston Martin,ALO,STR,14,16,,0.173
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,Ferrari,HAM,LEC,,,,
+2025,22,Las Vegas,Qualifying,2025-11-22T04:00:00Z,McLaren,NOR,PIA,1,5,-1.027,
+2025,22,Las Vegas,Qualifying,2025-11-22T04:00:00Z,Red Bull,VER,TSU,2,19,-3.34,
+2025,22,Las Vegas,Qualifying,2025-11-22T04:00:00Z,Williams,SAI,ALB,3,16,-1.347,
+2025,22,Las Vegas,Qualifying,2025-11-22T04:00:00Z,Mercedes,RUS,ANT,4,17,-3.17,
+2025,22,Las Vegas,Qualifying,2025-11-22T04:00:00Z,RB F1 Team,LAW,HAD,6,8,-0.492,
+2025,22,Las Vegas,Qualifying,2025-11-22T04:00:00Z,Aston Martin,ALO,STR,7,12,-0.985,
+2025,22,Las Vegas,Qualifying,2025-11-22T04:00:00Z,Ferrari,LEC,HAM,9,20,-2.301,
+2025,22,Las Vegas,Qualifying,2025-11-22T04:00:00Z,Alpine F1 Team,GAS,COL,10,15,-1.923,
+2025,22,Las Vegas,Qualifying,2025-11-22T04:00:00Z,Sauber,HUL,BOR,11,18,-2.119,
+2025,22,Las Vegas,Qualifying,2025-11-22T04:00:00Z,Haas F1 Team,OCO,BEA,13,14,-0.107,
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,Red Bull,VER,TSU,1,12,,-1.147
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,Mercedes,RUS,ANT,2,3,,0.044
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,Ferrari,LEC,HAM,4,8,,-0.481
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,Williams,SAI,ALB,5,,,-0.593
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,RB F1 Team,HAD,LAW,6,14,,-0.465
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,Sauber,HUL,BOR,7,,,
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,Haas F1 Team,OCO,BEA,9,10,,-0.252
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,Aston Martin,ALO,STR,11,,,
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,Alpine F1 Team,GAS,COL,13,15,,-0.257
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,McLaren,NOR,PIA,,,,-0.083
+2025,23,Qatar,Sprint Qualifying,2025-11-28T17:30:00Z,McLaren,PIA,NOR,1,3,-0.23,
+2025,23,Qatar,Sprint Qualifying,2025-11-28T17:30:00Z,Mercedes,RUS,ANT,2,7,-0.445,
+2025,23,Qatar,Sprint Qualifying,2025-11-28T17:30:00Z,Aston Martin,ALO,STR,4,16,-0.531,
+2025,23,Qatar,Sprint Qualifying,2025-11-28T17:30:00Z,Red Bull,TSU,VER,5,6,-0.009,
+2025,23,Qatar,Sprint Qualifying,2025-11-28T17:30:00Z,Williams,SAI,ALB,8,10,-0.246,
+2025,23,Qatar,Sprint Qualifying,2025-11-28T17:30:00Z,Ferrari,LEC,HAM,9,18,-0.407,
+2025,23,Qatar,Sprint Qualifying,2025-11-28T17:30:00Z,RB F1 Team,HAD,LAW,11,17,-0.452,
+2025,23,Qatar,Sprint Qualifying,2025-11-28T17:30:00Z,Haas F1 Team,BEA,OCO,12,15,-0.172,
+2025,23,Qatar,Sprint Qualifying,2025-11-28T17:30:00Z,Sauber,BOR,HUL,13,14,-0.064,
+2025,23,Qatar,Sprint Qualifying,2025-11-28T17:30:00Z,Alpine F1 Team,GAS,COL,19,20,-0.252,
+2025,23,Qatar,Sprint,2025-11-29T14:00:00Z,McLaren,PIA,NOR,1,3,,-0.212
+2025,23,Qatar,Sprint,2025-11-29T14:00:00Z,Mercedes,RUS,ANT,2,6,,-0.404
+2025,23,Qatar,Sprint,2025-11-29T14:00:00Z,Red Bull,VER,TSU,4,5,,-0.236
+2025,23,Qatar,Sprint,2025-11-29T14:00:00Z,Aston Martin,ALO,STR,7,19,,-0.293
+2025,23,Qatar,Sprint,2025-11-29T14:00:00Z,Williams,SAI,ALB,8,10,,-0.03
+2025,23,Qatar,Sprint,2025-11-29T14:00:00Z,RB F1 Team,HAD,LAW,9,14,,-0.344
+2025,23,Qatar,Sprint,2025-11-29T14:00:00Z,Sauber,BOR,HUL,11,16,,-0.252
+2025,23,Qatar,Sprint,2025-11-29T14:00:00Z,Haas F1 Team,BEA,OCO,12,15,,-0.173
+2025,23,Qatar,Sprint,2025-11-29T14:00:00Z,Ferrari,LEC,HAM,13,17,,-0.512
+2025,23,Qatar,Sprint,2025-11-29T14:00:00Z,Alpine F1 Team,GAS,COL,18,20,,-0.161
+2025,23,Qatar,Qualifying,2025-11-29T18:00:00Z,McLaren,PIA,NOR,1,2,-0.108,
+2025,23,Qatar,Qualifying,2025-11-29T18:00:00Z,Red Bull,VER,TSU,3,16,-0.289,
+2025,23,Qatar,Qualifying,2025-11-29T18:00:00Z,Mercedes,RUS,ANT,4,5,-0.184,
+2025,23,Qatar,Qualifying,2025-11-29T18:00:00Z,RB F1 Team,HAD,LAW,6,12,-0.083,
+2025,23,Qatar,Qualifying,2025-11-29T18:00:00Z,Williams,SAI,ALB,7,15,-0.378,
+2025,23,Qatar,Qualifying,2025-11-29T18:00:00Z,Aston Martin,ALO,STR,8,19,-0.46,
+2025,23,Qatar,Qualifying,2025-11-29T18:00:00Z,Alpine F1 Team,GAS,COL,9,20,-0.456,
+2025,23,Qatar,Qualifying,2025-11-29T18:00:00Z,Ferrari,LEC,HAM,10,18,-0.343,
+2025,23,Qatar,Qualifying,2025-11-29T18:00:00Z,Sauber,HUL,BOR,11,14,-0.181,
+2025,23,Qatar,Qualifying,2025-11-29T18:00:00Z,Haas F1 Team,BEA,OCO,13,17,-0.316,
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,Red Bull,VER,TSU,1,10,,-1.236
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,McLaren,PIA,NOR,2,4,,-0.338
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,Williams,SAI,ALB,3,11,,-0.886
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,Mercedes,ANT,RUS,5,6,,-0.427
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,Aston Martin,ALO,STR,7,17,,-0.434
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,Ferrari,LEC,HAM,8,12,,-0.41
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,RB F1 Team,LAW,HAD,9,18,,0.091
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,Sauber,BOR,HUL,13,,,
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,Alpine F1 Team,COL,GAS,14,16,,0.156
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,Haas F1 Team,OCO,BEA,15,,,-0.195
+2025,24,Abu Dhabi,Qualifying,2025-12-06T14:00:00Z,Red Bull,VER,TSU,1,10,-0.282,
+2025,24,Abu Dhabi,Qualifying,2025-12-06T14:00:00Z,McLaren,NOR,PIA,2,3,-0.029,
+2025,24,Abu Dhabi,Qualifying,2025-12-06T14:00:00Z,Mercedes,RUS,ANT,4,14,-0.35,
+2025,24,Abu Dhabi,Qualifying,2025-12-06T14:00:00Z,Ferrari,LEC,HAM,5,16,-0.231,
+2025,24,Abu Dhabi,Qualifying,2025-12-06T14:00:00Z,Aston Martin,ALO,STR,6,15,-0.236,
+2025,24,Abu Dhabi,Qualifying,2025-12-06T14:00:00Z,Sauber,BOR,HUL,7,18,-0.076,
+2025,24,Abu Dhabi,Qualifying,2025-12-06T14:00:00Z,Haas F1 Team,OCO,BEA,8,11,-0.018,
+2025,24,Abu Dhabi,Qualifying,2025-12-06T14:00:00Z,RB F1 Team,HAD,LAW,9,13,-0.08,
+2025,24,Abu Dhabi,Qualifying,2025-12-06T14:00:00Z,Williams,SAI,ALB,12,17,-0.229,
+2025,24,Abu Dhabi,Qualifying,2025-12-06T14:00:00Z,Alpine F1 Team,GAS,COL,19,20,-0.422,
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,Red Bull,VER,TSU,1,14,,-1.297
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,McLaren,PIA,NOR,2,3,,0.353
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,Ferrari,LEC,HAM,4,8,,-0.839
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,Mercedes,RUS,ANT,5,15,,-0.519
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,Aston Martin,ALO,STR,6,10,,-0.068
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,Haas F1 Team,OCO,BEA,7,12,,-0.089
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,Sauber,HUL,BOR,9,11,,-0.48
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,Williams,SAI,ALB,13,16,,0.314
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,RB F1 Team,HAD,LAW,17,18,,0.159
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,Alpine F1 Team,GAS,COL,19,20,,-0.126
+2026,1,Australia,Qualifying,2026-03-07T05:00:00Z,Mercedes,RUS,ANT,1,2,-0.293,
+2026,1,Australia,Qualifying,2026-03-07T05:00:00Z,Ferrari,LEC,HAM,4,7,-0.151,
+2026,1,Australia,Qualifying,2026-03-07T05:00:00Z,McLaren,PIA,NOR,5,6,-0.095,
+2026,1,Australia,Qualifying,2026-03-07T05:00:00Z,RB F1 Team,LAW,LIN,8,9,-1.253,
+2026,1,Australia,Qualifying,2026-03-07T05:00:00Z,Audi,BOR,HUL,10,11,-0.082,
+2026,1,Australia,Qualifying,2026-03-07T05:00:00Z,Haas F1 Team,BEA,OCO,12,13,-0.18,
+2026,1,Australia,Qualifying,2026-03-07T05:00:00Z,Alpine F1 Team,GAS,COL,14,16,-0.769,
+2026,1,Australia,Qualifying,2026-03-07T05:00:00Z,Cadillac F1 Team,PER,BOT,18,19,-0.639,
+2026,1,Australia,Race,2026-03-08T04:00:00Z,Mercedes,RUS,ANT,1,2,,0.102
+2026,1,Australia,Race,2026-03-08T04:00:00Z,Ferrari,LEC,HAM,3,4,,0.081
+2026,1,Australia,Race,2026-03-08T04:00:00Z,McLaren,NOR,PIA,5,,,
+2026,1,Australia,Race,2026-03-08T04:00:00Z,Red Bull,VER,HAD,6,,,
+2026,1,Australia,Race,2026-03-08T04:00:00Z,Haas F1 Team,BEA,OCO,7,11,,-0.442
+2026,1,Australia,Race,2026-03-08T04:00:00Z,RB F1 Team,LIN,LAW,8,13,,-0.254
+2026,1,Australia,Race,2026-03-08T04:00:00Z,Audi,BOR,HUL,9,,,
+2026,1,Australia,Race,2026-03-08T04:00:00Z,Alpine F1 Team,GAS,COL,10,14,,-0.352
+2026,1,Australia,Race,2026-03-08T04:00:00Z,Williams,ALB,SAI,12,15,,-0.173
+2026,1,Australia,Race,2026-03-08T04:00:00Z,Cadillac F1 Team,PER,BOT,16,,,
+2026,1,Australia,Race,2026-03-08T04:00:00Z,Aston Martin,STR,ALO,,,,
+2026,2,China,Sprint Qualifying,2026-03-13T07:30:00Z,Mercedes,RUS,ANT,1,2,-0.289,
+2026,2,China,Sprint Qualifying,2026-03-13T07:30:00Z,McLaren,NOR,PIA,3,5,-0.083,
+2026,2,China,Sprint Qualifying,2026-03-13T07:30:00Z,Ferrari,HAM,LEC,4,6,-0.367,
+2026,2,China,Sprint Qualifying,2026-03-13T07:30:00Z,Alpine F1 Team,GAS,COL,7,16,-0.922,
+2026,2,China,Sprint Qualifying,2026-03-13T07:30:00Z,Red Bull,VER,HAD,8,10,-0.469,
+2026,2,China,Sprint Qualifying,2026-03-13T07:30:00Z,Haas F1 Team,BEA,OCO,9,12,-0.138,
+2026,2,China,Sprint Qualifying,2026-03-13T07:30:00Z,Audi,HUL,BOR,11,14,-0.139,
+2026,2,China,Sprint Qualifying,2026-03-13T07:30:00Z,RB F1 Team,LAW,LIN,13,15,-0.334,
+2026,2,China,Sprint Qualifying,2026-03-13T07:30:00Z,Williams,SAI,ALB,17,18,-0.544,
+2026,2,China,Sprint Qualifying,2026-03-13T07:30:00Z,Aston Martin,ALO,STR,19,20,-0.57,
+2026,2,China,Sprint,2026-03-14T03:00:00Z,Mercedes,RUS,ANT,1,5,,-0.163
+2026,2,China,Sprint,2026-03-14T03:00:00Z,Ferrari,LEC,HAM,2,3,,-0.213
+2026,2,China,Sprint,2026-03-14T03:00:00Z,McLaren,NOR,PIA,4,6,,-0.168
+2026,2,China,Sprint,2026-03-14T03:00:00Z,RB F1 Team,LAW,LIN,7,,,-0.683
+2026,2,China,Sprint,2026-03-14T03:00:00Z,Haas F1 Team,BEA,OCO,8,10,,-0.103
+2026,2,China,Sprint,2026-03-14T03:00:00Z,Red Bull,VER,HAD,9,15,,-0.495
+2026,2,China,Sprint,2026-03-14T03:00:00Z,Alpine F1 Team,GAS,COL,11,14,,0.091
+2026,2,China,Sprint,2026-03-14T03:00:00Z,Williams,SAI,ALB,12,16,,-0.112
+2026,2,China,Sprint,2026-03-14T03:00:00Z,Audi,BOR,HUL,13,,,-0.124
+2026,2,China,Sprint,2026-03-14T03:00:00Z,Aston Martin,ALO,STR,17,18,,-0.181
+2026,2,China,Sprint,2026-03-14T03:00:00Z,Cadillac F1 Team,PER,BOT,19,,,-0.104
+2026,2,China,Qualifying,2026-03-14T07:00:00Z,Mercedes,ANT,RUS,1,2,-0.222,
+2026,2,China,Qualifying,2026-03-14T07:00:00Z,Ferrari,HAM,LEC,3,4,-0.013,
+2026,2,China,Qualifying,2026-03-14T07:00:00Z,McLaren,PIA,NOR,5,6,-0.058,
+2026,2,China,Qualifying,2026-03-14T07:00:00Z,Alpine F1 Team,GAS,COL,7,12,-0.354,
+2026,2,China,Qualifying,2026-03-14T07:00:00Z,Red Bull,VER,HAD,8,9,-0.119,
+2026,2,China,Qualifying,2026-03-14T07:00:00Z,Haas F1 Team,BEA,OCO,10,13,-0.341,
+2026,2,China,Qualifying,2026-03-14T07:00:00Z,Audi,HUL,BOR,11,16,-0.611,
+2026,2,China,Qualifying,2026-03-14T07:00:00Z,RB F1 Team,LAW,LIN,14,15,-0.019,
+2026,2,China,Qualifying,2026-03-14T07:00:00Z,Williams,SAI,ALB,17,18,-0.455,
+2026,2,China,Qualifying,2026-03-14T07:00:00Z,Aston Martin,ALO,STR,19,21,-0.792,
+2026,2,China,Qualifying,2026-03-14T07:00:00Z,Cadillac F1 Team,BOT,PER,20,22,-1.47,
+2026,2,China,Race,2026-03-15T07:00:00Z,Mercedes,ANT,RUS,1,2,,-0.073
+2026,2,China,Race,2026-03-15T07:00:00Z,Ferrari,HAM,LEC,3,4,,-0.037
+2026,2,China,Race,2026-03-15T07:00:00Z,Haas F1 Team,BEA,OCO,5,14,,-0.42
+2026,2,China,Race,2026-03-15T07:00:00Z,Alpine F1 Team,GAS,COL,6,10,,-0.518
+2026,2,China,Race,2026-03-15T07:00:00Z,RB F1 Team,LAW,LIN,7,12,,-0.186
+2026,2,China,Race,2026-03-15T07:00:00Z,Red Bull,HAD,VER,8,,,0.135
+2026,2,China,Race,2026-03-15T07:00:00Z,Williams,SAI,ALB,9,,,
+2026,2,China,Race,2026-03-15T07:00:00Z,Audi,HUL,BOR,11,,,
+2026,2,China,Race,2026-03-15T07:00:00Z,Cadillac F1 Team,BOT,PER,13,15,,-0.166
+2026,2,China,Race,2026-03-15T07:00:00Z,Aston Martin,ALO,STR,,,,
+2026,2,China,Race,2026-03-15T07:00:00Z,McLaren,PIA,NOR,,,,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,Mercedes,ANT,RUS,1,2,-0.298,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,McLaren,PIA,NOR,3,5,-0.277,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,Ferrari,LEC,HAM,4,6,-0.162,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,Alpine F1 Team,GAS,COL,7,15,-0.753,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,Red Bull,HAD,VER,8,11,-0.158,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,Audi,BOR,HUL,9,13,-0.397,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,RB F1 Team,LIN,LAW,10,14,-0.386,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,Haas F1 Team,OCO,BEA,12,18,-0.175,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,Williams,SAI,ALB,16,17,-0.161,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,Cadillac F1 Team,PER,BOT,19,20,-0.124,
+2026,3,Japan,Qualifying,2026-03-28T06:00:00Z,Aston Martin,ALO,STR,21,22,-0.274,
+2026,3,Japan,Race,2026-03-29T05:00:00Z,Mercedes,ANT,RUS,1,4,,-0.288
+2026,3,Japan,Race,2026-03-29T05:00:00Z,McLaren,PIA,NOR,2,5,,-0.241
+2026,3,Japan,Race,2026-03-29T05:00:00Z,Ferrari,LEC,HAM,3,6,,-0.309
+2026,3,Japan,Race,2026-03-29T05:00:00Z,Alpine F1 Team,GAS,COL,7,16,,-0.993
+2026,3,Japan,Race,2026-03-29T05:00:00Z,Red Bull,VER,HAD,8,12,,-0.894
+2026,3,Japan,Race,2026-03-29T05:00:00Z,RB F1 Team,LAW,LIN,9,14,,-0.201
+2026,3,Japan,Race,2026-03-29T05:00:00Z,Haas F1 Team,OCO,BEA,10,,,
+2026,3,Japan,Race,2026-03-29T05:00:00Z,Audi,HUL,BOR,11,13,,-0.23
+2026,3,Japan,Race,2026-03-29T05:00:00Z,Williams,SAI,ALB,15,20,,-0.298
+2026,3,Japan,Race,2026-03-29T05:00:00Z,Cadillac F1 Team,PER,BOT,17,19,,-0.892
+2026,3,Japan,Race,2026-03-29T05:00:00Z,Aston Martin,ALO,STR,18,,,-0.524
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,McLaren,NOR,PIA,1,3,-0.239,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,Mercedes,ANT,RUS,2,6,-0.402,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,Ferrari,LEC,HAM,4,7,-0.379,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,Red Bull,VER,HAD,5,9,-0.961,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,Alpine F1 Team,COL,GAS,8,10,-0.154,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,Audi,BOR,HUL,11,12,-0.025,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,Haas F1 Team,BEA,OCO,13,17,-0.631,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,Williams,SAI,ALB,14,19,0.008,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,RB F1 Team,LIN,LAW,15,16,-0.171,
+2026,4,Miami,Sprint Qualifying,2026-05-01T20:30:00Z,Cadillac F1 Team,PER,BOT,18,20,-0.571,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,McLaren,NOR,PIA,1,2,,-0.153
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,Ferrari,LEC,HAM,3,7,,-0.726
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,Mercedes,RUS,ANT,4,6,,0.189
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,Red Bull,VER,HAD,5,9,,-1.064
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,Alpine F1 Team,GAS,COL,8,10,,-0.328
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,Haas F1 Team,OCO,BEA,11,12,,-0.069
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,Williams,SAI,ALB,13,18,,0.559
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,RB F1 Team,LAW,LIN,14,,,
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,Aston Martin,ALO,STR,15,17,,-0.12
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,Cadillac F1 Team,PER,BOT,16,19,,-0.648
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,Audi,HUL,BOR,,,,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,Mercedes,ANT,RUS,1,5,-0.399,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,Ferrari,LEC,HAM,3,6,-0.176,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,McLaren,NOR,PIA,4,7,-0.317,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,Alpine F1 Team,COL,GAS,8,9,-0.048,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,Audi,HUL,BOR,10,21,-4.092,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,RB F1 Team,LAW,LIN,11,16,-0.538,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,Haas F1 Team,BEA,OCO,12,14,-0.205,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,Williams,SAI,ALB,13,15,-0.378,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,Aston Martin,ALO,STR,17,18,-0.066,
+2026,4,Miami,Qualifying,2026-05-02T20:00:00Z,Cadillac F1 Team,BOT,PER,19,20,-0.338,
+2026,4,Miami,Race,2026-05-03T17:00:00Z,Mercedes,ANT,RUS,1,4,,-0.855
+2026,4,Miami,Race,2026-05-03T17:00:00Z,McLaren,NOR,PIA,2,3,,-0.489
+2026,4,Miami,Race,2026-05-03T17:00:00Z,Red Bull,VER,HAD,5,,,
+2026,4,Miami,Race,2026-05-03T17:00:00Z,Ferrari,HAM,LEC,6,8,,0.514
+2026,4,Miami,Race,2026-05-03T17:00:00Z,Alpine F1 Team,COL,GAS,7,,,
+2026,4,Miami,Race,2026-05-03T17:00:00Z,Williams,SAI,ALB,9,10,,-0.177
+2026,4,Miami,Race,2026-05-03T17:00:00Z,Haas F1 Team,BEA,OCO,11,13,,-0.13
+2026,4,Miami,Race,2026-05-03T17:00:00Z,Audi,BOR,HUL,12,,,
+2026,4,Miami,Race,2026-05-03T17:00:00Z,RB F1 Team,LIN,LAW,14,,,
+2026,4,Miami,Race,2026-05-03T17:00:00Z,Aston Martin,ALO,STR,15,17,,0.299
+2026,4,Miami,Race,2026-05-03T17:00:00Z,Cadillac F1 Team,PER,BOT,16,18,,-1.572
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,Mercedes,RUS,ANT,1,2,-0.068,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,McLaren,NOR,PIA,3,4,-0.019,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,Ferrari,HAM,LEC,5,6,-0.084,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,Red Bull,VER,HAD,7,8,-0.101,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,Audi,HUL,BOR,11,12,-0.032,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,Alpine F1 Team,COL,GAS,13,19,-1.158,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,Haas F1 Team,OCO,BEA,14,15,-0.269,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,Aston Martin,ALO,STR,16,18,-0.594,
+2026,5,Canada,Sprint Qualifying,2026-05-22T20:30:00Z,Cadillac F1 Team,PER,BOT,17,20,-0.864,
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,Mercedes,RUS,ANT,1,3,,-0.059
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,McLaren,NOR,PIA,2,4,,-0.328
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,Ferrari,LEC,HAM,5,6,,-0.081
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,Red Bull,VER,HAD,7,21,,0.116
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,RB F1 Team,LIN,LAW,8,11,,-1.15
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,Alpine F1 Team,COL,GAS,9,20,,-1.101
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,Williams,SAI,ALB,10,19,,-1.271
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,Audi,BOR,HUL,12,15,,-0.034
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,Haas F1 Team,OCO,BEA,13,18,,0.138
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,Cadillac F1 Team,PER,BOT,14,17,,-1.358
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,Aston Martin,STR,ALO,16,,,-0.162
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,Mercedes,RUS,ANT,1,2,-0.068,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,McLaren,NOR,PIA,3,4,-0.052,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,Ferrari,HAM,LEC,5,8,-0.108,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,Red Bull,VER,HAD,6,7,-0.028,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,RB F1 Team,LIN,LAW,9,12,-0.349,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,Alpine F1 Team,COL,GAS,10,14,-0.33,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,Audi,HUL,BOR,11,13,-0.185,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,Williams,SAI,ALB,15,18,-0.575,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,Haas F1 Team,BEA,OCO,16,17,-0.396,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,Aston Martin,ALO,STR,19,21,-0.999,
+2026,5,Canada,Qualifying,2026-05-23T20:00:00Z,Cadillac F1 Team,PER,BOT,20,22,-0.843,
+2026,5,Canada,Race,2026-05-24T20:00:00Z,Mercedes,ANT,RUS,1,,,-0.748
+2026,5,Canada,Race,2026-05-24T20:00:00Z,Ferrari,HAM,LEC,2,4,,-0.358
+2026,5,Canada,Race,2026-05-24T20:00:00Z,Red Bull,VER,HAD,3,5,,-0.261
+2026,5,Canada,Race,2026-05-24T20:00:00Z,Alpine F1 Team,COL,GAS,6,8,,-0.206
+2026,5,Canada,Race,2026-05-24T20:00:00Z,RB F1 Team,LAW,LIN,7,,,
+2026,5,Canada,Race,2026-05-24T20:00:00Z,Williams,SAI,ALB,9,,,
+2026,5,Canada,Race,2026-05-24T20:00:00Z,Haas F1 Team,BEA,OCO,10,14,,-0.982
+2026,5,Canada,Race,2026-05-24T20:00:00Z,McLaren,PIA,NOR,11,,,-0.043
+2026,5,Canada,Race,2026-05-24T20:00:00Z,Audi,HUL,BOR,12,13,,0.07
+2026,5,Canada,Race,2026-05-24T20:00:00Z,Aston Martin,STR,ALO,15,,,
+2026,5,Canada,Race,2026-05-24T20:00:00Z,Cadillac F1 Team,BOT,PER,16,,,1.12
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,Mercedes,ANT,RUS,1,6,-0.394,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,Red Bull,VER,HAD,2,5,-0.34,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,Ferrari,HAM,LEC,3,4,-0.072,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,McLaren,PIA,NOR,7,8,-0.141,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,Alpine F1 Team,GAS,COL,9,14,-0.233,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,RB F1 Team,LAW,LIN,10,15,-0.777,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,Williams,ALB,SAI,11,12,-0.028,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,Audi,HUL,BOR,13,16,-0.76,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,Haas F1 Team,OCO,BEA,17,19,-0.092,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,Cadillac F1 Team,PER,BOT,18,20,-0.536,
+2026,6,Monaco,Qualifying,2026-06-06T14:00:00Z,Aston Martin,ALO,STR,21,22,-0.712,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,Mercedes,ANT,RUS,1,12,,-1.523
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,Ferrari,HAM,LEC,2,,,-0.096
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,Red Bull,HAD,VER,3,,,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,McLaren,PIA,NOR,4,,,-0.637
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,RB F1 Team,LAW,LIN,5,6,,-1.021
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,Alpine F1 Team,GAS,COL,7,14,,-1.222
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,Williams,ALB,SAI,8,16,,-0.296
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,Haas F1 Team,OCO,BEA,9,,,
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,Aston Martin,ALO,STR,10,,,-0.221
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,Audi,BOR,HUL,11,13,,0.202
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,Cadillac F1 Team,PER,BOT,15,,,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,Mercedes,RUS,ANT,1,3,-0.319,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,Ferrari,HAM,LEC,2,10,0.137,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,McLaren,NOR,PIA,4,7,-0.089,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,Red Bull,VER,HAD,5,6,-0.056,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,RB F1 Team,LAW,LIN,8,11,-0.255,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,Audi,HUL,BOR,9,12,-0.233,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,Alpine F1 Team,COL,GAS,13,14,-0.07,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,Haas F1 Team,BEA,OCO,15,17,-0.502,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,Williams,SAI,ALB,16,18,-0.543,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,Cadillac F1 Team,PER,BOT,19,20,-0.212,
+2026,7,Barcelona,Qualifying,2026-06-13T14:00:00Z,Aston Martin,STR,ALO,21,22,-0.057,
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,Ferrari,HAM,LEC,1,15,,-0.937
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,Mercedes,RUS,ANT,2,16,,0.029
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,McLaren,NOR,PIA,3,5,,-0.488
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,Red Bull,VER,HAD,4,6,,-1.076
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,Alpine F1 Team,GAS,COL,7,10,,-0.027
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,RB F1 Team,LAW,LIN,8,9,,-0.205
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,Audi,BOR,HUL,11,,,
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,Williams,SAI,ALB,12,,,-0.376
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,Haas F1 Team,OCO,BEA,13,17,,0.209
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,Cadillac F1 Team,PER,BOT,14,,,
+2026,7,Barcelona,Race,2026-06-14T13:00:00Z,Aston Martin,ALO,STR,,,,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,Mercedes,RUS,ANT,1,4,-0.301,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,Ferrari,LEC,HAM,2,3,-0.059,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,Red Bull,VER,HAD,5,8,-0.157,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,McLaren,NOR,PIA,6,7,-0.009,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,RB F1 Team,LAW,LIN,9,10,-0.052,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,Alpine F1 Team,GAS,COL,11,16,-0.948,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,Audi,BOR,HUL,12,14,-0.318,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,Haas F1 Team,BEA,OCO,13,15,-0.294,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,Williams,SAI,ALB,17,18,-0.257,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,Cadillac F1 Team,PER,BOT,19,20,-0.085,
+2026,8,Austria,Qualifying,2026-06-27T14:00:00Z,Aston Martin,ALO,STR,21,22,-0.421,
+2026,8,Austria,Race,2026-06-28T13:00:00Z,Mercedes,RUS,ANT,1,3,,-0.008
+2026,8,Austria,Race,2026-06-28T13:00:00Z,Red Bull,VER,HAD,2,6,,-0.438
+2026,8,Austria,Race,2026-06-28T13:00:00Z,McLaren,PIA,NOR,4,7,,-0.156
+2026,8,Austria,Race,2026-06-28T13:00:00Z,Ferrari,HAM,LEC,5,8,,-0.027
+2026,8,Austria,Race,2026-06-28T13:00:00Z,RB F1 Team,LAW,LIN,9,10,,-0.105
+2026,8,Austria,Race,2026-06-28T13:00:00Z,Audi,BOR,HUL,11,12,,-0.055
+2026,8,Austria,Race,2026-06-28T13:00:00Z,Alpine F1 Team,GAS,COL,13,15,,-0.602
+2026,8,Austria,Race,2026-06-28T13:00:00Z,Haas F1 Team,BEA,OCO,14,16,,-0.336
+2026,8,Austria,Race,2026-06-28T13:00:00Z,Williams,ALB,SAI,17,,,
+2026,8,Austria,Race,2026-06-28T13:00:00Z,Aston Martin,ALO,STR,18,,,-0.26
+2026,8,Austria,Race,2026-06-28T13:00:00Z,Cadillac F1 Team,PER,BOT,,,,
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,Ferrari,HAM,LEC,1,4,-0.327,
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,Mercedes,ANT,RUS,2,5,-0.346,
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,Red Bull,VER,HAD,3,8,-0.138,
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,McLaren,NOR,PIA,6,7,-0.032,
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,RB F1 Team,LAW,LIN,9,10,-0.44,
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,Alpine F1 Team,GAS,COL,11,14,-0.501,
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,Audi,BOR,HUL,12,13,-0.028,
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,Williams,SAI,ALB,15,16,-0.453,
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,Haas F1 Team,BEA,OCO,17,18,-0.631,
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,Cadillac F1 Team,PER,BOT,19,20,-0.244,
+2026,9,Great Britain,Sprint Qualifying,2026-07-03T15:30:00Z,Aston Martin,ALO,STR,21,22,-0.078,
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,Mercedes,ANT,RUS,1,4,,-0.608
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,Ferrari,HAM,LEC,2,5,,-0.399
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,McLaren,NOR,PIA,3,7,,-0.447
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,Red Bull,VER,HAD,6,9,,-0.64
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,RB F1 Team,LAW,LIN,8,10,,-0.252
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,Alpine F1 Team,GAS,COL,11,12,,0.069
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,Audi,BOR,HUL,13,15,,-0.032
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,Haas F1 Team,BEA,OCO,14,16,,-0.186
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,Williams,SAI,ALB,17,18,,0.164
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,Cadillac F1 Team,BOT,PER,19,22,,0.654
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,Aston Martin,ALO,STR,20,21,,-0.036
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,Mercedes,ANT,RUS,1,4,-0.37,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,Ferrari,LEC,HAM,2,3,-0.172,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,Red Bull,HAD,VER,5,7,-0.147,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,McLaren,NOR,PIA,6,8,-0.155,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,RB F1 Team,LIN,LAW,9,10,-0.411,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,Audi,BOR,HUL,11,13,-0.615,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,Alpine F1 Team,GAS,COL,12,19,-0.976,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,Haas F1 Team,BEA,OCO,14,17,-0.11,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,Williams,SAI,ALB,15,16,-0.718,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,Cadillac F1 Team,BOT,PER,18,20,-0.224,
+2026,9,Great Britain,Qualifying,2026-07-04T15:00:00Z,Aston Martin,STR,ALO,21,22,-0.162,
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,Ferrari,LEC,HAM,1,3,,-0.411
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,Mercedes,RUS,ANT,2,15,,0.066
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,McLaren,NOR,PIA,4,11,,-0.453
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,Red Bull,HAD,VER,5,20,,0.434
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,RB F1 Team,LAW,LIN,6,7,,-0.026
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,Audi,BOR,HUL,8,,,-0.431
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,Alpine F1 Team,COL,GAS,9,10,,0.092
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,Haas F1 Team,BEA,OCO,12,13,,0.084
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,Cadillac F1 Team,PER,BOT,14,16,,-0.411
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,Williams,SAI,ALB,17,,,-0.193
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,Aston Martin,ALO,STR,18,19,,-0.207
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,Mercedes,ANT,RUS,1,4,-0.508,
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,Red Bull,VER,HAD,2,10,-0.234,
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,McLaren,NOR,PIA,3,7,-0.215,
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,Ferrari,LEC,HAM,5,6,-0.002,
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,RB F1 Team,LIN,LAW,8,11,-0.491,
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,Audi,BOR,HUL,9,14,-0.589,
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,Alpine F1 Team,GAS,COL,12,13,-0.061,
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,Williams,SAI,ALB,15,17,-0.04,
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,Haas F1 Team,BEA,OCO,16,18,-0.688,
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,Cadillac F1 Team,BOT,PER,19,20,-0.148,
+2026,10,Belgium,Qualifying,2026-07-18T14:00:00Z,Aston Martin,ALO,STR,21,22,-0.175,
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,Mercedes,ANT,RUS,1,,,
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,Ferrari,LEC,HAM,2,4,,-0.141
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,Red Bull,VER,HAD,3,6,,-0.29
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,McLaren,PIA,NOR,5,7,,0.336
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,Audi,BOR,HUL,8,13,,-0.58
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,RB F1 Team,LIN,LAW,9,12,,-0.768
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,Alpine F1 Team,COL,GAS,10,11,,0.01
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,Haas F1 Team,BEA,OCO,14,17,,-0.408
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,Williams,ALB,SAI,15,16,,0.432
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,Cadillac F1 Team,BOT,PER,18,,,
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,Aston Martin,ALO,STR,19,,,
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,McLaren,NOR,PIA,1,5,-0.477,
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,Ferrari,HAM,LEC,2,3,-0.226,
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,Mercedes,ANT,RUS,4,7,-0.281,
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,Red Bull,VER,HAD,6,8,-0.131,
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,RB F1 Team,LIN,LAW,9,11,-0.405,
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,Audi,HUL,BOR,10,14,-0.466,
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,Alpine F1 Team,GAS,COL,12,13,-0.183,
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,Haas F1 Team,OCO,BEA,15,17,-0.223,
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,Aston Martin,ALO,STR,16,20,-0.533,
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,Williams,SAI,ALB,18,19,-0.037,
+2026,11,Hungary,Qualifying,2026-07-25T14:00:00Z,Cadillac F1 Team,BOT,PER,21,22,-0.436,
+2026,11,Hungary,Race,2026-07-26T13:00:00Z,McLaren,NOR,PIA,1,,,-0.592
+2026,11,Hungary,Race,2026-07-26T13:00:00Z,Red Bull,VER,HAD,2,6,,-0.546
+2026,11,Hungary,Race,2026-07-26T13:00:00Z,Mercedes,ANT,RUS,3,7,,-0.499
+2026,11,Hungary,Race,2026-07-26T13:00:00Z,Ferrari,LEC,HAM,4,5,,0.029
+2026,11,Hungary,Race,2026-07-26T13:00:00Z,RB F1 Team,LAW,LIN,8,10,,-0.645
+2026,11,Hungary,Race,2026-07-26T13:00:00Z,Audi,HUL,BOR,9,11,,-0.583
+2026,11,Hungary,Race,2026-07-26T13:00:00Z,Alpine F1 Team,GAS,COL,12,15,,-0.731
+2026,11,Hungary,Race,2026-07-26T13:00:00Z,Aston Martin,STR,ALO,13,14,,-0.144
+2026,11,Hungary,Race,2026-07-26T13:00:00Z,Haas F1 Team,OCO,BEA,16,19,,-0.555
+2026,11,Hungary,Race,2026-07-26T13:00:00Z,Williams,ALB,SAI,17,18,,0.298
+2026,11,Hungary,Race,2026-07-26T13:00:00Z,Cadillac F1 Team,PER,BOT,,,,
+2026,12,Netherlands,Sprint Qualifying,2026-08-21T14:30:00Z,Mercedes,RUS,ANT,1,5,-0.227,
+2026,12,Netherlands,Sprint Qualifying,2026-08-21T14:30:00Z,McLaren,NOR,PIA,2,4,-0.058,
+2026,12,Netherlands,Sprint Qualifying,2026-08-21T14:30:00Z,Ferrari,LEC,HAM,3,7,-0.569,
+2026,12,Netherlands,Sprint Qualifying,2026-08-21T14:30:00Z,Red Bull,VER,LAW,6,11,-0.365,
+2026,12,Netherlands,Sprint Qualifying,2026-08-21T14:30:00Z,Alpine F1 Team,GAS,COL,8,13,-0.719,
+2026,12,Netherlands,Sprint Qualifying,2026-08-21T14:30:00Z,Audi,BOR,HUL,9,14,-0.83,
+2026,12,Netherlands,Sprint Qualifying,2026-08-21T14:30:00Z,RB F1 Team,LIN,TSU,10,12,-0.36,
+2026,12,Netherlands,Sprint Qualifying,2026-08-21T14:30:00Z,Haas F1 Team,OCO,BEA,15,17,-0.225,
+2026,12,Netherlands,Sprint Qualifying,2026-08-21T14:30:00Z,Williams,ALB,SAI,16,18,-0.142,
+2026,12,Netherlands,Sprint Qualifying,2026-08-21T14:30:00Z,Aston Martin,STR,ALO,19,22,-0.623,
+2026,12,Netherlands,Sprint Qualifying,2026-08-21T14:30:00Z,Cadillac F1 Team,BOT,PER,20,21,-0.073,
+2026,12,Netherlands,Sprint,2026-08-22T10:00:00Z,Mercedes,RUS,ANT,1,4,,-0.138
+2026,12,Netherlands,Sprint,2026-08-22T10:00:00Z,Ferrari,LEC,HAM,2,7,,-0.371
+2026,12,Netherlands,Sprint,2026-08-22T10:00:00Z,McLaren,NOR,PIA,3,5,,-0.135
+2026,12,Netherlands,Sprint,2026-08-22T10:00:00Z,Red Bull,VER,LAW,6,11,,-1.46
+2026,12,Netherlands,Sprint,2026-08-22T10:00:00Z,Alpine F1 Team,GAS,COL,8,12,,-0.173
+2026,12,Netherlands,Sprint,2026-08-22T10:00:00Z,Audi,BOR,HUL,9,,,
+2026,12,Netherlands,Sprint,2026-08-22T10:00:00Z,RB F1 Team,LIN,TSU,10,13,,-0.138
+2026,12,Netherlands,Sprint,2026-08-22T10:00:00Z,Haas F1 Team,OCO,BEA,14,15,,0.003
+2026,12,Netherlands,Sprint,2026-08-22T10:00:00Z,Williams,ALB,SAI,16,20,,-0.554
+2026,12,Netherlands,Sprint,2026-08-22T10:00:00Z,Aston Martin,STR,ALO,17,18,,0.114
+2026,12,Netherlands,Sprint,2026-08-22T10:00:00Z,Cadillac F1 Team,BOT,PER,19,21,,0.43
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,McLaren,NOR,PIA,1,4,-0.142,
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,Mercedes,RUS,ANT,2,3,-0.031,
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,Ferrari,HAM,LEC,5,6,-0.064,
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,Red Bull,VER,LAW,7,8,-0.115,
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,Audi,BOR,HUL,9,13,-0.364,
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,RB F1 Team,LIN,TSU,10,12,-0.102,
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,Alpine F1 Team,GAS,COL,11,14,-0.184,
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,Haas F1 Team,OCO,BEA,15,20,-0.282,
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,Williams,ALB,SAI,16,17,-0.022,
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,Aston Martin,ALO,STR,18,19,-0.168,
+2026,12,Netherlands,Qualifying,2026-08-22T14:00:00Z,Cadillac F1 Team,BOT,PER,21,22,-0.229,
+2026,12,Netherlands,Race,2026-08-23T13:00:00Z,McLaren,NOR,PIA,1,6,,-0.292
+2026,12,Netherlands,Race,2026-08-23T13:00:00Z,Mercedes,ANT,RUS,2,3,,-0.256
+2026,12,Netherlands,Race,2026-08-23T13:00:00Z,Ferrari,HAM,LEC,4,5,,0.375
+2026,12,Netherlands,Race,2026-08-23T13:00:00Z,Red Bull,LAW,VER,7,,,
+2026,12,Netherlands,Race,2026-08-23T13:00:00Z,Audi,HUL,BOR,8,13,,-0.373
+2026,12,Netherlands,Race,2026-08-23T13:00:00Z,Aston Martin,ALO,STR,9,,,-0.627
+2026,12,Netherlands,Race,2026-08-23T13:00:00Z,Alpine F1 Team,GAS,COL,10,14,,-0.316
+2026,12,Netherlands,Race,2026-08-23T13:00:00Z,RB F1 Team,TSU,LIN,11,12,,-0.326
+2026,12,Netherlands,Race,2026-08-23T13:00:00Z,Cadillac F1 Team,PER,BOT,15,,,-0.381
+2026,12,Netherlands,Race,2026-08-23T13:00:00Z,Williams,SAI,ALB,16,17,,0.155
+2026,12,Netherlands,Race,2026-08-23T13:00:00Z,Haas F1 Team,OCO,BEA,,,,
+2026,13,Italy,Qualifying,2026-09-05T14:00:00Z,Alpine F1 Team,GAS,COL,1,8,-0.434,
+2026,13,Italy,Qualifying,2026-09-05T14:00:00Z,Mercedes,RUS,ANT,2,7,-0.247,
+2026,13,Italy,Qualifying,2026-09-05T14:00:00Z,McLaren,PIA,NOR,3,9,-0.29,
+2026,13,Italy,Qualifying,2026-09-05T14:00:00Z,Ferrari,LEC,HAM,4,5,-0.007,
+2026,13,Italy,Qualifying,2026-09-05T14:00:00Z,Red Bull,VER,LAW,6,14,-0.633,
+2026,13,Italy,Qualifying,2026-09-05T14:00:00Z,RB F1 Team,LIN,TSU,10,17,-1.028,
+2026,13,Italy,Qualifying,2026-09-05T14:00:00Z,Audi,BOR,HUL,11,13,-0.262,
+2026,13,Italy,Qualifying,2026-09-05T14:00:00Z,Haas F1 Team,BEA,OCO,12,16,-0.698,
+2026,13,Italy,Qualifying,2026-09-05T14:00:00Z,Williams,SAI,ALB,15,18,-0.74,
+2026,13,Italy,Qualifying,2026-09-05T14:00:00Z,Cadillac F1 Team,BOT,PER,19,20,-0.231,
+2026,13,Italy,Qualifying,2026-09-05T14:00:00Z,Aston Martin,ALO,STR,21,22,-0.072,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,Mercedes,ANT,RUS,1,2,,-0.474
+2026,13,Italy,Race,2026-09-06T13:00:00Z,Red Bull,VER,LAW,3,14,,-0.782
+2026,13,Italy,Race,2026-09-06T13:00:00Z,McLaren,NOR,PIA,4,5,,-0.067
+2026,13,Italy,Race,2026-09-06T13:00:00Z,Ferrari,HAM,LEC,6,,,
+2026,13,Italy,Race,2026-09-06T13:00:00Z,Alpine F1 Team,GAS,COL,7,9,,-0.38
+2026,13,Italy,Race,2026-09-06T13:00:00Z,RB F1 Team,LIN,TSU,8,10,,-0.277
+2026,13,Italy,Race,2026-09-06T13:00:00Z,Audi,BOR,HUL,11,12,,0.289
+2026,13,Italy,Race,2026-09-06T13:00:00Z,Williams,SAI,ALB,13,17,,-0.585
+2026,13,Italy,Race,2026-09-06T13:00:00Z,Haas F1 Team,BEA,OCO,15,16,,0.189
+2026,13,Italy,Race,2026-09-06T13:00:00Z,Cadillac F1 Team,PER,BOT,18,19,,-0.428
+2026,13,Italy,Race,2026-09-06T13:00:00Z,Aston Martin,STR,ALO,,,,
+2026,14,Madrid,Qualifying,2026-09-12T14:00:00Z,McLaren,NOR,PIA,1,7,-0.47,
+2026,14,Madrid,Qualifying,2026-09-12T14:00:00Z,Mercedes,ANT,RUS,2,6,-0.314,
+2026,14,Madrid,Qualifying,2026-09-12T14:00:00Z,Red Bull,VER,LAW,3,8,-0.352,
+2026,14,Madrid,Qualifying,2026-09-12T14:00:00Z,Ferrari,HAM,LEC,4,5,-0.006,
+2026,14,Madrid,Qualifying,2026-09-12T14:00:00Z,Alpine F1 Team,COL,GAS,9,14,-0.715,
+2026,14,Madrid,Qualifying,2026-09-12T14:00:00Z,RB F1 Team,LIN,TSU,10,15,-0.88,
+2026,14,Madrid,Qualifying,2026-09-12T14:00:00Z,Audi,HUL,BOR,11,12,-0.165,
+2026,14,Madrid,Qualifying,2026-09-12T14:00:00Z,Williams,ALB,SAI,16,17,-0.005,
+2026,14,Madrid,Qualifying,2026-09-12T14:00:00Z,Cadillac F1 Team,PER,BOT,19,20,-2.098,
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,Mercedes,ANT,RUS,1,5,,-0.067
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,Red Bull,VER,LAW,2,6,,-1.278
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,McLaren,NOR,PIA,3,8,,-1.637
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,Ferrari,LEC,HAM,4,,,
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,Alpine F1 Team,COL,GAS,7,12,,-0.164
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,RB F1 Team,LIN,TSU,9,14,,-0.61
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,Audi,HUL,BOR,10,13,,-0.005
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,Haas F1 Team,OCO,BEA,11,16,,-0.596
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,Williams,ALB,SAI,15,,,-1.49
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,Aston Martin,ALO,STR,17,,,
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,Cadillac F1 Team,BOT,PER,18,,,0.507
+2026,15,Azerbaijan,Qualifying,2026-09-25T12:00:00Z,Mercedes,RUS,ANT,1,16,-1.889,
+2026,15,Azerbaijan,Qualifying,2026-09-25T12:00:00Z,Ferrari,LEC,HAM,2,6,-0.495,
+2026,15,Azerbaijan,Qualifying,2026-09-25T12:00:00Z,McLaren,PIA,NOR,3,5,-0.308,
+2026,15,Azerbaijan,Qualifying,2026-09-25T12:00:00Z,Red Bull,HAD,VER,4,8,-0.581,
+2026,15,Azerbaijan,Qualifying,2026-09-25T12:00:00Z,Alpine F1 Team,GAS,COL,7,10,-0.916,
+2026,15,Azerbaijan,Qualifying,2026-09-25T12:00:00Z,Williams,SAI,ALB,9,13,-0.372,
+2026,15,Azerbaijan,Qualifying,2026-09-25T12:00:00Z,Haas F1 Team,BEA,OCO,11,14,-0.241,
+2026,15,Azerbaijan,Qualifying,2026-09-25T12:00:00Z,RB F1 Team,LAW,LIN,12,15,-0.246,
+2026,15,Azerbaijan,Qualifying,2026-09-25T12:00:00Z,Audi,BOR,HUL,17,18,-0.121,
+2026,15,Azerbaijan,Qualifying,2026-09-25T12:00:00Z,Aston Martin,ALO,STR,19,21,-0.744,
+2026,15,Azerbaijan,Qualifying,2026-09-25T12:00:00Z,Cadillac F1 Team,PER,BOT,20,22,-1.632,
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,Mercedes,RUS,ANT,1,5,,-0.895
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,Red Bull,VER,HAD,2,3,,-0.294
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,Ferrari,LEC,HAM,4,6,,-0.463
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,RB F1 Team,LIN,LAW,7,12,,0.123
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,Haas F1 Team,OCO,BEA,8,9,,0.115
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,Williams,SAI,ALB,10,,,-0.314
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,Audi,HUL,BOR,11,15,,0.04
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,McLaren,PIA,NOR,13,,,-0.802
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,Cadillac F1 Team,PER,BOT,14,16,,-1.847
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,Alpine F1 Team,COL,GAS,,,,0.445
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,Aston Martin,ALO,STR,,,,
+2026,16,Malaysia,Qualifying,2026-10-03T08:00:00Z,Red Bull,VER,HAD,1,3,-0.428,
+2026,16,Malaysia,Qualifying,2026-10-03T08:00:00Z,Ferrari,HAM,LEC,2,5,-0.238,
+2026,16,Malaysia,Qualifying,2026-10-03T08:00:00Z,Mercedes,ANT,RUS,4,8,-0.24,
+2026,16,Malaysia,Qualifying,2026-10-03T08:00:00Z,McLaren,NOR,PIA,6,7,-0.005,
+2026,16,Malaysia,Qualifying,2026-10-03T08:00:00Z,Alpine F1 Team,GAS,COL,9,15,-0.005,
+2026,16,Malaysia,Qualifying,2026-10-03T08:00:00Z,Audi,BOR,HUL,10,17,-0.864,
+2026,16,Malaysia,Qualifying,2026-10-03T08:00:00Z,RB F1 Team,LAW,LIN,11,16,-0.551,
+2026,16,Malaysia,Qualifying,2026-10-03T08:00:00Z,Aston Martin,ALO,STR,12,14,-0.346,
+2026,16,Malaysia,Qualifying,2026-10-03T08:00:00Z,Williams,SAI,ALB,13,20,-0.949,
+2026,16,Malaysia,Qualifying,2026-10-03T08:00:00Z,Haas F1 Team,BEA,OCO,18,19,-0.253,
+2026,16,Malaysia,Qualifying,2026-10-03T08:00:00Z,Cadillac F1 Team,BOT,PER,21,22,-0.322,
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,Red Bull,VER,HAD,1,5,,-1.003
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,Mercedes,ANT,RUS,2,20,,-0.599
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,Ferrari,HAM,LEC,3,4,,-0.419
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,McLaren,PIA,NOR,6,9,,0.096
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,RB F1 Team,LAW,LIN,7,10,,-0.622
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,Aston Martin,ALO,STR,8,12,,-0.481
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,Audi,HUL,BOR,11,18,,-0.637
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,Alpine F1 Team,COL,GAS,13,16,,-0.23
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,Haas F1 Team,BEA,OCO,14,15,,-0.726
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,Williams,SAI,ALB,17,,,-0.215
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,Cadillac F1 Team,PER,BOT,19,,,
+2026,17,Singapore,Sprint Qualifying,2026-10-09T12:30:00Z,Red Bull,VER,HAD,1,9,-0.246,
+2026,17,Singapore,Sprint Qualifying,2026-10-09T12:30:00Z,Mercedes,RUS,ANT,2,7,-0.573,
+2026,17,Singapore,Sprint Qualifying,2026-10-09T12:30:00Z,Ferrari,LEC,HAM,3,6,-0.303,
+2026,17,Singapore,Sprint Qualifying,2026-10-09T12:30:00Z,McLaren,PIA,NOR,4,5,-0.133,
+2026,17,Singapore,Sprint Qualifying,2026-10-09T12:30:00Z,RB F1 Team,LAW,LIN,8,17,-0.281,
+2026,17,Singapore,Sprint Qualifying,2026-10-09T12:30:00Z,Alpine F1 Team,GAS,COL,10,11,-0.094,
+2026,17,Singapore,Sprint Qualifying,2026-10-09T12:30:00Z,Audi,HUL,BOR,12,14,-0.046,
+2026,17,Singapore,Sprint Qualifying,2026-10-09T12:30:00Z,Haas F1 Team,BEA,OCO,13,16,-0.945,
+2026,17,Singapore,Sprint Qualifying,2026-10-09T12:30:00Z,Aston Martin,ALO,STR,15,18,-0.702,
+2026,17,Singapore,Sprint Qualifying,2026-10-09T12:30:00Z,Williams,ALB,SAI,19,22,-1.246,
+2026,17,Singapore,Sprint Qualifying,2026-10-09T12:30:00Z,Cadillac F1 Team,PER,BOT,20,21,-0.108,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,Red Bull,VER,HAD,1,,,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,Ferrari,HAM,LEC,2,3,,-0.964
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,Mercedes,ANT,RUS,4,,,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,RB F1 Team,LAW,LIN,5,13,,-2.019
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,Haas F1 Team,BEA,OCO,6,10,,-0.766
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,Audi,HUL,BOR,7,,,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,McLaren,NOR,PIA,8,14,,0.005
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,Alpine F1 Team,GAS,COL,9,,,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,Aston Martin,ALO,STR,11,,,
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,Williams,SAI,ALB,12,,,-1.586
+2026,17,Singapore,Sprint,2026-10-10T09:00:00Z,Cadillac F1 Team,BOT,PER,,,,
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,Red Bull,VER,HAD,1,10,,-1.362
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,Ferrari,LEC,HAM,2,6,,-1.068
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,Mercedes,ANT,RUS,3,9,,-1.245
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,McLaren,NOR,PIA,4,5,,0.283
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,RB F1 Team,LAW,LIN,7,15,,-1.173
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,Audi,HUL,BOR,8,,,
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,Alpine F1 Team,GAS,COL,11,,,-1.154
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,Haas F1 Team,BEA,OCO,12,13,,-0.221
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,Williams,SAI,ALB,14,18,,0.118
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,Aston Martin,ALO,STR,16,,,-1.061
+2026,17,Singapore,Race,2026-10-11T12:00:00Z,Cadillac F1 Team,PER,BOT,17,19,,-1.852
+2026,18,United States,Qualifying,2026-10-24T21:00:00Z,Mercedes,ANT,RUS,1,6,-0.441,
+2026,18,United States,Qualifying,2026-10-24T21:00:00Z,Red Bull,VER,HAD,2,3,-0.036,
+2026,18,United States,Qualifying,2026-10-24T21:00:00Z,Ferrari,LEC,HAM,4,5,-0.044,
+2026,18,United States,Qualifying,2026-10-24T21:00:00Z,McLaren,PIA,NOR,7,8,-0.246,
+2026,18,United States,Qualifying,2026-10-24T21:00:00Z,RB F1 Team,LIN,LAW,9,10,-0.108,
+2026,18,United States,Qualifying,2026-10-24T21:00:00Z,Alpine F1 Team,GAS,COL,11,14,-0.642,
+2026,18,United States,Qualifying,2026-10-24T21:00:00Z,Audi,HUL,BOR,12,13,-0.533,
+2026,18,United States,Qualifying,2026-10-24T21:00:00Z,Aston Martin,ALO,STR,15,18,-0.437,
+2026,18,United States,Qualifying,2026-10-24T21:00:00Z,Haas F1 Team,BEA,OCO,16,17,-0.356,
+2026,18,United States,Qualifying,2026-10-24T21:00:00Z,Williams,SAI,ALB,19,20,-0.197,
+2026,18,United States,Qualifying,2026-10-24T21:00:00Z,Cadillac F1 Team,PER,BOT,21,22,-0.09,
+2026,18,United States,Race,2026-10-25T20:00:00Z,Mercedes,ANT,RUS,1,8,,-0.799
+2026,18,United States,Race,2026-10-25T20:00:00Z,Ferrari,LEC,HAM,2,4,,-0.093
+2026,18,United States,Race,2026-10-25T20:00:00Z,Red Bull,VER,HAD,3,6,,-0.628
+2026,18,United States,Race,2026-10-25T20:00:00Z,McLaren,NOR,PIA,5,7,,-0.477
+2026,18,United States,Race,2026-10-25T20:00:00Z,RB F1 Team,LAW,LIN,9,12,,-0.203
+2026,18,United States,Race,2026-10-25T20:00:00Z,Alpine F1 Team,GAS,COL,10,,,-2.001
+2026,18,United States,Race,2026-10-25T20:00:00Z,Audi,HUL,BOR,11,13,,-0.218
+2026,18,United States,Race,2026-10-25T20:00:00Z,Haas F1 Team,OCO,BEA,14,,,
+2026,18,United States,Race,2026-10-25T20:00:00Z,Aston Martin,STR,ALO,15,16,,0.241
+2026,18,United States,Race,2026-10-25T20:00:00Z,Williams,ALB,SAI,17,18,,0.26
+2026,18,United States,Race,2026-10-25T20:00:00Z,Cadillac F1 Team,PER,BOT,19,,,-0.085
+2026,19,Mexico,Qualifying,2026-10-31T21:00:00Z,Ferrari,HAM,LEC,1,3,-0.119,
+2026,19,Mexico,Qualifying,2026-10-31T21:00:00Z,Mercedes,RUS,ANT,2,5,-0.184,
+2026,19,Mexico,Qualifying,2026-10-31T21:00:00Z,Red Bull,VER,HAD,4,7,-0.208,
+2026,19,Mexico,Qualifying,2026-10-31T21:00:00Z,McLaren,NOR,PIA,6,12,-0.918,
+2026,19,Mexico,Qualifying,2026-10-31T21:00:00Z,Alpine F1 Team,GAS,COL,9,11,-0.362,
+2026,19,Mexico,Qualifying,2026-10-31T21:00:00Z,Audi,HUL,BOR,10,13,-0.374,
+2026,19,Mexico,Qualifying,2026-10-31T21:00:00Z,Haas F1 Team,BEA,HIR,14,18,-0.875,
+2026,19,Mexico,Qualifying,2026-10-31T21:00:00Z,Williams,SAI,ALB,15,16,-0.109,
+2026,19,Mexico,Qualifying,2026-10-31T21:00:00Z,Aston Martin,ALO,STR,17,19,-0.164,
+2026,19,Mexico,Qualifying,2026-10-31T21:00:00Z,Cadillac F1 Team,PER,BOT,20,21,-0.747,
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,Red Bull,VER,HAD,1,9,,-1.389
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,Ferrari,HAM,LEC,2,4,,-0.154
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,Mercedes,ANT,RUS,3,6,,-0.177
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,McLaren,NOR,PIA,5,13,,-0.44
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,RB F1 Team,LAW,LIN,7,,,0.041
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,Audi,BOR,HUL,8,14,,-0.135
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,Haas F1 Team,HIR,BEA,10,,,0.09
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,Williams,ALB,SAI,11,12,,-0.326
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,Alpine F1 Team,COL,GAS,15,17,,-0.111
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,Cadillac F1 Team,PER,BOT,16,,,-1.086
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,Aston Martin,STR,ALO,,,,
+2026,20,Brazil,Qualifying,2026-11-07T18:00:00Z,McLaren,NOR,PIA,1,12,-1.162,
+2026,20,Brazil,Qualifying,2026-11-07T18:00:00Z,Mercedes,RUS,ANT,2,3,-0.421,
+2026,20,Brazil,Qualifying,2026-11-07T18:00:00Z,Ferrari,LEC,HAM,4,11,-1.919,
+2026,20,Brazil,Qualifying,2026-11-07T18:00:00Z,RB F1 Team,LAW,LIN,5,14,-4.638,
+2026,20,Brazil,Qualifying,2026-11-07T18:00:00Z,Audi,HUL,BOR,6,22,-9.871,
+2026,20,Brazil,Qualifying,2026-11-07T18:00:00Z,Red Bull,HAD,VER,7,16,0.821,
+2026,20,Brazil,Qualifying,2026-11-07T18:00:00Z,Haas F1 Team,BEA,CAM,8,13,-2.385,
+2026,20,Brazil,Qualifying,2026-11-07T18:00:00Z,Aston Martin,ALO,STR,9,19,-1.561,
+2026,20,Brazil,Qualifying,2026-11-07T18:00:00Z,Williams,ALB,SAI,10,15,-2.867,
+2026,20,Brazil,Qualifying,2026-11-07T18:00:00Z,Alpine F1 Team,COL,GAS,17,18,-0.122,
+2026,20,Brazil,Qualifying,2026-11-07T18:00:00Z,Cadillac F1 Team,BOT,PER,20,21,-0.735,
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,McLaren,NOR,PIA,1,6,,-0.215
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,Red Bull,VER,HAD,2,3,,-0.216
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,Mercedes,RUS,ANT,4,5,,0.108
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,RB F1 Team,LAW,LIN,7,11,,-0.534
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,Ferrari,LEC,HAM,8,9,,0.421
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,Audi,HUL,BOR,10,16,,-0.946
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,Aston Martin,ALO,STR,12,,,
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,Alpine F1 Team,COL,GAS,13,14,,0.23
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,Williams,ALB,SAI,15,19,,-0.55
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,Haas F1 Team,BEA,CAM,17,20,,-0.474
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,Cadillac F1 Team,PER,BOT,18,,,
+2026,21,Las Vegas,Qualifying,2026-11-21T04:00:00Z,Mercedes,ANT,RUS,1,3,-0.331,
+2026,21,Las Vegas,Qualifying,2026-11-21T04:00:00Z,Red Bull,VER,HAD,2,5,-0.441,
+2026,21,Las Vegas,Qualifying,2026-11-21T04:00:00Z,McLaren,NOR,PIA,4,7,-0.655,
+2026,21,Las Vegas,Qualifying,2026-11-21T04:00:00Z,RB F1 Team,LIN,LAW,6,8,-0.422,
+2026,21,Las Vegas,Qualifying,2026-11-21T04:00:00Z,Alpine F1 Team,GAS,COL,9,10,-0.209,
+2026,21,Las Vegas,Qualifying,2026-11-21T04:00:00Z,Ferrari,LEC,HAM,11,12,-0.056,
+2026,21,Las Vegas,Qualifying,2026-11-21T04:00:00Z,Audi,HUL,BOR,13,15,-0.533,
+2026,21,Las Vegas,Qualifying,2026-11-21T04:00:00Z,Williams,SAI,ALB,14,16,-0.484,
+2026,21,Las Vegas,Qualifying,2026-11-21T04:00:00Z,Cadillac F1 Team,PER,BOT,18,21,-0.218,
+2026,21,Las Vegas,Qualifying,2026-11-21T04:00:00Z,Aston Martin,ALO,STR,19,20,-0.15,
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,Red Bull,VER,HAD,1,15,,0.284
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,McLaren,NOR,PIA,2,3,,0.149
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,Mercedes,ANT,RUS,4,9,,-0.082
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,Alpine F1 Team,GAS,COL,5,6,,-0.174
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,Ferrari,HAM,LEC,7,10,,-0.161
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,Williams,SAI,ALB,8,,,
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,Audi,HUL,BOR,11,12,,-0.03
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,Haas F1 Team,BEA,CAM,13,16,,-0.467
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,RB F1 Team,LAW,LIN,14,,,
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,Aston Martin,STR,ALO,17,19,,0.375
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,Cadillac F1 Team,BOT,PER,18,,,
+2026,22,Qatar,Qualifying,2026-11-28T18:00:00Z,Mercedes,RUS,ANT,1,2,-0.128,
+2026,22,Qatar,Qualifying,2026-11-28T18:00:00Z,McLaren,NOR,PIA,3,4,-0.07,
+2026,22,Qatar,Qualifying,2026-11-28T18:00:00Z,Red Bull,HAD,VER,5,6,-0.041,
+2026,22,Qatar,Qualifying,2026-11-28T18:00:00Z,Ferrari,LEC,HAM,7,9,-0.153,
+2026,22,Qatar,Qualifying,2026-11-28T18:00:00Z,RB F1 Team,LIN,LAW,8,10,-0.102,
+2026,22,Qatar,Qualifying,2026-11-28T18:00:00Z,Haas F1 Team,BEA,CAM,11,15,-0.496,
+2026,22,Qatar,Qualifying,2026-11-28T18:00:00Z,Alpine F1 Team,GAS,COL,12,14,-0.091,
+2026,22,Qatar,Qualifying,2026-11-28T18:00:00Z,Audi,BOR,HUL,13,16,-0.245,
+2026,22,Qatar,Qualifying,2026-11-28T18:00:00Z,Williams,SAI,ALB,17,18,-0.182,
+2026,22,Qatar,Qualifying,2026-11-28T18:00:00Z,Aston Martin,ALO,STR,19,20,-0.54,
+2026,22,Qatar,Qualifying,2026-11-28T18:00:00Z,Cadillac F1 Team,BOT,PER,21,22,-0.436,
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,Mercedes,ANT,RUS,1,2,,-0.554
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,McLaren,PIA,NOR,3,5,,-0.081
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,Red Bull,VER,HAD,4,8,,-0.09
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,Ferrari,HAM,LEC,6,7,,0.153
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,RB F1 Team,LAW,LIN,9,,,
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,Audi,BOR,HUL,10,12,,-0.226
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,Haas F1 Team,BEA,CAM,11,16,,-1.071
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,Alpine F1 Team,COL,GAS,13,14,,-0.058
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,Williams,SAI,ALB,15,17,,-0.223
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,Cadillac F1 Team,PER,BOT,18,19,,-0.52
+2026,22,Qatar,Race,2026-11-29T16:00:00Z,Aston Martin,ALO,STR,,,,
+2026,23,Abu Dhabi,Qualifying,2026-12-05T14:00:00Z,Red Bull,HAD,VER,1,4,-0.208,
+2026,23,Abu Dhabi,Qualifying,2026-12-05T14:00:00Z,Mercedes,ANT,RUS,2,3,-0.087,
+2026,23,Abu Dhabi,Qualifying,2026-12-05T14:00:00Z,McLaren,PIA,NOR,5,7,-0.087,
+2026,23,Abu Dhabi,Qualifying,2026-12-05T14:00:00Z,Ferrari,HAM,LEC,6,8,-0.165,
+2026,23,Abu Dhabi,Qualifying,2026-12-05T14:00:00Z,RB F1 Team,LIN,LAW,9,10,-0.253,
+2026,23,Abu Dhabi,Qualifying,2026-12-05T14:00:00Z,Alpine F1 Team,GAS,COL,11,13,-0.151,
+2026,23,Abu Dhabi,Qualifying,2026-12-05T14:00:00Z,Audi,HUL,BOR,12,16,-0.062,
+2026,23,Abu Dhabi,Qualifying,2026-12-05T14:00:00Z,Haas F1 Team,BEA,CAM,14,18,-0.856,
+2026,23,Abu Dhabi,Qualifying,2026-12-05T14:00:00Z,Williams,SAI,ALB,15,17,-0.051,
+2026,23,Abu Dhabi,Qualifying,2026-12-05T14:00:00Z,Aston Martin,ALO,STR,19,20,-0.297,
+2026,23,Abu Dhabi,Qualifying,2026-12-05T14:00:00Z,Cadillac F1 Team,BOT,PER,21,22,-0.143,
+2026,23,Abu Dhabi,Race,2026-12-06T13:00:00Z,Red Bull,VER,HAD,1,8,,-0.37
+2026,23,Abu Dhabi,Race,2026-12-06T13:00:00Z,McLaren,PIA,NOR,2,5,,-0.125
+2026,23,Abu Dhabi,Race,2026-12-06T13:00:00Z,Mercedes,ANT,RUS,3,4,,-0.158
+2026,23,Abu Dhabi,Race,2026-12-06T13:00:00Z,Ferrari,HAM,LEC,6,7,,-0.183
+2026,23,Abu Dhabi,Race,2026-12-06T13:00:00Z,Alpine F1 Team,GAS,COL,9,11,,0.153
+2026,23,Abu Dhabi,Race,2026-12-06T13:00:00Z,Haas F1 Team,BEA,CAM,10,15,,-0.334
+2026,23,Abu Dhabi,Race,2026-12-06T13:00:00Z,Audi,HUL,BOR,12,,,-0.6
+2026,23,Abu Dhabi,Race,2026-12-06T13:00:00Z,RB F1 Team,LAW,LIN,13,,,
+2026,23,Abu Dhabi,Race,2026-12-06T13:00:00Z,Williams,SAI,ALB,14,17,,0.219
+2026,23,Abu Dhabi,Race,2026-12-06T13:00:00Z,Aston Martin,ALO,STR,16,18,,0.138
+2026,23,Abu Dhabi,Race,2026-12-06T13:00:00Z,Cadillac F1 Team,PER,BOT,19,,,

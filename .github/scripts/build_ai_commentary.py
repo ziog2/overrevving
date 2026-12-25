@@ -81,7 +81,7 @@ CHECKER = (
     "every text is right."
 )
 
-GP_CLASSES = ("motogp", "moto2", "moto3", "sbk")
+GP_CLASSES = ("motogp", "moto2", "moto3", "sbk", "f1")
 GP_SESSIONS = {"sprint": "Sprint", "race": "race", "race1": "Race 1", "spr": "Superpole Race", "race2": "Race 2"}
 GP_SYSTEM = (
     "You write short race reports in English for a motorcycle racing statistics site. The readers already see the "
@@ -497,11 +497,64 @@ def gp_facts(doc, sess):
     return "\n".join(out)
 
 
+def f1_facts(doc, sess):
+    """Facts of a Formula 1 Sprint or race, from data/f1/stats (build_f1_event_stats.py)."""
+    st = doc["sessions"].get({"sprint": "S", "race": "R"}.get(sess)) or {}
+    k, drivers = st.get("kpi"), st.get("drivers") or []
+    home = [d for d in drivers if d["pos"]]
+    if len(home) < 3 or not home[0].get("pace"):
+        return None
+    name = {d["code"]: d["name"] for d in drivers}
+
+    def start(d):
+        return " from pole position" if d["grid"] == 1 else f" from {d['grid']} on the grid" if d["grid"] else ""
+
+    win, second, third = home[:3]
+    out = [f"{win['name']} ({win['team']}) won the {GP_SESSIONS[sess]}{start(win)}" + (f", {k['margin']:.3f} seconds ahead of {second['name']}" if k["margin"] else ""),
+           f"Second: {second['name']} ({second['team']}){start(second)}", f"Third: {third['name']} ({third['team']}){start(third)}", f"Distance: {k['laps']} laps"]
+    led = st.get("leaders") or []
+    if len(led) == 1 and led[0][0] == win["code"]:
+        out.append(f"{win['name']} led every lap")
+    elif 1 < len(led) <= 6:
+        out.append("Leader at the end of the lap, in this order: " + ", then ".join(f"{name.get(c, c)} from lap {lap}" for c, lap in led))
+    elif led:
+        out.append(f"The lead changed hands {len(led) - 1} times between laps, pit stops included")
+    pole = next((d for d in drivers if d["grid"] == 1), None)
+    if pole and pole is not win:
+        out.append(f"{pole['name']} started from pole position and " + (f"finished number {pole['pos']}" if pole["pos"] else "did not finish"))
+    if st.get("fastest"):
+        f = st["fastest"]
+        out.append(f"Fastest lap: {name.get(f['code'], f['code'])}, {lap_text(f['time'])}" + (f" on lap {f['lap']}" if f["lap"] else ""))
+    moved = [d for d in home if d["gained"] is not None and d["status"] != "Retired"]
+    if moved:
+        up, down = max(moved, key=lambda d: d["gained"]), min(moved, key=lambda d: d["gained"])
+        if up["gained"] >= 3:
+            out.append(f"Best recovery: {up['name']}, from {up['grid']} on the grid to number {up['pos']} ({up['gained']} places gained)")
+        if down["gained"] <= -4:
+            out.append(f"Biggest drop among the finishers: {down['name']}, from {down['grid']} on the grid to number {down['pos']}")
+    pace = min((d for d in home if d.get("pace") and d["cleanLaps"] >= k["laps"] * 0.6), key=lambda d: d["pace"], default=None)
+    if pace:
+        out.append(f"Best average race pace: {pace['name']}" + ("" if pace is win else f", better than the winner {win['name']}"))
+    for kind, label in (("SC", "Safety car"), ("VSC", "Virtual safety car"), ("RED", "Race stopped by a red flag")):
+        laps = [f"lap {a}" if a == b else f"laps {a} to {b}" for t, a, b in st.get("neutral") or [] if t == kind]
+        if laps:
+            out.append(f"{label} on {' and on '.join(laps)}")
+    for d in home:
+        if d.get("added") and d.get("road") and d["road"] <= 10 and d["road"] != d["pos"]:
+            out.append(f"{d['name']} crossed the line number {d['road']} and was classified number {d['pos']} after {d['added']} seconds of penalty")
+    retired = [d["name"] for d in drivers if not d["pos"] and d["status"] == "Retired" and (d["grid"] or 99) <= 12]
+    if retired:
+        out.append("Did not finish, among those who started in the first 12: " + ", ".join(retired))
+    if k.get("rain"):
+        out.append(f"Rain was recorded during the {GP_SESSIONS[sess]}")
+    return "\n".join(out)
+
+
 def update_gp(cat, year, path):
     """The texts of one Grand Prix that are missing or out of date."""
     src = read(path) or {}
     gp = src.get("short")
-    facts_of = {s: f for s in GP_SESSIONS if (f := gp_facts(src, s))}
+    facts_of = {s: f for s in GP_SESSIONS if (f := (f1_facts if cat == "f1" else gp_facts)(src, s))}
     folder = os.path.join(DATA, "commentary", "gp", str(year), cat)
     target = os.path.join(folder, f"{gp}.json")
     doc = read(target) or {"season": year, "category": cat, "gp": gp, "sessions": {}}
@@ -510,14 +563,14 @@ def update_gp(cat, year, path):
         todo = [s for s, f in facts_of.items() if due(doc["sessions"].get(s), digest(f))]
         if not todo:
             return
-        name = ((src["globals"].get("EVENT_SBK_INFO") or {}).get(gp) or {}).get("name") or next(
+        name = src["race"] if cat == "f1" else ((src["globals"].get("EVENT_SBK_INFO") or {}).get(gp) or {}).get("name") or next(
             (r.get("name") for r in calendar_io.load_calendar(year).get("motogp_rounds", []) if r.get("short") == gp), gp)
         title = f"{LABELS[cat]} {name} {year}"
         listed = "\n\n".join(f"[{s}]\n{facts_of[s]}" for s in todo)
         out = ask(f"{title}. Facts of each session:\n{listed}\n\nFor each session write 45 to 70 words on how it went."
                   + "".join(again(s, doc["sessions"].get(s)) for s in todo),
                   {"type": "object", "properties": {s: {"type": "string"} for s in todo}, "required": todo, "additionalProperties": False},
-                  system=GP_SYSTEM)
+                  system=wording(cat, GP_SYSTEM))
         ok, bad = approve(f"{title}\n{listed}", {s: f"{title}\n{facts_of[s]}" for s in todo}, {s: out.get(s) for s in todo}, cat)
         for s in todo:
             doc["sessions"][s] = entry(doc["sessions"].get(s), ok.get(s), digest(facts_of[s]), gp, bad.get(s, ""))
@@ -532,10 +585,14 @@ def update_gp(cat, year, path):
 def gp_jobs(year, classes=GP_CLASSES):
     """(class, year, GP file) of a season, latest round first and the MotoGP classes together."""
     cal = calendar_io.load_calendar(year)
-    gps = [(r["short"], c) for r in reversed(cal.get("motogp_rounds", [])) for c in classes if c != "sbk"]
+    gps = [(r["short"], c) for r in reversed(cal.get("motogp_rounds", [])) for c in classes if c not in ("sbk", "f1")]
     if "sbk" in classes:
         gps += [(r["code"], "sbk") for r in reversed((cal.get("series") or {}).get("sbk", [])) if r.get("code")]
-    return [(c, year, p) for short, c in gps if os.path.exists(p := os.path.join(DATA, "rounds", str(year), c, f"{short}.json"))]
+    jobs = [(c, year, p) for short, c in gps if os.path.exists(p := os.path.join(DATA, "rounds", str(year), c, f"{short}.json"))]
+    folder = os.path.join(DATA, "f1", "stats", str(year))
+    if "f1" in classes and os.path.isdir(folder):
+        jobs += [("f1", year, os.path.join(folder, f)) for f in sorted(os.listdir(folder), reverse=True)]
+    return jobs
 
 
 def write_gp_indexes(years):

@@ -174,7 +174,6 @@
     Chart.defaults.animation = false;
   };
   var logo = new Image();
-  logo.src = 'logo.png';
   var watermark = {
     id: 'watermarkLogo',
     beforeDraw: function (chart) {
@@ -185,13 +184,46 @@
       ctx.restore();
     }
   };
+  // Chart.js is loaded when the first chart comes near the screen, and every chart is drawn at that moment
+  var library = null, waiting = {};
+  function script(src) {
+    return new Promise(function (done, fail) {
+      var el = document.createElement('script');
+      el.src = src; el.onload = done; el.onerror = fail;
+      document.head.appendChild(el);
+    });
+  }
+  function loadLibrary() {
+    if (!library) {
+      logo.src = 'logo.png';
+      library = Promise.all([script('js/chart.min.js').then(function () { return script('js/chart_legend.js'); }), logo.decode().catch(function () {})]).then(F1.chartDefaults);
+      library.catch(function () { library = null; });
+    }
+    return library;
+  }
+  function draw(el) {
+    loadLibrary().then(function () {
+      var config = waiting[el.id];
+      if (!config || !el.isConnected) return;
+      delete waiting[el.id];
+      if (F1.charts[el.id]) F1.charts[el.id].destroy();
+      F1.charts[el.id] = new Chart(el, config);
+    }).catch(function (e) { console.error(e); });
+  }
+  var near = 'IntersectionObserver' in window ? new IntersectionObserver(function (seen) {
+    seen.forEach(function (x) {
+      if (!x.isIntersecting) return;
+      near.unobserve(x.target);
+      x.target.near = true;
+      draw(x.target);
+    });
+  }, { rootMargin: '500px 0px' }) : null;
   F1.chart = function (id, config) {
-    config.plugins = (config.plugins || []).concat([watermark]);
-    if (F1.charts[id]) F1.charts[id].destroy();
     var el = document.getElementById(id);
-    if (!el) return null;
-    F1.charts[id] = new Chart(el, config);
-    return F1.charts[id];
+    if (!el) return;
+    config.plugins = (config.plugins || []).concat([watermark]);
+    waiting[id] = config;
+    if (el.near || !near) draw(el); else near.observe(el);
   };
   F1.downloadChart = function (id, title) {
     var c = F1.charts[id];
