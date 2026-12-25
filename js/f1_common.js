@@ -28,7 +28,10 @@
     return F1.getJson('data/rounds/' + year + '/f1/' + String(round).padStart(2, '0') + '.json');
   };
 
+  // Two official colours are too close to another team's (Audi to Ferrari, Cadillac to Haas): a clearer shade
+  var OWN_COLOURS = { audi: '#ff9aa2', cadillac: '#ffffff' };
   F1.teamColour = function (season, teamId) {
+    if (OWN_COLOURS[teamId]) return OWN_COLOURS[teamId];
     var t = season.teamById[teamId];
     return '#' + ((t && t.col) || '888888');
   };

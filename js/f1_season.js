@@ -1,11 +1,12 @@
-// Overrevving – F1 season page (f1.html)
+// Overrevving – F1 season page (f1.html): header, standings, calendar and results grid.
+// Charts, team-mate battles and AI commentary: js/season_charts.js, shared with the other season pages.
 (function () {
   'use strict';
   var S = null, YEAR = null, MODE = 'hist';
+  var PHONE_ROWS = 15; // as in js/standings_tables.js
   var esc = F1.esc;
 
   function teamCol(id) { return F1.teamColour(S, id); }
-  function driverTeam(id) { var d = S.driverById[id]; return d ? d.team : ''; }
 
   // ---------------- standings ----------------
   // Totals on the same vertical line, as in js/standings_tables.js
@@ -36,7 +37,7 @@
     document.getElementById('drivers-count').textContent = rows.length + ' drivers';
     if (!rows.length) { document.getElementById('drivers-table').innerHTML = '<div class="empty">No results yet</div>'; return; }
     var lead = rows[0].pts;
-    var h = '<table class="data-table"' + ptsWidth(rows) + '><thead><tr><th>Pos</th><th>Driver</th><th class="r">Wins</th><th class="pts-col">Pts</th><th class="star-col"></th></tr></thead><tbody>';
+    var h = '<table class="data-table"' + ptsWidth(rows) + '><thead><tr><th>Pos</th><th>Driver</th><th class="r">' + (MODE === 'spr' ? '' : 'Wins') + '</th><th class="pts-col">Pts</th><th class="star-col"></th></tr></thead><tbody>';
     rows.forEach(function (x, i) {
       var d = S.driverById[x.r.id] || { first: '', last: x.r.id, team: '' };
       var team = S.teamById[d.team] || { name: '' };
@@ -46,7 +47,16 @@
         '<td class="r muted">' + (MODE === 'spr' ? '' : (x.r.wins || '')) + '</td><td class="pts-col"><b>' + x.pts + '</b>' +
         (i ? '<span class="gap">−' + +(lead - x.pts).toFixed(1) + '</span>' : '') + '</td><td class="star-col">' + F1.favButton(key) + '</td></tr>';
     });
-    document.getElementById('drivers-table').innerHTML = h + '</tbody></table>';
+    // Phones: first 15 (and the favourites), the others behind a button (css .rows-more)
+    var el = document.getElementById('drivers-table');
+    var more = rows.length > PHONE_ROWS && !el.classList.contains('show-all');
+    el.classList.toggle('rows-more', more);
+    el.innerHTML = h + '</tbody></table>' + (more ? '<button type="button" class="show-all-btn">Show all ' + rows.length + ' drivers</button>' : '');
+    if (more) el.querySelector('.show-all-btn').addEventListener('click', function () {
+      el.classList.add('show-all');
+      el.classList.remove('rows-more');
+      this.remove();
+    });
   }
 
   // ---------------- calendar ----------------
@@ -95,133 +105,66 @@
     document.getElementById('hero-meta').innerHTML = parts.map(function (p) { return '<span>' + p + '</span>'; }).join('');
   }
 
+  function driverLast(name) {
+    var d = S.drivers.filter(function (x) { return x.first + ' ' + x.last === name; })[0];
+    return d ? d.last : name;
+  }
+
+  // Wins, podiums and poles come from data/season_stats/<year>/f1.json (build_f1_stats.py)
   function renderKpis() {
     var d = S.standings.drivers || [], t = S.standings.teams || [];
     var done = S.rounds.filter(function (r) { return r.done; }).length;
-    var winners = {};
-    Object.keys(S.results).forEach(function (k) { var r = S.results[k].R; if (r && r.length) winners[r[0][2]] = 1; });
-    var poles = {};
-    Object.keys(S.results).forEach(function (k) { var q = S.results[k].Q; if (q && q.length) poles[q[0][1]] = (poles[q[0][1]] || 0) + 1; });
-    var topPole = Object.keys(poles).sort(function (a, b) { return poles[b] - poles[a]; })[0];
-    var items = [
-      ['Races', done + ' / ' + S.rounds.length, S.rounds.filter(function (r) { return r.sprint; }).length + ' sprint weekends'],
-      ['Leader', d[0] ? (S.driverById[d[0].id] || {}).last : '–', d[0] ? d[0].pts + ' pts' + (d[1] ? ' · +' + +(d[0].pts - d[1].pts).toFixed(1) : '') : ''],
-      ['Constructors', t[0] ? (S.teamById[t[0].id] || {}).name : '–', t[0] ? t[0].pts + ' pts' : ''],
-      ['Different winners', Object.keys(winners).length, ''],
-      ['Most poles', topPole ? (S.driverById[topPole] || {}).last : '–', topPole ? poles[topPole] + ' poles' : ''],
+    var over = done > 0 && done === S.rounds.length;
+    var tiles = [
+      ['Races', done + ' / ' + S.rounds.length, over ? 'Season complete' : (S.rounds.length - done) + ' to go'],
+      [over ? 'Champion' : 'Leader', d[0] ? (S.driverById[d[0].id] || {}).last : '–', d[0] ? d[0].pts + ' pts' + (d[1] ? ' · +' + +(d[0].pts - d[1].pts).toFixed(1) : '') : ''],
+      ['Constructors', t[0] ? (S.teamById[t[0].id] || {}).name : '–', t[0] ? (over ? 'Champion · ' : '') + t[0].pts + ' pts' : '']
     ];
-    document.getElementById('kpis').innerHTML = items.map(function (k) {
-      return '<div class="kpi"><div class="kpi-label">' + k[0] + '</div><div class="kpi-value">' + esc(k[1]) + '</div><div class="kpi-sub">' + esc(k[2]) + '</div></div>';
-    }).join('');
+    function draw(extra) {
+      document.getElementById('kpis').innerHTML = tiles.concat(extra).map(function (k) {
+        return '<div class="kpi"><div class="kpi-label">' + k[0] + '</div><div class="kpi-value" title="' + esc(k[1]) + '">' + esc(k[1]) + '</div><div class="kpi-sub">' + esc(k[2]) + '</div></div>';
+      }).join('');
+    }
+    // Driver with most (ties: all of them)
+    function most(map) {
+      var names = Object.keys(map), max = Math.max.apply(null, names.map(function (n) { return map[n]; }));
+      return { n: max, who: names.filter(function (n) { return map[n] === max; }).map(driverLast).join(', ') };
+    }
+    if (!done) { draw([]); return; }
+    window.getSeasonStats('f1', YEAR).then(function (st) {
+      var w = most(st.wins), p = most(st.podiums), q = most(st.poles);
+      draw([
+        ['Different winners', Object.keys(st.wins).length, 'Most wins: ' + w.who + ' (' + w.n + ')'],
+        ['Most podiums', p.who, p.n + ' podium' + (p.n === 1 ? '' : 's')],
+        ['Most poles', q.who, q.n + ' pole' + (q.n === 1 ? '' : 's')]
+      ]);
+    }).catch(function () { draw([]); });
   }
 
-  // ---------------- charts ----------------
-  function cumulative(arr) { var s = 0; return arr.map(function (v) { s += v; return +s.toFixed(1); }); }
-  function roundLabels() {
-    var n = S.standings.rounds || 0;
-    return S.rounds.slice(0, n).map(function (r) { return r.name; });
-  }
-
-  // Points progression of the favourite drivers, split like MotoGP: overall, Sprint, Grand Prix
-  function renderPointsCharts() {
-    var favs = favDrivers(), n = S.standings.rounds || 0;
-    document.getElementById('fav-charts-hint').style.display = favs.length ? 'none' : '';
-    var all = S.rounds.slice(0, n).map(function (r, i) { return i; });
-    var sprintIdx = all.filter(function (i) { return S.rounds[i].sprint; });
-    var dash = F1.dashForTeammates(favs, function (r) { return driverTeam(r.id); });
-    [['hist', 'chart-pts-total', all], ['spr', 'chart-pts-spr', sprintIdx], ['gp', 'chart-pts-gp', all]].forEach(function (cfg) {
-      var box = document.getElementById(cfg[1]).closest('.chart-container');
-      if (!favs.length || !cfg[2].length) { box.style.display = 'none'; return; }
-      box.style.display = '';
-      F1.chart(cfg[1], {
-        type: 'line',
-        data: { labels: cfg[2].map(function (i) { return S.rounds[i].name; }), datasets: favs.map(function (r, k) {
-          var d = S.driverById[r.id] || {}, col = teamCol(d.team), sum = 0;
-          return { label: d.first ? d.first + ' ' + d.last : r.id,
-            data: cfg[2].map(function (i) { sum += r[cfg[0]][i] || 0; return +sum.toFixed(1); }),
-            borderColor: col, backgroundColor: col, borderDash: dash[k], borderWidth: 3,
-            pointRadius: 4, pointHoverRadius: 6, tension: 0, fill: false };
-        }) },
-        options: { maintainAspectRatio: false, interaction: { mode: 'nearest', intersect: false },
-          plugins: { legend: { position: 'top' }, tooltip: { itemSort: function (a, b) { return b.parsed.y - a.parsed.y; } } },
-          scales: { y: { beginAtZero: true, title: { display: true, text: 'Points' } } } }
-      });
+  // ---------------- charts, team-mate battles, commentary (js/season_charts.js) ----------------
+  function showCharts() {
+    var code = {}, styles = {}, seen = {}, teamByName = {}, favorites = new Set();
+    (S.teams || []).forEach(function (t) { teamByName[t.name] = t.id; });
+    var riders = (S.standings.drivers || []).map(function (r) {
+      var d = S.driverById[r.id] || { first: '', last: r.id }, name = (d.first + ' ' + d.last).trim();
+      // Same colour for the drivers of a team: the second one is dashed
+      var k = seen[d.team] = (seen[d.team] || 0) + 1;
+      code[name] = d.code || d.last;
+      styles[name] = { color: teamCol(d.team), borderDash: k > 1 ? (k === 2 ? [6, 4] : [2, 3]) : undefined };
+      var key = F1.favKey(S, r.id);
+      if (F1.isFav(key)) favorites.add(key);
+      return { name: name, pts: r.pts, history: r.hist, sprint_history: r.spr, long_history: r.gp,
+        sprint_pts: r.spr.reduce(function (a, b) { return a + b; }, 0) };
     });
-  }
-
-  function renderTeamChart() {
-    var rows = S.standings.teams || [];
-    F1.chart('chart-teams', {
-      type: 'line',
-      data: { labels: roundLabels(), datasets: rows.map(function (t) {
-        var col = teamCol(t.id);
-        return { label: (S.teamById[t.id] || {}).name || t.id, data: cumulative(t.hist), borderColor: col, backgroundColor: col,
-          borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0.15 };
-      }) },
-      options: { maintainAspectRatio: false, interaction: { mode: 'nearest', intersect: false },
-        plugins: { legend: { position: 'top' }, tooltip: { itemSort: function (a, b) { return b.parsed.y - a.parsed.y; } } },
-        scales: { y: { beginAtZero: true, title: { display: true, text: 'Points' } } } }
+    window.SeasonCharts.show({
+      cat: 'f1', year: YEAR, stamp: S.updated, riders: riders, calendar: S.rounds, styles: styles, favorites: favorites,
+      code: function (n) { return code[n] || n; }, short: driverLast,
+      teamColour: function (n) { return teamCol(teamByName[n]); },
+      sprintRounds: S.rounds.map(function (r, i) { return r.sprint ? i : -1; }).filter(function (i) { return i >= 0; })
     });
   }
 
   function classified(row) { return /^\d+$/.test(row[1]); }
-
-  function renderTeammates() {
-    // team -> pair of driver ids that raced most for it
-    var byTeam = {};
-    Object.keys(S.results).forEach(function (k) {
-      (S.results[k].R || []).forEach(function (row) {
-        var t = row[3]; byTeam[t] = byTeam[t] || {}; byTeam[t][row[2]] = (byTeam[t][row[2]] || 0) + 1;
-      });
-    });
-    var h = '<table class="data-table"><thead><tr><th>Team</th><th class="r">Quali</th><th class="r">Race</th><th class="r">Points</th></tr></thead><tbody>';
-    var order = (S.standings.teams || []).map(function (t) { return t.id; });
-    order.forEach(function (tid) {
-      var counts = byTeam[tid];
-      if (!counts) return;
-      var ids = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 2);
-      if (ids.length < 2) return;
-      var a = ids[0], b = ids[1], qa = 0, qb = 0, ra = 0, rb = 0;
-      Object.keys(S.results).forEach(function (k) {
-        var q = S.results[k].Q || [], r = S.results[k].R || [];
-        var pa = q.filter(function (x) { return x[1] === a; })[0], pb = q.filter(function (x) { return x[1] === b; })[0];
-        if (pa && pb) { if (pa[0] < pb[0]) qa++; else qb++; }
-        var xa = r.filter(function (x) { return x[2] === a; })[0], xb = r.filter(function (x) { return x[2] === b; })[0];
-        if (xa && xb && classified(xa) && classified(xb)) { if (xa[0] < xb[0]) ra++; else rb++; }
-      });
-      var pts = function (id) { var s = (S.standings.drivers || []).filter(function (x) { return x.id === id; })[0]; return s ? s.pts : 0; };
-      var da = S.driverById[a] || {}, db = S.driverById[b] || {};
-      var cell = function (x, y) {
-        return '<span class="' + (x > y ? 'pb' : '') + '">' + x + '</span><span class="muted"> – </span><span class="' + (y > x ? 'pb' : '') + '">' + y + '</span>';
-      };
-      h += '<tr><td class="name"><span class="team-bar" style="background:' + teamCol(tid) + '"></span><span>' + esc(da.code) + ' vs ' + esc(db.code) +
-        '<span class="sub">' + esc((S.teamById[tid] || {}).name) + '</span></span></td><td class="r">' + cell(qa, qb) + '</td><td class="r">' + cell(ra, rb) +
-        '</td><td class="r">' + cell(pts(a), pts(b)) + '</td></tr>';
-    });
-    document.getElementById('teammates').innerHTML = h + '</tbody></table>';
-  }
-
-  function renderGained() {
-    var acc = {};
-    Object.keys(S.results).forEach(function (k) {
-      (S.results[k].R || []).forEach(function (row) {
-        if (!classified(row) || !row[4]) return; // pit-lane starts (grid 0) excluded
-        var a = acc[row[2]] = acc[row[2]] || { s: 0, n: 0 };
-        a.s += row[4] - row[0]; a.n++;
-      });
-    });
-    var rows = Object.keys(acc).filter(function (id) { return acc[id].n >= 3; }).map(function (id) {
-      return { id: id, v: +(acc[id].s / acc[id].n).toFixed(2) };
-    }).sort(function (a, b) { return b.v - a.v; });
-    F1.chart('chart-gained', {
-      type: 'bar',
-      data: { labels: rows.map(function (r) { return (S.driverById[r.id] || {}).code || r.id; }),
-        datasets: [{ data: rows.map(function (r) { return r.v; }),
-          backgroundColor: rows.map(function (r) { return teamCol(driverTeam(r.id)); }), borderRadius: 3 }] },
-      options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false } },
-        scales: { x: { title: { display: true, text: 'Positions' } }, y: { ticks: { autoSkip: false } } } }
-    });
-  }
 
   function renderGrid() {
     var n = S.standings.rounds || 0;
@@ -248,19 +191,18 @@
   }
 
   function renderAll() {
-    var status = F1.roundStatus(S.rounds);
-    renderHeroMeta(status);
-    renderKpis();
     renderTeams();
     renderDrivers();
-    renderCalendar(status);
-    renderPointsCharts();
-    renderTeamChart();
-    renderTeammates();
-    renderGained();
-    renderZeroCharts();
-    renderInsight();
+    showCharts();
+    renderKpis();
     renderGrid();
+  }
+
+  // Countdowns move on also when there are no new results
+  function renderTimes() {
+    var status = F1.roundStatus(S.rounds);
+    renderHeroMeta(status);
+    renderCalendar(status);
   }
 
   function bind() {
@@ -271,80 +213,23 @@
       renderDrivers();
     });
     document.getElementById('ics-btn').addEventListener('click', function () { if (S) F1.downloadICS(S); });
-    document.querySelectorAll('[data-png]').forEach(function (b) {
-      b.addEventListener('click', function () { F1.downloadChart(b.dataset.png, b.closest('.chart-container').querySelector('.chart-title').textContent); });
-    });
-  }
-
-  // ---------------- favourites: zero-point charts and season commentary ----------------
-  function favDrivers() {
-    return (S.standings.drivers || []).filter(function (r) { return F1.isFav(F1.favKey(S, r.id)); });
-  }
-
-  function renderZeroCharts() {
-    var favs = favDrivers(), n = S.standings.rounds || 0;
-    var sprintIdx = S.rounds.slice(0, n).map(function (r, i) { return r.sprint ? i : -1; }).filter(function (i) { return i >= 0; });
-    [['gp', 'chart-zero-gp', null], ['spr', 'chart-zero-spr', sprintIdx]].forEach(function (cfg) {
-      var box = document.getElementById(cfg[1]).closest('.chart-container');
-      if (!favs.length || (cfg[2] && !cfg[2].length)) { box.style.display = 'none'; return; }
-      box.style.display = '';
-      var idx = cfg[2] || S.rounds.slice(0, n).map(function (r, i) { return i; });
-      var labels = idx.map(function (i) { return S.rounds[i].name; });
-      var dash = F1.dashForTeammates(favs, function (r) { return driverTeam(r.id); });
-      F1.chart(cfg[1], {
-        type: 'line',
-        data: { labels: labels, datasets: favs.map(function (r, k) {
-          var d = S.driverById[r.id] || {}, z = 0, col = teamCol(d.team);
-          return { label: d.first ? d.first + ' ' + d.last : r.id, data: idx.map(function (i) { if (!r[cfg[0]][i]) z++; return z; }),
-            borderColor: col, backgroundColor: col, borderDash: dash[k], borderWidth: 3, pointRadius: 4, pointHoverRadius: 6, tension: 0 };
-        }) },
-        options: { maintainAspectRatio: false, plugins: { legend: { position: 'top' } },
-          scales: { y: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: 'Zero-point finishes' } } } }
-      });
-    });
-  }
-
-  function renderInsight() {
-    var card = document.getElementById('ai-insight-card'), body = document.getElementById('ai-insight-body');
-    var favs = favDrivers();
-    if (!favs.length) { card.style.display = 'none'; return; }
-    card.style.display = '';
-    var name = function (r) { var d = S.driverById[r.id] || {}; return '<strong>' + esc(d.first + ' ' + d.last) + '</strong>'; };
-    var sum = function (a) { return +a.reduce(function (x, y) { return x + y; }, 0).toFixed(1); };
-    var zeros = function (r) { return r.gp.filter(function (p) { return !p; }).length; };
-    var h;
-    if (favs.length === 1) {
-      var r = favs[0], spr = sum(r.spr);
-      h = 'What a season for ' + name(r) + ': P' + r.pos + ' in the championship with <strong>' + r.pts + ' points</strong>' +
-        (r.wins ? ' and <span class="ai-highlight">' + r.wins + ' Grand Prix win' + (r.wins > 1 ? 's' : '') + '</span>' : '') + '. ';
-      if (spr) h += 'That is <span class="ai-highlight">' + spr + ' points in the Sprints</span> and <span class="ai-highlight">' + sum(r.gp) + ' on Sundays</span>. ';
-      h += 'Reliability check: <strong>' + zeros(r) + ' Grand Prix without points</strong>.';
-    } else {
-      var a = favs[0], b = favs[1];
-      var bestSpr = favs.slice().sort(function (x, y) { return sum(y.spr) - sum(x.spr); })[0];
-      var steady = favs.slice().sort(function (x, y) { return zeros(x) - zeros(y); })[0];
-      h = 'Among your <strong>' + favs.length + ' favourite drivers</strong>, ' + name(a) + ' leads with <strong>' + a.pts + ' points</strong> (P' + a.pos + '), ' +
-        name(b) + ' is <span class="ai-highlight">' + +(a.pts - b.pts).toFixed(1) + ' points behind</span>.<br>';
-      if (sum(bestSpr.spr)) h += 'Best in the Sprints: ' + name(bestSpr) + ' (' + sum(bestSpr.spr) + ' pts). ';
-      h += 'Most consistent: ' + name(steady) + ' with only <strong>' + zeros(steady) + ' Grand Prix without points</strong>.';
-    }
-    body.innerHTML = h;
   }
 
   function load() {
     return F1.loadSeason(YEAR).then(function (s) {
-      S = s;
-      renderAll();
+      var fresh = !S || S.updated !== s.updated;
+      if (fresh) S = s;
+      renderTimes();
+      if (fresh) renderAll();
     });
   }
 
   document.addEventListener('favoriteschange', function () {
     if (!S) return;
-    renderDrivers(); renderPointsCharts(); renderZeroCharts(); renderInsight(); renderGrid();
+    renderDrivers(); showCharts(); renderGrid();
   });
 
   document.addEventListener('DOMContentLoaded', function () {
-    F1.chartDefaults();
     bind();
     siteSeasonYear('f1').then(function (y) {
       YEAR = y; showSeasonYear(y);

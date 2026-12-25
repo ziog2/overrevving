@@ -74,7 +74,8 @@ CREATE TABLE practice_session_stats (season INT, series TEXT, gp TEXT, session T
 CREATE TABLE season_rider_stats (season INT, series TEXT, rider TEXT, race_wins INT, race_podiums INT, sprint_wins INT,
   poles INT, races_without_points INT, sprints_without_points INT, avg_positions_gained REAL, races_with_grid INT);
 CREATE TABLE season_teammate_stats (season INT, series TEXT, team TEXT, rider_a TEXT, rider_b TEXT, quali_a INT, quali_b INT,
-  race_a INT, race_b INT, points_a REAL, points_b REAL, sprint_a INT, sprint_b INT);
+  race_a INT, race_b INT, points_a REAL, points_b REAL, sprint_a INT, sprint_b INT,
+  quali_gap_s REAL); -- median gap of rider_a to rider_b, F1 only, negative = rider_a faster
 CREATE TABLE season_constructor_points (season INT, series TEXT, round INT, constructor TEXT, cumulative_points REAL);
 CREATE TABLE season_team_points (season INT, series TEXT, round INT, team TEXT, cumulative_points REAL);
 CREATE TABLE ai_commentary (season INT, series TEXT, rider TEXT, after_round INT, model TEXT, text TEXT);
@@ -381,7 +382,7 @@ def main():
         ins("season_rider_stats", [(y, cls, n) + tuple(d[k].get(n, 0) for k in ("wins", "podiums", "sprintWins", "poles")) +
                                    tuple(sum(d[k].get(n, [])) for k in ("zeros", "zerosSprint")) +
                                    tuple((gained.get(n) or (n, None, None))[1:]) for n in names])
-        ins("season_teammate_stats", [(y, cls, t["team"], *t["riders"], *t["quali"], *t["race"], *t["pts"], *(t.get("sprint") or (None, None))) for t in d.get("teammates") or []])
+        ins("season_teammate_stats", [(y, cls, t["team"], *t["riders"], *t["quali"], *t["race"], *t["pts"], *(t.get("sprint") or (None, None)), t.get("gap")) for t in d.get("teammates") or []])
         ins("season_constructor_points", [(y, cls, i, c["name"], p) for c in d.get("constructors") or [] for i, p in enumerate(c["pts"], 1)])
         ins("season_team_points", [(y, cls, i, t["name"], p) for t in d.get("teams") or [] for i, p in enumerate(t["pts"], 1)])
     # Official Supercross Manufacturers Championship, rounds raced so far

@@ -1,6 +1,9 @@
 // Overrevving – charts, team-mate battles and commentary of the season pages
-// (motogp.html, category.html).
+// (motogp.html, category.html, f1.html).
 //   SeasonCharts.show({ cat, year, riders, calendar, styles, favorites, code })  draws or redraws everything.
+//     f1.html also gives: short(name) name in the team-mate battles, teamColour(name), sprintRounds
+//     (indexes of the rounds with a sprint, the only ones in the sprint charts) and stamp (time of the
+//     data: when it changes, statistics and commentary are read again).
 // Riders appear in the charts as code(name): initials and race number ("MM93").
 // Riders' charts have a Favorites / Top 5 switch each. Until the visitor uses it: the favourites or,
 // without any, the first five of the standings (all riders in Positions Gained).
@@ -19,12 +22,17 @@
   var libPromise = null;
   var near = false;      // the visitor is close to the charts
 
+  // Formula 1: drivers, Grands Prix, and constructors that are the teams
+  function isF1() { return S.cat === 'f1'; }
+  function term(f1, bikes) { return isF1() ? f1 : bikes; }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
   function shortName(full) {
+    if (S.short) return S.short(full);
     var p = String(full).trim().split(' ');
     return p.length < 2 ? full : p[0].charAt(0).toUpperCase() + '. ' + p.slice(1).join(' ');
   }
@@ -71,7 +79,7 @@
   var MODES = { favs: 'Favorites (★)', top5: 'Top ' + TOP, all: 'All Riders' };
   function box(id, title, hint, modes) {
     var sw = !modes ? '' : '<div class="chart-switch">' + modes.map(function (m) {
-      return '<button type="button" data-mode-of="' + id + '" data-riders="' + m + '">' + (id === 'teams' && m === 'all' ? 'All Teams' : MODES[m]) + '</button>';
+      return '<button type="button" data-mode-of="' + id + '" data-riders="' + m + '">' + (m !== 'all' ? MODES[m] : id === 'teams' ? 'All Teams' : term('All Drivers', MODES.all)) + '</button>';
     }).join('') + '</div>';
     return '<div class="chart-container" data-chart="' + id + '"><div class="chart-header"><div><h3 class="chart-title">' + esc(title) + '</h3>' +
       '<div class="chart-hint">' + esc(hint || '') + '</div></div><div class="chart-tools">' + sw +
@@ -84,11 +92,11 @@
     var sprint = S.riders.some(function (r) { return r.sprint_pts > 0; });
     var word = S.cat === 'sbk' ? 'Superpole Races' : (window.siteOffroad(S.cat) || {}).shortRaces || 'Sprint Races';
     var out = [['overall', 'Overall Points Progression']];
-    if (sprint && S.cat === 'motogp') {
-      out.push(['sprint', word + ' Points Progression'], ['long', 'Main Races Points Progression']);
+    if (sprint && (S.cat === 'motogp' || isF1())) {
+      out.push(['sprint', word + ' Points Progression'], ['long', term('Grand Prix', 'Main Races') + ' Points Progression']);
     }
     if (sprint) out.push(['zero_sprint', 'Zero-Point Finishes (' + word + ')']);
-    out.push(['zero_long', sprint ? 'Zero-Point Finishes (Main Races)' : 'Zero-Point Finishes']);
+    out.push(['zero_long', sprint ? 'Zero-Point Finishes (' + term('Grand Prix', 'Main Races') + ')' : 'Zero-Point Finishes']);
     return out;
   }
 
@@ -99,10 +107,11 @@
     var lines = lineCharts();
     var unofficial = (window.siteOffroad(S.cat) || {}).makersNote ? ' · unofficial, calculated by Overrevving' : '';
     document.getElementById('season-charts').innerHTML = lines.map(function (c) { return box(c[0], c[1], '', ['favs', 'top5']); }).join('');
-    document.getElementById('season-extra').innerHTML = '<div class="chart-pair">' + box('constructors', "Constructors' Points Progression", 'Best bike of each constructor in every race' + unofficial) +
-      box('teams', "Teams' Points Progression", 'Points of all the riders of each team' + unofficial, ['top5', 'all']) + '</div>' +
+    document.getElementById('season-extra').innerHTML = (isF1() ? box('teams', "Constructors' Points Progression", 'Points of both cars, Grand Prix + Sprint', ['top5', 'all'])
+      : '<div class="chart-pair">' + box('constructors', "Constructors' Points Progression", 'Best bike of each constructor in every race' + unofficial) +
+      box('teams', "Teams' Points Progression", 'Points of all the riders of each team' + unofficial, ['top5', 'all']) + '</div>') +
       '<div class="chart-pair"><div class="panel" id="teammates-panel"><div class="panel-head"><span>Teammate battles</span>' +
-      '<span class="count">Races: both riders classified</span></div><div id="teammates"></div></div>' +
+      '<span class="count">' + term('Gap: median in qualifying, first driver to the second', 'Races: both riders classified') + '</span></div><div id="teammates"></div></div>' +
       box('gained', 'Positions Gained per Race', (window.siteOffroad(S.cat) || {}).gained || 'Average of grid − finish, classified finishes only', ['favs', 'top5', 'all']) + '</div>';
     document.addEventListener('click', function (e) {
       var b = e.target.closest('[data-png]');
@@ -189,9 +198,15 @@
     });
     var n = Math.max.apply(null, [0].concat(rows.map(function (x) { return x ? x.length : 0; })));
     if (!n) return null;
+    var names = roundNames(n);
+    if (S.sprintRounds && (id === 'sprint' || id === 'zero_sprint')) {
+      var only = S.sprintRounds.filter(function (i) { return i < n; });
+      names = only.map(function (i) { return names[i]; });
+      rows = rows.map(function (x) { return only.map(function (i) { return (x || [])[i]; }); });
+    }
     var opt = options();
     if (zero) opt.scales.y.ticks.precision = 0;
-    return { type: 'line', options: opt, data: { labels: roundNames(n), datasets: riders.map(function (r, i) {
+    return { type: 'line', options: opt, data: { labels: names, datasets: riders.map(function (r, i) {
       var st = style(r.name);
       return line(code(r.name), running(rows[i] || []), st.color || LINE_COLORS[i % LINE_COLORS.length], st.borderDash);
     }) } };
@@ -210,11 +225,13 @@
   function shortTeam(name) {
     return name.replace(/\b(Racing|Team(?! Asia)|MotoGP|Moto2|Moto3|WorldSBK|Motorrad)\b/g, '').replace(/^[\s-]+|[\s-]+$/g, '').replace(/\s+/g, ' ') || name;
   }
+  function teamRows() { return (stats && (isF1() ? stats.constructors : stats.teams)) || []; }
   function teamsConfig() {
-    if (!stats || !(stats.teams || []).length) return null;
+    var list = teamRows();
+    if (!list.length) return null;
     var used = {};
-    return { type: 'line', options: options(), data: { labels: roundNames(stats.rounds), datasets: (mode('teams') === 'all' ? stats.teams : stats.teams.slice(0, TOP)).map(function (t, i) {
-      var col = style(t.rider).color || LINE_COLORS[i % LINE_COLORS.length];
+    return { type: 'line', options: options(), data: { labels: roundNames(stats.rounds), datasets: (mode('teams') === 'all' ? list : list.slice(0, TOP)).map(function (t, i) {
+      var col = (S.teamColour ? S.teamColour(t.name) : style(t.rider).color) || LINE_COLORS[i % LINE_COLORS.length];
       var dash = used[col] ? [6, 4] : null; // two teams with the same livery colour
       used[col] = true;
       return line(shortTeam(t.name), t.pts, col, dash);
@@ -274,15 +291,15 @@
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on);
       b.disabled = b.dataset.riders === 'favs' && !favs;
-      b.title = b.disabled ? 'Tap ★ in the standings to choose your riders' : '';
+      b.title = b.disabled ? 'Tap ★ in the standings to choose your ' + term('drivers', 'riders') : '';
     });
     lineCharts().forEach(function (c) {
       var el = document.querySelector('[data-chart="' + c[0] + '"] .chart-hint');
       var what = c[0].indexOf('zero') === 0 ? (window.siteOffroad(S.cat) || {}).zero || ' · races started and finished without points' : '';
       var top = mode(c[0]) === 'top5';
-      if (el) el.textContent = (!top ? 'Favorite riders' : 'Top ' + TOP + ' of the championship' + (favs ? '' : ' · tap ★ in the standings to choose your riders')) + what;
+      if (el) el.textContent = (!top ? term('Favorite drivers', 'Favorite riders') : 'Top ' + TOP + ' of the championship' + (favs ? '' : ' · tap ★ in the standings to choose your ' + term('drivers', 'riders'))) + what;
     });
-    if (stats && !(stats.teams || []).length) toggle('teams', false);
+    if (stats && !teamRows().length) toggle('teams', false);
     if (stats) {
       // Room for every rider of the bar chart
       var gb = document.querySelector('[data-chart="gained"] .chart-box');
@@ -291,7 +308,7 @@
     if (!near) return;
     loadLib().then(function () {
       lineCharts().forEach(function (c) { put(c[0], function () { return lineConfig(c[0], shownRiders(c[0])); }); });
-      put('constructors', constructorsConfig);
+      if (!isF1()) put('constructors', constructorsConfig);
       put('teams', teamsConfig);
       put('gained', gainedConfig);
     }).catch(function (e) { console.warn('Charts not available:', e); });
@@ -341,15 +358,20 @@
       return '<td class="r"><span class="' + (p[0] > p[1] ? 'pb' : '') + '">' + p[0] + '</span><span class="muted"> – </span><span class="' +
         (p[1] > p[0] ? 'pb' : '') + '">' + p[1] + '</span></td>';
     };
+    // F1: median qualifying gap of the first driver to the team-mate
+    var gaps = list.some(function (t) { return t.gap != null; });
+    var gapCell = function (v) {
+      return '<td class="r">' + (v == null ? '<span class="muted">–</span>' : '<span class="' + (v < 0 ? 'pb' : '') + '">' + (v < 0 ? '−' : '+') + Math.abs(v).toFixed(3) + '</span>') + '</td>';
+    };
     var short = list.some(function (t) { return t.sprint; }); // Moto2 and Moto3 have no short race
     var words = window.siteOffroad(S.cat);
     var shortHead = S.cat === 'sbk' ? '<th class="r" title="Superpole Race">SPR</th>'
       : words && words.shortHead ? '<th class="r" title="' + words.shortRace + '">' + words.shortHead + '</th>' : '<th class="r">Sprint</th>';
-    el.innerHTML = '<table class="data-table"><thead><tr><th>Team</th><th class="r">Quali</th>' + (short ? shortHead : '') + '<th class="r">Race</th><th class="r">Points</th></tr></thead><tbody>' +
+    el.innerHTML = '<table class="data-table' + (gaps ? ' has-gap' : '') + '"><thead><tr><th>Team</th><th class="r">Quali</th>' + (gaps ? '<th class="r" title="Median qualifying gap in seconds: green = the first driver is faster">Gap</th>' : '') + (short ? shortHead : '') + '<th class="r">Race</th><th class="r">Points</th></tr></thead><tbody>' +
       list.map(function (t) {
-        return '<tr><td class="name"><span class="team-bar" style="background:' + esc(style(t.riders[0]).color || '#888') + '"></span><span title="' +
+        return '<tr><td class="name"><span class="team-bar" style="background:' + esc((S.teamColour ? S.teamColour(t.team) : style(t.riders[0]).color) || '#888') + '"></span><span title="' +
           esc(t.riders.join(' vs ')) + '">' + esc(shortName(t.riders[0])) + ' vs ' + esc(shortName(t.riders[1])) +
-          '<span class="sub">' + esc(t.team) + '</span></span></td>' + cell(t.quali) + (short ? cell(t.sprint || [0, 0]) : '') + cell(t.race) + cell(t.pts) + '</tr>';
+          '<span class="sub">' + esc(t.team) + '</span></span></td>' + cell(t.quali) + (gaps ? gapCell(t.gap) : '') + (short ? cell(t.sprint || [0, 0]) : '') + cell(t.race) + cell(t.pts) + '</tr>';
       }).join('') + '</tbody></table>';
   }
 
@@ -369,7 +391,7 @@
       h += '<p><strong style="color:' + esc(style(r.name).color || '#fff') + '">' + esc(r.name) + '</strong> · ' + esc(c.text) + '</p>';
     });
     h += '<p class="ai-note">Written by an AI model (' + esc(comment.model) + ') from the results on this page.' +
-      (h.indexOf('<strong') === -1 ? ' Tap ★ in the standings to read about your riders.' : '') + '</p>';
+      (h.indexOf('<strong') === -1 ? ' Tap ★ in the standings to read about your ' + term('drivers', 'riders') + '.' : '') + '</p>';
     card.querySelector('.ai-insight-body').innerHTML = h;
   }
 
@@ -381,9 +403,10 @@
       mount();
       draw();
       renderCommentary();
-      var key = S.year + '/' + S.cat;
-      if (loaded === key) return;
-      loaded = key;
+      var key = S.year + '/' + S.cat, version = key + (S.stamp || '');
+      if (loaded === version) return;
+      if (loaded) delete statsCache[key]; // new results while the page is open
+      loaded = version;
       window.getSeasonStats(S.cat, S.year).catch(function () { return null; }).then(function (st) {
         stats = st;
         renderTeammates();
