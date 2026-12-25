@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "POR",
+ "sessions": {
+  "sprint": {
+   "round": "POR",
+   "version": 5,
+   "hash": "43084e85621c",
+   "text": "Marco Bezzecchi took the Sprint win from pole, finishing 8.378 seconds clear of Raul Fernandez. Alex Marquez completed the podium. The 12-lap sprint stayed dry and Bezzecchi led every lap. He also set the fastest lap, 1'38.418 on lap three, confirming his pace. Several front-runners retired, including Marc Marquez and Brad Binder."
+  },
+  "race": {
+   "round": "POR",
+   "version": 5,
+   "hash": "c337d5a70be7",
+   "text": "Marco Bezzecchi won the race from pole, 3.845 seconds ahead of Jorge Martin, while Raul Fernandez took third. The 25-lap event was dry and Bezzecchi also recorded the fastest lap, 1'39.121 on lap fifteen. He maintained the best average pace throughout. Jorge Martin started from seventh on the grid and moved up to second."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T09:06:54Z"
+}

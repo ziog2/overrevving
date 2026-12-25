@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "GER",
+ "sessions": {
+  "sprint": {
+   "round": "GER",
+   "version": 5,
+   "hash": "488a49ed8b48",
+   "text": "Marc Marquez converted pole into a Sprint win, staying ahead of Alex Marquez by 0.368 seconds. The 15-lap sprint saw Marc Marquez lead every lap. Fabio Di Giannantonio set the fastest lap, 1'20.119 on lap two. Diogo Moreira climbed from the back of the grid to tenth, gaining five places. Franco Morbidelli was the only starter among the first twelve to retire. The track was dry."
+  },
+  "race": {
+   "round": "GER",
+   "version": 5,
+   "hash": "8574284769fa",
+   "text": "Marc Marquez turned pole into a race victory, finishing 1.996 seconds ahead of Ai Ogura. Over the 30-lap contest Marc Marquez led every lap and also set the fastest lap, 1'21.088 on lap three. Enea Bastianini rose from seventeenth on the grid to ninth, an eight-place gain. Franco Morbidelli fell from seventh to thirteenth, a six-place drop. The dry track stayed consistent."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:20:33Z"
+}

@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "MAL",
+ "sessions": {
+  "sprint": {
+   "round": "MAL",
+   "version": 5,
+   "hash": "b68f97f31992",
+   "text": "Pedro Acosta claimed the sprint win, finishing 0.578 seconds ahead of Marc Marquez. Over a distance of 10 laps the race stayed dry and saw Acosta set the fastest lap of 1'58.196 on lap two. Brad Binder made the best recovery, climbing from 15 on the grid to seventh, an eight-place gain."
+  },
+  "race": {
+   "round": "MAL",
+   "version": 5,
+   "hash": "6732d5da1194",
+   "text": "Marc Marquez took the race victory, starting from 2 on the grid and finishing 4.172 seconds ahead of Pedro Acosta. Pedro, who began from 3, secured second place and Alex Marquez completed the podium from pole. The 20-lap event ran on a dry circuit. Pedro recorded the fastest lap at 1'59.261. Marc led every lap."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:05:48Z"
+}

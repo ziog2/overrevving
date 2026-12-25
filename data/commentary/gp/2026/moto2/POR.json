@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto2",
+ "gp": "POR",
+ "sessions": {
+  "race": {
+   "round": "POR",
+   "version": 5,
+   "hash": "d155463503b4",
+   "text": "Daniel Muñoz claimed victory after starting sixth, beating Alonso Lopez by 0.733 seconds. The race covered seven laps on a dry track. Lopez led initially before Muñoz passed him. Senna Agius, who started from pole, finished third. Alberto Ferrandez made the best recovery, climbing from 25 to 13."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T12:49:31Z"
+}

@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto2",
+ "gp": "GER",
+ "sessions": {
+  "race": {
+   "round": "GER",
+   "version": 5,
+   "hash": "34044f75588f",
+   "text": "Ivan Ortola won from pole, 0.614 seconds ahead of Daniel Holgado, and led all 25 laps. Daniel Holgado set the fastest lap, 1'22.248 on lap two, and had the best average pace, beating Ortola. Adrian Huertas rose from twenty on the grid to eleventh, a nine-place gain; Alex Escrig dropped from six to fifteenth. David Alonso did not finish, despite starting in the first twelve."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:21:12Z"
+}

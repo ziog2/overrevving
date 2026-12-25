@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "FRA",
+ "sessions": {
+  "sprint": {
+   "round": "FRA",
+   "version": 5,
+   "hash": "81344fd2789e",
+   "text": "Jorge Martin won the sprint, starting from 8 on the grid and finishing 1.107 seconds ahead of Francesco Bagnaia, who had started from pole. Marco Bezzecchi completed the podium. The sprint covered 13 laps, with Martin leading every lap. The fastest lap was 1'30.561, set by Martin. Diogo Moreira recovered from 18 to ninth, the best gain."
+  },
+  "race": {
+   "round": "FRA",
+   "version": 5,
+   "hash": "45264d22f77c",
+   "text": "Jorge Martin claimed victory, starting from 8 on the grid and finishing 0.477 seconds ahead of Marco Bezzecchi. Bezzecchi moved into second place. Ai Ogura rounded out the podium. The race lasted 27 laps on a dry track. The fastest lap was 1'31.164, set by Francesco Bagnaia before he retired. Fermin Aldeguer climbed from 20 to a points-scoring position, the strongest recovery."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:30:31Z"
+}

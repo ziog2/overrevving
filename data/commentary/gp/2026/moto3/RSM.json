@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto3",
+ "gp": "RSM",
+ "sessions": {
+  "race": {
+   "round": "RSM",
+   "version": 5,
+   "hash": "cf68c9212502",
+   "text": "Maximo Quiles started from 5 on the grid and claimed victory after 20 laps, beating David Almansa by 0.021 seconds. Almansa had led from the start until Quiles seized the lead on the final lap. Quiles also set the fastest lap on lap 15. David Gonzalez made the best recovery, climbing many places from his start."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:16:15Z"
+}

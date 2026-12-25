@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto3",
+ "gp": "GBR",
+ "sessions": {
+  "race": {
+   "round": "GBR",
+   "version": 5,
+   "hash": "3e9a22a8ccca",
+   "text": "David Almansa won from 4 on the grid, 0.701 seconds ahead of Alvaro Carpe from 5 on the grid. Valentin Perrone, from 3 on the grid, completed the podium. The dry race covered 15 laps. Scott Ogden, who started from pole, did not finish. Alvaro Carpe set the fastest lap."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:19:59Z"
+}

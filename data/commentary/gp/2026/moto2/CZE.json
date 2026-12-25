@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto2",
+ "gp": "CZE",
+ "sessions": {
+  "race": {
+   "round": "CZE",
+   "version": 5,
+   "hash": "a83bc0327b6b",
+   "text": "Ivan Ortola claimed victory after climbing from 6 on the grid, edging David Alonso by 0.096 seconds. Alonso, who started from pole, led the early stages before Ortola took the lead at the final lap. Filip Salac, starting from the grid, finished third and recorded the fastest lap of 1'58.590. Daniel Holgado slipped from 3 to 7. The track remained dry throughout."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:24:19Z"
+}

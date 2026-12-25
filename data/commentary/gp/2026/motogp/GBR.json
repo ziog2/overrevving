@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "GBR",
+ "sessions": {
+  "sprint": {
+   "round": "GBR",
+   "version": 5,
+   "hash": "a4021e5b8e79",
+   "text": "Jorge Martin won the sprint from pole, 1.530 seconds ahead of Ai Ogura. Ogura started third and took second, while Marco Bezzecchi, who began fifth, completed the podium. The ten-lap sprint saw Martin lead every lap and set the fastest lap of 1'57.607 on lap four. Brad Binder recovered from eighteenth to eleventh, a gain of seven places. Raul Fernandez and Iker Lecuona did not finish; the track was dry."
+  },
+  "race": {
+   "round": "GBR",
+   "version": 5,
+   "hash": "2a0514a6fe75",
+   "text": "Raul Fernandez won the race from second on the grid, 2.538 seconds ahead of Jorge Martin. Martin started from pole and stayed second, while Marco Bezzecchi, who began fifth, took third. In twenty laps Fernandez led every lap and set fastest lap of 1'58.457 on lap two. Brad Binder recovered from eighteenth to eighth, a gain of ten places. Ai Ogura and Iker Lecuona did not finish; track was dry."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:18:33Z"
+}

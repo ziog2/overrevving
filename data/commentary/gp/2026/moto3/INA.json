@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto3",
+ "gp": "INA",
+ "sessions": {
+  "race": {
+   "round": "INA",
+   "version": 5,
+   "hash": "19923ff28f72",
+   "text": "Maximo Quiles surged from sixth on the grid to win, finishing 2.994 seconds ahead of David Almansa, who started from second. Brian Uriarte, the pole sitter, completed the podium in third. The dry race covered 20 laps, and the fastest lap was a 1'37.189 set by Matteo Bertelle. Alvaro Carpe and Casey O'Gorman did not finish."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:08:42Z"
+}

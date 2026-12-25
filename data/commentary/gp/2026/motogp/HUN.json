@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "HUN",
+ "sessions": {
+  "sprint": {
+   "round": "HUN",
+   "version": 5,
+   "hash": "a7e49db23ca2",
+   "text": "Marc Marquez secured the Sprint win from pole, staying ahead for all 13 laps. He finished 1.548 seconds clear of Pedro Acosta, who started second. Marco Bezzecchi completed the podium from sixth on the grid. Marquez also set the fastest lap at 1'37.901 on lap two, while Enea Bastianini climbed six places to finish eighth."
+  },
+  "race": {
+   "round": "HUN",
+   "version": 5,
+   "hash": "1234cae1f128",
+   "text": "Marc Marquez won the race from pole, covering 26 laps and finishing 1.343 seconds ahead of Pedro Acosta, who also started second. Francesco Bagnaia took third from fifth on the grid. Marquez recorded the fastest lap at 1'38.313 on lap 20. Iker Lecuona achieved the biggest climb, rising nine places to finish seventh."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:25:13Z"
+}

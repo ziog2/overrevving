@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto2",
+ "gp": "RSM",
+ "sessions": {
+  "race": {
+   "round": "RSM",
+   "version": 5,
+   "hash": "8b67a73e8c1c",
+   "text": "Manuel Gonzalez surged from fifth on the grid to claim victory, finishing 2.451 seconds clear of Collin Veijer. Barry Baltus completed the podium. The dry race covered 22 laps, with the lead changing from Veijer on lap one to Gonzalez on lap five. Filip Salac set the fastest lap at 1'34.666 on lap seven. Celestino Vietti recorded the best recovery, climbing nine places."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:14:39Z"
+}

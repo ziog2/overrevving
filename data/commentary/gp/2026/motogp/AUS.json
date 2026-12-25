@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "AUS",
+ "sessions": {
+  "sprint": {
+   "round": "AUS",
+   "version": 5,
+   "hash": "91bd2e6766f8",
+   "text": "Marc Marquez won the sprint from pole, beating Alex Marquez by a narrow margin. Alex Marquez was second and Fabio Di Giannantonio third after starting eighth. The thirteen-lap race was dry. Jorge Martin set the fastest lap, while Marco Bezzecchi recorded the best average pace. Fabio Quartararo rose from nineteenth to eleventh, the top recovery, and Raul Fernandez, Jorge Martin and Johann Zarco did not finish."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:07:17Z"
+}

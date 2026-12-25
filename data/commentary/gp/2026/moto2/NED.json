@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto2",
+ "gp": "NED",
+ "sessions": {
+  "race": {
+   "round": "NED",
+   "version": 5,
+   "hash": "816a514e3a01",
+   "text": "David Alonso claimed victory from pole, edging Manuel Gonzalez by 0.024 seconds. Gonzalez completed the podium ahead of Senna Agius. The dry race covered 22 laps, with Alonso also leading at the final lap. Manuel Gonzalez set the fastest lap, 1'36.088 on lap eight, and posted the best average pace. Luca Lunetta rose from 23 on the grid to 12, while Celestino Vietti did not finish."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-24T23:22:43Z"
+}
