@@ -27,6 +27,34 @@ body { padding-bottom: 40px; --series: var(--accent-red); }
 .layout > .panel + .panel, .charts-section > .layout { margin-top: 0; }
 @media (max-width: 900px) { .layout, .layout.two { grid-template-columns: 1fr; } }
 
+/* ---------- Grand Prix page: the whole screen, as on the motorcycle event pages ---------- */
+.event-page .hero, .event-page .page-wrapper { max-width: 3650px; padding-left: 24px; padding-right: 24px; }
+.ev-main, .ev-charts, .ev-tables, .ev-thirds { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.ev-tables, .ev-thirds, .ev-flow { margin-top: 20px; }
+/* Tables of different heights: columns that fill up one after the other */
+.ev-flow { columns: 420px; column-gap: 20px; }
+.ev-flow > * { break-inside: avoid; margin: 0 0 20px !important; }
+@media (min-width: 900px) { .ev-flow .rc-list { max-height: 520px; } }
+@media (min-width: 769px) { .event-page td.name > span:last-child { white-space: nowrap; } }
+.ev-main > *, .ev-charts > *, .ev-tables > *, .ev-thirds > * { min-width: 0; margin-top: 0 !important; }
+.ev-charts .chart-container, .ev-thirds .chart-container { padding: 16px; }
+.ev-picker { padding: 12px 16px; }
+.ev-picker-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 10px; }
+.ev-picker-head .chart-switch { margin-left: auto; }
+.ev-picker .chip-row, .ev-picker .legend { margin: 0; }
+.event-page .chart-box { height: 300px; }
+.ev-thirds .chart-box { height: 250px; }
+@media (min-width: 700px) {
+  .ev-tables { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+  .ev-thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .ev-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ev-charts > .wide, .ev-picker { grid-column: 1 / -1; }
+  .ev-charts .ev-thirds .chart-header { flex-wrap: nowrap; }
+}
+@media (min-width: 1200px) { .ev-main:not(.alone) { grid-template-columns: 450px minmax(0, 1fr); } }
+
 /* ---------- Panels & tables ---------- */
 .panel { background: var(--panel-bg); border-radius: 14px; border: 1px solid #2e2e34; overflow: hidden; }
 .panel-head {
@@ -69,6 +97,7 @@ body { padding-bottom: 40px; --series: var(--accent-red); }
 .chart-title { font-size: var(--fs-md); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #ccc; }
 .chart-hint { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 3px; text-transform: none; letter-spacing: 0; font-weight: 400; }
 .chart-box { position: relative; height: 320px; }
+.chart-box canvas { max-width: 100%; } /* before it is drawn a canvas is 300px wide */
 .chart-box.tall { height: 420px; }
 @media (max-width: 768px) { .chart-box { height: 260px; } .chart-box.tall { height: 340px; } }
 
@@ -103,7 +132,7 @@ body { padding-bottom: 40px; --series: var(--accent-red); }
 .tyre-tag { position: static; display: inline-flex; width: 16px; height: 16px; border-radius: 50%; font-size: 9px; vertical-align: middle; }
 .data-table td.name > .tyre-tag { display: inline-flex; margin-right: 6px; }
 .data-table .sub.pb { color: var(--accent-green); }
-.layout.two .data-table td, .layout.two .data-table th { padding-left: 8px; padding-right: 8px; }
+.event-page .data-table td, .event-page .data-table th { padding-left: 8px; padding-right: 8px; }
 .team-bar.small { height: 18px; }
 .data-table td.wrap { white-space: normal; font-size: var(--fs-xs); }
 /* Qualifying: where a part ends, and the time that counts */
@@ -129,7 +158,7 @@ body { padding-bottom: 40px; --series: var(--accent-red); }
   .phone-only { display: block !important; white-space: normal; }
   .data-table .fn, .data-table .opt { display: none; }
   .hero-nav { position: static; margin-top: 8px; }
-  .data-table td, .data-table th, .layout.two .data-table td, .layout.two .data-table th { padding: 7px 6px; }
+  .data-table td, .data-table th, .event-page .data-table td, .event-page .data-table th { padding: 7px 6px; }
   .data-table tr td.r, .data-table tr th.r { padding-left: 4px; }
   .chart-container { padding: 16px 12px; }
 }

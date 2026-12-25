@@ -151,7 +151,7 @@
   function lastName(code) { var d = (S.drivers || []).filter(function (x) { return x.code === code; })[0]; return d ? d.last : code; }
   function codeCell(s, n) { return '<td class="name"><span class="team-bar small" style="background:' + col(s, n) + '"></span><b>' + esc(drv(s, n).c) + '</b></td>'; }
   function nameCell(first, last, team, colour) {
-    return '<td class="name"><span class="team-bar" style="background:' + colour + '"></span><span><span class="fn">' + esc(first) + ' </span><b>' + esc(last) + '</b><span class="sub">' + esc(team) + '</span></span></td>';
+    return '<td class="name"><span class="team-bar" style="background:' + colour + '"></span><span><span class="fn" title="' + esc(first) + '">' + esc((first || '').charAt(0)) + '. </span><b>' + esc(last) + '</b><span class="sub">' + esc(team) + '</span></span></td>';
   }
   function table(head, rows) {
     return '<table class="data-table"><thead><tr>' + head.map(function (h) {
@@ -166,11 +166,11 @@
   function modeSwitch() {
     return '<div class="chart-switch"><button type="button" data-mode="favs">Favorites (★)</button><button type="button" data-mode="top5">Top 5</button></div>';
   }
-  function chartBox(id, title, hint, extra, tall, sw) {
-    return '<div class="chart-container"><div class="chart-header"><div><h3 class="chart-title">' + title + '</h3>' +
-      (hint ? '<div class="chart-hint">' + hint + '</div>' : '') + '</div><div class="chart-tools">' + (sw ? modeSwitch() : '') +
+  function chartBox(id, title, hint, cls) {
+    return '<div class="chart-container ' + (cls || '') + '"><div class="chart-header"><div><h3 class="chart-title">' + title + '</h3>' +
+      (hint ? '<div class="chart-hint">' + hint + '</div>' : '') + '</div><div class="chart-tools">' +
       '<button class="icon-btn" data-png="' + id + '" title="Download PNG">' + PNG_SVG + '<span>PNG</span></button></div></div>' +
-      (extra || '') + '<div class="chart-box' + (tall ? ' tall' : '') + '"><canvas id="' + id + '"></canvas></div></div>';
+      '<div class="chart-box"><canvas id="' + id + '"></canvas></div></div>';
   }
 
   // ---- Drivers in the charts: the favourites or the first five, then changed one by one with the chips
@@ -191,6 +191,16 @@
       b.title = g.length ? '' : 'Choose your favorites with the stars of the F1 season page';
       b.classList.toggle('active', !!g.length && g.slice().sort().join() === now && !(b.dataset.mode === 'favs' && MODE === 'top5' && group(s, 'top5').slice().sort().join() === now));
     });
+  }
+
+  function picker(s, race) {
+    return '<div class="panel ev-picker"><div class="ev-picker-head"><span class="chart-title">Drivers in the charts</span>' + (race ? bandLegend() : '') + modeSwitch() + '</div><div class="chip-row" id="lap-chips"></div></div>';
+  }
+  function renderPicker(s) {
+    $('lap-chips').innerHTML = order(s).map(function (n) {
+      return '<button class="chip' + (CHOSEN[SESSION].indexOf(n) >= 0 ? ' on' : '') + '" data-n="' + n + '"><i style="background:' + col(s, n) + '"></i>' + esc(drv(s, n).c) + '</button>';
+    }).join('') + '<span class="spacer"></span><button class="chip' + (HIDE_SLOW ? '' : ' on') + '" data-n="__slow" title="Out-laps, in-laps and laps over 107% of the best">Show slow laps</button>' +
+      '<button class="chip" data-n="__clear">Clear</button>';
   }
 
   // ---- Laps under safety car, virtual safety car or red flag, as bands behind the lines
@@ -229,56 +239,52 @@
       return;
     }
     var pace = race && (st.drivers || []).some(function (d) { return d.pace; }), mates = (st.teammates || []).length;
-    var sectors = s ? panel('sectors', 'Best sectors &amp; ideal lap', 'purple = fastest') : '';
+    var pens = race ? penaltyRows(s) : [], points = weekendPoints(), stints = (st.stints || []).length;
+    var runs = !race && !quali && new Set((st.stints || []).map(function (x) { return x.code; })).size >= 3;
     var matesPanel = mates ? panel('mates', 'Team-mates', race ? 'gap in average race pace' : 'gap in the last part both drove') : '';
-    var pens = race ? penaltyRows(s) : [];
-    var html = '<div class="kpis" id="kpis"></div>' + commentary();
-    var beside = pace ? panel('pace', 'Race pace', 'average of the clean laps') : sectors;
-    html += '<div class="layout' + (beside ? ' two' : ' one') + '"><div class="panel"><div class="panel-head"><span>Classification</span><span class="count" id="class-note"></span></div>' +
-      '<div class="table-scroll" id="classification"></div></div>' + (quali && matesPanel && beside ? '<div class="stack">' + beside + matesPanel + '</div>' : beside) + '</div>';
+    var pensPanel = pens.length ? panel('penalties', 'Penalties', 'given by the stewards') : '';
+    var strategy = '<div class="panel"><div class="panel-head"><span>Tyre ' + (race ? 'strategy' : 'runs') + '</span><span class="count">laps per stint</span></div>' +
+      '<div style="padding:14px" id="strategy"></div></div>';
+    // Classification on the left, charts on the right, then the tables across the whole page: as on the motorcycle pages
+    var html = '<div class="kpis" id="kpis"></div>' + commentary() + '<div class="ev-main' + (s ? '' : ' alone') + '"><div class="stack">' +
+      '<div class="panel"><div class="panel-head"><span>Classification</span><span class="count" id="class-note"></span></div><div class="table-scroll" id="classification"></div></div>' +
+      (points.length ? panel('points', 'Weekend points', 'Sprint + race') : race ? matesPanel : '') + '</div>';
     if (s) {
-      var strategy = '<div class="panel"><div class="panel-head"><span>Tyre ' + (race ? 'strategy' : 'runs') + '</span><span class="count">laps per stint</span></div>' +
-        '<div style="padding:14px" id="strategy"></div></div>';
-      var side = matesPanel + (pens.length ? panel('penalties', 'Penalties', 'given by the stewards') : '');
-      if (pace) html += '<div class="layout two">' + sectors + '<div class="stack">' + side + '</div></div>';
-      html += '<div class="charts-section">';
-      html += chartBox('chart-laps', 'Lap times', 'Pick the drivers to compare. Out-laps, in-laps and laps over 107% of the best are hidden unless you show them.',
-        '<div class="chip-row" id="lap-chips"></div>' + (race ? bandLegend() : ''), true, true);
-      if (race) {
-        html += chartBox('chart-pos', 'Positions lap by lap', 'Order at the end of every lap; the other drivers in grey', bandLegend(), true, true);
-        html += chartBox('chart-gap', 'Gap to the leader', 'Seconds behind the race leader at the end of each lap (capped at 60 s)', bandLegend(), true, true);
-        var tyres = (st.stints || []).length;
-        html += '<div class="layout two"><div class="stack">' + strategy + (tyres ? panel('tyres', 'Tyre compounds', 'clean laps of every driver') : '') + '</div>' +
-          '<div class="stack">' + panel('pits', 'Pit stops', 'pit-lane time', true) + (tyres ? panel('stints', 'Pace of every stint', 'average and change per lap', true) : '') + '</div></div>';
-      } else if (!quali) {
-        html += chartBox('chart-longrun', 'Long-run pace', 'Median lap of the longest run (5+ consecutive representative laps)', '', true);
-        html += (st.stints || []).length ? '<div class="layout two">' + strategy + panel('stints', 'Pace of every long run', 'average and change per lap', true) + '</div>' : strategy;
-      } else html += strategy;
-      html += chartBox('chart-speed', 'Top speed', 'Best speed-trap reading of each driver (km/h)', '', true);
-      if (s.weather && s.weather.series && s.weather.series.length) html += chartBox('chart-weather', 'Weather', 'Air and track temperature during the session (°C)', '', false);
-      html += '<div class="panel"><div class="panel-head"><span>Race control</span><div class="chart-switch"><button type="button" data-rc="key">Key messages</button><button type="button" data-rc="all">All ' + (s.rc || []).length + '</button></div></div><div class="rc-list" id="rc"></div></div>';
-      html += '</div>';
-    }
+      html += '<div class="ev-charts">' + picker(s, race);
+      if (race) html += chartBox('chart-pos', 'Positions lap by lap', 'The other drivers in grey') + chartBox('chart-gap', 'Gap to the leader', 'Seconds at the end of each lap (up to 60)');
+      if (pace) html += chartBox('chart-parts', 'Pace in the three parts of the race', 'Average of the clean laps against the winner') +
+        chartBox('chart-density', 'Lap times range &amp; density', 'Clean laps · white line = average · ± = consistency');
+      var thirds = '<div class="ev-thirds wide">' + [1, 2, 3].map(function (i) { return chartBox('chart-s' + i, 'Sector ' + i, 'Lap by lap, without slow laps'); }).join('') + '</div>';
+      html += chartBox('chart-laps', 'Lap times', 'Without out-laps, in-laps and laps over 107% of the best', 'wide') +
+        chartBox('chart-speed', 'Top speed', 'Thicker = more laps · dot = 1 lap · white mark = average of the 5 fastest', 'wide auto') + (race ? '' : thirds) + '</div></div>';
+      var sectors = panel('sectors', 'Best sectors, ideal lap &amp; top speed', 'purple = fastest');
+      html += '<div class="' + (race ? 'ev-flow' : 'ev-tables') + '">' + (race
+        ? (pace ? panel('pace', 'Race pace', 'average of the clean laps') : '') + sectors + strategy + (stints ? panel('tyres', 'Tyre compounds', 'clean laps of every driver') : '') +
+          panel('pits', 'Pit stops', 'time and places lost', true) + ((st.duels || []).length ? panel('duels', 'Undercut &amp; overcut', 'places won with the stop') : '') + (points.length ? matesPanel : '') + pensPanel +
+          (stints ? panel('stints', 'Pace of every stint', 'average and change per lap', true) : '')
+        : sectors + matesPanel + strategy + (runs ? panel('stints', 'Long runs', '5 or more laps at a steady pace') : '')) + '</div>';
+      if (race) html += thirds;
+      html += '<div class="ev-tables">' + (s.weather && s.weather.series && s.weather.series.length ? chartBox('chart-weather', 'Weather', 'Air and track temperature during the session (°C)') : '') +
+        '<div class="panel"><div class="panel-head"><span>Race control</span><div class="chart-switch"><button type="button" data-rc="key">Key messages</button><button type="button" data-rc="all">All ' + (s.rc || []).length + '</button></div></div><div class="rc-list" id="rc"></div></div></div>';
+    } else html += '</div>';
     // Same height while the new content comes in: the page does not jump during a live refresh
     $('session').style.minHeight = $('session').offsetHeight + 'px';
     $('session').innerHTML = html;
     renderKpis(s, race, quali);
     renderClassification(s, race, quali);
+    if (points.length) renderPoints(s, points);
     if (s) {
       choose(s);
       renderSectors(s);
       if (mates) renderMates(s, race);
       if (pace) renderPace(s);
       if (pens.length) $('penalties').innerHTML = table(['Driver', '>Lap', 'Penalty', 'Reason'], pens);
-      renderLapChart(s, race);
-      if (race) { renderPositions(s); renderGaps(s); renderPits(s); }
+      if (race) { renderPits(s); renderDuels(s); }
       renderStrategy(s, race);
-      if ((st.stints || []).length) renderStints(s, race);
-      if (!race && !quali) renderLongRuns(s);
-      renderSpeed(s);
+      if (race ? stints : runs) renderStints(s, race);
       renderWeather(s);
       renderRc(s);
-      markSwitch(s);
+      renderCharts(s);
     }
     $('session').style.minHeight = '';
     document.querySelectorAll('#session [data-png]').forEach(function (b) {
@@ -286,6 +292,39 @@
         F1.downloadChart(b.dataset.png, EV.race + ' ' + F1.SESSION_LABELS[SESSION] + ' ' + b.closest('.chart-container').querySelector('.chart-title').textContent);
       });
     });
+  }
+
+  // Everything that follows the drivers chosen
+  function renderCharts(s) {
+    var race = isRace(SESSION);
+    renderPicker(s);
+    renderLapChart(s, race);
+    if (race) { renderPositions(s); renderGaps(s); }
+    if ($('chart-parts')) { renderParts(s); renderDensity(s); }
+    renderSpeed(s, race);
+    renderSectorCharts(s, race);
+    markSwitch(s);
+  }
+
+  // ---- Points of the weekend: only when there is a Sprint too
+  function weekendPoints() {
+    var sum = {};
+    if (SESSION !== 'R' || !official('S').length || !official('R').length) return [];
+    [['S', 1], ['R', 2]].forEach(function (x) {
+      official(x[0]).forEach(function (row) {
+        var d = sum[row[2]] || (sum[row[2]] = [row[2], 0, 0, row[3]]);
+        d[x[1]] = +row[7] || 0;
+      });
+    });
+    return Object.keys(sum).map(function (k) { return sum[k]; }).filter(function (d) { return d[1] + d[2]; })
+      .sort(function (a, b) { return b[1] + b[2] - a[1] - a[2] || b[2] - a[2]; });
+  }
+  function renderPoints(s, rows) {
+    $('points').innerHTML = table(['#', 'Driver', '>Sprint', '>Race', '>Pts'], rows.map(function (d, i) {
+      var x = S.driverById[d[0]] || { first: '', last: d[0] };
+      return '<tr class="pos-' + (i + 1) + favCls(favId(d[0])) + '"><td>' + (i + 1) + '</td><td class="name"><span class="team-bar small" style="background:' + F1.teamColour(S, d[3]) + '"></span><span><span class="fn">' + esc(x.first.charAt(0)) + '. </span><b>' + esc(x.last) + '</b></span></td>' +
+        '<td class="r muted">' + (d[1] || '–') + '</td><td class="r muted">' + (d[2] || '–') + '</td><td class="r"><b>' + (d[1] + d[2]) + '</b></td></tr>';
+    }));
   }
 
   function commentary() {
@@ -414,22 +453,24 @@
   }
 
   function renderSectors(s) {
-    var rows = [], best = [null, null, null, null];
+    var rows = [], best = [null, null, null, null], fast = null;
     order(s).forEach(function (n) {
-      var b = [null, null, null], t = bestTime(s, n);
+      var b = [null, null, null], t = bestTime(s, n), v = null;
+      (s.laps[n] || []).forEach(function (l) { if (l[5] && (!v || l[5] > v)) v = l[5]; });
+      if (v && (!fast || v > fast)) fast = v;
       (s.laps[n] || []).forEach(function (l) { for (var i = 0; i < 3; i++) if (l[2 + i] && (!b[i] || l[2 + i] < b[i])) b[i] = l[2 + i]; });
       if (!(s.laps[n] || []).length) return;
       var ideal = b[0] && b[1] && b[2] ? +(b[0] + b[1] + b[2]).toFixed(3) : null;
       if (ideal && t && ideal > t) ideal = t;  // sector times are rounded one by one
-      rows.push({ n: n, b: b, ideal: ideal, best: t });
+      rows.push({ n: n, b: b, ideal: ideal, best: t, v: v });
       for (var i = 0; i < 3; i++) if (b[i] && (!best[i] || b[i] < best[i])) best[i] = b[i];
       if (ideal && (!best[3] || ideal < best[3])) best[3] = ideal;
     });
     rows.sort(function (a, b) { return (a.ideal || 9999) - (b.ideal || 9999); });
-    $('sectors').innerHTML = rows.length ? table(['Driver', '>S1', '>S2', '>S3', '>Ideal', '>Lost~'], rows.map(function (r) {
+    $('sectors').innerHTML = rows.length ? table(['Driver', '>S1', '>S2', '>S3', '>Ideal', '>Lost~', '>km/h~'], rows.map(function (r) {
       return '<tr class="' + favCls(favNum(s, r.n)) + '">' + codeCell(s, r.n) + r.b.map(function (v, i) { return '<td class="r' + (v && v === best[i] ? ' best' : '') + '">' + (v ? v.toFixed(3) : '–') + '</td>'; }).join('') +
         '<td class="r' + (r.ideal && r.ideal === best[3] ? ' best' : '') + '">' + lap(r.ideal) + '</td>' +
-        '<td class="r muted opt" title="Best lap − ideal lap">' + (r.ideal && r.best ? '+' + (r.best - r.ideal).toFixed(3) : '') + '</td></tr>';
+        '<td class="r muted opt" title="Best lap − ideal lap">' + (r.ideal && r.best ? '+' + (r.best - r.ideal).toFixed(3) : '') + '</td><td class="r opt' + (r.v && r.v === fast ? ' best' : '') + '">' + (r.v || '–') + '</td></tr>';
     })) : '<div class="empty">No sector times</div>';
   }
 
@@ -483,10 +524,10 @@
           '<td class="r' + (t.delta < 0 ? ' pb' : '') + '">' + (t.delta == null ? '–' : perLap(t.delta)) + '</td><td class="r">' + perLap(t.deg) + '</td></tr>';
       })) + '<div class="panel-note">vs own = seconds a lap against the average race pace of the same drivers (green = faster). Per lap = lap time gained (−) or lost (+) at every lap: the car also gets lighter, so the tyre loses more than this.</div>';
     }
-    var rows = st.stints.slice().sort(function (a, b) { return pos[a.code] - pos[b.code] || a.stint - b.stint; });
+    var rows = st.stints.slice().sort(race ? function (a, b) { return pos[a.code] - pos[b.code] || a.stint - b.stint; } : function (a, b) { return a.pace - b.pace; });
     $('stints').innerHTML = table(['Driver', 'Tyre', '>Laps', '>Average', '>Per lap'], rows.map(function (x, i) {
-      var n = numByCode(s, x.code), same = i && rows[i - 1].code === x.code;
-      return '<tr class="' + favCls(n && favNum(s, n)) + '">' + (same ? '<td></td>' : codeCell(s, n)) + '<td>' + tyreTag(x.tyre) + (x.age ? ' <span class="muted">used (' + x.age + ')</span>' : '') + '</td><td class="r muted">' + x.from + '–' + x.to + '</td><td class="r">' + lap(x.pace) + '</td><td class="r">' + perLap(x.deg) + '</td></tr>';
+      var n = numByCode(s, x.code), same = race && i && rows[i - 1].code === x.code;
+      return '<tr class="' + favCls(n && favNum(s, n)) + '">' + (same ? '<td></td>' : codeCell(s, n)) + '<td>' + tyreTag(x.tyre) + (x.age ? ' <span class="muted">used (' + x.age + ')</span>' : '') + '</td><td class="r muted">' + x.from + '–' + x.to + '</td><td class="r' + (!race && !i ? ' best' : '') + '">' + lap(x.pace) + '</td><td class="r">' + perLap(x.deg) + '</td></tr>';
     }));
   }
 
@@ -521,11 +562,6 @@
           itemSort: function (a, b) { return a.parsed.y - b.parsed.y; } } },
         scales: { x: { title: { display: true, text: 'Lap' } }, y: { ticks: { callback: function (v) { return lap(v); } } } } }
     });
-    var chips = order(s).map(function (n) {
-      return '<button class="chip' + (chosen.indexOf(n) >= 0 ? ' on' : '') + '" data-n="' + n + '"><i style="background:' + col(s, n) + '"></i>' + esc(drv(s, n).c) + '</button>';
-    }).join('');
-    $('lap-chips').innerHTML = chips + '<span class="spacer"></span><button class="chip' + (HIDE_SLOW ? '' : ' on') + '" data-n="__slow">Show slow laps</button>' +
-      '<button class="chip" data-n="__clear">Clear</button>';
   }
 
   function renderPositions(s) {
@@ -595,60 +631,116 @@
   }
 
   function renderPits(s) {
-    var rows = [], red = {}, stopped = 0;
-    (stats().redStops || []).forEach(function (x) { red[x[0] + '-' + x[1]] = 1; });
-    Object.keys(s.pits || {}).forEach(function (n) {
-      (s.pits[n] || []).forEach(function (p) { if (red[n + '-' + p[0]]) stopped++; else if (p[1]) rows.push({ n: n, p: p }); });
-    });
-    rows.sort(function (a, b) { return a.p[1] - b.p[1]; });
-    var note = stopped ? '<div class="panel-note">The ' + stopped + ' cars that waited in the pit lane under the red flag are not counted.</div>' : '';
-    $('pits').innerHTML = rows.length ? table(['#', 'Driver', '>Lap', '>Pit lane', '>Stationary', 'Tyres'], rows.map(function (r, i) {
-      return '<tr class="' + favCls(favNum(s, r.n)) + '"><td>' + (i + 1) + '</td>' + codeCell(s, r.n) + '<td class="r">' + r.p[0] + '</td><td class="r' + (i === 0 ? ' best' : '') + '">' + r.p[1].toFixed(1) + ' s</td>' +
-        '<td class="r muted">' + (r.p[2] ? r.p[2].toFixed(1) + ' s' : '–') + '</td><td>' + tyreTag(compoundAt(s, r.n, r.p[0] + 1)) + '</td></tr>';
-    })) + note : '<div class="empty">No pit stops</div>' + note;
+    var st = stats(), rows = (st.pits || []).slice().sort(function (a, b) { return a.lane - b.lane; }), stopped = (st.redStops || []).length;
+    var note = '<div class="panel-note">Lost = seconds given away against the driver\'s own pace around the stop (– under safety car or when the weather changed). Places = lap before the stop and lap after it.' +
+      (stopped ? ' The ' + stopped + ' cars that waited in the pit lane under the red flag are not counted.' : '') + '</div>';
+    var least = Math.min.apply(null, rows.map(function (p) { return p.cost == null ? 1e9 : p.cost; }));
+    $('pits').innerHTML = rows.length ? table(['Driver', '>Lap', '', '>Pit lane', '>Stop~', '>Lost', '>Places'], rows.map(function (p, i) {
+      var n = numByCode(s, p.code);
+      return '<tr class="' + favCls(favNum(s, n)) + '">' + codeCell(s, n) + '<td class="r muted">' + p.lap + '</td><td>' + tyreTag(p.tyre) + '</td><td class="r' + (i ? '' : ' best') + '">' + p.lane.toFixed(1) + '</td>' +
+        '<td class="r muted opt">' + (p.still ? p.still.toFixed(1) : '–') + '</td><td class="r' + (p.cost === least ? ' best' : '') + '">' + (p.neutral ? '<span class="muted">SC</span>' : p.cost == null ? '<span class="muted">–</span>' : p.cost.toFixed(1)) + '</td>' +
+        '<td class="r muted">' + (p.before && p.after ? 'P' + p.before + ' → P' + p.after : '–') + '</td></tr>';
+    })) + note : '<div class="empty">No pit stops</div>' + (stopped ? note : '');
   }
-
-  function median(a) { var b = a.slice().sort(function (x, y) { return x - y; }), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; }
-
-  function renderLongRuns(s) {
-    var best = sessionBest(s), out = [];
-    order(s).forEach(function (n) {
-      var top = null;
-      (s.stints[n] || []).forEach(function (st) {
-        var laps = (s.laps[n] || []).filter(function (l) { return l[0] > st[1] && l[0] < st[2] && lapIsRepresentative(s, n, l, best * 1.12); });
-        if (laps.length < 5) return;
-        var times = laps.map(function (l) { return l[1]; }), med = median(times);
-        times = times.filter(function (t) { return t < med * 1.025; });
-        if (times.length < 5) return;
-        if (!top || times.length > top.laps) top = { med: median(times), laps: times.length, c: COMPOUND[st[3]] || 'U' };
-      });
-      if (top) out.push({ n: n, v: top });
-    });
-    out.sort(function (a, b) { return a.v.med - b.v.med; });
-    if (!out.length) { $('chart-longrun').parentNode.innerHTML = '<div class="empty">No long runs in this session</div>'; return; }
-    F1.chart('chart-longrun', {
-      type: 'bar',
-      data: { labels: out.map(function (o) { return drv(s, o.n).c + ' (' + o.v.c + ', ' + o.v.laps + ' laps)'; }),
-        datasets: [{ data: out.map(function (o) { return +o.v.med.toFixed(3); }), backgroundColor: out.map(function (o) { return col(s, o.n); }),
-          borderColor: out.map(function (o) { return COMPOUND_COL[o.v.c]; }), borderWidth: { right: 4 }, borderSkipped: false, borderRadius: 3 }] },
-      options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false },
-        tooltip: { callbacks: { label: function (c) { return lap(c.parsed.x) + '  (' + F1.delta(c.parsed.x - out[0].v.med) + ')'; } } } },
-        scales: { x: { min: Math.floor(out[0].v.med - 0.5), ticks: { callback: function (v) { return lap(v); } } }, y: { ticks: { autoSkip: false } } } }
-    });
-  }
-
-  function renderSpeed(s) {
-    var rows = order(s).map(function (n) {
-      var v = null; (s.laps[n] || []).forEach(function (l) { if (l[5] && (!v || l[5] > v)) v = l[5]; });
-      return { n: n, v: v };
-    }).filter(function (r) { return r.v; }).sort(function (a, b) { return b.v - a.v; });
+  function renderDuels(s) {
+    var st = stats(), rows = st.duels || [];
     if (!rows.length) return;
-    F1.chart('chart-speed', {
+    $('duels').innerHTML = table(['Driver', 'How', 'On', '>Laps', '>Gap'], rows.map(function (d) {
+      return '<tr class="' + favCls(favNum(s, numByCode(s, d.a))) + '">' + codeCell(s, numByCode(s, d.a)) + '<td>' + d.type + '</td>' + codeCell(s, numByCode(s, d.b)) +
+        '<td class="r muted">' + d.lapA + ' / ' + d.lapB + '</td><td class="r">−' + d.from.toFixed(1) + ' → <span class="pb">+' + d.to.toFixed(1) + '</span></td></tr>';
+    })) + '<div class="panel-note">Undercut = stopped before the rival and came out ahead; overcut = stopped later. ' + rows.length + ' of ' + st.duelsTried +
+      ' duels between drivers less than 3.5 s apart. Laps = own stop / rival\'s stop.</div>';
+  }
+
+  // ---- Pace in the three parts, against the winner (or the fastest, where the winner has no clean laps)
+  function renderParts(s) {
+    var st = stats(), by = {}, ends = [1].concat(st.parts);
+    st.drivers.forEach(function (d) { by[d.num] = d.parts; });
+    var base = st.parts.map(function (e, k) {
+      return st.drivers[0].parts[k] || Math.min.apply(null, st.drivers.map(function (d) { return d.parts[k] || 1e9; }));
+    });
+    var nums = CHOSEN[SESSION].filter(function (n) { return by[n]; });
+    var dash = F1.dashForTeammates(nums, function (n) { return drv(s, n).t; });
+    F1.chart('chart-parts', {
       type: 'bar',
-      data: { labels: rows.map(function (r) { return drv(s, r.n).c; }),
-        datasets: [{ data: rows.map(function (r) { return r.v; }), backgroundColor: rows.map(function (r) { return col(s, r.n); }), borderRadius: 3 }] },
-      options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false } },
-        scales: { x: { min: Math.floor((rows[rows.length - 1].v - 5) / 5) * 5 }, y: { ticks: { autoSkip: false } } } }
+      data: { labels: st.parts.map(function (e, k) { return [(k + 1) + '/3 race', 'Laps ' + (ends[k] + 1) + '–' + e]; }), datasets: nums.map(function (n, i) {
+        return { label: drv(s, n).c, data: by[n].map(function (v, k) { return v && base[k] < 1e9 ? +(v - base[k]).toFixed(3) : null; }), minBarLength: 2,
+          backgroundColor: col(s, n) + (dash[i].length ? '55' : 'cc'), borderColor: col(s, n), borderWidth: 1.5, borderRadius: 3 };
+      }) },
+      options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'top' },
+        tooltip: { callbacks: { label: function (c) { return c.dataset.label + '  ' + F1.delta(c.parsed.y) + ' s a lap'; } } } },
+        scales: { x: { grid: { display: false } }, y: { ticks: { callback: function (v) { return (v > 0 ? '+' : '') + v.toFixed(1) + ' s'; } } } } }
+    });
+  }
+
+  // ---- The laps used for the pace, as in build_f1_event_stats.py: no first lap, pit laps or neutralised laps
+  function cleanLaps(s, n) {
+    var slow = {};
+    (stats().neutral || []).forEach(function (b) { for (var i = b[1]; i <= b[2]; i++) slow[i] = 1; });
+    var ls = (s.laps[n] || []).filter(function (l) { return l[0] > 1 && !slow[l[0]] && lapIsRepresentative(s, n, l); });
+    var t = ls.map(function (l) { return l[1]; }).sort(function (a, b) { return a - b; }), m = t.length >> 1;
+    var mid = t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2;
+    return ls.filter(function (l) { return l[1] <= mid * 1.07; });
+  }
+  function renderDensity(s) {
+    var st = stats(), info = {};
+    st.drivers.forEach(function (d) { info[d.num] = d; });
+    var dash = F1.dashForTeammates(CHOSEN[SESSION], function (n) { return drv(s, n).t; });
+    var rows = CHOSEN[SESSION].map(function (n, i) {
+      var ls = cleanLaps(s, n), t = ls.map(function (l) { return l[1]; });
+      return { n: n, color: col(s, n), borderDash: dash[i], laps: t.map(function (v) { return { time: v }; }), fastest: Math.min.apply(null, t), slowest: Math.max.apply(null, t),
+        avg: t.reduce(function (a, b) { return a + b; }, 0) / t.length, info: info[n] || {} };
+    }).filter(function (r) { return r.laps.length >= 3; });
+    F1.chart('chart-density', {
+      type: 'bar', plugins: [{ id: 'rows', beforeInit: function (c) { c.densityRidersData = rows; c.formatLap = lap; } }, densityTicksPlugin],
+      data: { labels: rows.map(function (r) { return [drv(s, r.n).c, r.info.std ? '± ' + r.info.std.toFixed(2) : '']; }),
+        datasets: [{ data: rows.map(function (r) { return [r.fastest, r.slowest]; }), backgroundColor: rows.map(function (r) { return r.color + '33'; }), borderRadius: 4, barPercentage: 0.65, maxBarThickness: 130 }] },
+      options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) {
+        var r = rows[c.dataIndex];
+        return ['Average ' + lap(r.avg), 'Fastest ' + lap(r.fastest), 'Slowest ' + lap(r.slowest), r.laps.length + ' clean laps'];
+      } } } },
+        scales: { x: { grid: { display: false } }, y: { reverse: true, min: Math.floor(Math.min.apply(null, rows.map(function (r) { return r.fastest; })) - 0.4), max: Math.ceil(Math.max.apply(null, rows.map(function (r) { return r.slowest; })) + 0.4), ticks: { callback: function (v) { return lap(v); } } } } }
+    });
+  }
+
+  function renderSpeed(s, race) {
+    var rows = CHOSEN[SESSION].map(function (n) {
+      // Lap 1 of a race left out: the trap comes right after the standing start
+      var v = (s.laps[n] || []).filter(function (l) { return l[5] && !(race && l[0] === 1); }).map(function (l) { return l[5]; }).sort(function (a, b) { return b - a; });
+      v = v.filter(function (x) { return x >= v[0] * 0.85; });
+      if (!v.length) return null;
+      var top = v.slice(0, 5);
+      return { n: n, color: col(s, n), speeds: v, readings: v.length, maxSpeed: v[0], minSpeed: v[v.length - 1], tow: {}, density: speedDensity(v),
+        avgSpeed: top.reduce(function (a, b) { return a + b; }, 0) / top.length };
+    }).filter(Boolean).sort(function (a, b) { return b.maxSpeed - a.maxSpeed || b.avgSpeed - a.avgSpeed; });
+    var box = $('chart-speed').parentNode, narrow = window.innerWidth <= 768;
+    box.style.height = Math.max(130, rows.length * 34 + 50) + 'px';
+    F1.chart('chart-speed', {
+      type: 'bar', plugins: [{ id: 'rows', beforeInit: function (c) { c.customSpeedItems = rows; c.customSpeedNarrow = narrow; } }, speedShapePlugin, speedRangeLabelsPlugin],
+      data: { labels: rows.map(function (r) { return drv(s, r.n).c; }), datasets: [{ data: rows.map(function (r) { return [r.minSpeed === r.maxSpeed ? r.minSpeed - 0.3 : r.minSpeed, r.maxSpeed]; }), backgroundColor: 'transparent', barThickness: 26 }] },
+      options: { indexAxis: 'y', maintainAspectRatio: false, layout: { padding: { right: narrow ? 92 : 148 } }, plugins: { legend: { display: false },
+        tooltip: { callbacks: { label: function (c) { var r = rows[c.dataIndex]; return ['Top speed ' + r.maxSpeed + ' km/h', 'Average of the ' + Math.min(5, r.readings) + ' fastest ' + r.avgSpeed.toFixed(1) + ' km/h', r.readings + ' laps']; } } } },
+        scales: { x: rows.length ? { min: Math.floor((Math.min.apply(null, rows.map(function (r) { return r.minSpeed; })) - 3) / 5) * 5, max: Math.ceil((rows[0].maxSpeed + 3) / 5) * 5 } : {}, y: { grid: { display: false }, ticks: { autoSkip: false } } } }
+    });
+  }
+
+  function renderSectorCharts(s, race) {
+    var nums = CHOSEN[SESSION], labels = lapLabels(s, nums), best = sessionBest(s), dash = F1.dashForTeammates(nums, function (n) { return drv(s, n).t; }), use = {};
+    nums.forEach(function (n) {
+      use[n] = {};
+      (race ? cleanLaps(s, n) : (s.laps[n] || []).filter(function (l) { return lapIsRepresentative(s, n, l, best * 1.07); })).forEach(function (l) { use[n][l[0]] = l; });
+    });
+    [1, 2, 3].forEach(function (k) {
+      F1.chart('chart-s' + k, {
+        type: 'line', plugins: race ? [bands(0)] : [],
+        data: { labels: labels, datasets: nums.map(function (n, i) {
+          return { label: drv(s, n).c, data: labels.map(function (x) { var l = use[n][x]; return (l && l[1 + k]) || null; }), borderColor: col(s, n), backgroundColor: col(s, n),
+            borderDash: dash[i], borderWidth: 1.5, pointRadius: race ? 0 : 2.5, pointHoverRadius: 4, spanGaps: race, tension: 0.1 };
+        }) },
+        options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'top' },
+          tooltip: { itemSort: function (a, b) { return a.parsed.y - b.parsed.y; }, callbacks: { label: function (c) { return c.dataset.label + '  ' + c.parsed.y.toFixed(3); } } } },
+          scales: { x: { title: { display: true, text: 'Lap' } }, y: { ticks: { callback: function (v) { return v.toFixed(1); } } } } }
+      });
     });
   }
 
@@ -715,9 +807,7 @@
       if (b) b.click();
     }, { passive: true });
     function redraw(s) {
-      renderLapChart(s, isRace(SESSION));
-      if (isRace(SESSION)) { renderPositions(s); renderGaps(s); }
-      markSwitch(s);
+      renderCharts(s);
     }
     $('session').addEventListener('click', function (e) {
       var s = sessData(SESSION), b = e.target.closest('[data-mode], [data-rc], #lap-chips .chip');
