@@ -123,7 +123,16 @@
 
   function toggle(id, on) {
     var el = document.querySelector('[data-chart="' + id + '"]');
-    if (el) el.style.display = on ? '' : 'none';
+    if (!el) return;
+    el.style.display = on ? '' : 'none';
+    pairUp(el);
+  }
+
+  // Two panels side by side; when one has no data and is hidden, the other takes the row. Called at
+  // every change: a panel hidden while the numbers load must not leave its neighbour on its own.
+  function pairUp(el) {
+    var p = el.closest('.chart-pair');
+    if (p) p.classList.toggle('single', Array.prototype.some.call(p.children, function (x) { return x.style.display === 'none'; }));
   }
 
   // ---------------- chart configurations ----------------
@@ -274,10 +283,6 @@
       if (el) el.textContent = (!top ? 'Favorite riders' : 'Top ' + TOP + ' of the championship' + (favs ? '' : ' · tap ★ in the standings to choose your riders')) + what;
     });
     if (stats && !(stats.teams || []).length) toggle('teams', false);
-    // Panels without data are hidden (past off-road seasons have no teams): the other one takes the row
-    document.querySelectorAll('.chart-pair').forEach(function (p) {
-      p.classList.toggle('single', Array.prototype.some.call(p.children, function (x) { return x.style.display === 'none'; }));
-    });
     if (stats) {
       // Room for every rider of the bar chart
       var gb = document.querySelector('[data-chart="gained"] .chart-box');
@@ -329,7 +334,9 @@
   function renderTeammates() {
     var el = document.getElementById('teammates');
     var list = (stats && stats.teammates) || [];
-    document.getElementById('teammates-panel').style.display = list.length ? '' : 'none';
+    var panel = document.getElementById('teammates-panel');
+    panel.style.display = list.length ? '' : 'none';
+    pairUp(panel);
     var cell = function (p) {
       return '<td class="r"><span class="' + (p[0] > p[1] ? 'pb' : '') + '">' + p[0] + '</span><span class="muted"> – </span><span class="' +
         (p[1] > p[0] ? 'pb' : '') + '">' + p[1] + '</span></td>';
