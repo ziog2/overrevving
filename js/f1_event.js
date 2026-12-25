@@ -3,7 +3,8 @@
   'use strict';
   var esc = F1.esc, lap = F1.lap;
   var YEAR, ROUND, S, R = null, EV, SESSION = null, CHOSEN = {}, HIDE_SLOW = true;
-  var ST = null, AI = null;            // computed numbers (data/f1/stats) and AI commentary of the round
+  var ST = null, AI = null, FC = null; // computed numbers (data/f1/stats), AI commentary and forecast of the round
+  var FORECAST = 'FORECAST', STAGE = {};  // tab of the forecast, and the moment chosen for each race
   var MODE = null, RC = 'key', DRAWN;  // chart drivers (favs | top5), race control filter, data on the page
   var COMPOUND = { SOFT: 'S', MEDIUM: 'M', HARD: 'H', INTERMEDIATE: 'I', WET: 'W' };
   var COMPOUND_COL = { S: '#e8002d', M: '#ffd12e', H: '#f0f0ec', I: '#43b02a', W: '#0067ad', U: '#777777' };
@@ -56,7 +57,7 @@
   function renderSessionBar() {
     var now = Date.now();
     var codes = Object.keys(EV.sessions);
-    $('session-bar').innerHTML = codes.map(function (c) {
+    $('session-bar').innerHTML = (FC ? '<button class="toggle-btn' + (SESSION === FORECAST ? ' active' : '') + '" data-s="' + FORECAST + '">Forecast<small>' + (FC.targets.S ? 'Sprint &amp; race' : 'Race') + '</small></button>' : '') + codes.map(function (c) {
       var running = Date.parse(EV.sessions[c]) <= now && now < Date.parse(EV.sessions[c]) + F1.SESSION_MINUTES[c] * 6e4;
       return '<button class="toggle-btn' + (c === SESSION ? ' active' : '') + '" data-s="' + c + '">' + F1.SESSION_SHORT[c] +
         (running ? ' <span class="badge" style="padding:0 4px">LIVE</span>' : '') +
@@ -69,8 +70,9 @@
     return !!(r[code] && r[code].length);
   }
 
+  function tabs() { return (FC ? [FORECAST] : []).concat(Object.keys(EV.sessions)); }
   function defaultSession() {
-    var codes = Object.keys(EV.sessions), pick = codes[0];
+    var codes = Object.keys(EV.sessions), pick = tabs()[0];
     codes.forEach(function (c) { if (sessData(c) || hasJolpica(c)) pick = c; });
     return pick;
   }
@@ -230,6 +232,7 @@
 
   // ------------------------------------------------------------- render --
   function renderSession() {
+    if (SESSION === FORECAST) { renderForecast(); return; }
     var s = sessData(SESSION), race = isRace(SESSION), quali = isQuali(SESSION), st = stats();
     var start = EV.sessions[SESSION];
     if (!s && !hasJolpica(SESSION)) {
@@ -304,6 +307,39 @@
     renderSpeed(s, race);
     renderSectorCharts(s, race);
     markSwitch(s);
+  }
+
+  // ---- Forecast (data/forecast/f1, .github/scripts/build_f1_forecast.py explains the method)
+  function pct(v) { return v < 0.005 ? '–' : Math.round(v * 100) + '%'; }
+  function renderForecast() {
+    var byCode = {};
+    S.drivers.forEach(function (d) { byCode[d.code] = d; });
+    function block(t) {
+      var target = FC.targets[t], list = target.stages, real = target.actual;
+      var st = list.filter(function (x) { return x.after === STAGE[t]; })[0] || list[list.length - 1];
+      var has = function (k) { return st.drivers.some(function (d) { return d[k] != null; }); }, grid = has('grid'), runs = has('long');
+      var gap = function (v) { return v == null ? '–' : (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2) + '%'; };
+      var rows = st.drivers.map(function (d) {
+        var x = byCode[d.code] || { first: '', last: d.code }, team = S.teamById[d.team] || {}, out = '';
+        if (real) out = '<td class="r">' + (real[d.code] ? '<b>P' + real[d.code] + '</b>' : '<span class="muted">' + (d.code in real ? 'Out' : '–') + '</span>') + '</td>';
+        return '<tr class="pos-' + d.pos + favCls(x.id && favId(x.id)) + '"><td>' + d.pos + '</td>' + nameCell(x.first, x.last, team.name, F1.teamColour(S, d.team)) +
+          '<td class="r muted opt">' + gap(d.form) + '</td>' + (runs ? '<td class="r muted opt">' + gap(d.long) + '</td>' : '') + (grid ? '<td class="r">' + (d.grid || '–') + '</td>' : '') +
+          '<td class="r">' + pct(d.win) + '</td><td class="r">' + pct(d.podium) + '</td><td class="r opt">' + pct(d.top10) + '</td>' + out + '</tr>';
+      });
+      var e = st.error, u = st.usual, note = [];
+      if (target.wet) note.push('It rained in this race: the forecast is for the dry.');
+      if (e) note.push('Here: average error <b>' + e.places.toFixed(1) + ' places</b>, ' + Math.round(e.within3 * 100) + '% of the drivers who finished within 3 places.');
+      if (u) note.push('Usual error at this point, in the ' + u.races + ' ' + (t === 'S' ? 'Sprints' : 'races') + ' before: <b>' + u.places.toFixed(1) + ' places</b>, ' + Math.round(u.within3 * 100) + '% within 3.');
+      return '<div class="panel"><div class="panel-head"><span>' + F1.SESSION_LABELS[t] + ' forecast</span><div class="chart-switch">' + list.map(function (x) {
+        return '<button type="button" data-race="' + t + '" data-stage="' + x.after + '"' + (x === st ? ' class="active"' : '') + ' title="What was known ' + (x.after ? 'after ' + F1.SESSION_LABELS[x.after] : 'before the weekend') + '">' + (x.after ? F1.SESSION_SHORT[x.after] : 'Before') + '</button>';
+      }).join('') + '</div></div><div class="table-scroll">' + table(['#', 'Driver', '>Form~'].concat(runs ? ['>Long runs~'] : [], grid ? ['>Quali'] : [], ['>Win', '>Podium', '>Top 10~'], real ? ['>Result'] : []), rows) + '</div>' +
+        '<div class="table-note">' + note.join('<br>') + '</div></div>';
+    }
+    var wet = FC.wet.map(function (c) { return F1.SESSION_LABELS[c]; });
+    $('session').innerHTML = '<div class="ev-tables ev-forecast">' + ['S', 'R'].filter(function (t) { return FC.targets[t]; }).map(block).join('') +
+      '<div class="panel"><div class="panel-head"><span>How it works</span></div><div class="table-note">The place comes from the race pace of driver and car in the last races (<b>Form</b>, gap to the best), the best laps and the <b>long runs</b> of practice (against the field) and, once it is done, qualifying. ' +
+      'The weight of each one is learned from the races before, and the chances from the errors and the retirements there.<br><br>Every forecast only uses what was known at that moment. Grid penalties, safety cars and rain are not foreseen' +
+      (wet.length ? '; wet sessions are left out (here: ' + wet.join(', ') + ')' : '') + '. Tyres and stops are not forecast: guessing them from the past did no better than always giving the same answer.<br><br><a href="f1_habits.html?year=' + YEAR + '">How drivers and teams race →</a></div></div></div>';
   }
 
   // ---- Points of the weekend: only when there is a Sprint too
@@ -801,7 +837,7 @@
       var dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;
       touch = null;
       if (Math.abs(dx) < 70 || Math.abs(dx) < 2 * Math.abs(dy)) return;
-      var codes = Object.keys(EV.sessions), i = codes.indexOf(SESSION) + (dx < 0 ? 1 : -1);
+      var codes = tabs(), i = codes.indexOf(SESSION) + (dx < 0 ? 1 : -1);
       if (i < 0 || i >= codes.length) return;
       var b = $('session-bar').querySelector('[data-s="' + codes[i] + '"]');
       if (b) b.click();
@@ -810,6 +846,8 @@
       renderCharts(s);
     }
     $('session').addEventListener('click', function (e) {
+      var stage = e.target.closest('[data-stage]');
+      if (stage) { STAGE[stage.dataset.race] = stage.dataset.stage; renderForecast(); return; }
       var s = sessData(SESSION), b = e.target.closest('[data-mode], [data-rc], #lap-chips .chip');
       if (!b || !s) return;
       if (b.dataset.rc) { RC = b.dataset.rc; renderRc(s); return; }
@@ -840,23 +878,23 @@
   function load(first) {
     var none = function () { return null; };
     var file = String(ROUND).padStart(2, '0') + '.json';
-    return Promise.all([F1.loadSeason(YEAR), F1.loadRound(YEAR, ROUND).catch(none), F1.getJson('data/f1/stats/' + YEAR + '/' + file).catch(none), loadCommentary().catch(none)]).then(function (res) {
+    return Promise.all([F1.loadSeason(YEAR), F1.loadRound(YEAR, ROUND).catch(none), F1.getJson('data/f1/stats/' + YEAR + '/' + file).catch(none), loadCommentary().catch(none), F1.getJson('data/forecast/f1/' + YEAR + '/' + file).catch(none)]).then(function (res) {
       S = res[0];
       EV = S.rounds.filter(function (r) { return r.round === ROUND; })[0];
       if (!EV) throw new Error('Round not found');
       if (!first && !res[1] && R) return;  // the network failed: keep what is on the page
       // A refresh redraws the session only when its data changed
-      var data = JSON.stringify([res[1] && res[1].sessions, S.results[String(ROUND)], res[2], res[3]], function (k, v) { return k === 'fetched' ? undefined : v; });
+      var data = JSON.stringify([res[1] && res[1].sessions, S.results[String(ROUND)], res[2], res[3], res[4]], function (k, v) { return k === 'fetched' ? undefined : v; });
       var same = data === DRAWN;
       DRAWN = data;
-      if (!same) { R = res[1]; ST = res[2]; AI = res[3]; normalise(); }
+      if (!same) { R = res[1]; ST = res[2]; AI = res[3]; FC = res[4]; normalise(); }
       if (first) {
         var want = qs('session');
-        SESSION = want && EV.sessions[want] ? want : defaultSession();
+        SESSION = want && tabs().indexOf(want) >= 0 ? want : defaultSession();
       }
       renderHeader();
       renderSessionBar();
-      if (!same || (!sessData(SESSION) && !hasJolpica(SESSION))) renderSession();
+      if (!same || (SESSION !== FORECAST && !sessData(SESSION) && !hasJolpica(SESSION))) renderSession();
     });
   }
 

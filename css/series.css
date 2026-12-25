@@ -162,3 +162,10 @@ body { padding-bottom: 40px; --series: var(--accent-red); }
   .data-table tr td.r, .data-table tr th.r { padding-left: 4px; }
   .chart-container { padding: 16px 12px; }
 }
+
+/* Forecast tab of the GP pages */
+.ev-forecast .panel-head { flex-wrap: wrap; gap: 8px; }
+.ev-forecast .chart-switch { flex-wrap: wrap; }
+.ev-forecast .table-note { font-size: var(--fs-sm); line-height: 1.55; color: var(--text-sub); border-bottom: 0; }
+.ev-forecast .table-note b { color: var(--text-main); }
+.ev-forecast .table-note a { color: var(--accent-red); }

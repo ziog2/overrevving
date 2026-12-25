@@ -1,0 +1,13 @@
+Metric_A,Metric_B,Correlation,Same_Pace_Correlation,Drivers,Solid
+passed,pace,0.78,,28,1
+speed,pace,-0.72,,28,1
+steady,pace,0.67,,28,1
+out,pace,0.64,,27,1
+late,pace,-0.5,,28,1
+speed,out,-0.72,-0.48,27,0
+passed,speed,-0.69,-0.3,28,0
+passed,out,0.65,0.31,27,0
+passed,late,-0.59,-0.36,28,0
+start,late,-0.39,-0.4,28,0
+race_quali,steady,0.39,0.3,28,0
+start,steady,-0.16,-0.31,28,0
