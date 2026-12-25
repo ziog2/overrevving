@@ -833,3 +833,44 @@ main { max-width: 3650px;
 .sp-header { background: #2980b9; color: #fff; }
 .race1-header, .race2-header { background: #c0392b; color: #fff; }
 .spr-header { background: #d35400; color: #fff; }
+
+/* ---------- Forecast tab (js/event_forecast.js) ---------- */
+.st-cards:has([data-session="forecast"]) { grid-template-columns: minmax(0, 1fr); }
+.fc-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 14px; align-items: start; }
+@media (min-width: 1000px) { .fc-body { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fc-block { min-width: 0; }
+.fc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: var(--fs-base); color: var(--text-strong); }
+.fc-head .fp1-toggle-group { flex-wrap: wrap; }
+.fc-table { table-layout: auto; width: 100%; }
+.fc-table th, .fc-table td { text-align: center; }
+.fc-table thead th, .fc-table tbody td { padding-left: 6px; padding-right: 6px; }
+.fc-table thead th { letter-spacing: 0.03em; }
+.fc-table th:nth-child(3), .fc-table td:nth-child(3) { text-align: left; }
+.fc-table td.time-cell { text-align: right; }
+.fc-table thead th:last-child { text-align: center; }
+.fc-podium, .fc-grid, .fc-real { font-size: var(--fs-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fc-grid.up { color: var(--accent-green); }
+.fc-grid.down { color: #e57368; }
+.fc-real { color: var(--text-strong); }
+.fc-real .tyres { margin-left: 5px; }
+.fc-note { margin-top: 10px; font-size: var(--fs-sm); color: var(--text-sub); }
+.fc-note b { color: var(--text-main); }
+.fc-more { display: block; width: 100%; padding: 9px; background: rgba(255, 255, 255, 0.04); border: none; color: var(--text-main); font: 600 var(--fs-sm) var(--font-body); cursor: pointer; }
+.fc-how { grid-column: 1 / -1; font-size: var(--fs-sm); color: var(--text-sub); line-height: 1.55; }
+.fc-how summary { cursor: pointer; color: var(--text-main); font-weight: 600; }
+.fc-how p { margin-top: 6px; }
+.fc-how a { color: var(--accent-red); }
+.tyres { display: inline-flex; gap: 2px; vertical-align: middle; }
+.tyre { width: 16px; height: 16px; border-radius: 50%; border: 2px solid; font: 700 8px/12px var(--font-body); text-align: center; }
+.tyre-S { border-color: #ffd600; color: #ffd600; }
+.tyre-M { border-color: #fff; color: #fff; }
+.tyre-H { border-color: #00b0ff; color: #00b0ff; }
+.tyre-W, .tyre-I { border-color: #2ecc71; color: #2ecc71; }
+@media (max-width: 480px) {
+  .fc-body { padding: 10px 6px; }
+  .fc-table thead th, .fc-table tbody td { padding-left: 2px; padding-right: 2px; }
+  .fc-table thead th { font-size: 9px; letter-spacing: 0; text-transform: none; }
+  .fc-table thead th.star-col { width: 22px; }
+  .fc-table thead th:nth-child(2) { width: 20px; }
+  .fc-real .tyres { display: none; }
+}
