@@ -1,5 +1,5 @@
-// Race charts shared by the event pages of MotoGP, Moto2, Moto3 (js/event_gp.js) and WorldSBK (js/event_sbk.js):
-// pace in the three parts of the race, lap times density, sector times lap by lap.
+// Race charts shared by the event pages of MotoGP, Moto2, Moto3 and WorldSBK (js/event_page.js):
+// lap chart, gap to the leader, pace in the three parts of the race, lap times density, sector times lap by lap.
 // The page gives RACE_SESSIONS (session -> prefix of the ids, key in the round file), RACE_RESULTS (classifications),
 // raceLaps(), RIDER_STYLES, LINE_COLORS, watermarkPlugin and formatLapTime(). The riders come from the
 // Favorites / Top 5 choice of js/event_stats.js.
@@ -28,7 +28,6 @@ function extractLapTimeSec(lapObj) {
   }
   return null;
 }
-
 
 // ---- Plugins ----
 const paceBarBorderPlugin = {
@@ -926,3 +925,443 @@ function sectorsBlock(cls, id, hidden, badge, buttons, cards) {
     ${cards}
   </div>`;
 }
+
+// ---- Lap chart and gap to the leader ----
+const raceBoundariesPlugin = {
+  id: 'raceBoundaries',
+  beforeDraw: (chart) => {
+    const info = chart.raceBoundariesInfo;
+    if (!info || !info.totalLaps || info.totalLaps < 4) return;
+    const { ctx, chartArea, scales: { x } } = chart;
+    if (!x || !chartArea) return;
+    const p1End = info.part1EndLap;
+    const p2End = info.part2EndLap;
+    if (!p1End || !p2End || p1End <= 1) return;
+    // Start of pace (between L1 and L2)
+    const xStart = (x.getPixelForValue(0) + x.getPixelForValue(1)) / 2;
+    // Boundary between 1/3 and 2/3 (between p1End and p1End+1)
+    const xCut1 = (x.getPixelForValue(p1End - 1) + x.getPixelForValue(p1End)) / 2;
+    // Boundary between 2/3 and 3/3 (between p2End and p2End+1)
+    const xCut2 = (x.getPixelForValue(p2End - 1) + x.getPixelForValue(p2End)) / 2;
+    const xEnd = chartArea.right;
+    ctx.save();
+    // Subtle background tint for alternating race parts
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.012)';
+    ctx.fillRect(xStart, chartArea.top, xCut1 - xStart, chartArea.bottom - chartArea.top);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.038)';
+    ctx.fillRect(xCut1, chartArea.top, xCut2 - xCut1, chartArea.bottom - chartArea.top);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.012)';
+    ctx.fillRect(xCut2, chartArea.top, xEnd - xCut2, chartArea.bottom - chartArea.top);
+    // Vertical boundary lines
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([4, 4]);
+    [xStart, xCut1, xCut2].forEach(xp => {
+      ctx.beginPath();
+      ctx.moveTo(xp, chartArea.top);
+      ctx.lineTo(xp, chartArea.bottom);
+      ctx.stroke();
+    });
+    ctx.restore();
+  },
+  afterDatasetsDraw: (chart) => {
+    const info = chart.raceBoundariesInfo;
+    if (!info || !info.totalLaps || info.totalLaps < 4) return;
+    const { ctx, chartArea, scales: { x } } = chart;
+    if (!x || !chartArea) return;
+    const p1End = info.part1EndLap;
+    const p2End = info.part2EndLap;
+    if (!p1End || !p2End || p1End <= 1) return;
+    const xStart = (x.getPixelForValue(0) + x.getPixelForValue(1)) / 2;
+    const xCut1 = (x.getPixelForValue(p1End - 1) + x.getPixelForValue(p1End)) / 2;
+    const xCut2 = (x.getPixelForValue(p2End - 1) + x.getPixelForValue(p2End)) / 2;
+    const xEnd = chartArea.right;
+    // Bottom stint labels (where indicated by user)
+    const labelY = chartArea.bottom - 13;
+    const stints = [
+      { text: '1/3 race', x: (xStart + xCut1) / 2 },
+      { text: '2/3 race', x: (xCut1 + xCut2) / 2 },
+      { text: '3/3 race', x: (xCut2 + xEnd) / 2 }
+    ];
+    stints.forEach(st => {
+      ctx.save();
+      ctx.font = '600 10.5px Inter, sans-serif';
+      const textW = ctx.measureText(st.text).width;
+      const bgW = textW + 14;
+      const bgH = 18;
+      ctx.fillStyle = 'rgba(20, 24, 33, 0.85)';
+      if (ctx.roundRect) {
+        ctx.beginPath();
+        ctx.roundRect(st.x - bgW / 2, labelY - bgH / 2, bgW, bgH, 4);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      } else {
+        ctx.fillRect(st.x - bgW / 2, labelY - bgH / 2, bgW, bgH);
+      }
+      ctx.fillStyle = '#b0b8c4';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(st.text, st.x, labelY);
+      ctx.restore();
+    });
+  }
+};
+
+function renderSingleLapChart(sessionKey, canvasId, currentGpShort, activeFavRiders) {
+  const canvasEl = document.getElementById(canvasId);
+  if (!canvasEl) return;
+  const sessionData = (typeof EVENT_LAP_CHARTS_DATA !== 'undefined' && EVENT_LAP_CHARTS_DATA[sessionKey]) ? EVENT_LAP_CHARTS_DATA[sessionKey][currentGpShort] : null;
+  if (!sessionData || !sessionData.riders || sessionData.totalLaps === 0) {
+    return;
+  }
+  const chartFavRiders = activeFavRiders.filter(r => !!sessionData.riders[r]);
+  if (chartFavRiders.length === 0) return;
+  const totalLaps = sessionData.totalLaps;
+  const labels = [];
+  for (let i = 1; i <= totalLaps; i++) {
+    labels.push('L' + i);
+  }
+  let totalRidersInSession = 22;
+  for (let rName in sessionData.riders) {
+    (sessionData.riders[rName] || []).forEach(p => {
+      if (p && p > totalRidersInSession) totalRidersInSession = p;
+    });
+  }
+  let maxSelectedPos = 1;
+  const datasets = chartFavRiders.map((rName, idx) => {
+    const posData = sessionData.riders[rName] || [];
+    posData.forEach(p => {
+      if (p && p > maxSelectedPos) maxSelectedPos = p;
+    });
+    const style = RIDER_STYLES[rName] || {};
+    const color = style.color || LINE_COLORS[idx % LINE_COLORS.length];
+    const ds = {
+      label: getRiderCode(rName),
+      data: posData,
+      borderColor: color,
+      backgroundColor: color + '15',
+      borderWidth: 3,
+      tension: 0,
+      pointRadius: 4,
+      pointHoverRadius: 7,
+      fill: false,
+      spanGaps: false
+    };
+    if (style.borderDash) {
+      ds.borderDash = style.borderDash;
+    }
+    return ds;
+  });
+  let maxPosToShow = maxSelectedPos + 1;
+  if (maxPosToShow > totalRidersInSession) {
+    maxPosToShow = totalRidersInSession;
+  }
+  if (maxPosToShow < 2) {
+    maxPosToShow = 2;
+  }
+  dropRaceChart(sessionKey, 'lap');
+  const ctx = canvasEl.getContext('2d');
+  const chartInst = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: datasets
+    },
+    plugins: [watermarkPlugin, raceBoundariesPlugin],
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 300 },
+      interaction: {
+        mode: 'index',
+        intersect: false
+      },
+      plugins: {
+        legend: {
+          display: true,
+          position: 'top',
+          labels: {
+            color: '#ccc',
+            font: { family: 'Inter', size: 10, weight: '700' },
+            boxWidth: 12,
+            padding: 10
+          }
+        },
+        tooltip: {
+          backgroundColor: '#1e1e22',
+          titleColor: '#fff',
+          bodyColor: '#ddd',
+          borderColor: '#3a3a42',
+          borderWidth: 1,
+          padding: 10,
+          callbacks: {
+            label: function(context) {
+              if (context.parsed.y === null || isNaN(context.parsed.y)) {
+                return ' ' + context.dataset.label + ': OUT';
+              }
+              return ' ' + context.dataset.label + ': P' + context.parsed.y;
+            }
+          }
+        }
+      },
+      layout: {
+        padding: {
+          top: 10,
+          bottom: 6,
+          left: 4,
+          right: 12
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: 'rgba(255, 255, 255, 0.06)' },
+          ticks: { color: '#999', font: { family: 'Inter', size: 11, weight: '600' } }
+        },
+        y: {
+          reverse: true,
+          min: 0.5,
+          max: maxPosToShow + 0.5,
+          afterBuildTicks: function(axis) {
+            const tickVals = [];
+            for (let i = 1; i <= maxPosToShow; i++) {
+              tickVals.push(i);
+            }
+            axis.ticks = tickVals.map(v => ({ value: v }));
+          },
+          grid: { color: 'rgba(255, 255, 255, 0.06)' },
+          ticks: {
+            autoSkip: false,
+            color: '#999',
+            font: { family: 'Inter', size: 11, weight: '600' },
+            callback: function(val) {
+              return 'P' + val;
+            }
+          }
+        }
+      }
+    }
+  });
+  const availLaps = [];
+  for (let i = 2; i <= totalLaps; i++) availLaps.push(i);
+  const cut1 = Math.round(availLaps.length / 3);
+  const cut2 = Math.round((2 * availLaps.length) / 3);
+  chartInst.raceBoundariesInfo = {
+    totalLaps: totalLaps,
+    part1EndLap: availLaps[cut1 - 1],
+    part2EndLap: availLaps[cut2 - 1]
+  };
+  RACE_CHARTS[sessionKey].lap = chartInst;
+}
+
+function renderSingleGapChart(sessionKey, canvasId, currentGpShort, activeFavRiders) {
+  const canvasEl = document.getElementById(canvasId);
+  if (!canvasEl) return;
+  const rawLapsData = raceLaps(sessionKey, currentGpShort);
+  if (!rawLapsData || Object.keys(rawLapsData).length === 0) {
+    return;
+  }
+  const chartFavRiders = activeFavRiders.filter(r => !!rawLapsData[r]);
+  if (chartFavRiders.length === 0) return;
+  let maxLaps = 0;
+  for (let r in rawLapsData) {
+    const laps = rawLapsData[r];
+    if (Array.isArray(laps)) {
+      laps.forEach((l, idx) => {
+        const lapNum = (l && typeof l.lap === 'number') ? l.lap : (idx + 1);
+        if (lapNum > maxLaps) maxLaps = lapNum;
+      });
+    }
+  }
+  const sessionLapData = (typeof EVENT_LAP_CHARTS_DATA !== 'undefined' && EVENT_LAP_CHARTS_DATA[sessionKey]) ? EVENT_LAP_CHARTS_DATA[sessionKey][currentGpShort] : null;
+  if (sessionLapData && sessionLapData.totalLaps > maxLaps) {
+    maxLaps = sessionLapData.totalLaps;
+  }
+  if (maxLaps === 0) return;
+  const storedGaps = sessionLapData && sessionLapData.gaps;   // WorldSBK: gaps at the line, from the lap by lap PDF
+  const allCumTimes = {};
+  for (let r in rawLapsData) {
+    const laps = rawLapsData[r] || [];
+    let cum = 0;
+    let isRiderActive = true;
+    const arr = [];
+    for (let lapNum = 1; lapNum <= maxLaps; lapNum++) {
+      let lMatch = laps.find(l => l && l.lap === lapNum);
+      if (!lMatch && laps[lapNum - 1] && laps[lapNum - 1].lap == null) lMatch = laps[lapNum - 1];
+      const sec = extractLapTimeSec(lMatch);
+      if (sec !== null && sec > 0 && isRiderActive) {
+        cum += sec;
+        arr.push(Math.round(cum * 1000) / 1000);
+      } else {
+        isRiderActive = false;
+        arr.push(null);
+      }
+    }
+    allCumTimes[r] = arr;
+  }
+  const leaderCumPerLap = [];
+  for (let lapIdx = 0; lapIdx < maxLaps; lapIdx++) {
+    let minCum = Infinity;
+    for (let r in allCumTimes) {
+      const c = allCumTimes[r][lapIdx];
+      if (c !== null && c > 0 && c < minCum) {
+        minCum = c;
+      }
+    }
+    leaderCumPerLap.push(minCum < Infinity ? minCum : null);
+  }
+  const labels = [];
+  for (let i = 1; i <= maxLaps; i++) {
+    labels.push('L' + i);
+  }
+  const GAP_OUTLIER_THRESHOLD = 40;
+  let maxGapFound = 0;
+  let maxRawGapFound = 0;
+  const datasets = chartFavRiders.map((rName, idx) => {
+    const riderCum = allCumTimes[rName] || [];
+    const gaps = [];
+    for (let lapIdx = 0; lapIdx < maxLaps; lapIdx++) {
+      const c = riderCum[lapIdx];
+      const lead = leaderCumPerLap[lapIdx];
+      const official = storedGaps ? ((storedGaps[rName] || [])[lapIdx] ?? null) : undefined;
+      if (storedGaps ? official !== null : c !== null && lead !== null) {
+        const gap = storedGaps ? official : Math.max(0, Math.round((c - lead) * 1000) / 1000);
+        gaps.push(gap);
+        if (gap > maxRawGapFound) maxRawGapFound = gap;
+        if (gap <= GAP_OUTLIER_THRESHOLD && gap > maxGapFound) {
+          maxGapFound = gap;
+        }
+      } else {
+        gaps.push(null);
+      }
+    }
+    const style = RIDER_STYLES[rName] || {};
+    const color = style.color || LINE_COLORS[idx % LINE_COLORS.length];
+    const ds = {
+      label: getRiderCode(rName),
+      data: gaps,
+      borderColor: color,
+      backgroundColor: color + '15',
+      borderWidth: 3,
+      tension: 0.1,
+      pointRadius: 3.5,
+      pointHoverRadius: 6.5,
+      fill: false,
+      spanGaps: false
+    };
+    if (style.borderDash) {
+      ds.borderDash = style.borderDash;
+    }
+    return ds;
+  });
+  dropRaceChart(sessionKey, 'gap');
+  const effectiveMaxGap = maxGapFound > 0 ? maxGapFound : Math.min(maxRawGapFound, GAP_OUTLIER_THRESHOLD);
+  let yAxisMax = Math.min(GAP_OUTLIER_THRESHOLD, Math.ceil(effectiveMaxGap + 1));
+  if (yAxisMax < 3) yAxisMax = 3;
+  const yAxisHeadroom = Math.max(0.6, Math.round(yAxisMax * 0.05 * 10) / 10);
+  const yAxisBottom = yAxisMax + Math.max(0.5, Math.round(yAxisMax * 0.04 * 10) / 10);
+  const ctx = canvasEl.getContext('2d');
+  const chartInst = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: datasets
+    },
+    plugins: [watermarkPlugin, raceBoundariesPlugin],
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 300 },
+      interaction: {
+        mode: 'index',
+        intersect: false
+      },
+      plugins: {
+        legend: {
+          display: true,
+          position: 'top',
+          labels: {
+            color: '#ccc',
+            font: { family: 'Inter', size: 10, weight: '700' },
+            boxWidth: 12,
+            padding: 10
+          }
+        },
+        tooltip: {
+          backgroundColor: '#1e1e22',
+          titleColor: '#fff',
+          bodyColor: '#ddd',
+          borderColor: '#3a3a42',
+          borderWidth: 1,
+          padding: 10,
+          callbacks: {
+            label: function(context) {
+              if (context.parsed.y === null || isNaN(context.parsed.y)) {
+                return ' ' + context.dataset.label + ': OUT';
+              }
+              if (context.parsed.y === 0) {
+                return ' ' + context.dataset.label + ': LEAD (0.000s)';
+              }
+              return ' ' + context.dataset.label + ': +' + context.parsed.y.toFixed(3) + 's';
+            }
+          }
+        }
+      },
+      layout: {
+        padding: {
+          top: 10,
+          bottom: 6,
+          left: 4,
+          right: 12
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: 'rgba(255, 255, 255, 0.06)' },
+          ticks: { color: '#999', font: { family: 'Inter', size: 11, weight: '600' } }
+        },
+        y: {
+          reverse: true,
+          min: -yAxisHeadroom,
+          max: yAxisBottom,
+          afterBuildTicks: function(axis) {
+            axis.ticks = axis.ticks.filter(t => t.value >= 0);
+            if (!axis.ticks.some(t => t.value === 0)) {
+              axis.ticks.unshift({ value: 0 });
+            }
+          },
+          grid: {
+            color: function(c) {
+              if (c.tick && c.tick.value === 0) return 'rgba(46, 204, 113, 0.35)';
+              return 'rgba(255, 255, 255, 0.06)';
+            }
+          },
+          ticks: {
+            color: function(c) {
+              if (c.tick && c.tick.value === 0) return '#2ecc71';
+              return '#999';
+            },
+            font: { family: 'Inter', size: 11, weight: '600' },
+            callback: function(val) {
+              if (val === 0) return 'LEAD';
+              if (val > 0) return '+' + val + 's';
+              return '';
+            }
+          }
+        }
+      }
+    }
+  });
+  const availGapLaps = [];
+  for (let i = 2; i <= maxLaps; i++) availGapLaps.push(i);
+  const cutGap1 = Math.round(availGapLaps.length / 3);
+  const cutGap2 = Math.round((2 * availGapLaps.length) / 3);
+  chartInst.raceBoundariesInfo = {
+    totalLaps: maxLaps,
+    part1EndLap: availGapLaps[cutGap1 - 1],
+    part2EndLap: availGapLaps[cutGap2 - 1]
+  };
+  RACE_CHARTS[sessionKey].gap = chartInst;
+}
+
