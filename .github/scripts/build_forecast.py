@@ -15,6 +15,8 @@ How it works (everything is learnt from the earlier GPs only, so past forecasts 
   3. Place. Pace first; the grid adds a bonus or a malus only once the qualifying of that race is
      done. From 2027 Sprint and race have their own qualifying: Sprint Qualifying counts as grid for
      the Sprint only (for the race its lap times are still a sign of speed).
+     Race only, after qualifying: habits of the rider at the start and in the comebacks after lap 1.
+     Tried on the 2025-26 races: average error 2.05 -> 1.93 places after the Sprint; no gain for the Sprint.
   Wet sessions never count: session called wet, or 10% or more of the laps on wet or intermediate tyres.
   Wet races are neither used to learn nor counted in the errors.
 
@@ -52,6 +54,8 @@ COMPOUNDS = "SMH"
 GRID_LIMIT = 0.25             # the pace decides, the grid corrects: at most a quarter of the weight (best value on 83 races)
 MIN_TRAIN = 8                 # dry races needed before the first forecast
 PROB_RUNS = 4000
+HABIT_RACES = 8               # habits (start, comeback) count fully only after many races...
+HABIT_PENALTY = 50.0          # ...and their weight in the forecast is held back
 
 
 def read(path, default=None):
@@ -238,11 +242,30 @@ def one_lap_pace(event, sessions):
     return {n: a / w for n, (a, w) in total.items()}
 
 
+def habit_rows(event, target):
+    """(rider, what is expected from, value) of a dry race: place at the end of lap 1 from grid and pace,
+    final place from place at the end of lap 1 and pace. The rest is the habit of the rider."""
+    gap, stats = event.pace[target], event.stats[target]
+    start = [(n, (1, r["grid"], r["grid"] ** 2, r["grid"] ** 3, gap[n]), r["lap1Pos"])
+             for n, r in stats.items() if n in gap and r.get("lap1Pos") and r.get("grid")]
+    done = sorted((n for n, r in stats.items() if finish(r) and r.get("lap1Pos")), key=lambda n: finish(stats[n]))
+    lap1 = {n: i for i, n in enumerate(sorted(done, key=lambda n: stats[n]["lap1Pos"]), 1)}
+    comeback = [(n, (1, lap1[n], lap1[n] ** 2, gap[n]), i) for i, n in enumerate(done, 1) if n in gap]
+    return start, comeback
+
+
+def expected(rows):
+    """Least squares on the rows of habit_rows: returns a function x -> expected place."""
+    coef = np.linalg.lstsq(np.array([x for _, x, _ in rows], float), np.array([y for *_, y in rows], float), rcond=None)[0]
+    return lambda x: float(np.dot(coef, x))
+
+
 class History:
     """Form of riders and makes, retirements: updated race by race."""
 
     def __init__(self):
         self.form, self.make, self.out, self.year = {}, {}, {}, None
+        self.habit_rows, self.habit = ([], []), ({}, {})      # start, comeback
 
     def new_season(self, year):
         if self.year and year != self.year:
@@ -265,7 +288,21 @@ class History:
         a = self.out.get(n, [0, 0])
         return (a[0] + 0.17 * 12) / (a[1] + 12)
 
+    def habits(self, n):
+        """Places usually gained at the start and after lap 1, beyond what grid and pace explain."""
+        return [d[n][0] / (d[n][1] + HABIT_RACES) if n in d else 0.0 for d in self.habit]
+
+    def add_habits(self, event, target):
+        for rows, seen, new in zip(self.habit_rows, self.habit, habit_rows(event, target)):
+            rows.extend(new)
+            if len(rows) >= 150:
+                usual = expected(rows)
+                for n, x, place in new:
+                    a = seen.setdefault(n, [0.0, 0.0])
+                    a[0], a[1] = a[0] * 0.97 + usual(x) - place, a[1] * 0.97 + 1
+
     def add(self, event, target):
+        self.add_habits(event, target)
         for n, v in event.pace[target].items():
             a = self.form.setdefault(n, [0.0, 0.0])
             a[0], a[1] = a[0] * 0.9 + v, a[1] * 0.9 + 1
@@ -389,7 +426,7 @@ class Target:
     def __init__(self, name):
         self.name = name
         self.pace_rows = {}       # stage -> [(features, gap %, race number)]
-        self.place_rows = {}      # stage -> [(expected gap, grid term, place among finishers, race number)]
+        self.place_rows = {}      # stage -> [(expected gap, grid term, place among finishers, race number, habits)]
         self.tyre_rows = {}       # stage, axis -> [(features, compound, era)]
         self.level = []           # (track, stage -> reference -> median race pace / reference, year)
         self.last = {0: [], 1: []}  # compounds shares of the latest dry races
@@ -487,6 +524,13 @@ def predict(event, tg, hist, stage):
     spread = float(np.std(y - zero - per_gap * (seen + per_grid * start)))
     bonus = {n: per_grid * grid_term(grid.get(n, len(grid) + 1), len(grid)) if grid else 0.0 for n in riders}
     score = {n: gap[n] + bonus[n] for n in riders}
+    gained = {}                                        # places gained thanks to the habits of the rider
+    if grid and tg.name == "race":
+        h = np.array([r[4] for r in use])
+        left = y - (zero + per_gap * (seen + per_grid * start))
+        coef = np.linalg.solve(h.T @ h + HABIT_PENALTY * np.eye(2), h.T @ left)
+        gained = {n: -float(np.dot(coef, hist.habits(n))) for n in riders}
+        score = {n: score[n] - gained[n] / per_gap for n in riders}
 
     # Chances: the usual forecast error and the retirement rate, thousands of times
     rng = np.random.default_rng(1)
@@ -503,6 +547,8 @@ def predict(event, tg, hist, stage):
         if grid:
             row["grid"] = grid.get(n)
             row["bonus"] = round((base or 100) * bonus[n] / 100, 3)
+        if gained:
+            row["habit"] = round(gained[n], 2)
         row["win"], row["podium"], row["top10"] = (round(float((rank[:, i] <= k).mean()), 3) for k in (1, 3, 10))
         out.append((score[n], row))
     out.sort(key=lambda t: t[0])
@@ -534,7 +580,7 @@ def learn(event, tg, hist):
             for n, k in rank.items():
                 if n in x:
                     tg.place_rows.setdefault(match, []).append(
-                        (float(model([x[n]])[0]), grid_term(grid[n], len(grid)) if n in grid else None, k, tg.races))
+                        (float(model([x[n]])[0]), grid_term(grid[n], len(grid)) if n in grid else None, k, tg.races, hist.habits(n)))
         rows += [(x[n], v, tg.races) for n, v in event.pace[s].items() if n in x]
         for axis in (0, 1):
             t = tyre_features(event, s, sessions, axis, *ctx[axis])

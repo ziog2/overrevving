@@ -51,7 +51,7 @@
       return resultRow(r.rider, posSpan(r.pos),
         '<td class="fc-tyres">' + tyreBadges(r.tyres, 'Front ' + pct(r.sure[0]) + ' sure, rear ' + pct(r.sure[1]) + ' sure') + '</td>' +
         '<td class="time-cell">' + (r.pace ? formatLapTime(r.pace) : signed(r.gap, 2) + '%') + '</td>' +
-        (quali ? '<td class="fc-grid ' + (r.bonus < 0 ? 'up' : 'down') + '" title="Effect of the grid, seconds per lap' + (r.grid ? ' (P' + r.grid + ')' : '') + '">' + signed(r.bonus, 2) + '</td>' : '') +
+        (quali ? '<td class="fc-grid ' + (r.bonus < 0 ? 'up' : 'down') + '" title="Effect of the grid, seconds per lap' + (r.grid ? ' (P' + r.grid + ')' : '') + (r.habit ? ' · starts and comebacks: ' + signed(r.habit, 1) + ' places' : '') + '">' + signed(r.bonus, 2) + '</td>' : '') +
         '<td class="fc-podium">' + pct(r.podium) + '</td>' + done);
     }).join('');
   }
@@ -88,9 +88,9 @@
     return TARGETS.map(function (x) { return block(x[0], x[1]); }).join('') +
       '<details class="fc-how"><summary>How it works</summary><p>The <b>pace</b> comes from the fastest laps and the long runs of the weekend, compared at the same tyre and tyre age, ' +
       'and from the form of rider and bike in the last races; for the race also from the Sprint. The <b>tyres</b> come from what the rider and the others used in each session. ' +
-      'The <b>place</b> follows the pace; after qualifying the grid adds a small bonus or malus. Wet sessions are left out' +
+      'The <b>place</b> follows the pace; after qualifying the grid adds a small bonus or malus and, for the race, the usual starts and comebacks of the rider move the place a little. Wet sessions are left out' +
       (wet.length ? ' (here: ' + wet.join(', ') + ')' : '') + '. Each forecast only uses what was known at that moment. ' +
-      '<a href="practice.html?year=' + data.season + '">How riders work in practice</a></p></details>';
+      '<a href="practice.html?year=' + data.season + '">How riders and manufacturers work</a></p></details>';
   }
 
   window.forecastCard = function () {

@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="How MotoGP riders and manufacturers work in free practice: laps, runs, race pace, time attack and tyres, compared with the rest of the field.">
+<meta name="description" content="How MotoGP riders and manufacturers work: laps, runs and tyres in practice, starts, passing and comebacks in the race, and which habits go together.">
 <meta name="theme-color" content="#18181c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overrevving">
-<meta property="og:title" content="Overrevving · How MotoGP riders work in practice">
-<meta property="og:description" content="How MotoGP riders and manufacturers work in free practice: laps, runs, race pace, time attack and tyres, compared with the rest of the field.">
+<meta property="og:title" content="Overrevving · How MotoGP riders work in practice and race">
+<meta property="og:description" content="How MotoGP riders and manufacturers work: laps, runs and tyres in practice, starts, passing and comebacks in the race, and which habits go together.">
 <meta property="og:image" content="https://overrevving.it/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://overrevving.it/practice.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:alt" content="Overrevving – motorsport standings, results and race analysis">
-<title>MotoGP 2026: how riders work in practice · Overrevving</title>
+<title>MotoGP 2026: how riders work in practice and race · Overrevving</title>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://overrevving.it/practice.html">
 <link rel="stylesheet" href="css/site.css">
@@ -51,6 +51,28 @@
   .pm-table th { font-size: var(--fs-xs); font-weight: 600; color: var(--text-sub); padding: 8px 10px; text-align: right; }
   .pm-table td { padding: 8px 10px; text-align: right; border-top: 1px solid #2e2e34; }
   .pm-table :is(th, td):first-child { text-align: left; padding-left: 16px; }
+  .pm-scroll { overflow-x: auto; }
+  #methods { scroll-margin-top: 110px; }
+  @media (max-width: 600px) { .pm-table :is(th, td) { padding: 8px 6px; } .pm-table :is(th, td):first-child { padding-left: 12px; } }
+  .pm-tabs { margin: 0; }
+  .pm-pick { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 14px 16px 4px; font-size: var(--fs-sm); color: var(--text-sub); }
+  .pm-pick select { margin-left: 6px; padding: 6px 8px; background: #1e1e22; color: var(--text-strong); border: 1px solid #3a3a42; border-radius: 8px; font: 600 var(--fs-sm) var(--font-body); }
+  .pm-yname { padding: 8px 16px 0; font-size: var(--fs-xs); font-weight: 600; color: var(--text-main); }
+  .pm-chart { display: block; width: 100%; padding: 0 8px; }
+  .pm-chart line { stroke: #2e2e34; }
+  .pm-chart text { fill: var(--text-sub); font: 500 10px var(--font-body); }
+  .pm-chart .name, .pm-chart .fav text { fill: var(--text-strong); font-weight: 700; }
+  .pm-chart circle { stroke: #18181c; }
+  .pm-chart .fav circle { stroke: var(--gold); stroke-width: 2; }
+  .pm-chart .trend { stroke: var(--text-sub); stroke-dasharray: 5 5; fill: none; }
+  .pm-links { padding: 6px 0 0; }
+  .pm-link {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 10px 16px; background: none; border: none; border-bottom: 1px solid #2e2e34;
+    color: var(--text-main); font: 400 var(--fs-md)/1.45 var(--font-body); text-align: left; cursor: pointer;
+  }
+  .pm-link:hover { background: var(--hover-bg); }
+  .pm-link b { color: var(--text-strong); font-weight: 600; }
+  .pm-link small { flex: none; font-size: var(--fs-xs); color: var(--text-sub); font-variant-numeric: tabular-nums; }
   .pm-plan { margin-top: 10px; }
   .pm-plan summary { cursor: pointer; font-size: var(--fs-xs); font-weight: 600; color: var(--text-sub); }
   .pm-plan .pm-table { font-size: var(--fs-sm); }
@@ -92,9 +114,9 @@
 
 <div class="hero">
   <div class="hero-band">
-    <h1>How they work in practice</h1>
+    <h1>How they work</h1>
     <div class="season-picker-slot" id="season-picker"></div>
-    <div class="hero-sub">MotoGP <span data-season-year>2026</span> · Free practice before Sprint and race</div>
+    <div class="hero-sub">MotoGP <span data-season-year>2026</span> · Habits of riders and manufacturers in practice and in the race</div>
   </div>
   <div class="hero-meta" id="hero-meta"></div>
 </div>
