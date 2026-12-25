@@ -1,0 +1,170 @@
+Season,Round,Event,Session,Session_Start,Driver_Code,Lap,Penalty,Reason,Served_Message
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,PER,15,5s,Unsafe release,0
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,MAG,16,10s,Causing a collision,0
+2024,2,Saudi Arabia,Race,2024-03-09T17:00:00Z,MAG,22,10s,Leaving the track and gaining an advantage,0
+2024,3,Australia,Race,2024-03-24T04:00:00Z,GAS,48,5s,Failing to follow race directors instructions – crossing the line at pit exit,0
+2024,5,China,Race,2024-04-21T07:00:00Z,SAR,33,10s,Safety car infringement,0
+2024,5,China,Race,2024-04-21T07:00:00Z,STR,34,10s,Causing a collision,0
+2024,5,China,Race,2024-04-21T07:00:00Z,MAG,34,10s,Causing a collision,0
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,OCO,1,10s,Unsafe release,0
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,MAG,11,10s,Leaving the track and gaining an advantage,0
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,MAG,16,10s,Leaving the track and gaining an advantage,0
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,MAG,19,5s,Track limits,0
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,MAG,19,10s,Leaving the track and gaining an advantage,0
+2024,6,Miami,Sprint,2024-05-04T16:00:00Z,HAM,19,Drive through,Speeding in the pit lane,0
+2024,6,Miami,Race,2024-05-05T20:00:00Z,MAG,31,10s,Causing a collision,0
+2024,6,Miami,Race,2024-05-05T20:00:00Z,STR,57,10s,Leaving the track and gaining an advantage,0
+2024,7,Imola,Race,2024-05-19T13:00:00Z,ALB,22,10s stop/go,Unsafe condition,0
+2024,8,Monaco,Race,2024-05-26T13:00:00Z,OCO,8,10s,Causing a collision,0
+2024,9,Canada,Race,2024-06-09T18:00:00Z,RIC,12,5s,False start,0
+2024,10,Spain,Race,2024-06-23T13:00:00Z,MAG,15,5s,False start,0
+2024,10,Spain,Race,2024-06-23T13:00:00Z,HUL,47,5s,Speeding in the pit lane,0
+2024,10,Spain,Race,2024-06-23T13:00:00Z,TSU,50,5s,Speeding in the pit lane,0
+2024,11,Austria,Race,2024-06-30T13:00:00Z,ALO,23,10s,Causing a collision,0
+2024,11,Austria,Race,2024-06-30T13:00:00Z,HAM,24,5s,Failing to follow race directors instructions – crossing the line at pit entry,0
+2024,11,Austria,Race,2024-06-30T13:00:00Z,PER,32,5s,Speeding in the pit lane,0
+2024,11,Austria,Race,2024-06-30T13:00:00Z,ALB,46,5s,Failing to follow race directors instructions – crossing the line at pit entry,0
+2024,11,Austria,Race,2024-06-30T13:00:00Z,NOR,64,5s,Track limits,0
+2024,11,Austria,Race,2024-06-30T13:00:00Z,VER,68,10s,Causing a collision,0
+2024,15,Netherlands,Race,2024-08-25T13:00:00Z,STR,38,5s,Speeding in the pit lane,0
+2024,16,Monza,Race,2024-09-01T13:00:00Z,RIC,9,5s,Forcing another car off the track,0
+2024,16,Monza,Race,2024-09-01T13:00:00Z,HUL,9,10s,Causing a collision,0
+2024,16,Monza,Race,2024-09-01T13:00:00Z,RIC,18,10s,Failing to serve time penalty correctly,0
+2024,16,Monza,Race,2024-09-01T13:00:00Z,MAG,25,10s,Causing a collision,0
+2024,19,United States,Sprint,2024-10-19T18:00:00Z,PIA,11,5s,Forcing another driver off the track,0
+2024,19,United States,Race,2024-10-20T19:00:00Z,RUS,15,5s,Forcing another driver off the track,0
+2024,19,United States,Race,2024-10-20T19:00:00Z,GAS,33,5s,Leaving the track and gaining an advantage,0
+2024,19,United States,Race,2024-10-20T19:00:00Z,TSU,35,5s,Forcing another driver off the track,0
+2024,19,United States,Race,2024-10-20T19:00:00Z,NOR,56,5s,Leaving the track and gaining an advantage,0
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,PER,5,5s,False start,0
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,VER,13,10s,Forcing another driver off the track,0
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,VER,19,10s,Leaving the track and gaining an advantage at t8,0
+2024,20,Mexico,Race,2024-10-27T20:00:00Z,COL,71,10s,Causing a collision,0
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,BEA,9,10s,Causing a collision,0
+2024,21,Brazil,Race,2024-11-03T15:30:00Z,PIA,29,10s,Causing a collision,0
+2024,22,Las Vegas,Race,2024-11-24T06:00:00Z,PIA,10,5s,False start,0
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,STR,8,10s,Causing a collision,0
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,LAW,11,10s,Causing a collision,0
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,HAM,14,5s,False start,0
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,NOR,44,10s stop/go,Failing to slow under yellow flags,0
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,HAM,47,Drive through,Speeding in the pit lane,0
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,ALB,54,10s,Causing a collision,0
+2024,23,Qatar,Race,2024-12-01T16:00:00Z,RUS,57,5s,Safety car infringement,0
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,VER,5,10s,Causing a collision,0
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,BOT,6,10s,Causing a collision,0
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,PIA,9,10s,Causing a collision,0
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,ZHO,15,5s,False start,0
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,LAW,29,10s stop/go,Releasing in unsafe condition,0
+2024,24,Abu Dhabi,Race,2024-12-08T13:00:00Z,STR,58,5s,Track limits,0
+2025,1,Australia,Race,2025-03-16T04:00:00Z,BOR,43,5s,Unsafe release,1
+2025,1,Australia,Race,2025-03-16T04:00:00Z,ANT,57,5s,Unsafe release,0
+2025,2,China,Race,2025-03-23T07:00:00Z,DOO,50,10s,Forcing another driver off the track,0
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,NOR,7,5s,False start - out of position,1
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,LAW,41,5s,Causing a collision,0
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,SAI,44,10s,Forcing another driver off the track,0
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,LAW,54,10s,Causing a collision,0
+2025,4,Bahrain,Race,2025-04-13T15:00:00Z,DOO,57,5s,Track limits,0
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,VER,3,5s,Leaving the track and gaining an advantage,1
+2025,5,Saudi Arabia,Race,2025-04-20T17:00:00Z,LAW,38,10s,Leaving the track and gaining an advantage,0
+2025,6,Miami,Sprint,2025-05-03T16:00:00Z,VER,15,10s,Unsafe release,0
+2025,6,Miami,Race,2025-05-04T20:00:00Z,TSU,32,5s,Speeding in the pit lane,0
+2025,8,Monaco,Race,2025-05-25T13:00:00Z,RUS,53,Drive through,Leaving the track and gaining an advantage,1
+2025,9,Spain,Race,2025-06-01T13:00:00Z,ALB,27,10s,Leaving the track and gaining an advantage,1
+2025,9,Spain,Race,2025-06-01T13:00:00Z,BEA,62,10s,Leaving the track and gaining an advantage,0
+2025,9,Spain,Race,2025-06-01T13:00:00Z,VER,66,10s,Causing a collision,0
+2025,10,Canada,Race,2025-06-15T18:00:00Z,STR,49,10s,Forcing another driver off the track,1
+2025,11,Austria,Race,2025-06-29T13:00:00Z,TSU,33,10s,Causing a collision,1
+2025,11,Austria,Race,2025-06-29T13:00:00Z,COL,57,5s,Forcing another driver off the track,0
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,PIA,25,10s,Safety car infringement,1
+2025,12,Great Britain,Race,2025-07-06T14:00:00Z,TSU,27,10s,Causing a collision,0
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,HUL,9,5s,False start - moving before signal,1
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,GAS,67,10s,Causing a collision,0
+2025,14,Hungary,Race,2025-08-03T13:00:00Z,LEC,69,5s,Driving erratically,0
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,SAI,33,10s,Causing a collision,1
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,ANT,56,10s,Causing a collision,0
+2025,15,Netherlands,Race,2025-08-31T13:00:00Z,ANT,62,5s,Speeding in the pit lane,0
+2025,16,Monza,Race,2025-09-07T13:00:00Z,OCO,9,5s,Forcing another driver off the track,1
+2025,16,Monza,Race,2025-09-07T13:00:00Z,BEA,46,10s,Causing a collision,0
+2025,16,Monza,Race,2025-09-07T13:00:00Z,ANT,53,5s,Driving erratically,0
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,PIA,5,5s,False start - moving before signal,0
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,ALO,5,5s,False start - moving before signal,1
+2025,17,Azerbaijan,Race,2025-09-21T11:00:00Z,ALB,19,10s,Causing a collision,0
+2025,19,United States,Sprint,2025-10-18T17:00:00Z,BEA,18,10s,Leaving the track and gaining an advantage,0
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,HAM,16,10s,Leaving the track and gaining an advantage,1
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,SAI,27,5s,Speeding in the pit lane,1
+2025,20,Mexico,Race,2025-10-26T20:00:00Z,SAI,56,Drive through,Speeding in the pit lane,1
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,TSU,12,10s,Causing a collision,1
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,PIA,16,10s,Causing a collision,1
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,HAM,28,5s,Causing a collision,1
+2025,21,Brazil,Race,2025-11-09T17:00:00Z,TSU,33,10s,Failing to serve time penalty correctly,0
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,ANT,15,5s,False start - moving before signal,0
+2025,22,Las Vegas,Race,2025-11-23T04:00:00Z,ALB,20,5s,Causing a collision,1
+2025,23,Qatar,Sprint,2025-11-29T14:00:00Z,TSU,13,5s,Track limits,0
+2025,23,Qatar,Sprint,2025-11-29T14:00:00Z,ANT,19,5s,Track limits,0
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,OCO,8,5s,False start - moving before signal,0
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,STR,27,5s,Speeding in the pit lane,1
+2025,23,Qatar,Race,2025-11-30T16:00:00Z,BEA,40,10s stop/go,Unsafe condition,1
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,LAW,14,5s,Driving erratically,1
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,TSU,29,5s,More than one change of direction,1
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,ALB,38,5s,Speeding in the pit lane,0
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,GAS,46,5s,Track limits,0
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,STR,58,5s,More than one change of direction,0
+2025,24,Abu Dhabi,Race,2025-12-07T13:00:00Z,BEA,58,5s,More than one change of direction,0
+2026,2,China,Sprint,2026-03-14T03:00:00Z,ANT,7,10s,Causing a collision,1
+2026,2,China,Sprint,2026-03-14T03:00:00Z,PER,18,5s,Safety car infringement,0
+2026,2,China,Race,2026-03-15T07:00:00Z,OCO,37,10s,Causing a collision,1
+2026,4,Miami,Sprint,2026-05-02T16:00:00Z,ANT,19,5s,Track limits,0
+2026,4,Miami,Race,2026-05-03T17:00:00Z,BOT,30,Drive through,Speeding in the pit lane,1
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,HUL,20,10s,Leaving the track and gaining an advantage,0
+2026,5,Canada,Sprint,2026-05-23T16:00:00Z,PER,23,10s,Forcing another driver off the track,0
+2026,5,Canada,Race,2026-05-24T20:00:00Z,HUL,13,5s,Speeding in the pit lane,1
+2026,5,Canada,Race,2026-05-24T20:00:00Z,PIA,23,10s,Causing a collision,1
+2026,5,Canada,Race,2026-05-24T20:00:00Z,HAD,44,10s,More than one change of direction,1
+2026,5,Canada,Race,2026-05-24T20:00:00Z,BOT,47,5s,Speeding in the pit lane,1
+2026,5,Canada,Race,2026-05-24T20:00:00Z,BOR,68,5s,Vsc infringement,0
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,PER,9,Drive through,False start - out of position,1
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,HAM,34,5s,Speeding in the pit lane,1
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,RUS,38,5s,Speeding in the pit lane,0
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,COL,43,5s,Speeding in the pit lane,0
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,GAS,52,5s,Speeding in the pit lane,0
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,STR,54,5s,Track limits,0
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,PIA,55,5s,Speeding in the pit lane,1
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,GAS,68,5s,Speeding in the pit lane,0
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,RUS,68,Drive through,Failing to serve time penalty correctly,1
+2026,6,Monaco,Race,2026-06-07T13:00:00Z,HUL,78,10s,Causing a collision,0
+2026,8,Austria,Race,2026-06-28T13:00:00Z,ALO,41,5s,Speeding in the pit lane,1
+2026,9,Great Britain,Sprint,2026-07-04T11:00:00Z,PER,8,10s,Causing a collision,0
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,ALB,5,10s,,1
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,HAM,7,5s,False start - moving before signal,1
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,STR,38,5s,Track limits,1
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,STR,40,5s,Track limits,1
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,STR,42,5s,Track limits,1
+2026,9,Great Britain,Race,2026-07-05T14:00:00Z,ANT,47,5s,Track limits,0
+2026,10,Belgium,Race,2026-07-19T13:00:00Z,HAM,9,5s,Causing a collision,1
+2026,11,Hungary,Race,2026-07-26T13:00:00Z,SAI,44,5s,Causing a collision,1
+2026,11,Hungary,Race,2026-07-26T13:00:00Z,BEA,58,5s,Ignoring blue flags,0
+2026,11,Hungary,Race,2026-07-26T13:00:00Z,HAM,66,5s,Speeding in the pit lane,0
+2026,12,Netherlands,Race,2026-08-23T13:00:00Z,LIN,5,Drive through,Yellow flag infringement,1
+2026,12,Netherlands,Race,2026-08-23T13:00:00Z,COL,7,Drive through,Yellow flag infringement,1
+2026,12,Netherlands,Race,2026-08-23T13:00:00Z,COL,68,10s,Yellow flag infringement,0
+2026,12,Netherlands,Race,2026-08-23T13:00:00Z,LAW,70,10s,Yellow flag infringement,0
+2026,12,Netherlands,Race,2026-08-23T13:00:00Z,SAI,71,10s,Causing a collision,0
+2026,13,Italy,Race,2026-09-06T13:00:00Z,PER,30,5s,Failing to follow race directors instructions – escape road instructions,0
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,SAI,20,5s,,1
+2026,14,Madrid,Race,2026-09-13T13:00:00Z,GAS,57,5s,Speeding in the pit lane,0
+2026,15,Azerbaijan,Race,2026-09-26T11:00:00Z,COL,51,10s,Causing a collision,0
+2026,16,Malaysia,Race,2026-10-04T07:00:00Z,BOR,21,10s,Causing a collision,1
+2026,18,United States,Race,2026-10-25T20:00:00Z,RUS,9,5s,Leaving the track and gaining an advantage,1
+2026,18,United States,Race,2026-10-25T20:00:00Z,BEA,19,10s,Causing a collision,1
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,LEC,12,5s,Leaving the track and gaining an advantage,1
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,RUS,13,10s,Causing a collision,1
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,PER,46,5s,Speeding in the pit lane,1
+2026,19,Mexico,Race,2026-11-01T20:00:00Z,HUL,51,10s,Causing a collision,1
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,ALB,42,5s,Rejoining unsafely,1
+2026,20,Brazil,Race,2026-11-08T17:00:00Z,HUL,53,10s,Leaving the track and gaining an advantage,1
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,HAM,17,10s,Leaving the track and gaining an advantage,1
+2026,21,Las Vegas,Race,2026-11-22T04:00:00Z,LEC,42,10s,Causing a collison,0
+2026,23,Abu Dhabi,Race,2026-12-06T13:00:00Z,GAS,7,5s,Causing a collision,1
+2026,23,Abu Dhabi,Race,2026-12-06T13:00:00Z,STR,19,5s,Track limits,1
+2026,23,Abu Dhabi,Race,2026-12-06T13:00:00Z,LAW,40,5s,Track limits,0
+2026,23,Abu Dhabi,Race,2026-12-06T13:00:00Z,ALB,43,5s,Track limits,1

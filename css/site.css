@@ -720,17 +720,17 @@ body.has-session-tabs .menu-btn, body.has-session-tabs #sidebar, body.has-sessio
 .panel-head .chart-download-btn { flex: none; margin-left: 10px; }
 .panel-head:has(.chart-download-btn) .count { margin-left: auto; padding-left: 10px; }
 /* Same switch as the charts of the event pages (.fp1-toggle-group) */
-.season-page .chart-switch {
+.chart-switch {
   display: inline-flex; gap: 2px; padding: 2px; border-radius: 12px;
   background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
 }
-.season-page .chart-switch button {
+.chart-switch button {
   background: transparent; border: none; border-radius: 10px; padding: 3px 9px; cursor: pointer; white-space: nowrap;
   color: #8b949e; font: 700 10px/1.3 var(--font-body);
 }
-.season-page .chart-switch button:hover:not(:disabled) { color: #fff; }
-.season-page .chart-switch button.active { background: #8e44ad; color: #fff; }
-.season-page .chart-switch button:disabled { opacity: 0.45; cursor: default; }
+.chart-switch button:hover:not(:disabled) { color: #fff; }
+.chart-switch button.active { background: #8e44ad; color: #fff; }
+.chart-switch button:disabled { opacity: 0.45; cursor: default; }
 .chart-download-btn {
   background: rgba(255, 255, 255, 0.06); border: 1px solid var(--card-border); color: #bbb; border-radius: 6px;
   padding: 5px 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font: 600 var(--fs-xs) var(--font-body);

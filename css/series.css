@@ -20,8 +20,11 @@ body { padding-bottom: 40px; --series: var(--accent-red); }
 
 .layout { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
 .layout.two { grid-template-columns: 1fr 1fr; }
+.layout.one { grid-template-columns: 1fr; }
+.layout > * { min-width: 0; }
+.layout { align-items: start; }
 .layout + .layout, .panel + .panel, .stack > * + * { margin-top: 20px; }
-.layout .panel + .panel { margin-top: 20px; }
+.layout > .panel + .panel, .charts-section > .layout { margin-top: 0; }
 @media (max-width: 900px) { .layout, .layout.two { grid-template-columns: 1fr; } }
 
 /* ---------- Panels & tables ---------- */
@@ -78,6 +81,7 @@ body { padding-bottom: 40px; --series: var(--accent-red); }
 .chip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .chip.on { color: #fff; background: rgba(255,255,255,0.07); border-color: #5a5a66; }
 .chip-row .spacer { flex: 1; }
+.chart-tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 
 /* Tyre strategy bars */
 .strategy { display: flex; flex-direction: column; gap: 5px; font-size: var(--fs-xs); }
@@ -95,6 +99,16 @@ body { padding-bottom: 40px; --series: var(--accent-red); }
 .legend span { display: inline-flex; align-items: center; gap: 5px; }
 .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
+.legend.bands { margin: 0 0 10px; }
+.tyre-tag { position: static; display: inline-flex; width: 16px; height: 16px; border-radius: 50%; font-size: 9px; vertical-align: middle; }
+.data-table td.name > .tyre-tag { display: inline-flex; margin-right: 6px; }
+.data-table .sub.pb { color: var(--accent-green); }
+.layout.two .data-table td, .layout.two .data-table th { padding-left: 8px; padding-right: 8px; }
+.team-bar.small { height: 18px; }
+.data-table td.wrap { white-space: normal; font-size: var(--fs-xs); }
+/* Qualifying: where a part ends, and the time that counts */
+.data-table tr.cut td { padding: 5px 10px; background: rgba(255,255,255,0.04); font-size: var(--fs-xs); color: var(--text-sub); }
+
 /* Race-control messages */
 .rc-list { max-height: 360px; overflow-y: auto; font-size: var(--fs-sm); }
 .rc-item { display: grid; grid-template-columns: 62px 44px 1fr; gap: 8px; padding: 7px 14px; border-bottom: 1px solid #28282e; color: #ccc; }
@@ -110,8 +124,12 @@ body { padding-bottom: 40px; --series: var(--accent-red); }
 .footer-sources { font-size: var(--fs-xs); color: var(--text-muted); }
 .footer-sources a { color: var(--text-sub); }
 
+.phone-only { display: none !important; }
 @media (max-width: 768px) {
-  .data-table .fn { display: none; }
+  .phone-only { display: block !important; white-space: normal; }
+  .data-table .fn, .data-table .opt { display: none; }
   .hero-nav { position: static; margin-top: 8px; }
-  .data-table td, .data-table th { padding: 7px 6px; }
+  .data-table td, .data-table th, .layout.two .data-table td, .layout.two .data-table th { padding: 7px 6px; }
+  .data-table tr td.r, .data-table tr th.r { padding-left: 4px; }
+  .chart-container { padding: 16px 12px; }
 }
