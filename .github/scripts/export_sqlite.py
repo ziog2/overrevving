@@ -125,6 +125,21 @@ CREATE TABLE {s}_habit_repeat (metric TEXT, year_to_year_correlation REAL, pairs
 CREATE TABLE {s}_circuit_races (gp TEXT, circuit TEXT, races INT, passing_pct REAL, not_finished_pct REAL, pace_drop_pct REAL);
 CREATE TABLE {s}_win_facts (season INT, session TEXT, races INT, from_pole INT, from_front_row INT, from_7th_or_back INT, led_lap1 INT, top3_lap1 INT);
 """
+# Report card of the forecasts (build_forecast_scores.py), all the championships together. season 0 = every season
+SCORES_SCHEMA = """
+-- Last forecast before each race against the result; grid_* = the starting grid taken as a forecast. counts = 0: wet race, left out of the averages
+CREATE TABLE forecast_scores (season INT, series TEXT, gp TEXT, name TEXT, date TEXT, target TEXT, after_session TEXT, counts INT, avg_places REAL,
+  within_3 REAL, winner_right INT, podium_right INT, avg_pace_s REAL, front_right REAL, rear_right REAL, grid_avg_places REAL, grid_winner_right INT, grid_podium_right INT);
+-- Average of the season, for each kind of race and all together (target "all")
+CREATE TABLE forecast_score_totals (season INT, series TEXT, target TEXT, races INT, avg_places REAL, within_3 REAL, winners_right INT, podium_right INT,
+  avg_pace_s REAL, front_right REAL, rear_right REAL, grid_avg_places REAL, races_better_than_grid INT, races_worse_than_grid INT);
+-- Average error of the forecasts made after each session
+CREATE TABLE forecast_score_stages (season INT, series TEXT, target TEXT, after_session TEXT, races INT, avg_places REAL);
+-- Chances given (from_pct to to_pct) and how often they came true
+CREATE TABLE forecast_score_chances (season INT, series TEXT, kind TEXT, from_pct INT, to_pct INT, riders INT, avg_chance REAL, happened INT);
+-- Places better (+) or worse (-) than forecast, and average distance
+CREATE TABLE forecast_score_riders (season INT, series TEXT, rider TEXT, races INT, places_better REAL, avg_distance REAL);
+"""
 # Forecast and real average lap of every rider, with the weather of the race: one view for all the classes
 PACE_VIEW = "CREATE VIEW forecast_pace AS " + " UNION ALL ".join(f"""
 SELECT f.season, '{s}' AS series, f.gp, f.round, f.target, f.after_session, f.rider, f.pace_s AS forecast_pace_s, f.real_pace_s,
@@ -298,6 +313,7 @@ def main():
     db.executescript(SCHEMA)
     for sid, label in FORECAST_SERIES.items():
         db.executescript(FORECAST_SCHEMA.format(s=sid, label=label))
+    db.executescript(SCORES_SCHEMA)
     db.execute(PACE_VIEW)
     ins = lambda table, rows: rows and db.executemany(  # noqa: E731
         f"INSERT INTO {table} VALUES ({','.join('?' * len(rows[0]))})", rows)
@@ -561,6 +577,22 @@ def main():
         ins(f"{sid}_habit_links", [(x["a"], x["b"], x["r"], x["alone"], x["riders"], int(x["sure"])) for x in d.get("links", [])])
         ins(f"{sid}_habit_repeat", [(m, *v) for m, v in (d.get("repeat") or {}).items() if v])
         ins(f"{sid}_circuit_races", [(gp, c["name"], c["races"], c["passing"], c["out"], c["drop"]) for gp, c in (d.get("circuits") or {}).items()])
+
+    # Report card of the forecasts
+    for path in sorted(glob.glob(os.path.join(DATA, "forecast_scores", "*", "*.json"))):
+        d = load(path, {})
+        y, s = d.get("season", 0), d.get("series")
+        ins("forecast_scores", [(y, s, r["gp"], r["name"], r.get("date"), r["target"], r["after"], int(r["counts"]),
+                                 *(r.get(k) for k in ("places", "within3", "winner", "podium", "pace", "front", "rear")),
+                                 *((r.get("grid") or {}).get(k) for k in ("places", "winner", "podium"))) for r in d.get("races", [])])
+        for target, t in (d.get("totals") or {}).items():
+            grid = t.get("grid") or {}
+            ins("forecast_score_totals", [(y, s, target, *(t.get(k) for k in ("races", "places", "within3", "winner", "podium", "pace", "front", "rear")),
+                                           *(grid.get(k) for k in ("places", "better", "worse")))])
+            if target != "all":
+                ins("forecast_score_stages", [(y, s, target, *row) for row in t["stages"]])
+        ins("forecast_score_chances", [(y, s, kind, *row) for kind, rows in (d.get("chances") or {}).items() for row in rows])
+        ins("forecast_score_riders", [(y, s, r["name"], r["races"], r["better"], r["distance"]) for r in d.get("riders", [])])
 
     # MotoGP tests
     for path in sorted(glob.glob(os.path.join(DATA, "motogp_tests_sectors_*.json"))):

@@ -152,6 +152,11 @@ jobs:
           python3 .github/scripts/build_f1_forecast.py
           python3 .github/scripts/build_f1_habits.py
 
+      - name: Pagella dei forecast, previsto e reale di ogni gara (data/forecast_scores)
+        continue-on-error: true
+        run: |
+          python3 .github/scripts/build_forecast_scores.py
+
       - name: Esporta database multi-anno, CSV e Excel per BI
         run: |
           python3 .github/scripts/export_database.py

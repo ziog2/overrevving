@@ -152,6 +152,7 @@
 
 <div class="kpis-wrap"><div class="kpis" id="kpis"></div>
   <a class="page-link" id="practice-link" href="practice.html">How riders and manufacturers work, in practice and in the race →</a>
+  <a class="page-link" id="forecast-link" href="forecast.html">Forecast report card: what we forecast and what happened →</a>
 </div>
 
 <div class="page-wrapper">
@@ -297,6 +298,7 @@ async function init() {
   favorites = siteLoadFavs(SEASON_YEAR);
   showSeasonYear(SEASON_YEAR);
   document.getElementById('practice-link').href = 'practice.html?year=' + SEASON_YEAR;
+  document.getElementById('forecast-link').href = 'forecast.html?year=' + SEASON_YEAR;
   renderSeasonPicker(document.getElementById('season-picker'), 'motogp', SEASON_YEAR);
   if (typeof getMotoGPRiderStyles === 'function') RIDER_STYLES = getMotoGPRiderStyles(SEASON_YEAR);
   if (typeof hasMotoGPRiderStyles === 'function' && !hasMotoGPRiderStyles(SEASON_YEAR)) {
