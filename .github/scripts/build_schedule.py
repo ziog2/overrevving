@@ -51,6 +51,8 @@ def http(url, tries=3):
                 return json.loads(r.read().decode("utf-8"))
         except Exception as e:  # noqa: BLE001
             last = e
+            if getattr(e, "code", None) == 404:  # not published: asking again changes nothing
+                break
             time.sleep(1 + 2 * i)
     raise RuntimeError(f"{url}: {last}")
 
@@ -296,6 +298,18 @@ def fold(line):
     return "\r\n".join(out)
 
 
+def with_next_season(ids, read, old_by_series):
+    """Events of the season in progress and of the next one. The sources answer
+    with an error until the next calendar is out: that never stops this season."""
+    events = read(SEASON_YEAR)
+    try:
+        return events + read(SEASON_YEAR + 1)
+    except Exception as e:  # noqa: BLE001
+        print(f"  {SEASON_YEAR + 1} non ancora disponibile:", ids, e)
+        return events + [x for sid in ids for x in old_by_series.get(sid, [])
+                         if str(x.get("start"))[:4] == str(SEASON_YEAR + 1)]
+
+
 def main():
     old = load_existing("data/schedule.json") or {}
     old_by_series = {}
@@ -304,16 +318,16 @@ def main():
 
     events, feed = [], []
     ok_series = set()
+    offroad = ["mxgp", "mx2", "sx450", "sx250e", "sx250w"]
     sources = [
-        ({"motogp", "moto2", "moto3"}, lambda: [x for y in (SEASON_YEAR, SEASON_YEAR + 1) for x in motogp_events(y, feed)]),
-        ({"sbk"}, lambda: [x for y in (SEASON_YEAR, SEASON_YEAR + 1) for x in sbk_events(y, feed)]),
-        ({"f1"}, lambda: [x for y in (SEASON_YEAR, SEASON_YEAR + 1) for x in f1_events(y)]),
-        ({"mxgp", "mx2", "sx450", "sx250e", "sx250w"},
-         lambda: [x for y in (SEASON_YEAR, SEASON_YEAR + 1) for x in calendar_only_events(y, ["mxgp", "mx2", "sx450", "sx250e", "sx250w"])]),
+        ({"motogp", "moto2", "moto3"}, lambda y: motogp_events(y, feed)),
+        ({"sbk"}, lambda y: sbk_events(y, feed)),
+        ({"f1"}, f1_events),
+        (set(offroad), lambda y: calendar_only_events(y, offroad)),
     ]
-    for ids, fn in sources:
+    for ids, read in sources:
         try:
-            got = fn()
+            got = with_next_season(ids, read, old_by_series)
             events += got
             ok_series |= ids
         except Exception as e:  # noqa: BLE001

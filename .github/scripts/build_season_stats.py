@@ -113,7 +113,7 @@ def team_points(rounds, riders, teams, n):
         out.append({"name": re.sub(r"\s+", " ", last), "rider": max(scored, key=scored.get), "pts": cum})
         if teams and abs(ref - total) > 0.05:
             print(f"  ! {last}: {total:g} computed, {ref:g} in the teams' standings")
-    return sorted(out, key=lambda t: -t["pts"][-1])
+    return sorted(out, key=lambda t: (-t["pts"][-1], t["name"]))  # ties by name: the same order at every run
 
 
 def place(row):

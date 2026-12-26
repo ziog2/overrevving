@@ -6,7 +6,7 @@ Lists the main pages and every event page that really has data:
   MotoGP/Moto2/Moto3  event*.html?year=<y>&round=<Rnn>   when data/rounds/<y>/<class>/<SHORT>.json exists
   WorldSBK            event_sbk.html?year=<y>&round=<code> rounds of data/rounds/<y>/sbk with results
   MXGP, MX2, SX       event_mx.html?cat=<class>&year=<y>&round=<code>   same rule
-  MotoGP tests        test_event.html?year=<y>&test=<Tnn> tests of the current season already started
+  MotoGP tests        test_event.html?year=<y>&test=<Tnn> tests of the season with data, already started
   Formula 1           f1_event.html?year=<y>&round=<n>     rounds of data/f1/<y>_season.json with data
 Also: standings of past seasons and the static results pages (results/).
 Every season found in data/calendars/ (up to the current one) is included, so past seasons added
@@ -25,7 +25,7 @@ import calendar_io  # noqa: E402
 BASE_DIR = calendar_io.BASE_DIR
 SITE_URL = "https://overrevving.it"
 SEASON = calendar_io.load_season()
-SEASON_YEAR = int(SEASON["year"])
+TESTS_YEAR = 2026  # SITE_TESTS_YEAR in js/season.js
 TODAY = date.today().isoformat()
 MOTOGP_PAGES = {"motogp": "event.html", "moto2": "event_moto2.html", "moto3": "event_moto3.html"}
 
@@ -81,7 +81,7 @@ def build():
                 rf = load(f"data/rounds/{year}/{cls}/{r.get('code')}.json") if r.get("code") else None
                 if rf and any((rf.get("globals", {}).get("STATIC_EVENT_DATA", {}).get(r["code"]) or {}).values()):
                     urls.append((f"event_mx.html?cat={cls}&year={year}&round={r['code']}", day(r.get("date"))))
-        if year == SEASON_YEAR:
+        if year == TESTS_YEAR:
             for t in cal.get("motogp_tests", []):
                 if day(t.get("date")):
                     urls.append((f"test_event.html?year={year}&test={t['round']}", day(t.get("endDate")) or day(t.get("date"))))

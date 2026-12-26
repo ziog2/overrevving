@@ -1301,7 +1301,7 @@
 
     function resolveTestEvent() {
       const params = new URLSearchParams(window.location.search);
-      const year = params.get('year') || '2026';
+      const year = SITE_TESTS_YEAR; // the only season with test data, whatever the link says
       const testParam = (params.get('test') || params.get('round') || '').toUpperCase();
       const codeParam = (params.get('code') || '').toUpperCase();
 

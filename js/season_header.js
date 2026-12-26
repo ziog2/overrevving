@@ -29,7 +29,9 @@
     var record = opts.record || {}, cal = opts.calendar || [], cat = opts.cat;
     var riders = (record[cat] || []).slice().sort(function (a, b) { return num(b.pts) - num(a.pts); });
     var cons = (record[cat + '_constructors'] || []).slice().sort(function (a, b) { return num(b.pts) - num(a.pts); });
-    var today = new Date().toISOString().slice(0, 10);
+    // Supercross races in the American evening, already the day after in UTC
+    var oneDay = ((window.siteOffroad && window.siteOffroad(cat)) || {}).oneDay;
+    var today = new Date(Date.now() - (oneDay ? 432e5 : 0)).toISOString().slice(0, 10);
     var done = cal.filter(function (e) { return e.date && e.date < today; }).length;
     var next = cal.filter(function (e) { return e.date && e.date >= today; })[0];
 

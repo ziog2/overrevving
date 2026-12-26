@@ -98,7 +98,9 @@
         panel.appendChild(note);
       }
       place(panel);
-      g = Object.assign({}, g, { hasData: cards.some(cardHasData) });
+      // The points of the weekend, already there after its first race, do not make the last race run
+      var own = cards.filter(function (c) { return !/^(gp|points)$/.test(c.dataset.session); });
+      g = Object.assign({}, g, { hasData: (own.length ? own : cards).some(cardHasData) });
       groups.push(g);
       panels.push(panel);
       track.appendChild(panel);
