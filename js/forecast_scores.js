@@ -92,38 +92,34 @@
   function id(r) { return r.gp + '-' + r.target; }
 
   // ---------- what was forecast and what happened
-  function podium(r, names, label, hits) {
-    return '<span class="fs-top"><span class="fs-label">' + label + '</span>' + names.map(function (n, i) {
-      var ok = hits.indexOf(n) !== -1;
-      return '<span' + (ok ? ' class="hit"' : '') + '><small>' + (i + 1) + '</small> ' + esc(short(n, r)) + (ok && label === 'Forecast' ? ' ✓' : '') + '</span>';
+  // Row = [name, forecast place, real place, ...]: exact place, one or two places away
+  function near(x) { return x[2] ? ['fs-exact', 'fs-one', 'fs-two'][Math.abs(x[1] - x[2])] || '' : ''; }
+  function podium(r, rows, label) {
+    var place = label === 'Forecast' ? 1 : 2;
+    return '<span class="fs-top"><span class="fs-label">' + label + '</span>' + rows.map(function (x) {
+      return '<span class="' + near(x) + '" title="Forecast ' + x[1] + ', result ' + (x[2] || 'not classified') + '"><small>' + x[place] + '</small> ' + esc(short(x[0], r)) + '</span>';
     }).join('') + '</span>';
   }
   function raceLine(r, open) {
-    var mine = r.rows.slice(0, 3).map(function (x) { return x[0]; });
-    var real = r.rows.filter(function (x) { return x[2] && x[2] <= 3; }).sort(function (a, b) { return a[2] - b[2]; }).map(function (x) { return x[0]; });
+    var mine = r.rows.slice(0, 3);
+    var real = r.rows.filter(function (x) { return x[2] && x[2] <= 3; }).sort(function (a, b) { return a[2] - b[2]; });
     return '<details class="fs-race" id="' + id(r) + '"' + (open ? ' open' : '') + '><summary><span class="fs-gp"><b>' + title(r) + '</b><small>' + day(r.date) + (r.counts ? '' : ' · wet, not counted') + '</small></span>' +
-      podium(r, mine, 'Forecast', real) + podium(r, real, 'Result', mine) +
+      podium(r, mine, 'Forecast') + podium(r, real, 'Result') +
       '<span class="fs-err"><b>' + r.places.toFixed(1) + '</b><small>places off</small></span></summary><div class="fs-more">' + (open ? details(r) : '') + '</div></details>';
   }
   function details(r) {
     var pace = r.rows.some(function (x) { return x[3]; }), q = 'year=' + year + '&round=' + encodeURIComponent(r.link);
-    // Distance among the classified riders, as in the average
-    var done = r.rows.filter(function (x) { return x[2]; }), rank = {};
-    done.slice().sort(function (a, b) { return a[2] - b[2]; }).forEach(function (x, i) { rank[x[0]] = i + 1; });
-    done.forEach(function (x, i) { rank[x[0]] = i + 1 - rank[x[0]]; });
-    return '<div class="pm-scroll"><table class="pm-table"><thead><tr><th>Fcst</th><th>' + ONE[0].toUpperCase() + ONE.slice(1) + '</th><th>Result</th><th title="Places better (+) or worse (−) than forecast, among the classified ' + MANY + '">Places</th>' +
+    return '<div class="pm-scroll"><table class="pm-table"><thead><tr><th>Fcst</th><th>' + ONE[0].toUpperCase() + ONE.slice(1) + '</th><th>Result</th><th title="Places better (+) or worse (−) than forecast">Places</th>' +
       (pace ? '<th>Pace forecast</th><th>Real pace</th>' : '') + '</tr></thead><tbody>' + r.rows.map(function (x) {
-        var d = rank[x[0]];
-        return '<tr' + (isFav(x[0]) ? ' class="favorite"' : '') + '><td>' + x[1] + '</td><td>' + esc(x[0]) + '</td><td>' + (x[2] ? 'P' + x[2] : '–') + '</td><td>' +
-          (d == null ? '–' : '<span class="' + (Math.abs(d) <= 1 ? 'fs-near' : Math.abs(d) > 3 ? 'fs-far' : '') + '">' + signed(d, 0) + '</span>') + '</td>' +
+        return '<tr' + (isFav(x[0]) ? ' class="favorite"' : '') + '><td>' + x[1] + '</td><td>' + esc(x[0]) + '</td><td class="' + near(x) + '">' + (x[2] ? 'P' + x[2] : '–') + '</td><td class="' + near(x) + '">' + (x[2] ? signed(x[1] - x[2], 0) : '–') + '</td>' +
           (pace ? '<td>' + (x[3] ? lap(x[3]) : '–') + '</td><td>' + (x[4] ? lap(x[4]) : '–') + '</td>' : '') + '</tr>';
       }).join('') + '</tbody></table></div><p class="pm-note">Last forecast before the start, after ' + (SESSIONS[r.after] || r.after) + '. <b>' + pct(r.within3) + '</b> within 3 places' +
-      (r.grid ? '; ' + GRID + ' taken as a forecast was <b>' + r.grid.places.toFixed(1) + '</b> places off' : '') + '. – is not classified. ' +
+      (r.grid ? '; ' + GRID + ' taken as a forecast was <b>' + r.grid.places.toFixed(1) + '</b> places off' : '') + '. The averages leave out who was not classified (–) and move the others up. ' +
       '<a href="' + SERIES[CAT][2] + '?' + q + '&session=' + (IS_F1 ? 'FORECAST' : 'forecast') + '">All the forecasts of this weekend</a></p>';
   }
   function raceList(races) {
     var list = races.slice().reverse(), shown = showAll ? list : list.slice(0, SHORT_LIST);
-    return panel('Forecast and result', 'latest first · tap a race for every ' + ONE, '<div class="fs-heads"><span>Race</span><span>Forecast podium</span><span>Real podium</span><span>Average error</span><span></span></div>' +
+    return panel('Forecast and result', 'latest first · tap a race for every ' + ONE, '<div class="fs-tools"><div class="fs-legend"><span><i class="exact"></i>Exact place</span><span><i class="one"></i>1 place away</span><span><i class="two"></i>2 places away</span></div></div><div class="fs-heads"><span>Race</span><span>Forecast podium</span><span>Real podium</span><span>Average error</span><span></span></div>' +
       shown.map(function (r, i) { return raceLine(r, i === 0); }).join('') +
       (list.length > SHORT_LIST ? '<button type="button" class="fs-all" data-all>' + (showAll ? 'Show the latest ' + SHORT_LIST : 'Show all ' + list.length + ' races') + '</button>' : ''));
   }
