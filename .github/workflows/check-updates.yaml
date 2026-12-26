@@ -1,0 +1,55 @@
+name: Avviso se i dati si fermano
+
+# Controlla che gli aggiornamenti partano, finiscano bene e arrivino sul sito.
+# Se qualcosa si ferma apre una segnalazione (issue) assegnata al proprietario del
+# repository: GitHub la manda via email. Si chiude da sola quando tutto riparte.
+on:
+  # Dopo ogni aggiornamento...
+  workflow_run:
+    workflows: ['Aggiornamento Notizie Motorsport (Ogni Ora)', 'Aggiorna classifiche Motorsport ed Eventi']
+    types: [completed]
+  # ...e con i cron di GitHub, che non dipendono da cron-job.org né dal suo token.
+  # GitHub ne salta molti: più orari = avviso più rapido.
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: 'Manda un avviso di prova'
+        type: boolean
+        default: false
+
+concurrency:
+  group: check-updates
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+  checks: read
+  issues: write
+
+jobs:
+  check:
+    # Notizie e risultati partono insieme ogni 5 minuti: basta un controllo solo,
+    # tranne quando i risultati falliscono o partono con il cron di riserva
+    if: >-
+      github.event_name != 'workflow_run' || github.event.workflow_run.name != 'Aggiorna classifiche Motorsport ed Eventi'
+      || github.event.workflow_run.conclusion != 'success' || github.event.workflow_run.event == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            /.github/scripts/check_updates.py
+            /data/schedule.json
+          sparse-checkout-cone-mode: false
+
+      - name: Controlla gli aggiornamenti
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROVA: ${{ inputs.prova && '--test' || '' }}
+        run: |
+          python3 .github/scripts/check_updates.py $PROVA
