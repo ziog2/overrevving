@@ -36,7 +36,13 @@
 .fs-top { display: flex; flex-wrap: wrap; gap: 2px 12px; }
 .fs-top span { white-space: nowrap; }
 .fs-top small { color: var(--text-sub); font-size: var(--fs-xs); }
-.fs-top .hit { color: var(--accent-green); font-weight: 600; }
+.fs-exact, .fs-one, .fs-two { font-weight: 600; }
+.fs-exact { color: var(--accent-green); }
+.fs-one { color: var(--accent-yellow); }
+.fs-two { color: #e67e22; }
+.fs-legend .exact { background: var(--accent-green); }
+.fs-legend .one { background: var(--accent-yellow); }
+.fs-legend .two { background: #e67e22; }
 .fs-label { display: none; }
 .fs-more { padding: 0 0 6px; background: #1e1e22; }
 .fs-more .pm-table { max-width: 760px; }
@@ -44,12 +50,11 @@
 .fs-more .pm-table :is(th, td):nth-child(2) { text-align: left; }
 .fs-more tr.favorite td:nth-child(2) { color: var(--gold); font-weight: 600; }
 .fs-more a { color: var(--text-main); }
-.fs-near { color: var(--accent-green); }
-.fs-far { color: #e67e6e; }
 .fs-all { display: block; width: 100%; padding: 12px; background: rgba(255, 255, 255, 0.04); border: none; border-top: 1px solid #2e2e34; color: var(--text-main); font: 600 var(--fs-sm) var(--font-body); cursor: pointer; }
 .fs-all:hover { background: var(--hover-bg); }
 @media (max-width: 760px) {
   .fs-heads { display: none; }
+  .fs-tools:has(+ .fs-heads) { padding-bottom: 12px; }
   .fs-race summary { grid-template-columns: minmax(0, 1fr) auto 14px; gap: 6px 10px; padding: 12px; }
   .fs-gp { grid-area: 1 / 1; }
   .fs-err { grid-area: 1 / 2; }
