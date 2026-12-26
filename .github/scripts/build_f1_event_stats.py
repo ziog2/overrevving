@@ -17,6 +17,11 @@ Writes data/f1/stats/<year>/<NN>.json: {season, round, name, race, short, sessio
     kpi, drivers (pace, consistency, position on the road, seconds added after the finish), teammates,
     neutral    laps under safety car, virtual safety car or red flag [[SC|VSC|RED, from, to]]
     penalties  given by the stewards during the session; served = race control said so (not always)
+    parts      last lap of the three parts of the race; drivers[].parts = average pace in each of them
+    pits       every pit stop: cost = seconds lost against the driver's own pace around it (None next to a
+               neutralised lap), before / after = position on the lap before the stop and on the lap after it
+    duels      stops that decided a duel: a = the driver who ended up ahead, b = the rival, who was in front of him
+               and less than DUEL seconds away before the first of the two stops
     redStops   [driver number, lap] of the pit visits during a red flag: not pit stops
 Clean laps: no first lap, no in and out laps, no neutralised laps, nothing over 107% of the driver's median.
 
@@ -36,10 +41,14 @@ from build_season_stats import read  # noqa: E402
 
 DATA = os.path.join(calendar_io.BASE_DIR, "data")
 TYRES = {"SOFT": "S", "MEDIUM": "M", "HARD": "H", "INTERMEDIATE": "I", "WET": "W"}
+WET = ("INTERMEDIATE", "WET")
 TEAM_IDS = {"red bull racing": "red_bull", "racing bulls": "rb", "rb": "rb", "kick sauber": "sauber", "haas f1 team": "haas"}
 MIN_STINT = 5    # clean laps for the pace of a stint
 MIN_DEG = 7      # clean laps for its change per lap
 MIN_PACE = 0.4   # share of the race distance needed for a place in the pace table
+DUEL = 3.5       # seconds between two rivals before the first of them stops
+SLOW_STOP = 4    # seconds more than the usual stop: something went wrong
+DUEL_LAPS = 8    # laps between the two stops
 RED_STOP = 90    # seconds in the pit lane around a red flag: the race was stopped
 
 
@@ -109,6 +118,60 @@ def penalties(rc):
         why = re.sub(r"\s*\([^)]*\)", "", why or "").strip().capitalize()
         out.append({"num": num, "code": code, "lap": lap, "type": kind, "reason": why, "served": False})
     return out
+
+
+def pit_stops(s, code_of, slow, red):
+    """Every stop with its cost and the positions around it."""
+    out = []
+    for n, stops in s["pits"].items():
+        laps = {l[0]: l for l in s["laps"].get(n, [])}
+        pit_laps = {x for p in stops for x in (p[0], p[0] + 1)}
+        for lap, lane, still in stops:
+            if not lane or (n, lap) in red:
+                continue
+            near = [laps[x][1] for x in range(lap - 5, lap + 7) if x > 1 and x in laps and laps[x][1] and x not in pit_laps and x not in slow]
+            both = [laps[x][1] for x in (lap, lap + 1) if x in laps and laps[x][1]]
+            free = lap not in slow and lap + 1 not in slow
+            tyre, old = (next((x[3] for x in s["stints"].get(n, []) if x[1] and x[1] <= at <= (x[2] or 999)), None) for at in (lap + 1, lap))
+            same = (tyre in WET) == (old in WET)  # from wet tyres to slicks the pace around the stop says nothing
+            out.append({"code": code_of(n), "lap": lap, "lane": lane, "still": still, "tyre": TYRES.get(tyre),
+                        "neutral": not free, "cost": round(sum(both) - 2 * statistics.median(near), 1) if free and same and lap > 1 and len(both) == 2 and len(near) >= 3 else None,
+                        "before": laps[lap - 1][9] if lap - 1 in laps else None, "after": laps[lap + 1][9] if lap + 1 in laps else None})
+    return sorted(out, key=lambda x: (x["lap"], x["lane"]))
+
+
+def duels(s, code_of, pits, slow):
+    """Undercuts (the driver behind stops first) and overcuts (he stops later) that worked."""
+    at = {code_of(n): {l[0]: l for l in ls} for n, ls in s["laps"].items()}
+    stops = {}
+    for p in pits:
+        stops.setdefault(p["code"], []).append(p)
+    out, tried = [], 0
+    usual = statistics.median(p["lane"] for p in pits) if pits else 0
+    pits = [p for p in pits if p["lane"] < usual + SLOW_STOP]  # a wheel stuck is not a strategy
+    for x in pits:
+        for y in pits:
+            gap_laps = y["lap"] - x["lap"]
+            if x["code"] == y["code"] or not 1 <= gap_laps <= DUEL_LAPS or x["neutral"] or y["neutral"]:
+                continue
+            # one stop each between the two pictures
+            a, b = x["code"], y["code"]
+            if any(x["lap"] - 1 <= p["lap"] <= y["lap"] + 1 for c, own in ((a, x), (b, y)) for p in stops[c] if p is not own):
+                continue
+            if any(lap in slow for lap in range(x["lap"], y["lap"] + 2)):
+                continue
+            before, after = x["lap"] - 1, y["lap"] + 1
+            if any(l not in at[c] or at[c][l][9] is None or at[c][l][10] is None for c in (a, b) for l in (before, after)):
+                continue
+            g0, g1 = at[a][before][10] - at[b][before][10], at[a][after][10] - at[b][after][10]
+            if not 0 < abs(g0) <= DUEL:
+                continue
+            tried += 1
+            if g0 > 0 > g1:      # the first to stop was behind and is now in front
+                out.append({"type": "Undercut", "a": a, "b": b, "lapA": x["lap"], "lapB": y["lap"], "from": round(g0, 1), "to": round(-g1, 1), "pos": at[a][after][9]})
+            elif g0 < 0 < g1:    # the first to stop was in front and lost the place
+                out.append({"type": "Overcut", "a": b, "b": a, "lapA": y["lap"], "lapB": x["lap"], "from": round(-g0, 1), "to": round(g1, 1), "pos": at[b][after][9]})
+    return sorted(out, key=lambda x: x["pos"]), tried
 
 
 def official_gap(row, winner):
@@ -252,6 +315,10 @@ def session_stats(s, season, results):
         if ls and gap is not None and ls[-1][0] == winner[5] and ls[-1][10] is not None:
             road[n] = (ls[-1][9], gap - ls[-1][10])
     base = statistics.median(d for _, d in road.values()) if road else 0
+    third = [round((winner[5] - 1) * k / 3) + 1 for k in (1, 2, 3)]  # lap 1 left out, as on the motorcycle pages
+    out["parts"] = third
+    out["pits"] = pit_stops(s, lambda n: driver(n)["code"], slow, red)
+    out["duels"], out["duelsTried"] = duels(s, lambda n: driver(n)["code"], out["pits"], slow)
     drivers, pace = [], {}
     for r in rows:
         n = num_of.get(by_id.get(r[2]))
@@ -266,6 +333,8 @@ def session_stats(s, season, results):
         if len(ls) >= max(5, winner[5] * MIN_PACE * (0.6 if code == "S" else 1)):
             row["pace"], row["std"] = round(statistics.fmean(times), 3), round(statistics.stdev(times), 3)
             pace[r[2]] = row["pace"]
+        cut = [[l[1] for l in ls if (([1] + third)[k]) < l[0] <= third[k]] for k in range(3)]
+        row["parts"] = [round(statistics.fmean(c), 3) if len(c) >= 3 else None for c in cut]
         if n in road:
             extra = road[n][1] - base
             row["road"] = road[n][0]

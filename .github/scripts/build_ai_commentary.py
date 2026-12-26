@@ -292,6 +292,22 @@ def problems(text, source):
 calls = 0
 ready_at = 0.0
 
+# Refused requests count for the daily quota too: asking again at every run (every few minutes)
+# would keep it full for ever. After a refusal nothing is asked for PAUSE_HOURS.
+PAUSE_HOURS = 6
+PAUSE = os.path.join(DATA, "commentary", "pause.json")
+
+
+def pause():
+    with open(PAUSE, "w", encoding="utf-8") as f:
+        json.dump({"until": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + PAUSE_HOURS * 3600))}, f)
+        f.write("\n")
+
+
+def paused():
+    until = (read(PAUSE) or {}).get("until") or ""
+    return until if until > time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) else None
+
 
 def ask(prompt, schema, system=SYSTEM, effort="medium"):
     """One request to the model; the answer is JSON in the shape of `schema`."""
@@ -322,6 +338,8 @@ def ask(prompt, schema, system=SYSTEM, effort="medium"):
                 ready_at = time.time() + 45
                 continue
             wait = float(e.headers.get("retry-after") or 60)
+            if e.code == 429 and "per day" in detail:
+                pause()
             if e.code != 429 or attempt or wait > 45:
                 raise Stop(f"HTTP {e.code}: {detail}") from e
             time.sleep(wait + 1)
@@ -612,6 +630,9 @@ def write_gp_indexes(years):
 def main():
     if not KEY:
         print("No GROQ_API_KEY: AI commentary skipped")
+        return
+    if until := paused():
+        print(f"AI commentary: daily quota used up, next request after {until}")
         return
     season = calendar_io.load_season()
     root = os.path.join(DATA, "season_stats")

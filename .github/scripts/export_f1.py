@@ -18,6 +18,14 @@ and, from data/f1/stats/<year>/<NN>.json (build_f1_event_stats.py):
   exports/csv/f1_teammate_stats.csv      team-mates in qualifying and races
   exports/csv/f1_penalties.csv           penalties given during races and sprints
   exports/csv/f1_neutralisations.csv     laps under safety car, virtual safety car and red flag
+  exports/csv/f1_pit_costs.csv           seconds and positions lost at every pit stop
+  exports/csv/f1_pit_duels.csv           undercuts and overcuts that worked
+and, from data/forecast/f1/ (build_f1_forecast.py) and data/race_habits/f1/ (build_f1_habits.py):
+  exports/csv/f1_forecast.csv            forecast of every Sprint and race, stage by stage, with the result
+  exports/csv/f1_forecast_errors.csv     how wrong each forecast was
+  exports/csv/f1_race_habits.csv         habits of drivers and teams, season by season
+  exports/csv/f1_habit_links.csv         pairs of habits that go together
+  exports/csv/f1_habit_repeat.csv        how much each habit repeats from a season to the next
 Times are in seconds; Datetime columns are ISO 8601 UTC (Grafana time field).
 """
 
@@ -77,7 +85,7 @@ def blank(v):
 def export_stats():
     """Computed numbers of every session."""
     names = {k[0]: v for k, v in COMPOUNDS.items()}
-    drivers, stints, tyres, mates, pens, neutral = [], [], [], [], [], []
+    drivers, stints, tyres, mates, pens, neutral, costs, duels = [], [], [], [], [], [], [], []
     for path in sorted(glob.glob(os.path.join(BASE_DIR, "data", "f1", "stats", "*", "*.json"))):
         R = read(path)
         starts = {}
@@ -88,7 +96,8 @@ def export_stats():
             base = [R["season"], R["round"], R["name"], SESSION_NAMES.get(code, code), starts.get(code, "")]
             for d in s.get("drivers", []):
                 drivers.append(base + [d["code"], d["name"], d["team"], blank(d["pos"]), d["status"], blank(d["grid"]), blank(d["gained"]), d["laps"],
-                                       blank(d.get("pace")), blank(d.get("std")), d["cleanLaps"], d["stops"], blank(d.get("road")), d.get("added", 0)])
+                                       blank(d.get("pace")), blank(d.get("std")), d["cleanLaps"], d["stops"], blank(d.get("road")), d.get("added", 0)]
+                               + [blank(v) for v in d["parts"]])
             for x in s.get("stints", []):
                 stints.append(base + [x["code"], x["stint"], names[x["tyre"]], blank(x["age"]), blank(x["from"]), blank(x["to"]), x["laps"], x["pace"], blank(x["deg"])])
             for x in s.get("tyres", []):
@@ -97,18 +106,61 @@ def export_stats():
                 mates.append(base + [x["team"], x["a"], x["b"], blank(x["posA"]), blank(x["posB"]), blank(x.get("gap")), blank(x.get("pace"))])
             for x in s.get("penalties", []):
                 pens.append(base + [x["code"], blank(x["lap"]), x["type"], x["reason"], int(x["served"])])
+            for x in s.get("pits", []):
+                costs.append(base + [x["code"], x["lap"], x["lane"], blank(x["still"]), names.get(x["tyre"], ""), int(x["neutral"]), blank(x["cost"]),
+                                     blank(x["before"]), blank(x["after"])])
+            for x in s.get("duels", []):
+                duels.append(base + [x["type"], x["a"], x["b"], x["lapA"], x["lapB"], x["from"], x["to"], x["pos"]])
             for x in s.get("neutral", []):
                 neutral.append(base + x)
     head = ["Season", "Round", "Event", "Session", "Session_Start"]
     write_csv("f1_driver_stats.csv", head + ["Driver_Code", "Driver_Name", "Team", "Position", "Status", "Grid", "Positions_Gained", "Laps", "Avg_Pace_s",
-                                             "Consistency_s", "Clean_Laps", "Pit_Stops", "Position_On_Road", "Penalty_After_Finish_s"], drivers)
+                                             "Consistency_s", "Clean_Laps", "Pit_Stops", "Position_On_Road", "Penalty_After_Finish_s",
+                                             "Pace_First_Third_s", "Pace_Second_Third_s", "Pace_Last_Third_s"], drivers)
     write_csv("f1_stint_stats.csv", head + ["Driver_Code", "Stint", "Compound", "Tyre_Age_At_Start", "Lap_Start", "Lap_End", "Clean_Laps",
                                             "Avg_Pace_s", "Change_Per_Lap_s"], stints)
     write_csv("f1_compound_stats.csv", head + ["Compound", "Drivers", "Stints", "Clean_Laps", "Longest_Stint_Laps", "Avg_Pace_s",
                                                "Against_Own_Pace_s", "Change_Per_Lap_s"], tyres)
     write_csv("f1_teammate_stats.csv", head + ["Team", "Driver_A", "Driver_B", "Position_A", "Position_B", "Quali_Gap_s", "Race_Pace_Gap_s"], mates)
     write_csv("f1_penalties.csv", head + ["Driver_Code", "Lap", "Penalty", "Reason", "Served_Message"], pens)
+    write_csv("f1_pit_costs.csv", head + ["Driver_Code", "Lap", "Pit_Lane_s", "Stationary_s", "Compound_Fitted", "Neutralised", "Time_Lost_s",
+                                          "Position_Before", "Position_After"], costs)
+    write_csv("f1_pit_duels.csv", head + ["Type", "Driver_Ahead", "Driver_Passed", "Lap_Ahead", "Lap_Passed", "Gap_Before_s", "Gap_After_s", "Position"], duels)
     write_csv("f1_neutralisations.csv", head + ["Type", "Lap_Start", "Lap_End"], neutral)
+
+
+def export_forecast():
+    rows, errors = [], []
+    for path in sorted(glob.glob(os.path.join(BASE_DIR, "data", "forecast", "f1", "2*", "*.json"))):
+        d = read(path)
+        for code, t in d["targets"].items():
+            real = t.get("actual")
+            for st in t["stages"]:
+                head = [d["season"], d["round"], SESSION_NAMES[code], SESSION_NAMES.get(st["after"], "Before the GP")]
+                rows += [head + [r["code"], r["pos"], r["win"], r["podium"], r["top10"], r["form"], r["long"], r["lap"], r["grid"], (real or {}).get(r["code"])]
+                         for r in st["drivers"]]
+                e = st.get("error")
+                if e:
+                    errors.append(head + [e["places"], e["within3"], e["winner"], e["podium"], int(bool(t.get("wet")))])
+    head = ["Season", "Round", "Race_Type", "After_Session"]
+    write_csv("f1_forecast.csv", head + ["Driver_Code", "Position", "Win_Chance", "Podium_Chance", "Top10_Chance", "Form_Gap_Pct", "Long_Run_Gap_Pct",
+                                         "Best_Lap_Gap_Pct", "Quali_Position", "Real_Position"], rows)
+    write_csv("f1_forecast_errors.csv", head + ["Avg_Places", "Within_3", "Winner_Right", "Podium_Right", "Wet_Race"], errors)
+
+
+def export_habits():
+    folder, rows = os.path.join(BASE_DIR, "data", "race_habits", "f1"), []
+    for path in sorted(glob.glob(os.path.join(folder, "2*.json"))):
+        d = read(path)
+        for kind, key in (("Driver", "riders"), ("Team", "makers")):
+            rows += [[d["season"], kind, name, g["races"], m, *v] for name, g in d[key].items() for m, v in g["values"].items()]
+    both = os.path.join(folder, "all.json")
+    d = read(both) if os.path.exists(both) else {}
+    write_csv("f1_race_habits.csv", ["Season", "Kind", "Name", "Races", "Metric", "Value", "Field_Value"], rows)
+    write_csv("f1_habit_links.csv", ["Metric_A", "Metric_B", "Correlation", "Same_Pace_Correlation", "Drivers", "Solid"],
+              [[x["a"], x["b"], x["r"], x["alone"], x["riders"], int(x["sure"])] for x in d.get("links", [])])
+    write_csv("f1_habit_repeat.csv", ["Metric", "Year_To_Year_Correlation", "Pairs", "Without_Top_Driver"],
+              [[m, *v] for m, v in (d.get("repeat") or {}).items() if v])
 
 
 def main():
@@ -234,6 +286,8 @@ def main():
     write_csv("f1_weather.csv", ["Season", "Round", "Event", "Session", "Session_Start", "Datetime", "Minute",
                                  "Air_Temp_C", "Track_Temp_C", "Rain"], weather)
     export_stats()
+    export_forecast()
+    export_habits()
 
 
 if __name__ == "__main__":

@@ -140,6 +140,12 @@ jobs:
         run: |
           python3 .github/scripts/build_home.py
 
+      - name: Forecast e abitudini di piloti e squadre F1 (data/forecast/f1, data/race_habits/f1)
+        continue-on-error: true
+        run: |
+          python3 .github/scripts/build_f1_forecast.py
+          python3 .github/scripts/build_f1_habits.py
+
       - name: Esporta database multi-anno, CSV e Excel per BI
         run: |
           python3 .github/scripts/export_database.py

@@ -1,6 +1,8 @@
 // practice.html: how MotoGP riders and manufacturers work in practice and in the race.
+// f1_habits.html (body data-cat="f1"): how F1 drivers and teams race, without the practice section.
 // Data: data/practice_methods/motogp/<year>.json (.github/scripts/build_practice_methods.py),
-// data/race_habits/motogp/<year>.json and all.json (.github/scripts/build_race_habits.py).
+// data/race_habits/motogp/<year>.json and all.json (.github/scripts/build_race_habits.py),
+// data/race_habits/f1/ (.github/scripts/build_f1_habits.py).
 (function () {
   'use strict';
   // Same colours as the constructors' standings (js/standings_tables.js)
@@ -33,8 +35,23 @@
     pace: ['Race pace gap', 2, '%', 'Gap to the average race pace, % of the lap: − is faster', 1, 'are slower in the race', 'are faster in the race'],
     finish: ['Average finish', 1, '', 'Average finishing place', 0, 'finish further back', 'finish further forward']
   };
-  var VIEWS = { practice: 'In practice', race: 'In the race', links: 'Two stats together' };
-  var data, race, all, year, styles = {}, favs = new Set(), who = 'all', tab = 'practice', axes = ['start', 'finish'];
+  var CAT = document.body.dataset.cat || 'motogp', IS_F1 = CAT === 'f1';
+  var WORD = IS_F1 ? { one: 'driver', many: 'drivers', makers: 'Teams', makes: 'teams' } : { one: 'rider', many: 'riders', makers: 'Manufacturers', makes: 'makes' };
+  var CLOSE = IS_F1 ? '1s' : '0.5s', AHEAD = IS_F1 ? 'car' : 'rider';
+  if (IS_F1) {
+    PRACTICE = {};
+    RACE.passing[3] = 'Laps started less than 1s behind a car that end ahead of that car';
+    RACE.passed[3] = 'Laps started less than 1s ahead of a car that end behind that car';
+    RACE.late[3] = 'Pace of the last third compared with the others, % of the lap: + drops less';
+    RACE.late[0] = 'Last third';
+    RACE.steady[3] = 'Usual distance of a clean lap from the average one';
+    RACE.traffic[3] = 'Laps started less than 1.5s behind another car';
+    RACE.traffic[5] = 'drive more in traffic';
+    RACE.traffic[6] = 'drive less in traffic';
+    RACE.stop = ['Pit stop', 2, 's', 'Seconds stationary at the pit stops of the team; slow stops count as 6', 0, 'have slower pit stops', 'have quicker pit stops'];
+  }
+  var VIEWS = IS_F1 ? { race: 'In the race', links: 'Two stats together' } : { practice: 'In practice', race: 'In the race', links: 'Two stats together' };
+  var data, race, all, year, styles = {}, favs = new Set(), who = 'all', tab = IS_F1 ? 'race' : 'practice', axes = ['start', 'finish'];
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
@@ -45,7 +62,7 @@
   function show(m, v) { var t = m[4] ? signed(v, m[1]) : v.toFixed(m[1]); return t === '=' ? t : t + m[2]; }
   function pct(a, n) { return n ? Math.round(100 * a / n) + '%' : '–'; }
   function diff(g, id) { return g.values[id] ? g.values[id][0] - g.values[id][1] : null; }
-  function isFav(name) { return favs.has('motogp:' + name) || favs.has(name); }
+  function isFav(name) { return favs.has(CAT + ':' + name) || favs.has(name); }
   function panel(title, note, body) { return '<div class="pm-panel"><div class="pm-head"><span>' + title + '</span>' + (note ? '<span class="count">' + note + '</span>' : '') + '</div>' + body + '</div>'; }
   function table(heads, rows) {
     return '<div class="pm-scroll"><table class="pm-table"><thead><tr>' + heads.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
@@ -82,6 +99,11 @@
     });
     return out;
   }
+  function teamColour(name) {
+    var c = race.colours[name] || [], by = {};
+    by[c[0]] = { col: c[1] };
+    return F1.teamColour({ teamById: by }, c[0]);
+  }
   function cards(doc, metrics, count, unit) {
     var names = Object.keys(doc.riders), hasFavs = names.some(isFav);
     if (who === 'favs' && !hasFavs) who = 'all';
@@ -91,11 +113,11 @@
     var shown = names.filter(function (n) { return who === 'all' || isFav(n); }).sort(function (a, b) { return few(a) - few(b) || last(a).localeCompare(last(b)); });
     var makes = Object.keys(doc.makers).sort(), ms = scales(doc.makers, metrics), rs = scales(doc.riders, metrics);
     var label = unit === 'gps' ? ' GPs' : ' races';
-    return panel('Manufacturers', makes.length + ' makes', '<div class="pm-grid">' + makes.map(function (m) {
-      return card(m, doc.makers[m], metrics, ms, MAKES[m], doc.makers[m][unit] + label);
+    return panel(WORD.makers, makes.length + ' ' + WORD.makes, '<div class="pm-grid">' + makes.map(function (m) {
+      return card(m, doc.makers[m], metrics, ms, IS_F1 ? teamColour(m) : MAKES[m], doc.makers[m][unit] + label);
     }).join('') + '</div><p class="pm-note">Bars show the difference from the average of the field. What every line means is in the table at the bottom of the page.</p>') +
-      '<div class="pm-panel"><div class="pm-head"><span>Riders</span><span class="chart-switch">' + [['all', 'All riders'], ['favs', 'Favorites (★)']].map(function (v) {
-        return '<button type="button" data-who="' + v[0] + '" class="' + (v[0] === who ? 'active' : '') + '"' + (v[0] === 'favs' && !hasFavs ? ' disabled title="Pick your riders with ★ in the standings"' : '') + '>' + v[1] + '</button>';
+      '<div class="pm-panel"><div class="pm-head"><span>' + (IS_F1 ? 'Drivers' : 'Riders') + '</span><span class="chart-switch">' + [['all', 'All ' + WORD.many], ['favs', 'Favorites (★)']].map(function (v) {
+        return '<button type="button" data-who="' + v[0] + '" class="' + (v[0] === who ? 'active' : '') + '"' + (v[0] === 'favs' && !hasFavs ? ' disabled title="Pick your ' + WORD.many + ' with ★ in the standings"' : '') + '>' + v[1] + '</button>';
       }).join('') + '</span></div><div class="pm-grid">' + shown.map(function (n) {
         var r = doc.riders[n];
         return card(n, r, metrics, rs, (styles[n] || {}).color, (r.maker || '') + ' · ' + r[unit] + label);
@@ -104,10 +126,10 @@
   function seasons() { return all.seasons.length > 1 ? all.seasons[0] + '-' + String(all.seasons[all.seasons.length - 1]).slice(2) : String(all.seasons[0]); }
   function repeats(metrics, prefix) {
     if (!all) return '';
-    return panel('Do the habits repeat?', 'same rider, one season to the next', table(['Habit', 'Correlation', 'Reading'], Object.keys(metrics).map(function (id) {
+    return panel('Do the habits repeat?', 'same ' + WORD.one + ', one season to the next', table(['Habit', 'Correlation', 'Reading'], Object.keys(metrics).map(function (id) {
       var v = all.repeat[prefix + id];                  // correlation, pairs, correlation without the rider who counts most
-      return ['<b>' + metrics[id][0] + '</b><br>' + metrics[id][3], v ? v[0].toFixed(2) : '–',
-        !v ? 'too early' : v[2] < 0.2 && v[0] >= 0.35 ? 'one rider only' : v[0] >= 0.55 ? 'steady' : v[0] >= 0.35 ? 'fairly steady' : 'changes often'];
+      return ['<b>' + metrics[id][0] + (id === 'stop' ? ' (teams)' : '') + '</b><br>' + metrics[id][3], v ? v[0].toFixed(2) : '–',
+        !v ? 'too early' : v[2] < 0.2 && v[0] >= 0.35 ? 'one ' + WORD.one + ' only' : v[0] >= 0.55 ? 'steady' : v[0] >= 0.35 ? 'fairly steady' : 'changes often'];
     })));
   }
 
@@ -136,10 +158,11 @@
     if (!all) return '';
     var c = all.circuits;
     var keys = Object.keys(c).filter(function (k) { return c[k].passing != null; }).sort(function (a, b) { return c[b].passing - c[a].passing; });
-    return panel('Circuits', seasons() + ' · dry Sprints and races', table(['Circuit', 'Races', 'Passing', 'Pace drop', 'Not finished'], keys.map(function (k) {
+    return panel('Circuits', seasons() + ' · dry Sprints and races', table(['Circuit', 'Races', 'Passing', IS_F1 ? 'Pace change' : 'Pace drop', 'Not finished'], keys.map(function (k) {
       return [esc(c[k].name), c[k].races, Math.round(c[k].passing) + '%', c[k].drop == null ? '–' : signed(c[k].drop, 2) + '%', Math.round(c[k].out) + '%'];
-    })) + '<p class="pm-note"><b>Passing</b>: laps started less than 0.5s behind a rider that end ahead of that rider. <b>Pace drop</b>: last quarter of the race against the rest, average rider; ' +
-      'it repeats well from year to year on the same track. Passing and retirements change more: with a few races per circuit they are only an indication.</p>');
+    })) + '<p class="pm-note"><b>Passing</b>: laps started less than ' + CLOSE + ' behind a ' + AHEAD + ' that end ahead of that ' + AHEAD + '. ' + (IS_F1
+      ? '<b>Pace change</b>: last third of the race against the rest, average driver; it is negative because cars get lighter and faster. With a few races per circuit these numbers are only an indication.</p>'
+      : '<b>Pace drop</b>: last quarter of the race against the rest, average rider; it repeats well from year to year on the same track. Passing and retirements change more: with a few races per circuit they are only an indication.</p>'));
   }
   function raceView() {
     if (!race) return empty();
@@ -164,7 +187,7 @@
   function chart() {
     var x = values(axes[0]), y = values(axes[1]), mx = def(axes[0]), my = def(axes[1]);
     var pts = Object.keys(x).filter(function (n) { return n in y; }).map(function (n) { return [n, x[n], y[n]]; });
-    if (pts.length < 5) return '<p class="pm-note">Not enough riders yet.</p>';
+    if (pts.length < 5) return '<p class="pm-note">Not enough ' + WORD.many + ' yet.</p>';
     var W = document.documentElement.clientWidth < 600 ? 380 : 860, H = W < 600 ? 340 : 420, L = 46, R = 26, T = 12, B = 40;
     function axis(i) {
       var v = pts.map(function (p) { return p[i]; }), lo = Math.min.apply(null, v), hi = Math.max.apply(null, v), pad = (hi - lo || 1) * 0.07;
@@ -179,7 +202,7 @@
       return s;
     }
     var fit = correlation(pts), r = fit ? fit.r : 0;
-    var svg = '<svg class="pm-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + mx[0] + ' against ' + my[0] + ', one dot per rider">' +
+    var svg = '<svg class="pm-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + mx[0] + ' against ' + my[0] + ', one dot per ' + WORD.one + '">' +
       ticks(ax, mx, function (v, t) { return '<line x1="' + px(v) + '" x2="' + px(v) + '" y1="' + T + '" y2="' + (H - B) + '"/><text x="' + px(v) + '" y="' + (H - B + 14) + '" text-anchor="middle">' + t + '</text>'; }) +
       ticks(ay, my, function (v, t) { return '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + py(v) + '" y2="' + py(v) + '"/><text x="' + (L - 6) + '" y="' + (py(v) + 3) + '" text-anchor="end">' + t + '</text>'; }) +
       '<text class="name" x="' + (L + W - R) / 2 + '" y="' + (H - 6) + '" text-anchor="middle">' + mx[0] + '</text>';
@@ -202,16 +225,17 @@
         '<circle cx="' + px(p[1]).toFixed(1) + '" cy="' + py(p[2]).toFixed(1) + '" r="5" fill="' + (st.color || '#888') + '"/><text x="' + at[0].toFixed(1) + '" y="' + (at[1] + 9).toFixed(1) + '">' + esc(code) + '</text></g>';
     }).join('') + '</svg>';
     var s = Math.abs(r), word = s >= 0.6 ? 'strong link' : s >= 0.4 ? 'medium link' : s >= 0.25 ? 'weak link' : 'no clear link';
-    return '<div class="pm-yname">' + my[0] + (flip ? ' (better is higher)' : '') + '</div>' + svg + '<p class="pm-note"><b>Correlation ' + r.toFixed(2).replace('-', '−') + '</b>, ' + word + ' between ' + pts.length + ' riders in ' + year +
+    return '<div class="pm-yname">' + my[0] + (flip ? ' (better is higher)' : '') + '</div>' + svg + '<p class="pm-note"><b>Correlation ' + r.toFixed(2).replace('-', '−') + '</b>, ' + word + ' between ' + pts.length + ' ' + WORD.many + ' in ' + year +
       '. 1 or −1 = always together, 0 = nothing in common. ' + mx[3] + '. ' + my[3] + '.</p>';
   }
+  function without(o, id) { var c = Object.assign({}, o); delete c[id]; return c; }       // pit stops belong to the team
   function picker(i) {
     function group(label, metrics, prefix) {
       return '<optgroup label="' + label + '">' + Object.keys(metrics).map(function (id) {
         return '<option value="' + prefix + id + '"' + (axes[i] === prefix + id ? ' selected' : '') + '>' + metrics[id][0] + '</option>';
       }).join('') + '</optgroup>';
     }
-    return '<label>' + (i ? 'Up' : 'Across') + ' <select data-axis="' + i + '">' + group('Results', RESULT, '') + group('Race', RACE, '') + group('Practice', PRACTICE, 'p_') + '</select></label>';
+    return '<label>' + (i ? 'Up' : 'Across') + ' <select data-axis="' + i + '">' + group('Results', RESULT, '') + group('Race', IS_F1 ? without(RACE, 'stop') : RACE, '') + (IS_F1 ? '' : group('Practice', PRACTICE, 'p_')) + '</select></label>';
   }
   function linkList() {
     if (!all) return '';
@@ -220,16 +244,16 @@
       var a = l.a, b = l.b;
       if (b === 'pace') { b = a; a = 'pace'; }
       var first = a !== 'pace';                         // "Riders who are faster in the race…" reads better
-      return '<button type="button" class="pm-link" data-pair="' + l.a + ' ' + l.b + '"><span>Riders who <b>' + side(a, first) + '</b> also <b>' + side(b, (l.r > 0) === first) + '</b></span>' +
+      return '<button type="button" class="pm-link" data-pair="' + l.a + ' ' + l.b + '"><span>' + (IS_F1 ? 'Drivers' : 'Riders') + ' who <b>' + side(a, first) + '</b> also <b>' + side(b, (l.r > 0) === first) + '</b></span>' +
         '<small>' + (l.sure ? 'Solid' : 'Hint') + ' · ' + Math.abs(l.r).toFixed(2) + '</small></button>';
     }
     return panel('What goes together', seasons() + ' · ' + all.tested + ' pairs checked', (all.links.length ? '<div class="pm-links">' + all.links.map(item).join('') + '</div>' : '') +
-      '<p class="pm-note">Only pairs that go the same way in every season. <b>Solid</b> ones are very unlikely to be chance, but may simply show who has the better bike and more speed. ' +
+      '<p class="pm-note">Only pairs that go the same way in every season. <b>Solid</b> ones are very unlikely to be chance, but may simply show who has the better ' + (IS_F1 ? 'car' : 'bike') + ' and more speed. ' +
       '<b>Hints</b> hold at the same race pace but could still be chance. Going together does not mean that one causes the other. Tap a line to see it in the chart.</p>');
   }
   function linksView() {
     if (!race && !data) return empty();
-    return panel('Two stats together', 'one dot per rider', '<div class="pm-pick">' + picker(0) + picker(1) + '</div><div id="pm-chart">' + chart() + '</div>') + linkList();
+    return panel('Two stats together', 'one dot per ' + WORD.one, '<div class="pm-pick">' + picker(0) + picker(1) + '</div><div id="pm-chart">' + chart() + '</div>') + linkList();
   }
   function empty() { return '<div class="pm-panel"><p class="pm-note">No data for ' + esc(year) + ' yet: the page fills up after the first GP.</p></div>'; }
 
@@ -264,20 +288,23 @@
     return fetch(path, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
   async function init() {
-    year = await siteSeasonYear();
+    year = await siteSeasonYear(CAT === 'f1' ? 'f1' : undefined);
     var view = new URLSearchParams(location.search).get('view');
     if (VIEWS[view]) tab = view;
     showSeasonYear(year);
-    renderSeasonPicker(document.getElementById('season-picker'), 'motogp', year);
-    document.getElementById('back-link').href = 'motogp.html?year=' + year;
-    var docs = await Promise.all([read('data/practice_methods/motogp/' + year + '.json'), read('data/race_habits/motogp/' + year + '.json'), read('data/race_habits/motogp/all.json')]);
+    renderSeasonPicker(document.getElementById('season-picker'), CAT, year);
+    document.getElementById('back-link').href = CAT + '.html?year=' + year;
+    var docs = await Promise.all([IS_F1 ? null : read('data/practice_methods/motogp/' + year + '.json'), read('data/race_habits/' + CAT + '/' + year + '.json'), read('data/race_habits/' + CAT + '/all.json')]);
     data = docs[0] && Object.keys(docs[0].field).length ? docs[0] : null;
     race = docs[1];
     all = docs[2];
     favs = siteLoadFavs(year);
-    if (hasMotoGPRiderStyles(year)) styles = getMotoGPRiderStyles(year);
+    if (IS_F1) {
+      if (race) Object.keys(race.riders).forEach(function (n) { var d = race.riders[n]; styles[n] = { code: d.code, color: teamColour(d.maker) }; });
+    } else if (hasMotoGPRiderStyles(year)) styles = getMotoGPRiderStyles(year);
     else await applySeasonRiderStyles(styles, 'motogp', year);
     if (data) document.getElementById('hero-meta').innerHTML = '<span><b>' + data.gps + '</b> Grands Prix</span><span><b>' + data.wet + '</b> wet practice sessions left out</span>';
+    else if (race) document.getElementById('hero-meta').innerHTML = '<span><b>' + race.races + '</b> dry Sprints and races</span>';
     draw();
   }
   init();
