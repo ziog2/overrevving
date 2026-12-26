@@ -510,17 +510,17 @@ function addSbkStats(data, short) {
   const first9 = (st.spr || []).filter(r => isNum(r.pos) && r.pos <= 9).sort((a, b) => a.pos - b.pos);
   const ahead = new Set(first9.map(r => r.rider));
   const grid2 = first9.length ? first9.concat(grid.filter(r => !ahead.has(r.rider))).map((r, i) => ({ rider: r.rider, pos: i + 1 })) : grid;
-  const races = {}, practice = {};
+  const races = {}, practice = {}, w = (data.SESSION_WEATHER_DATA && data.SESSION_WEATHER_DATA[short]) || {};
   for (const [key, g] of [['race1', grid], ['spr', grid], ['race2', grid2]]) {
     const rows = (st[key] || []).map(r => ({ ...r, status: SBK_STATUS[r.status] || r.status, time: r.time_ms ? `${Math.floor(r.time_ms / 60000)}:${(r.time_ms % 60000 / 1000).toFixed(3).padStart(6, '0')}` : '' }));
-    const stats = computeSessionStats('sbk', rows, g, laps[key], charts[key], '');
+    const stats = computeSessionStats('sbk', rows, g, laps[key], charts[key], w[key]);
     if (!stats) continue;
     addIdealLaps(stats, laps[key]);
     races[key] = stats;
   }
   for (const s of ['fp1', 'fp2', 'fp3', 'sp', 'wup']) {
     const sec = data[`EVENT_${s.toUpperCase()}_SECTORS_DATA`];
-    const stats = practiceStats((st[s] || []).map(r => ({ ...r, time: String(r.time || '').replace("'", ':') })), sec && sec[short], '');
+    const stats = practiceStats((st[s] || []).map(r => ({ ...r, time: String(r.time || '').replace("'", ':') })), sec && sec[short], w[s]);
     if (stats) practice[s] = stats;
   }
   data.EVENT_STATS_DATA = { [short]: races };

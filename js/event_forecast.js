@@ -70,6 +70,48 @@
     return parts.join(' · ');
   }
 
+  // Weather: of the race, and of the dry sessions the chosen forecast is based on
+  function conditions(t, stage) {
+    var all = data.weather || {}, race = all[t], after = data.targets[t].stages.map(function (s) { return s.after; });
+    var used = after.slice(0, after.indexOf(stage.after) + 1).map(function (s) { return all[s]; }).filter(function (w) { return w && !w.wet; });
+    var tiles = [];
+    function range(k) {
+      var v = used.map(function (w) { return w[k]; }), lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
+      return (lo === hi ? lo : lo + '–' + hi) + '°';
+    }
+    if (race) tiles.push([race.wet ? 'Race, wet' : 'Race, dry', race.air + '° air · ' + race.track + '° track']);
+    if (used.length) tiles.push([used.length === 1 ? 'In the session used' : 'In the ' + used.length + ' sessions used', range('air') + ' air · ' + range('track') + ' track']);
+    return tiles;
+  }
+
+  // Forecast and real average lap of the riders in the table, fastest in the race first
+  function comparison(t, stage) {
+    var real = data.targets[t].actual, tiles = conditions(t, stage), chart = '';
+    var both = !real || data.targets[t].wet ? [] : stage.riders.map(function (r, i) {
+      var a = real[r.rider];
+      return a && a.pace && r.pace ? { name: r.rider, forecast: r.pace, real: a.pace, diff: a.pace - r.pace, shown: all[t] || i < SHORT_LIST || isRiderFavorite(r.rider) } : null;
+    }).filter(Boolean);
+    var list = both.filter(function (r) { return r.shown; }).sort(function (a, b) { return a.real - b.real; });
+    if (list.length > 1) {
+      var mean = both.reduce(function (s, r) { return s + r.diff; }, 0) / both.length;
+      tiles.push(['Field against the forecast', Math.abs(mean) < 0.05 ? 'As forecast' : Math.abs(mean).toFixed(2) + 's a lap ' + (mean > 0 ? 'slower' : 'faster')]);
+      var times = list.reduce(function (s, r) { return s.concat(r.forecast, r.real); }, []);
+      var lo = Math.min.apply(null, times), hi = Math.max.apply(null, times), at = function (v) { return ((v - lo) / (hi - lo) * 100).toFixed(1) + '%'; };
+      chart = '<div class="fc-legend"><span><i class="fc-dot forecast"></i>Forecast</span><span><i class="fc-dot"></i>Race</span><span class="fc-diff">Difference</span></div>' +
+        list.map(function (r) {
+          var tip = r.name + ': forecast ' + formatLapTime(r.forecast) + ', race ' + formatLapTime(r.real);
+          return '<div class="fc-pair' + (isRiderFavorite(r.name) ? ' favorite' : '') + '" title="' + tip.replace(/"/g, '&quot;') + '"><span class="fc-who">' + formatName(r.name) + '</span><span class="fc-line">' +
+            '<i class="fc-gap ' + (r.diff > 0 ? 'slower' : 'faster') + '" style="left:' + at(Math.min(r.forecast, r.real)) + ';right:calc(100% - ' + at(Math.max(r.forecast, r.real)) + ')"></i>' +
+            '<i class="fc-dot forecast" style="left:' + at(r.forecast) + '"></i><i class="fc-dot" style="left:' + at(r.real) + '"></i></span><span class="fc-diff">' + signed(r.diff, 2) + 's</span></div>';
+        }).join('') +
+        '<div class="fc-pair fc-axis"><span class="fc-who"></span><span class="fc-line"><span>' + formatLapTime(lo) + '</span><span>' + formatLapTime(hi) + '</span></span><span class="fc-diff"></span></div>';
+    }
+    if (!tiles.length) return '';
+    return '<div class="fc-compare"><div class="fc-head"><b>' + (chart ? 'Race pace: forecast and real' : 'Weather') + '</b></div><div class="fc-tiles">' + tiles.map(function (x) {
+      return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>';
+    }).join('') + '</div>' + chart + '</div>';
+  }
+
   function block(t, title) {
     var target = data.targets[t];
     if (!target) return '';
@@ -84,7 +126,7 @@
       (count() === 1 ? '<th class="fc-more-col" title="Chance of winning">Win</th>' : '') + '<th title="Chance of a podium">Podium</th>' +
       (count() === 1 ? '<th class="fc-more-col" title="Chance of a place in the first ten">Top 10</th>' : '') + (target.actual ? '<th>Result</th>' : '') + '</tr></thead><tbody>' + rows(t, stage) + '</tbody></table>' +
       (hidden ? '<button type="button" class="fc-more" onclick="toggleForecastRiders(\'' + t + '\')">' + (all[t] ? 'Show top ' + SHORT_LIST : 'Show all riders') + '</button>' : '') +
-      '<p class="fc-note">' + note(t, stage) + '</p></div>';
+      '<p class="fc-note">' + note(t, stage) + '</p>' + (count() > 1 ? comparison(t, stage) : '') + '</div>';
   }
 
   // How the forecast is made: what changes between the championships
@@ -100,10 +142,11 @@
 
   function inner() {
     var wet = (data.wet || []).filter(function (s) { return SESSIONS[s]; }).map(function (s) { return SESSIONS[s]; });
-    return TARGETS.map(function (x) { return block(x[0], x[1]); }).join('') +
+    var only = count() === 1 && Object.keys(data.targets)[0];
+    return TARGETS.map(function (x) { return block(x[0], x[1]); }).join('') + '<div class="fc-side">' + (only ? comparison(only, current(only)) : '') +
       '<details class="fc-how"' + (count() === 1 && window.matchMedia('(min-width: 1000px)').matches ? ' open' : '') + '><summary>How it works</summary><p>' + method() + 'Wet sessions are left out' +
-      (wet.length ? ' (here: ' + wet.join(', ') + ')' : '') + '. Each forecast only uses what was known at that moment. ' +
-      '<a href="practice.html?' + (series === 'motogp' ? '' : 'cat=' + series + '&') + 'year=' + data.season + '">How riders and manufacturers work</a></p></details>';
+      (wet.length ? ' (here: ' + wet.join(', ') + ')' : '') + '. Each forecast only uses what was known at that moment. The <b>temperatures</b> are shown but not used: in the races so far they explained little or nothing of the difference between forecast and real pace. ' +
+      '<a href="practice.html?' + (series === 'motogp' ? '' : 'cat=' + series + '&') + 'year=' + data.season + '">How riders and manufacturers work</a></p></details></div>';
   }
 
   window.forecastCard = function () {
