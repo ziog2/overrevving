@@ -20,6 +20,7 @@ Usage: build_forecast_scores.py (always everything, about a second; files are wr
 """
 
 import json
+import math
 import os
 import sys
 from datetime import date, timedelta
@@ -58,7 +59,8 @@ def write(path, doc):
 
 def mean(values, digits=2):
     values = [v for v in values if v is not None]
-    return round(sum(values) / len(values), digits) if values else None
+    # fsum: the same last digit with every version of Python
+    return round(math.fsum(values) / len(values), digits) if values else None
 
 
 def ranks(names, place):

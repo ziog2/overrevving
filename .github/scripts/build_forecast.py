@@ -17,6 +17,11 @@ How it works (everything is learnt from the earlier GPs only, so past forecasts 
      the Sprint only (for the race its lap times are still a sign of speed).
      Race only, after qualifying: habits of the rider at the start and in the comebacks after lap 1.
      Tried on the 2025-26 races: average error 2.05 -> 1.93 places after the Sprint; no gain for the Sprint.
+  4. Chances of victory, podium and top ten. The race is drawn thousands of times: forecast place plus the usual
+     error, and the retirements. The error of a single rider is too wide for this, because the places are then
+     put in order again: it is reduced by the share that suited best the chances of the earlier races (Luck).
+     2025-26: riders given 25-50% to win used to win 63% of the times in MotoGP and 64% in WorldSBK;
+     victory, podium and top ten all fit better in the four classes, on races not yet seen. F1 did not need it.
   Wet sessions never count: session called wet, or 10% or more of the laps on wet or intermediate tyres,
   or lap times more than 3.5% slower than the quickest session.
   Wet races are neither used to learn nor counted in the errors.
@@ -62,6 +67,9 @@ NEW_RULES = {2027: 0.3}
 COMPOUNDS = "SMH"
 MIN_TRAIN = 8                 # dry races needed before the first forecast
 PROB_RUNS = 4000
+LUCK_RUNS = 1000              # the same while learning
+LUCK = tuple(k / 10 for k in range(3, 13))   # shares of the usual error tried for the chances
+MIN_LUCK = 5                  # dry races needed before the share is changed from 1
 HABIT_RACES = 8               # habits (start, comeback) count fully only after many races...
 HABIT_PENALTY = 50.0          # ...and their weight in the forecast is held back
 
@@ -554,7 +562,46 @@ def race_level(event, tg, sessions, match):
     return None
 
 
-def predict(event, tg, hist, stage):
+def draw(place, error, retire, runs):
+    """Finishing places (runs x riders) of races drawn at random: expected place, error, chance of retiring."""
+    rng = np.random.default_rng(1)
+    sim = place + rng.normal(0, error, (runs, len(place)))
+    sim[rng.random(sim.shape) < retire] = 99
+    return sim.argsort(axis=1).argsort(axis=1) + 1
+
+
+class Luck:
+    """How much of the usual error counts in the chances: learnt from those of the earlier races of the
+    championship, by how well they fit what happened (log loss of victory, podium and top ten)."""
+
+    def __init__(self):
+        self.loss, self.races, self.waiting = np.zeros(len(LUCK)), 0, []
+
+    def share(self):
+        return LUCK[int(self.loss.argmin())] if self.races >= MIN_LUCK else 1.0
+
+    def learn(self, event, s):
+        """The forecasts just made for a race, against its result."""
+        waiting, self.waiting = self.waiting, []
+        if not waiting or not event.pace[s]:
+            return
+        losses = []
+        for riders, place, error, retire in waiting:
+            ran = [i for i, n in enumerate(riders) if n in event.stats[s]]
+            real = np.array([finish(event.stats[s][riders[i]]) or 99 for i in ran])
+            row = []
+            for k in LUCK:
+                rank, loss = draw(place, k * error, retire, LUCK_RUNS)[:, ran], 0.0
+                for top in (1, 3, 10):
+                    p = np.clip((rank <= top).mean(axis=0), 0.002, 0.998)
+                    loss -= float(np.log(np.where(real <= top, p, 1 - p)).sum())
+                row.append(loss)
+            losses.append(row)
+        self.loss += np.mean(losses, axis=0)
+        self.races += 1
+
+
+def predict(event, tg, hist, stage, luck):
     """Forecast of a target after `stage`: list of riders in expected order, or None without enough data."""
     order = event.series.stages(event.year, tg.name)
     sessions = [s for s in order[:order.index(stage) + 1] if event.done(s)]
@@ -608,11 +655,9 @@ def predict(event, tg, hist, stage):
         score = {n: score[n] - gained[n] / per_gap for n in riders}
 
     # Chances: the usual forecast error and the retirement rate, thousands of times
-    rng = np.random.default_rng(1)
-    place = np.array([zero + per_gap * score[n] for n in riders])
-    sim = place + rng.normal(0, spread, (PROB_RUNS, len(riders)))
-    sim[rng.random(sim.shape) < np.array([hist.retire(n) for n in riders])] = 99
-    rank = sim.argsort(axis=1).argsort(axis=1) + 1
+    place, retire = np.array([zero + per_gap * score[n] for n in riders]), np.array([hist.retire(n) for n in riders])
+    rank = draw(place, luck.share() * spread, retire, PROB_RUNS)
+    luck.waiting.append((riders, place, spread, retire))
 
     out = []
     for i, n in enumerate(riders):
@@ -712,7 +757,7 @@ def errors(rows, real):
 
 def run(series, events):
     """(event, document) for every GP, in calendar order: each forecast only knows what came before."""
-    hist, targets = History(), {s: Target(s) for s in series.races}
+    hist, luck, targets = History(), Luck(), {s: Target(s) for s in series.races}
     for e in events:
         hist.new_season(e.year)
         order = series.session_order(e.year)
@@ -724,11 +769,12 @@ def run(series, events):
         for s, tg in targets.items():
             stages = []
             for stage in series.stages(e.year, s):
-                if e.done(stage) and e.year >= FIRST_TESTED:
-                    rows = predict(e, tg, hist, stage)
-                    if rows:
+                if e.done(stage):
+                    rows = predict(e, tg, hist, stage, luck)
+                    if rows and e.year >= FIRST_TESTED:   # those of 2024 only teach the chances
                         stages.append({"after": stage, "riders": rows})
             learn(e, tg, hist)
+            luck.learn(e, s)
             if not stages:
                 continue
             t = {"stages": stages}
