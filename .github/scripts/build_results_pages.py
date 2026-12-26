@@ -181,6 +181,7 @@ def page(path, title, description, h1, sub, body, breadcrumb, series="motogp", o
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://countapi.mileshilliard.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
@@ -200,7 +201,7 @@ def page(path, title, description, h1, sub, body, breadcrumb, series="motogp", o
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>
 </head>
 <body style="--series:{color}">
 <header class="site-header">
@@ -224,7 +225,8 @@ def page(path, title, description, h1, sub, body, breadcrumb, series="motogp", o
 
 SITE_LINKS = """<nav class="site-links" aria-label="Site">
   <a href="/">Standings</a><a href="/motogp.html">MotoGP</a><a href="/category.html?cat=moto2">Moto2</a><a href="/category.html?cat=moto3">Moto3</a><a href="/category.html?cat=sbk">WorldSBK</a><a href="/category.html?cat=mxgp">MXGP</a><a href="/category.html?cat=mx2">MX2</a><a href="/category.html?cat=sx450">Supercross</a><a href="/f1.html">Formula 1</a><a href="/calendar.html">Race calendar</a><a href="/results/">Results archive</a>
-</nav>"""
+</nav>
+<p class="site-copy">© 2026 Overrevving. All rights reserved. Results and timing data belong to their respective owners.</p>"""
 
 
 def standings_href(year, kind):

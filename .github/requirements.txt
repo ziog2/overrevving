@@ -1,0 +1,8 @@
+# Python packages of the data workflows (Python 3.11 on ubuntu-latest), fixed by version and by content:
+# a package replaced on PyPI is refused. To update one: pip download --python-version 3.11 --only-binary=:all:
+#   --platform manylinux_2_28_x86_64 <package>, then pip hash <file>.
+pypdf==6.21.2 --hash=sha256:1d44d1a3a200f25062adff0085b02040e4646431ac2ccac22e42679e91466084
+openpyxl==3.1.5 --hash=sha256:5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2
+et_xmlfile==2.0.0 --hash=sha256:7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa
+pillow==13.0.0 --hash=sha256:a625df9a2a5597fa5e5266e01aefc82604bb85d291e3547981e863560d75da6c
+numpy==2.4.6 --hash=sha256:89cd468399cfd2504718f0ba50e410dca55a170b61a02ad92bb18c8a65186e93

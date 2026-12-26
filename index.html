@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://countapi.mileshilliard.com https://api.motogp.pulselive.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Live standings of MotoGP, Moto2, Moto3, WorldSBK, F1, MXGP, MX2 and Supercross, with news, calendar and race analysis.">
 <meta name="theme-color" content="#18181c">
@@ -522,7 +523,7 @@
 
 <script src="js/season.js"></script>
 <script src="js/home.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="js/sortable.min.js"></script>
 <script>
 // url: official standings of the season in progress; pastUrl: of a past season ({year})
 const CATEGORIES = [
@@ -651,7 +652,7 @@ function renderAll(all) {
         const isFav = favsOf(colYear).has(cat.id + ':' + r.name);
         rows += `<tr class="${pc}${isFav ? ' favorite' : ''}" data-fav="${favKey}" data-fav-year="${colYear}">
           <td>${i+1}</td>
-          <td><div class="driver-name" title="${r.name}">${shortName}</div></td>
+          <td><div class="driver-name" title="${escapeHtml(r.name)}">${escapeHtml(shortName)}</div></td>
           <td>${r.pts}${gap}</td>
           <td style="width:20px;padding:4px 6px"><button class="fav-btn${isFav ? ' active' : ''}" title="Favourite rider">★</button></td>
         </tr>`;
@@ -1254,5 +1255,6 @@ initVisitorCounters();
 <nav class="site-links" aria-label="Site">
   <a href="/">Standings</a><a href="/motogp.html">MotoGP</a><a href="/category.html?cat=moto2">Moto2</a><a href="/category.html?cat=moto3">Moto3</a><a href="/category.html?cat=sbk">WorldSBK</a><a href="/category.html?cat=mxgp">MXGP</a><a href="/category.html?cat=mx2">MX2</a><a href="/category.html?cat=sx450">Supercross</a><a href="/f1.html">Formula 1</a><a href="/calendar.html">Race calendar</a><a href="/results/">Results archive</a>
 </nav>
+<p class="site-copy">© 2026 Overrevving. All rights reserved. Results and timing data belong to their respective owners.</p>
 </body>
 </html>

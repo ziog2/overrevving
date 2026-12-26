@@ -373,7 +373,7 @@ const GP_TITLE = name => IS_MX ? (/^(The )?(Netherlands|Czech Republic)$/.test(n
 
 async function initMxEventPage() {
   const params = new URLSearchParams(location.search), cat = EVENT_CLASS.id;
-  const year = params.get('year') || await siteSeasonYear(cat);
+  const year = await siteSeasonYear(cat);
   const cal = await loadSeasonCalendar(year);
   ROUNDS = ((cal && cal.series && cal.series[cat]) || []).filter(r => r.code);
   if (!ROUNDS.length) return pageMessage(`No ${EVENT_CLASS.label} calendar available for ${year}.`);
