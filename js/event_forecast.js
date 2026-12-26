@@ -146,7 +146,8 @@
     return TARGETS.map(function (x) { return block(x[0], x[1]); }).join('') + '<div class="fc-side">' + (only ? comparison(only, current(only)) : '') +
       '<details class="fc-how"' + (count() === 1 && window.matchMedia('(min-width: 1000px)').matches ? ' open' : '') + '><summary>How it works</summary><p>' + method() + 'Wet sessions are left out' +
       (wet.length ? ' (here: ' + wet.join(', ') + ')' : '') + '. Each forecast only uses what was known at that moment. The <b>temperatures</b> are shown but not used: in the races so far they explained little or nothing of the difference between forecast and real pace. ' +
-      '<a href="practice.html?' + (series === 'motogp' ? '' : 'cat=' + series + '&') + 'year=' + data.season + '">How riders and manufacturers work</a></p></details></div>';
+      '<a href="practice.html?' + (series === 'motogp' ? '' : 'cat=' + series + '&') + 'year=' + data.season + '">How riders and manufacturers work</a> · ' +
+      '<a href="forecast.html?' + (series === 'motogp' ? '' : 'cat=' + series + '&') + 'year=' + data.season + '">How good the forecasts are</a></p></details></div>';
   }
 
   window.forecastCard = function () {

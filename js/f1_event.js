@@ -339,7 +339,7 @@
     $('session').innerHTML = '<div class="ev-tables ev-forecast">' + ['S', 'R'].filter(function (t) { return FC.targets[t]; }).map(block).join('') +
       '<div class="panel"><div class="panel-head"><span>How it works</span></div><div class="table-note">The place comes from the race pace of driver and car in the last races (<b>Form</b>, gap to the best), the best laps and the <b>long runs</b> of practice (against the field) and, once it is done, qualifying. ' +
       'The weight of each one is learned from the races before, and the chances from the errors and the retirements there.<br><br>Every forecast only uses what was known at that moment. Grid penalties, safety cars and rain are not foreseen' +
-      (wet.length ? '; wet sessions are left out (here: ' + wet.join(', ') + ')' : '') + '. Tyres and stops are not forecast: guessing them from the past did no better than always giving the same answer.<br><br><a href="f1_habits.html?year=' + YEAR + '">How drivers and teams race →</a></div></div></div>';
+      (wet.length ? '; wet sessions are left out (here: ' + wet.join(', ') + ')' : '') + '. Tyres and stops are not forecast: guessing them from the past did no better than always giving the same answer.<br><br><a href="f1_habits.html?year=' + YEAR + '">How drivers and teams race →</a> · <a href="forecast.html?cat=f1&year=' + YEAR + '">How good the forecasts are →</a></div></div></div>';
   }
 
   // ---- Points of the weekend: only when there is a Sprint too

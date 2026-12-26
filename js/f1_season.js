@@ -234,6 +234,7 @@
     siteSeasonYear('f1').then(function (y) {
       YEAR = y; showSeasonYear(y);
       document.getElementById('habits-link').href = 'f1_habits.html?year=' + y;
+      document.getElementById('forecast-link').href = 'forecast.html?cat=f1&year=' + y;
       renderSeasonPicker(document.getElementById('season-picker'), 'f1', y);
       return load();
     }).catch(function (e) {
