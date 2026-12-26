@@ -366,6 +366,12 @@ def detect_category(title, desc_raw, default_cat, link="", rss_tags=None, roster
         return default_cat if default_cat in VALID_CATEGORIES else None
     return best_cat
 
+def web_url(url):
+    """The address if it is a plain web one (http/https), else empty: it ends up in a link of the site."""
+    url = (url or "").strip()
+    return url if re.match(r"https?://[^\s<>\"']+$", url, re.IGNORECASE) else ""
+
+
 def extract_image(item_elem, desc_raw):
     # 1. Enclosure
     enclosure = item_elem.find('enclosure')
@@ -458,7 +464,7 @@ def main():
                 date_node = it.find('pubDate')
 
                 title = clean_text(title_node.text) if title_node is not None else ""
-                link = link_node.text.strip() if link_node is not None and link_node.text else ""
+                link = web_url(link_node.text) if link_node is not None else ""
                 raw_desc = desc_node.text if desc_node is not None and desc_node.text else ""
                 date_str = date_node.text if date_node is not None and date_node.text else ""
                 rss_tags = [clean_text(c.text) for c in it.findall('category') if c.text]
@@ -472,7 +478,7 @@ def main():
                     skipped += 1
                     continue
 
-                image = extract_image(it, raw_desc)
+                image = web_url(extract_image(it, raw_desc))
                 dt = parse_date(date_str)
                 if dt is None:
                     prev = previous_dates.get(link)

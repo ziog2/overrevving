@@ -150,7 +150,9 @@ function renderPageLayout(year, gp, res) {
 
 // ---- Live results (current season): the official API a few minutes before the GP file ----
 const API = 'https://api.motogp.pulselive.com/motogp/v1/results';
-const apiJson = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+// Texts of the API go into the page: no characters that HTML would read as code
+const apiJson = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(t => JSON.parse(t, (k, v) => typeof v === 'string' ? v.replace(/[<>"]/g, '') : v));
 
 // Fills res with the finished sessions; true when something was added or replaced
 async function loadLiveResults(year, gp, res) {
@@ -195,7 +197,7 @@ async function loadLiveResults(year, gp, res) {
 
 async function initEventPage() {
   const params = new URLSearchParams(window.location.search);
-  const year = params.get('year') || await siteSeasonYear();
+  const year = await siteSeasonYear();
   let round = String(params.get('round') || '').toUpperCase();
   if (/^\d+$/.test(round)) round = 'R' + round.padStart(2, '0');
   const calendar = await loadSeasonCalendar(year);

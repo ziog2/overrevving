@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://countapi.mileshilliard.com https://api.motogp.pulselive.com https://corsproxy.io https://api.jolpi.ca; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin — Motorsport Standings 2026</title>
@@ -573,7 +574,7 @@
 
 <script src="js/chart.min.js"></script>
 <script src="js/chart_legend.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="js/pdf.min.js"></script>
 <script>
 function formatName(fullName) {
   const parts = fullName.trim().split(' ');
@@ -589,7 +590,7 @@ function formatName(fullName) {
 }
 
 pdfjsLib.GlobalWorkerOptions.workerSrc =
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  'js/pdf.worker.min.js';
 
 // ---- Config ----
 
@@ -862,7 +863,7 @@ async function processPDF(file, catId) {
   };
   try {
     const buf = await file.arrayBuffer();
-    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+    const pdf = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
     
     if (catId === 'sbk') {
       let ridersPage = null, ridersTokens = null;
@@ -1324,7 +1325,7 @@ async function fetchOneStatsPDF(src) {
     const res = await fetch('data/' + src.file + '?t=' + Date.now());
     if (!res.ok) throw new Error('File not found (HTTP ' + res.status + ')');
     const buf = await res.arrayBuffer();
-    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+    const pdf = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
 
     // Cerca la pagina che contiene sia "Constructor" che "Team" (di solito l'ultima)
     let targetPage = null;
@@ -2147,5 +2148,6 @@ function initAnalyticsDashboard() {
   }
 })();
 </script>
+<p class="site-copy">© 2026 Overrevving. All rights reserved. Results and timing data belong to their respective owners.</p>
 </body>
 </html>

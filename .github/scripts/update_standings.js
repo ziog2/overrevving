@@ -99,7 +99,7 @@ function httpsPut(url, bodyObj, extraHeaders = {}) {
 // ---- Parse Dorna PDF buffer for Constructors & Teams (exact admin.html algorithm) ----
 async function parsePdfStatsBuffer(buffer) {
   const data = new Uint8Array(buffer);
-  const pdf = await pdfjsLib.getDocument({ data }).promise;
+  const pdf = await pdfjsLib.getDocument({ data, isEvalSupported: false }).promise;
 
   let targetPage = null;
   let targetTokens = null;

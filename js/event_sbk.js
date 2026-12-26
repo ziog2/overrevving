@@ -164,7 +164,7 @@ function renderSbkPage(year, gp) {
 
 async function initSbkEventPage() {
   const params = new URLSearchParams(location.search);
-  const year = params.get('year') || await siteSeasonYear('sbk');
+  const year = await siteSeasonYear('sbk');
   const cal = await loadSeasonCalendar(year);
   SBK_ROUNDS = ((cal && cal.series && cal.series.sbk) || []).filter(r => r.code);
   if (!SBK_ROUNDS.length) return pageMessage(`No WorldSBK calendar available for ${year}.`);
