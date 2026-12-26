@@ -30,6 +30,7 @@
     return events.map(function (ev) {
       var start = ev.start ? new Date(ev.start + 'T00:00:00') : new Date(new Date(ev.date + 'T00:00:00').getTime() - 2 * DAY);
       var end = new Date(ev.date + 'T23:59:59');
+      if (ev.start === ev.date) end = new Date(end.getTime() + DAY / 2);  // Supercross: American evening, the morning after in Europe
       var st;
       if (ev.done || end.getTime() < now) st = 'past';
       else if (start.getTime() <= now) st = 'live';

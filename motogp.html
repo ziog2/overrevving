@@ -428,7 +428,7 @@ function renderTestCalendar() {
     events: TEST_CALENDAR.map((ev, i) => ({
       num: i + 1, label: ev.round, name: ev.name, start: ev.date, date: ev.endDate || ev.date, endDate: ev.endDate || ev.date,
       weather: ev.weatherDetails || ev.weather, done: ev.status === 'FINISHED',
-      href: `test_event.html?year=${SEASON_YEAR}&test=${ev.round}`
+      href: String(SEASON_YEAR) === SITE_TESTS_YEAR ? `test_event.html?year=${SEASON_YEAR}&test=${ev.round}` : ''
     }))
   });
 }

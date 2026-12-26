@@ -201,7 +201,8 @@ function practiceChart(key, id, type, data, { y = {}, x = {}, tip, legend = true
 function renderPracticeSection(key) {
   const section = document.getElementById(key + '-analysis-section'), t = timingOf(key), st = roundData('EVENT_PRACTICE_STATS_DATA')[key];
   if (!section) return;
-  const riders = t && st ? pickRaceRiders(Object.keys(t.riders), GP.code, key) : [];
+  const known = new Set(st ? st.riders.map(r => r.rider) : []);  // riders with laps and numbers
+  const riders = t && st ? pickRaceRiders(Object.keys(t.riders).filter(n => known.has(n)), GP.code, key) : [];
   section.style.display = riders.length ? 'block' : 'none';
   if (!riders.length || section.classList.contains('minimized')) return;
   renderRiderPicker(section, GP.code, key);

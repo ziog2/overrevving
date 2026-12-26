@@ -43,9 +43,10 @@ def has_started(cat, year, events):
     if any(e["series"] == cat and e.get("kind") == "race" and str(e.get("start"))[:4] == str(year)
            and e["start"][:10] <= TODAY for e in events):
         return True
-    # Race days (Sunday) in the calendar file: the weekend starts two days before
+    # Race days (Sunday) in the calendar file: the weekend starts two days before,
+    # except in Supercross, raced in one day
     rounds = calendar_io.load_calendar(year).get("series", {}).get(cat, [])
-    limit = (date.fromisoformat(TODAY) + timedelta(days=2)).isoformat()
+    limit = (date.fromisoformat(TODAY) + timedelta(days=0 if cat.startswith("sx") else 2)).isoformat()
     return any(str(year) <= str(r.get("date")) <= limit for r in rounds)
 
 

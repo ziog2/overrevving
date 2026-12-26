@@ -181,6 +181,11 @@ def save_round(year, cat, code, sessions, complete, extra=None):
     live = [k for k in doc.pop("live", []) if k not in sessions]
     if live:
         doc["live"] = live
+    # Other riders, or the same with another spelling: the laps are read again under these names
+    timing = ((old.get("globals") or {}).get("EVENT_TIMING_DATA") or {}).get(code) or {}
+    stale = {k for k in sessions if k in timing and {x["rider"] for x in sessions[k]} != {x["rider"] for x in stored.get(k) or []}}
+    if stale:
+        doc["globals"]["EVENT_TIMING_DATA"] = {code: {k: {x: v for x, v in t.items() if k not in stale or x != "final"} for k, t in timing.items()}}
     if doc != old:
         doc["updated"] = rome_now()
         write_json_if_changed(rounds_path(year, cat, code), doc)
@@ -287,20 +292,58 @@ def mx_season_page(cid, year):
     return out
 
 
+def mx_event_ids(site, calendar):
+    """code of the round -> event on results.mxgp.com. By name; a round called in another way
+    in the calendar (Payerne, Switzerland) takes the event in its place in the season."""
+    events = site.options("SelectEvent")[::-1]
+    ids = {place_key(t): v for v, t in events}
+    names = {place_key(r["name"]) for r in calendar}
+    out = {}
+    for r in calendar:
+        place = events[r["round"] - 1] if 0 < r["round"] <= len(events) else None
+        if place and place_key(place[1]) in names and len(events) != len(calendar):
+            place = None
+        out[r["code"]] = ids.get(place_key(r["name"])) or (place[0] if place else None)
+    return out
+
+
+def mx_countries(cid, year, rounds):
+    """Country of the rounds from the earlier seasons: the calendar page does not have it."""
+    if all(r.get("country") for r in rounds):
+        return
+    places = {}
+    for y in range(year - 3, year + 1):
+        for r in calendar_io.load_calendar(y).get("series", {}).get(cid, []):
+            if r.get("country"):
+                places[place_key(r["name"])] = places[r.get("circuit") or r["name"]] = r["country"]
+    for r in rounds:
+        country = r.get("country") or places.get(r.get("circuit") or r.get("location")) or places.get(place_key(r["name"]))
+        if country:
+            r["country"] = country
+
+
 def mx_calendar(cid, year, doc, live):
     """Rounds of the season in doc["series"][cid], each with code, date, circuit and country."""
     rounds = doc["series"].get(cid) or []
     if not rounds and not live:
         rounds = mx_season_page(cid, year)
-    missing = [r for r in rounds if not r.get("circuit") and not r.get("location") or not r.get("date")]
+    mx_countries(cid, year, rounds)
+    missing = [r for r in rounds if not r.get("circuit") and not r.get("location") or not r.get("date")
+               or not r.get("country") and TODAY - timedelta(days=10) <= date.fromisoformat(r["date"]) < TODAY]
     if missing:
-        slugs = {place_key(r["name"]): r["slug"] for r in mx_season_page(cid, year)}
+        try:
+            slugs = {place_key(r["name"]): r["slug"] for r in mx_season_page(cid, year)}
+        except OSError:  # no page before the first round
+            slugs = {}
 
         def fill(r):
             slug = r.pop("slug", None) or slugs.get(place_key(r["name"]))
             if not slug:
                 return
-            html = http(f"{MXR}/{cid}/{year}/{slug}", as_json=False)
+            try:
+                html = http(f"{MXR}/{cid}/{year}/{slug}", as_json=False)
+            except OSError:
+                return
             m = re.search(r"Round \d+ - \w+, (\w+) (\d+)\w* (\d{4})", html)
             if m and not r.get("date"):
                 r["date"] = iso_day(m[2], m[1], m[3])
@@ -373,13 +416,11 @@ def update_mx(cid, year, doc, stored, live):
     if not site.open(year, MX[cid]):
         print(f"  {cid} {year}: season not on results.mxgp.com")
         return None
-    events = site.options("SelectEvent")[::-1]
-    ids = {place_key(t): v for v, t in events}
-    same_length = len(events) == len(calendar)
+    ids = mx_event_ids(site, calendar)
 
     def read(r):
         """{session: table} of a round. A page of its own: the site refuses some changes of choice."""
-        event = ids.get(place_key(r["name"])) or (events[r["round"] - 1][0] if same_length else None)
+        event = ids[r["code"]]
         page = MxSite()
         if not event or not page.open(year, MX[cid]):
             return {}
@@ -882,6 +923,8 @@ def main(years=()):
                         for k in ("country", "format", "weather"):
                             if old.get(r["name"], {}).get(k):
                                 r[k] = old[r["name"]][k]
+                    if cat in MX:
+                        mx_countries(cat, year, rows)
                     calendars(year)["series"][cat] = rows
             except Exception as e:  # noqa: BLE001
                 print(f"⚠ {cat} calendar: {e!r}")

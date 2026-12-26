@@ -21,6 +21,13 @@
     return d >= 10 ? d + 'd' : d ? d + 'd ' + h + 'h' : h ? h + 'h ' + m + 'm' : Math.max(1, m) + 'm';
   }
 
+  // Time to the start; by the day when the source gives only the date
+  function away(st, now) {
+    if (st.timed) return 'in ' + left(st.at - now);
+    var days = Math.round((st.at - new Date(now).setHours(0, 0, 0, 0)) / DAY);
+    return days <= 1 ? 'tomorrow' : 'in ' + days + 'd';
+  }
+
   // Sources often give no end time (or the start again) for races
   function sessionEnd(s, series) {
     var a = Date.parse(s.start), b = s.end ? Date.parse(s.end) : 0;
@@ -40,7 +47,8 @@
       return null;
     }
     var start = localDay(ev.start).getTime();
-    var end = localDay(ev.end).getTime() + DAY;
+    // Supercross races in the American evening: the morning after in Europe
+    var end = localDay(ev.end).getTime() + DAY + (FAMILY[ev.series] === FAMILY.sx450 ? 12 * HOUR : 0);
     if (end <= now) return null;
     return { live: start <= now, session: '', at: start, timed: false };
   }
@@ -83,7 +91,7 @@
       var d = new Date(st.at);
       return '🏁 ' + ev.name + ' ' + shortSession(st.session) + ' · ' + fmtWeekday.format(d) + ' ' + fmtTime.format(d) + ' (' + left(ms) + ')';
     }
-    return '🏁 ' + ev.name + ' in ' + left(ms);
+    return '🏁 ' + ev.name + ' ' + away(st, now);
   };
 
   function dates(ev) {
@@ -123,7 +131,7 @@
       g.series.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
       return '<a class="hs-card" href="' + esc(st.live && ev.url ? ev.url : 'calendar.html') + '">' +
         '<span class="hs-top">' + g.series.map(badge).join('') +
-        '<span class="hs-in' + (st.live ? ' live' : '') + '">' + (st.live ? (st.session ? 'LIVE' : 'NOW') : 'in ' + left(st.at - now)) + '</span></span>' +
+        '<span class="hs-in' + (st.live ? ' live' : '') + '">' + (st.live ? (st.session ? 'LIVE' : 'NOW') : away(st, now)) + '</span></span>' +
         '<span class="hs-name">' + esc(ev.name) + '</span><span class="hs-sub">' + esc(when) + '</span></a>';
     });
     var won = ((home && home.winners) || []).map(function (c) {

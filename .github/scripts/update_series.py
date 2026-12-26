@@ -51,8 +51,10 @@ def http(url, as_json=True, tries=3):
             return json.loads(body) if as_json else body
         except Exception as e:  # noqa: BLE001
             last = e
+            if getattr(e, "code", None) == 404:  # not published: asking again changes nothing
+                break
             time.sleep(1 + i * 2)
-    raise RuntimeError(f"{url}: {last}")
+    raise ConnectionError(f"{url}: {last}")  # an OSError: callers skip what is not published yet
 
 
 def load_json(path, default):
@@ -291,6 +293,8 @@ def parse_mx_calendar(html):
         end = re.search(r'itemprop="endDate"[^>]*content="([\d-]+)"', tr) or re.search(r'itemprop="startDate"[^>]*content="([\d-]+)"', tr)
         loc = re.search(r'itemprop="location".*?itemprop="name"[^>]*>([^<]+)<', tds[1], re.S)
         if not (rnd.isdigit() and name and end):
+            continue
+        if year and int(end.group(1)[:4]) != year:  # the page can also list the season before
             continue
         rows.append({"round": int(rnd), "name": unescape(name.group(1)).strip(),
                      "date": end.group(1), "location": unescape(loc.group(1)).strip() if loc else None})

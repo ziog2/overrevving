@@ -381,7 +381,9 @@ function renderNext() {
   let best = null;
   EVENTS.filter(e => !hidden.has(e.series)).forEach(ev => {
     (ev.sessions && ev.sessions.length ? ev.sessions : [{ name: '', start: ev.start, allDay: true }]).forEach(s => {
-      const d = new Date(s.start);
+      // Only the date is known: counted by the day, today's race until midnight
+      const d = s.allDay ? new Date(s.start.slice(0, 10) + 'T00:00:00') : new Date(s.start);
+      if (s.allDay && d.toDateString() === now.toDateString()) d.setHours(23, 59);
       if (d > now && (!best || d < best.d)) best = { d, ev, s };
     });
   });
@@ -389,9 +391,11 @@ function renderNext() {
   if (!best) { box.innerHTML = ''; return; }
   const diff = best.d - now;
   const dd = Math.floor(diff / 86400000), hh = Math.floor(diff / 3600000) % 24, mm = Math.floor(diff / 60000) % 60;
+  const days = Math.round((new Date(best.d).setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / 86400000);
+  const count = best.s.allDay ? (days ? days === 1 ? 'Tomorrow' : `${days}d` : 'Today') : `${dd ? dd + 'd ' : ''}${hh}h ${String(mm).padStart(2, '0')}m`;
   box.innerHTML = `<div class="next-label">Next session</div>
     <div class="next-name" style="color:${COLORS[best.ev.series]}">${esc(SERIES[best.ev.series])} ${esc(best.s.name)} · ${esc(best.ev.name)}</div>
-    <div class="next-count">${dd ? dd + 'd ' : ''}${hh}h ${String(mm).padStart(2, '0')}m</div>`;
+    <div class="next-count">${count}</div>`;
 }
 
 function renderSubscribe() {

@@ -64,6 +64,9 @@
     return String(d.getMonth() === 0 && d.getDate() < 15 ? y - 1 : y);
   };
 
+  // Season of the MotoGP tests of test_event.html (js/motogp_tests_*.js, loaded by hand)
+  window.SITE_TESTS_YEAR = '2026';
+
   // Words of the season pages for the off-road championships, where the short race is the
   // Qualifying Race (MXGP, MX2) or does not exist (Supercross).
   var MX = {

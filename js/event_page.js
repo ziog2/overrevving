@@ -15,7 +15,10 @@ logoImg.onload = () => { if (window.CURRENT_EVENT_SHORT) drawCharts(); };
 
 // Short name in the charts (MM93): colours of the season first (numbers change every year),
 // then the class list, then the code in the practice data (js/fp1_analysis.js)
-const practiceRiderCode = window.getRiderCode;
+const practiceRiderCode = window.getRiderCode || (n => {  // not on event_mx.html: initials, until the first standings are out
+  const parts = n.split(/\s+/);
+  return (parts.length > 1 ? parts[0][0] + parts.pop().slice(0, 2) : n.slice(0, 3)).toUpperCase();
+});
 window.getRiderCode = name => {
   const n = String(name || '').trim();
   return (RIDER_STYLES[n] && RIDER_STYLES[n].code) || (EVENT_CLASS.riderCodes || {})[n] || practiceRiderCode(n);

@@ -36,7 +36,7 @@ from html import unescape
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calendar_io  # noqa: E402
 from update_offroad import (CATS, DATA, MX, MX_SESSIONS, SX, SX_MAIN, SX_OFFICIAL, TODAY, MxSite, Names, closed, event_of, make_name,  # noqa: E402
-                            place_key, plain, rider_name, rounds_path, rome_now, seconds, sx_event_ids, sx_team)
+                            mx_event_ids, plain, rider_name, rounds_path, rome_now, seconds, sx_event_ids, sx_team)
 from update_series import http, load_json, write_json_if_changed  # noqa: E402
 
 RACES = {"qr", "race1", "race2", "race", "main1", "main2", "main3", "heat1", "heat2", "lcq"}
@@ -293,11 +293,10 @@ def update_mx(cat, year, force):
     if not site.open(year, MX[cat]):
         print(f"  {cat} {year}: season not on results.mxgp.com")
         return 0
-    events = site.options("SelectEvent")[::-1]
-    ids = {place_key(t): v for v, t in events}
+    ids = mx_event_ids(site, calendar)
 
     def work(doc):
-        event = ids.get(place_key(doc.r["name"])) or (events[doc.r["round"] - 1][0] if len(events) == len(calendar) else None)
+        event = ids.get(doc.code)
         if not event:
             return False
         try:
