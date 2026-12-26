@@ -159,7 +159,7 @@
       '<ul class="pm-legend">' + LEGEND.map(function (l) { return '<li><b>' + l[0] + '</b>' + l[1] + '</li>'; }).join('') + '</ul>' +
       '<p class="pm-note">Bars and numbers below compare each one with the average of the field in the same sessions. Wet sessions are left out. ' +
       (IS_GP ? 'In 2024-26 none of these habits alone brought better results at the same grid and form.' : '') + '</p>') +
-      cards(data, PRACTICE, data.gps, 'gps') + repeats(PRACTICE, 'p_');
+      cards(data, without(PRACTICE, 'soft'), data.gps, 'gps') + repeats(without(PRACTICE, 'soft'), 'p_');
   }
 
   function firstLap() {
