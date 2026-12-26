@@ -30,20 +30,20 @@ import build_forecast as fc  # noqa: E402
 OUT = os.path.join(fc.DATA, "practice_methods")
 MIN_GPS = 4                   # GPs needed to describe a rider; fewer only at the start of the season
 METRICS = ("laps", "runs", "longest", "pace", "soft", "tested", "progress")
-# What a clear difference from the others means (more, less). {d} = size of the difference
+# What a clear difference from the others means (more, less). {d} = size of the difference.
+# soft is not in the cards of practice.html (Andrea, Dec 2026): only in the chart and in the database
 WORDS = {
     "laps": ("rides more than the others ({d} laps per session)", "rides less than the others ({d} laps per session)"),
     "runs": ("splits the session into more runs ({d} per session)", "splits the session into fewer runs ({d} per session)"),
     "longest": ("does longer runs ({d} laps on the longest one)", "keeps the runs short ({d} laps on the longest one)"),
     "pace": ("spends more laps on race pace ({d} points)", "puts the single fast lap first ({d} points of race pace laps)"),
-    "soft": ("does the long runs on the soft rear more often ({d} points)", "prefers the harder rear tyres in the long runs ({d} points of soft)"),
     "tested": ("tries the race tyres in a long run more often than the others ({d} points)", "often races on tyres not tried in a long run ({d} points)"),
     "progress": ("moves up from FP1 to the grid ({d} places)", "is stronger in FP1 than on the grid ({d} places)"),
 }
 
 
 # Smaller differences than these are not worth a word
-CLEAR = {"laps": 0.4, "runs": 0.15, "longest": 0.3, "pace": 4, "soft": 5, "tested": 8, "progress": 1}
+CLEAR = {"laps": 0.4, "runs": 0.15, "longest": 0.3, "pace": 4, "tested": 8, "progress": 1}
 
 
 def session_rows(event, doc):
@@ -108,7 +108,7 @@ def halves(rows, who):
 
 def describe(values, spread):
     """The three clearest habits in words."""
-    diff = sorted(((abs(values[m][0] - values[m][1]) / spread[m], m) for m in values if spread.get(m)), reverse=True)
+    diff = sorted(((abs(values[m][0] - values[m][1]) / spread[m], m) for m in values if m in WORDS and spread.get(m)), reverse=True)
     out = []
     for z, m in diff[:3]:
         d = values[m][0] - values[m][1]
