@@ -13,7 +13,7 @@ DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:SX 250 West · Anaheim 1
 LOCATION:Angel Stadium of Anaheim\, CA
-URL:https://overrevving.it/category.html?cat=sx250w
+URL:https://overrevving.it/event_mx.html?cat=sx250w&year=2027&round=A1
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250w-2027-01-16-2-day@overrevving.it
@@ -22,7 +22,7 @@ DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:SX 250 West · San Diego
 LOCATION:Snapdragon Stadium\, San Diego\, CA
-URL:https://overrevving.it/category.html?cat=sx250w
+URL:https://overrevving.it/event_mx.html?cat=sx250w&year=2027&round=SD
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250w-2027-01-23-3-day@overrevving.it
@@ -31,7 +31,7 @@ DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:SX 250 West · Anaheim 2
 LOCATION:Angel Stadium of Anaheim\, CA
-URL:https://overrevving.it/category.html?cat=sx250w
+URL:https://overrevving.it/event_mx.html?cat=sx250w&year=2027&round=A2
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250w-2027-01-30-4-day@overrevving.it
@@ -40,7 +40,7 @@ DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:SX 250 West · San Antonio
 LOCATION:Alamodome\, San Antonio\, TX
-URL:https://overrevving.it/category.html?cat=sx250w
+URL:https://overrevving.it/event_mx.html?cat=sx250w&year=2027&round=SA
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250w-2027-02-13-5-day@overrevving.it
@@ -49,7 +49,7 @@ DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:SX 250 West · Glendale
 LOCATION:State Farm Stadium\, Glendale\, AZ
-URL:https://overrevving.it/category.html?cat=sx250w
+URL:https://overrevving.it/event_mx.html?cat=sx250w&year=2027&round=GLE
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250w-2027-02-27-6-day@overrevving.it
@@ -58,7 +58,7 @@ DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
 SUMMARY:SX 250 West · Arlington
 LOCATION:AT&T Stadium\, Arlington\, TX
-URL:https://overrevving.it/category.html?cat=sx250w
+URL:https://overrevving.it/event_mx.html?cat=sx250w&year=2027&round=ARL
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250w-2027-03-20-7-day@overrevving.it
@@ -67,7 +67,7 @@ DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
 SUMMARY:SX 250 West · Seattle
 LOCATION:Lumen Field\, Seattle\, WA
-URL:https://overrevving.it/category.html?cat=sx250w
+URL:https://overrevving.it/event_mx.html?cat=sx250w&year=2027&round=SEA
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250w-2027-04-24-8-day@overrevving.it
@@ -76,7 +76,7 @@ DTSTART;VALUE=DATE:20270424
 DTEND;VALUE=DATE:20270425
 SUMMARY:SX 250 West · Pittsburgh
 LOCATION:Acrisure Stadium\, Pittsburgh\, PA
-URL:https://overrevving.it/category.html?cat=sx250w
+URL:https://overrevving.it/event_mx.html?cat=sx250w&year=2027&round=PIT
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250w-2027-05-08-9-day@overrevving.it
@@ -85,7 +85,7 @@ DTSTART;VALUE=DATE:20270508
 DTEND;VALUE=DATE:20270509
 SUMMARY:SX 250 West · Denver
 LOCATION:Empower Field at Mile High\, Denver\, CO
-URL:https://overrevving.it/category.html?cat=sx250w
+URL:https://overrevving.it/event_mx.html?cat=sx250w&year=2027&round=DEN
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250w-2027-05-15-10-day@overrevving.it
@@ -94,6 +94,6 @@ DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
 SUMMARY:SX 250 West · Salt Lake City
 LOCATION:Rice-Eccles Stadium\, Salt Lake City\, UT
-URL:https://overrevving.it/category.html?cat=sx250w
+URL:https://overrevving.it/event_mx.html?cat=sx250w&year=2027&round=SLC
 END:VEVENT
 END:VCALENDAR

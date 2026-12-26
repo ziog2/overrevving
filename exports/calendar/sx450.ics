@@ -13,7 +13,7 @@ DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:SX 450 · Anaheim 1
 LOCATION:Angel Stadium of Anaheim\, CA
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=A1
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-01-16-2-day@overrevving.it
@@ -22,7 +22,7 @@ DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:SX 450 · San Diego
 LOCATION:Snapdragon Stadium\, San Diego\, CA
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=SD
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-01-23-3-day@overrevving.it
@@ -31,7 +31,7 @@ DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:SX 450 · Anaheim 2
 LOCATION:Angel Stadium of Anaheim\, CA
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=A2
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-01-30-4-day@overrevving.it
@@ -40,7 +40,7 @@ DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:SX 450 · San Antonio
 LOCATION:Alamodome\, San Antonio\, TX
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=SA
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-02-06-5-day@overrevving.it
@@ -49,7 +49,7 @@ DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:SX 450 · Tampa
 LOCATION:Raymond James Stadium\, Tampa\, FL
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=TAM
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-02-13-6-day@overrevving.it
@@ -58,7 +58,7 @@ DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:SX 450 · Glendale
 LOCATION:State Farm Stadium\, Glendale\, AZ
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=GLE
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-02-20-7-day@overrevving.it
@@ -67,7 +67,7 @@ DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:SX 450 · Detroit
 LOCATION:Ford Field\, Detroit\, MI
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=DET
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-02-27-8-day@overrevving.it
@@ -76,7 +76,7 @@ DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
 SUMMARY:SX 450 · Arlington
 LOCATION:AT&T Stadium\, Arlington\, TX
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=ARL
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-03-06-9-day@overrevving.it
@@ -85,7 +85,7 @@ DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:SX 450 · Daytona
 LOCATION:Daytona International Speedway\, Daytona Beach\, FL
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=DAY
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-03-13-10-day@overrevving.it
@@ -94,7 +94,7 @@ DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:SX 450 · Indianapolis
 LOCATION:Lucas Oil Stadium\, Indianapolis\, IN
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=IND
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-03-20-11-day@overrevving.it
@@ -103,7 +103,7 @@ DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
 SUMMARY:SX 450 · Seattle
 LOCATION:Lumen Field\, Seattle\, WA
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=SEA
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-04-03-12-day@overrevving.it
@@ -112,7 +112,7 @@ DTSTART;VALUE=DATE:20270403
 DTEND;VALUE=DATE:20270404
 SUMMARY:SX 450 · Foxborough
 LOCATION:Gillette Stadium\, Foxborough\, MA
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=FOX
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-04-10-13-day@overrevving.it
@@ -121,7 +121,7 @@ DTSTART;VALUE=DATE:20270410
 DTEND;VALUE=DATE:20270411
 SUMMARY:SX 450 · Baltimore
 LOCATION:M&T Bank Stadium\, Baltimore\, MD
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=BAL
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-04-17-14-day@overrevving.it
@@ -130,7 +130,7 @@ DTSTART;VALUE=DATE:20270417
 DTEND;VALUE=DATE:20270418
 SUMMARY:SX 450 · East Rutherford
 LOCATION:MetLife Stadium\, East Rutherford\, NJ
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=ERU
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-04-24-15-day@overrevving.it
@@ -139,7 +139,7 @@ DTSTART;VALUE=DATE:20270424
 DTEND;VALUE=DATE:20270425
 SUMMARY:SX 450 · Pittsburgh
 LOCATION:Acrisure Stadium\, Pittsburgh\, PA
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=PIT
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-05-08-16-day@overrevving.it
@@ -148,7 +148,7 @@ DTSTART;VALUE=DATE:20270508
 DTEND;VALUE=DATE:20270509
 SUMMARY:SX 450 · Denver
 LOCATION:Empower Field at Mile High\, Denver\, CO
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=DEN
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-05-15-17-day@overrevving.it
@@ -157,6 +157,6 @@ DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
 SUMMARY:SX 450 · Salt Lake City
 LOCATION:Rice-Eccles Stadium\, Salt Lake City\, UT
-URL:https://overrevving.it/category.html?cat=sx450
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=SLC
 END:VEVENT
 END:VCALENDAR
