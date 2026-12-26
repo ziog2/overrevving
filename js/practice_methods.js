@@ -116,6 +116,26 @@
     by[c[0]] = { col: c[1] };
     return F1.teamColour({ teamById: by }, c[0]);
   }
+  // How to read the lines of the cards, on two lines of a real card: the regular rider most above the average
+  function guide(doc, metrics, count, unit) {
+    var a = unit === 'gps' ? 'pace' : 'out', b = unit === 'gps' ? 'progress' : 'start', m = metrics[a], n = metrics[b];
+    var name = Object.keys(doc.riders).filter(function (k) {
+      var g = doc.riders[k], v = g.values[a];
+      return g[unit] * 2 >= count && v && g.values[b] && show(n, g.values[b][0]) !== '=' && Math.round(v[0]) - Math.round(v[1]) === Math.round(v[0] - v[1]);
+    }).sort(function (x, y) { return diff(doc.riders[y], a) - diff(doc.riders[x], a); })[0];
+    if (!name) return '';
+    var g = doc.riders[name], v = g.values[a], w = g.values[b][0], places = Math.abs(w).toFixed(n[1]), two = {};
+    two[a] = m;
+    two[b] = n;
+    var single = Object.keys(metrics).filter(function (id) { return metrics[id][4]; }).map(function (id) { return metrics[id][0].replace(/,.*/, ''); });
+    return panel('How to read the cards', 'example: ' + esc(name) + ', ' + year, '<div class="pm-example">' + rows(g, two, scales(doc.riders, two)) + '</div>' + legend([
+      ['Number in bold', 'The value of the ' + WORD.one + ' or ' + (IS_F1 ? 'team' : 'make') + ': ' + show(m, v[0]) + ' ' + (unit === 'gps' ? 'of the practice laps of ' + esc(name) + ' are in race pace runs.' : 'of the dry ' + ALL_RACES + ' of ' + esc(name) + ' were not finished.')],
+      ['Last number', 'The difference from the average of the field: ' + show(m, v[0]) + ' against ' + show(m, v[1]) + ' makes ' + signed(diff(g, a), m[1]) + ' points. An = means like the average.'],
+      ['Bar', 'The same difference as a drawing: to the right above the average, to the left below. Right means more, not better' + (unit === 'gps' ? '.' : ': in ' + m[0] + ' it is more retirements.')],
+      [single.length > 1 ? 'Lines with one number' : 'Line with one number', single.join(', ') + (single.length > 1 ? ' are already a comparison' : ' is already a comparison') + ', so there is no last number. ' + n[0] + ' ' + show(n, w) + ' means ' + places + ' places ' + (w > 0 ? 'gained' : 'lost') + ' on average' +
+        (unit === 'gps' ? ' from FP1 to the starting grid.' : ' on lap 1, compared with what grid and pace explain.')]
+    ]) + '<p class="pm-note">What every line means is in the table at the bottom of the page.</p>');
+  }
   function cards(doc, metrics, count, unit) {
     var names = Object.keys(doc.riders), hasFavs = names.some(isFav);
     if (who === 'favs' && !hasFavs) who = 'all';
@@ -125,9 +145,9 @@
     var shown = names.filter(function (n) { return who === 'all' || isFav(n); }).sort(function (a, b) { return few(a) - few(b) || last(a).localeCompare(last(b)); });
     var makes = Object.keys(doc.makers).sort(), ms = scales(doc.makers, metrics), rs = scales(doc.riders, metrics);
     var label = unit === 'gps' ? ' GPs' : ' races';
-    return panel(WORD.makers, makes.length + ' ' + WORD.makes, '<div class="pm-grid">' + makes.map(function (m) {
+    return guide(doc, metrics, count, unit) + panel(WORD.makers, makes.length + ' ' + WORD.makes, '<div class="pm-grid">' + makes.map(function (m) {
       return card(m, doc.makers[m], metrics, ms, IS_F1 ? teamColour(m) : MAKES[m], doc.makers[m][unit] + label);
-    }).join('') + '</div><p class="pm-note">Bars show the difference from the average of the field. What every line means is in the table at the bottom of the page.</p>') +
+    }).join('') + '</div>') +
       '<div class="pm-panel"><div class="pm-head"><span>' + (IS_F1 ? 'Drivers' : 'Riders') + '</span><span class="chart-switch">' + [['all', 'All ' + WORD.many], ['favs', 'Favorites (★)']].map(function (v) {
         return '<button type="button" data-who="' + v[0] + '" class="' + (v[0] === who ? 'active' : '') + '"' + (v[0] === 'favs' && !hasFavs ? ' disabled title="Pick your ' + WORD.many + ' with ★ in the standings"' : '') + '>' + v[1] + '</button>';
       }).join('') + '</span></div><div class="pm-grid">' + shown.map(function (n) {

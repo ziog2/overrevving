@@ -21,6 +21,7 @@ body { padding-bottom: 40px; }
   border-top: 1px solid #2e2e34; border-bottom: 1px solid #2e2e34; font-size: var(--fs-sm); line-height: 1.5; color: var(--text-sub);
 }
 .pm-legend b { display: block; color: var(--text-main); }
+.pm-example { max-width: 460px; padding: 12px 16px; }
 .pm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; padding: 14px; }
 .pm-card { background: var(--card-bg); border: 1px solid var(--card-border); border-left: 3px solid var(--c, var(--card-border)); border-radius: var(--radius); padding: 14px; min-width: 0; }
 .pm-card.favorite { border-color: var(--gold); }
