@@ -1,7 +1,7 @@
 {
   "season": 2026,
   "category": "moto2",
-  "lastUpdated": "2026-12-23 10:39:12 · Auto-update",
+  "lastUpdated": "2026-12-26 06:23:46 · Auto-update",
   "calendar": [
     {
       "round": 1,
@@ -147,7 +147,7 @@
       "history": [
         12.5,
         16,
-        11,
+        0,
         20,
         20,
         25,
@@ -193,11 +193,11 @@
         0,
         0
       ],
-      "long_pts": 302.5,
+      "long_pts": 291.5,
       "long_history": [
         12.5,
         16,
-        11,
+        0,
         20,
         20,
         25,
@@ -229,7 +229,7 @@
       "history": [
         10,
         10,
-        16,
+        0,
         9,
         25,
         16,
@@ -275,11 +275,11 @@
         0,
         0
       ],
-      "long_pts": 302,
+      "long_pts": 286,
       "long_history": [
         10,
         10,
-        16,
+        0,
         9,
         25,
         16,
@@ -310,7 +310,6 @@
       "other_teams": {
         "0": "QJMOTOR - PONT GRUP - MSI",
         "1": "QJMOTOR - PONT GRUP - MSI",
-        "2": "QJMOTOR - GALFER - MSI",
         "3": "QJMOTOR - GALFER - MSI",
         "4": "QJMOTOR - El Motorista - MSI",
         "5": "QJMOTOR - Bordoy - MSI",
@@ -330,7 +329,7 @@
       "history": [
         6.5,
         6,
-        5,
+        0,
         6,
         16,
         13,
@@ -376,11 +375,11 @@
         0,
         0
       ],
-      "long_pts": 230.5,
+      "long_pts": 225.5,
       "long_history": [
         6.5,
         6,
-        5,
+        0,
         6,
         16,
         13,
@@ -409,7 +408,6 @@
       "number": 96,
       "nat": "ES",
       "other_teams": {
-        "2": "CFMOTO Power Electronics Aspar Team",
         "3": "CFMOTO Gaviota Aspar Team",
         "5": "CFMOTO Impulse Aspar Team",
         "9": "CFMOTO Azul Marino Aspar Team",
@@ -506,7 +504,6 @@
       "number": 80,
       "nat": "CO",
       "other_teams": {
-        "2": "CFMOTO Power Electronics Aspar Team",
         "3": "CFMOTO Gaviota Aspar Team",
         "5": "CFMOTO Impulse Aspar Team",
         "9": "CFMOTO Azul Marino Aspar Team",
@@ -524,7 +521,7 @@
       "history": [
         0,
         11,
-        13,
+        0,
         13,
         11,
         10,
@@ -570,11 +567,11 @@
         0,
         0
       ],
-      "long_pts": 217,
+      "long_pts": 204,
       "long_history": [
         0,
         11,
-        13,
+        0,
         13,
         11,
         10,
@@ -606,7 +603,7 @@
       "history": [
         0,
         0,
-        25,
+        0,
         25,
         9,
         6,
@@ -652,11 +649,11 @@
         0,
         0
       ],
-      "long_pts": 216,
+      "long_pts": 191,
       "long_history": [
         0,
         0,
-        25,
+        0,
         25,
         9,
         6,
@@ -769,7 +766,6 @@
       "other_teams": {
         "0": "SYNC Group SpeedRS Team",
         "1": "HDR SpeedRS Team",
-        "2": "HDR SpeedRS Team",
         "3": "Beta Tools SpeedRS Team",
         "4": "Folladore SpeedRS Team",
         "5": "Beta Tools SpeedRS Team",
@@ -785,7 +781,7 @@
       "history": [
         5,
         7,
-        20,
+        0,
         11,
         10,
         20,
@@ -831,11 +827,11 @@
         0,
         0
       ],
-      "long_pts": 156,
+      "long_pts": 136,
       "long_history": [
         5,
         7,
-        20,
+        0,
         11,
         10,
         20,
@@ -867,7 +863,7 @@
       "history": [
         4.5,
         5,
-        9,
+        0,
         0,
         13,
         8,
@@ -913,11 +909,11 @@
         0,
         0
       ],
-      "long_pts": 154.5,
+      "long_pts": 145.5,
       "long_history": [
         4.5,
         5,
-        9,
+        0,
         0,
         13,
         8,
@@ -949,7 +945,7 @@
       "history": [
         4,
         20,
-        2,
+        0,
         10,
         0,
         5,
@@ -995,11 +991,11 @@
         0,
         0
       ],
-      "long_pts": 131,
+      "long_pts": 129,
       "long_history": [
         4,
         20,
-        2,
+        0,
         10,
         0,
         5,
@@ -1113,7 +1109,7 @@
       "history": [
         2,
         13,
-        8,
+        0,
         7,
         0,
         0,
@@ -1159,11 +1155,11 @@
         0,
         0
       ],
-      "long_pts": 95,
+      "long_pts": 87,
       "long_history": [
         2,
         13,
-        8,
+        0,
         7,
         0,
         0,
@@ -1195,7 +1191,7 @@
       "history": [
         1.5,
         9,
-        6,
+        0,
         8,
         2,
         0,
@@ -1241,11 +1237,11 @@
         0,
         0
       ],
-      "long_pts": 88.5,
+      "long_pts": 82.5,
       "long_history": [
         1.5,
         9,
-        6,
+        0,
         8,
         2,
         0,
@@ -1277,7 +1273,7 @@
       "history": [
         0,
         4,
-        4,
+        0,
         0,
         0,
         0,
@@ -1323,11 +1319,11 @@
         0,
         0
       ],
-      "long_pts": 75,
+      "long_pts": 71,
       "long_history": [
         0,
         4,
-        4,
+        0,
         0,
         0,
         0,
@@ -1359,7 +1355,7 @@
       "history": [
         1,
         2,
-        10,
+        0,
         0,
         0,
         3,
@@ -1405,11 +1401,11 @@
         0,
         0
       ],
-      "long_pts": 68,
+      "long_pts": 58,
       "long_history": [
         1,
         2,
-        10,
+        0,
         0,
         0,
         3,
@@ -1441,7 +1437,7 @@
       "history": [
         0,
         0,
-        1,
+        0,
         0,
         0,
         4,
@@ -1487,11 +1483,11 @@
         0,
         0
       ],
-      "long_pts": 56,
+      "long_pts": 55,
       "long_history": [
         0,
         0,
-        1,
+        0,
         0,
         0,
         4,
@@ -1605,7 +1601,7 @@
       "history": [
         0,
         0,
-        7,
+        0,
         1,
         8,
         0,
@@ -1651,11 +1647,11 @@
         0,
         0
       ],
-      "long_pts": 47,
+      "long_pts": 40,
       "long_history": [
         0,
         0,
-        7,
+        0,
         1,
         8,
         0,
@@ -1781,7 +1777,6 @@
       "other_teams": {
         "0": "QJMOTOR - PONT GRUP - MSI",
         "1": "QJMOTOR - PONT GRUP - MSI",
-        "2": "QJMOTOR - GALFER - MSI",
         "8": "QJMOTOR - Exocom - MSI",
         "9": "QJMOTOR - Xeramic - MSI",
         "10": "QJMOTOR -R.O.M.E.A - MSI",
@@ -2040,7 +2035,7 @@
       "history": [
         2.5,
         0,
-        3,
+        0,
         0,
         6,
         2,
@@ -2086,11 +2081,11 @@
         0,
         0
       ],
-      "long_pts": 20.5,
+      "long_pts": 17.5,
       "long_history": [
         2.5,
         0,
-        3,
+        0,
         0,
         6,
         2,
@@ -2704,7 +2699,6 @@
       "other_teams": {
         "0": "KLINT Racing Team",
         "1": "KLINT Racing Team",
-        "2": "KLINT Racing Team",
         "3": "KLINT Racing Team",
         "4": "KLINT Racing Team"
       },
@@ -2873,8 +2867,7 @@
       "number": 8,
       "nat": "IT",
       "other_teams": {
-        "1": "HDR SpeedRS Team",
-        "2": "HDR SpeedRS Team"
+        "1": "HDR SpeedRS Team"
       },
       "pts": 0,
       "history": [
