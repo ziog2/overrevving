@@ -236,7 +236,7 @@
     var x = values(axes[0]), y = values(axes[1]), mx = def(axes[0]), my = def(axes[1]);
     var pts = Object.keys(x).filter(function (n) { return n in y; }).map(function (n) { return [n, x[n], y[n]]; });
     if (pts.length < 5) return '<p class="pm-note">Not enough ' + WORD.many + ' yet.</p>';
-    var W = document.documentElement.clientWidth < 600 ? 380 : 860, H = W < 600 ? 340 : 420, L = 46, R = 26, T = 12, B = 40;
+    var W = document.documentElement.clientWidth < 600 ? 380 : 860, H = W < 600 ? 340 : 420, L = 60, R = 26, T = 12, B = 40;
     function axis(i) {
       var v = pts.map(function (p) { return p[i]; }), lo = Math.min.apply(null, v), hi = Math.max.apply(null, v), pad = (hi - lo || 1) * 0.07;
       return { lo: lo - pad, hi: hi + pad, step: step(hi - lo + 2 * pad) };
@@ -253,7 +253,8 @@
     var svg = '<svg class="pm-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + mx[0] + ' against ' + my[0] + ', one dot per ' + WORD.one + '">' +
       ticks(ax, mx, function (v, t) { return '<line x1="' + px(v) + '" x2="' + px(v) + '" y1="' + T + '" y2="' + (H - B) + '"/><text x="' + px(v) + '" y="' + (H - B + 14) + '" text-anchor="middle">' + t + '</text>'; }) +
       ticks(ay, my, function (v, t) { return '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + py(v) + '" y2="' + py(v) + '"/><text x="' + (L - 6) + '" y="' + (py(v) + 3) + '" text-anchor="end">' + t + '</text>'; }) +
-      '<text class="name" x="' + (L + W - R) / 2 + '" y="' + (H - 6) + '" text-anchor="middle">' + mx[0] + '</text>';
+      '<text class="name" x="' + (L + W - R) / 2 + '" y="' + (H - 6) + '" text-anchor="middle">' + mx[0] + '</text>' +
+      '<text class="name" transform="translate(13 ' + (T + H - B) / 2 + ') rotate(-90)" text-anchor="middle">' + my[0] + (flip ? ' (better is higher)' : '') + '</text>';
     if (fit) {
       // Trend line, inside the chart
       var ends = [ax.lo, ax.hi].map(function (v) { var w = Math.max(ay.lo, Math.min(ay.hi, fit.k * v + fit.q)); return [fit.k ? (w - fit.q) / fit.k : v, w]; });
@@ -273,7 +274,7 @@
         '<circle cx="' + px(p[1]).toFixed(1) + '" cy="' + py(p[2]).toFixed(1) + '" r="5" fill="' + (st.color || '#888') + '"/><text x="' + at[0].toFixed(1) + '" y="' + (at[1] + 9).toFixed(1) + '">' + esc(code) + '</text></g>';
     }).join('') + '</svg>';
     var s = Math.abs(r), word = s >= 0.6 ? 'strong link' : s >= 0.4 ? 'medium link' : s >= 0.25 ? 'weak link' : 'no clear link';
-    return '<div class="pm-yname">' + my[0] + (flip ? ' (better is higher)' : '') + '</div>' + svg + '<p class="pm-note"><b>Correlation ' + r.toFixed(2).replace('-', '−') + '</b>, ' + word + ' between ' + pts.length + ' ' + WORD.many + ' in ' + year +
+    return svg + '<p class="pm-note"><b>Correlation ' + r.toFixed(2).replace('-', '−') + '</b>, ' + word + ' between ' + pts.length + ' ' + WORD.many + ' in ' + year +
       '. 1 or −1 = always together, 0 = nothing in common. ' + mx[3] + '. ' + my[3] + '.</p>';
   }
   function without(o, id) { var c = Object.assign({}, o); delete c[id]; return c; }       // pit stops belong to the team
