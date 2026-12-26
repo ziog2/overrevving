@@ -13,7 +13,7 @@ DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:SX 250 East · Tampa
 LOCATION:Raymond James Stadium\, Tampa\, FL
-URL:https://overrevving.it/category.html?cat=sx250e
+URL:https://overrevving.it/event_mx.html?cat=sx250e&year=2027&round=TAM
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250e-2027-02-13-2-day@overrevving.it
@@ -22,7 +22,7 @@ DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:SX 250 East · Glendale
 LOCATION:State Farm Stadium\, Glendale\, AZ
-URL:https://overrevving.it/category.html?cat=sx250e
+URL:https://overrevving.it/event_mx.html?cat=sx250e&year=2027&round=GLE
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250e-2027-02-20-3-day@overrevving.it
@@ -31,7 +31,7 @@ DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:SX 250 East · Detroit
 LOCATION:Ford Field\, Detroit\, MI
-URL:https://overrevving.it/category.html?cat=sx250e
+URL:https://overrevving.it/event_mx.html?cat=sx250e&year=2027&round=DET
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250e-2027-03-06-4-day@overrevving.it
@@ -40,7 +40,7 @@ DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:SX 250 East · Daytona
 LOCATION:Daytona International Speedway\, Daytona Beach\, FL
-URL:https://overrevving.it/category.html?cat=sx250e
+URL:https://overrevving.it/event_mx.html?cat=sx250e&year=2027&round=DAY
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250e-2027-03-13-5-day@overrevving.it
@@ -49,7 +49,7 @@ DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:SX 250 East · Indianapolis
 LOCATION:Lucas Oil Stadium\, Indianapolis\, IN
-URL:https://overrevving.it/category.html?cat=sx250e
+URL:https://overrevving.it/event_mx.html?cat=sx250e&year=2027&round=IND
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250e-2027-04-03-6-day@overrevving.it
@@ -58,7 +58,7 @@ DTSTART;VALUE=DATE:20270403
 DTEND;VALUE=DATE:20270404
 SUMMARY:SX 250 East · Foxborough
 LOCATION:Gillette Stadium\, Foxborough\, MA
-URL:https://overrevving.it/category.html?cat=sx250e
+URL:https://overrevving.it/event_mx.html?cat=sx250e&year=2027&round=FOX
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250e-2027-04-10-7-day@overrevving.it
@@ -67,7 +67,7 @@ DTSTART;VALUE=DATE:20270410
 DTEND;VALUE=DATE:20270411
 SUMMARY:SX 250 East · Baltimore
 LOCATION:M&T Bank Stadium\, Baltimore\, MD
-URL:https://overrevving.it/category.html?cat=sx250e
+URL:https://overrevving.it/event_mx.html?cat=sx250e&year=2027&round=BAL
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250e-2027-04-17-8-day@overrevving.it
@@ -76,7 +76,7 @@ DTSTART;VALUE=DATE:20270417
 DTEND;VALUE=DATE:20270418
 SUMMARY:SX 250 East · East Rutherford
 LOCATION:MetLife Stadium\, East Rutherford\, NJ
-URL:https://overrevving.it/category.html?cat=sx250e
+URL:https://overrevving.it/event_mx.html?cat=sx250e&year=2027&round=ERU
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250e-2027-04-24-9-day@overrevving.it
@@ -85,7 +85,7 @@ DTSTART;VALUE=DATE:20270424
 DTEND;VALUE=DATE:20270425
 SUMMARY:SX 250 East · Pittsburgh
 LOCATION:Acrisure Stadium\, Pittsburgh\, PA
-URL:https://overrevving.it/category.html?cat=sx250e
+URL:https://overrevving.it/event_mx.html?cat=sx250e&year=2027&round=PIT
 END:VEVENT
 BEGIN:VEVENT
 UID:sx250e-2027-05-15-10-day@overrevving.it
@@ -94,6 +94,6 @@ DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
 SUMMARY:SX 250 East · Salt Lake City
 LOCATION:Rice-Eccles Stadium\, Salt Lake City\, UT
-URL:https://overrevving.it/category.html?cat=sx250e
+URL:https://overrevving.it/event_mx.html?cat=sx250e&year=2027&round=SLC
 END:VEVENT
 END:VCALENDAR
