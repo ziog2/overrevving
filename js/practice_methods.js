@@ -153,10 +153,11 @@
     ['Longest', 'Laps in the longest run of each rider.'],
     ['Race pace', 'Share of laps in long, regular runs, to prepare the race. The rest are time attacks; other runs, such as practice starts, do not count.']
   ];
+  function legend(items) { return '<ul class="pm-legend">' + items.map(function (l) { return '<li><b>' + l[0] + '</b>' + l[1] + '</li>'; }).join('') + '</ul>'; }
   function practiceView() {
     if (!data) return empty();
     return panel('The usual weekend', 'average of the field', plan(data.field) +
-      '<ul class="pm-legend">' + LEGEND.map(function (l) { return '<li><b>' + l[0] + '</b>' + l[1] + '</li>'; }).join('') + '</ul>' +
+      legend(LEGEND) +
       '<p class="pm-note">Bars and numbers below compare each one with the average of the field in the same sessions. Wet sessions are left out. ' +
       (IS_GP ? 'In 2024-26 none of these habits alone brought better results at the same grid and form.' : '') + '</p>') +
       cards(data, without(PRACTICE, 'soft'), data.gps, 'gps') + repeats(without(PRACTICE, 'soft'), 'p_');
@@ -167,11 +168,19 @@
     var heads = ['The winner…'], lines = [['pole', 'started from pole'], ['front_row', 'started from the front row'], ['grid_out', 'started from 7th or further back'],
       ['lap1', 'led at the end of lap 1'], ['lap1_top3', 'was in the top 3 at the end of lap 1']];
     sets.forEach(function (s) { RACES.forEach(function (t) { heads.push(t[1] + ' ' + s[1]); }); });
+    // Legend: an example from the last column, and how much one win weighs in the columns of the season
+    var ex = sets[sets.length - 1][0][RACES[RACES.length - 1][0]], top3 = pct(ex.lap1_top3, ex.races);
+    var moves = RACES.map(function (t) { return race.facts[t[0]].races; }).filter(Boolean).map(function (n) { return Math.round(100 / n); }).sort(function (a, b) { return a - b; });
+    var one = moves[0], many = moves[moves.length - 1];
+    var words = [['Percentages', 'Share of dry races in which the winner did what the row says.']];
+    if (ex.races) words.push(['From the winner back', top3 + ' in the last row means that ' + top3 + ' of the winners were in the top 3 after lap 1, not that a ' + WORD.one + ' in the top 3 wins ' + top3 + ' of the time.']);
+    words.push(['Rows overlap', 'Whoever starts from pole is also on the front row (the first ' + (IS_F1 ? 'two' : 'three') + ' on the grid), so a column does not add up to 100%.']);
+    if (sets.length > 1) words.push(['Columns', year + ' is one season' + (many ? ', where a single win moves the number by about ' + (one === many ? one : one + ' to ' + many) + ' points' : '') + '. ' + seasons() + ' puts all the seasons together and is more reliable.']);
     return panel('Grid, first lap and victory', 'dry races', table(heads, lines.map(function (l) {
       var r = [l[1]];
       sets.forEach(function (s) { RACES.forEach(function (t) { r.push(pct(s[0][t[0]][l[0]], s[0][t[0]].races)); }); });
       return r;
-    })) + (all && all.same_winner[1] ? '<p class="pm-note">The winner of ' + (CAT === 'sbk' ? 'Race 1 also won Race 2' : 'the Sprint also won the race') + ' in <b>' + pct(all.same_winner[0], all.same_winner[1]) + '</b> of the weekends (' + seasons() + ').</p>' : ''));
+    })) + legend(words) + (all && all.same_winner[1] ? '<p class="pm-note">The winner of ' + (CAT === 'sbk' ? 'Race 1 also won Race 2' : 'the Sprint also won the race') + ' in <b>' + pct(all.same_winner[0], all.same_winner[1]) + '</b> of the weekends (' + seasons() + ').</p>' : ''));
   }
   function circuits() {
     if (!all) return '';
