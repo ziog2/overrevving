@@ -99,7 +99,7 @@ function renderPageLayout(year, gp, res) {
 
   const gridMap = buildGridPosMap(res.grid);
   const cards = [
-    window.forecastCard ? forecastCard() : '',
+    forecastCard(),
     timedCard('fp1', 'FP1', 'FP1'), timedCard('pr', 'PR', 'Practice (PR)'), timedCard('fp2', 'FP2', 'FP2'),
     timedCard('q1', 'Q1', 'Q1'), timedCard('q2', 'Q2', 'Q2'),
     resultCard('grid', '&#x1F3C1; STARTING GRID', sub('grid'), 'grid', timedRows(res.grid, false) || emptyRow(5, 'No Starting Grid data available for this round.'))
@@ -207,7 +207,7 @@ async function initEventPage() {
   setPageAddress(params, year, gp.round);
 
   await Promise.all([loadEventRoundData(EVENT_CLASS.id, year, gp.short),
-    window.loadEventForecast && loadEventForecast(EVENT_CLASS.id, year, gp.short)]);
+    loadEventForecast(EVENT_CLASS.id, year, gp.short)]);
   watchEventRound(EVENT_CLASS.id, year, gp.short, gp.date, initEventPage);
   // Other seasons: rider colours of that year's teams
   const hasStyles = EVENT_CLASS.id === 'motogp' ? hasMotoGPRiderStyles(year) : String(year) === String(EVENT_CLASS.season);

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Overrevving - habits of MotoGP riders and manufacturers in Sprint and race, and how they go together.
+Overrevving - habits of the riders and manufacturers of MotoGP, Moto2, Moto3 and WorldSBK in the races, and how they go together.
 
-Writes data/race_habits/motogp/<year>.json (riders and makes) and all.json (the numbers of all the
+Writes data/race_habits/<series>/<year>.json (riders and makes) and all.json (the numbers of all the
 seasons together), read by practice.html and by export_sqlite.py. Dry races only (rules of
 build_forecast.py). Runs after build_practice_methods.py, whose habits are used for the pairs.
   start        places gained on lap 1, beyond what grid and pace explain
@@ -35,10 +35,9 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_forecast as fc  # noqa: E402
-import calendar_io  # noqa: E402
 
-OUT = os.path.join(fc.DATA, "race_habits", "motogp")
-METHODS = os.path.join(fc.DATA, "practice_methods", "motogp")
+OUT = os.path.join(fc.DATA, "race_habits")
+METHODS = os.path.join(fc.DATA, "practice_methods")
 CLOSE, TRAFFIC = 0.5, 0.8     # seconds
 FULL = 16                     # races a season needs to count in the numbers of all the seasons (repeat, links)
 METRICS = ("start", "passing", "passed", "comeback", "race_quali", "late", "steady", "traffic", "speed", "out", "pace", "finish")
@@ -66,8 +65,11 @@ SAME = [{"p_laps", "p_runs", "p_longest", "p_pace"}, {"pace", "finish", "race_qu
 def order_of_laps(event, doc, session):
     """rider -> [(lap, place, seconds behind the rider ahead at the line)], lap by lap; the gap is None for the leader."""
     g = doc["globals"]
-    chart = ((g.get("EVENT_LAP_CHARTS_DATA") or {}).get("RAC" if session == "race" else "SPR") or {}).get(event.short) or {}
-    times = (g.get("EVENT_LAPS_DATA" if session == "race" else "EVENT_SPR_LAPS_DATA") or {}).get(event.short) or {}
+    if event.series.id == "sbk":
+        chart, times = (((g.get(k) or {}).get(event.short) or {}).get(session) or {} for k in ("EVENT_RACE_CHART_DATA", "EVENT_RACE_LAPS_DATA"))
+    else:
+        chart = ((g.get("EVENT_LAP_CHARTS_DATA") or {}).get("RAC" if session == "race" else "SPR") or {}).get(event.short) or {}
+        times = (g.get("EVENT_LAPS_DATA" if session == "race" else "EVENT_SPR_LAPS_DATA") or {}).get(event.short) or {}
     total, laps = {}, {}
     for name, rows in times.items():
         t, n = 0.0, event.id(name)
@@ -126,10 +128,10 @@ def race_rows(event, doc, session):
             if r.get("paceStd") and done:
                 out.append((n, "steady", r["paceStd"], 1))
     quali = {}
-    for s in ("q1", "q2"):
+    for s in ("q1", "q2", "sp"):
         for n, t in event.laps.get(s, {}).items():
             quali[n] = min(t, quali.get(n, t))
-    if len(quali) >= 8 and event.dry("q"):
+    if len(quali) >= 8 and event.dry("sp" if event.series.id == "sbk" else "q"):
         mid = float(np.median(list(quali.values())))
         both = {n: (t / mid - 1) * 100 - gap[n] for n, t in quali.items() if n in gap}
         usual_gap = float(np.median(list(both.values()))) if both else 0
@@ -193,14 +195,15 @@ def summarise(rows, who, races):
 
 # ---------------------------------------------------------------- all the seasons together
 
-def table_of(docs):
-    """(season, rider) -> metric -> difference from the average rider of that season; practice habits start with p_."""
+def table_of(docs, methods=None):
+    """(season, rider) -> metric -> difference from the average rider of that season; practice habits start with p_
+    (methods = folder of their files)."""
     raw = {}
     for year, doc in docs.items():
         for n, g in doc["riders"].items():
             for m, v in g["values"].items():
                 raw.setdefault((year, n), {})[m] = v[0]
-        practice = fc.read(os.path.join(METHODS, f"{year}.json"), {}) or {}
+        practice = fc.read(os.path.join(methods, f"{year}.json"), {}) if methods else {}
         for n, g in (practice.get("riders") or {}).items():
             for m, v in g["values"].items():
                 raw.setdefault((year, n), {})["p_" + m] = v[0] - v[1]
@@ -277,24 +280,24 @@ def facts_of(races, session):
     return c
 
 
-def write(name, doc):
-    path = os.path.join(OUT, name)
+def write(series, name, doc):
+    path = os.path.join(OUT, series, name)
     text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     if fc.read(path) == json.loads(text):
         return
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
-    print(f"Race habits: {name} updated")
+    print(f"Race habits: {series}/{name} updated")
 
 
-def main():
+def run(series):
     races, rows, tracks = [], [], {}
     makes, names, starts, comebacks = {}, {}, [], []
-    for event in fc.load_events():
-        doc = fc.read(os.path.join(fc.DATA, "rounds", str(event.year), "motogp", f"{event.short}.json"))
+    for event in fc.load_events(series):
+        doc = fc.read(os.path.join(fc.DATA, "rounds", str(event.year), series.id, f"{event.short}.json"))
         names.update(event.names)
-        for s in ("sprint", "race"):
+        for s in series.races:
             if not event.pace[s]:
                 continue
             i = len(races)
@@ -310,7 +313,7 @@ def main():
             t["races"] += 1
             for k in ("close", "passes", "starters", "out"):
                 t[k] += track[k]
-            if s == "race" and track["drop"] is not None:
+            if s != "sprint" and s != "spr" and track["drop"] is not None:
                 t["drop"].append(track["drop"])
     for metric, data in (("start", starts), ("comeback", comebacks)):
         if len(data) >= 60:
@@ -324,16 +327,17 @@ def main():
         riders = summarise(mine, lambda n, i: n, len(ids))
         docs[year] = {"season": year, "races": len(ids), "makers": summarise(mine, lambda n, i: makes.get((n, i)), len(ids)),
                       "riders": {names[n]: {"maker": last.get(n), **g} for n, g in riders.items()},
-                      "facts": {s: facts_of([races[i] for i in ids], s) for s in ("sprint", "race")}}
-        write(f"{year}.json", docs[year])
-    circuit = {fc.SAME_TRACK.get(gp["short"], gp["short"]): gp["circuit"] for year in docs for gp in calendar_io.load_calendar(year).get("motogp_rounds", [])}
-    table = table_of({y: d for y, d in docs.items() if d["races"] >= FULL})
+                      "facts": {s: facts_of([races[i] for i in ids], s) for s in series.races}}
+        write(series.id, f"{year}.json", docs[year])
+    circuit = {fc.SAME_TRACK.get(gp["short"], gp["short"]): gp["circuit"] for year in docs for gp in fc.rounds_of(series, year)}
+    table = table_of({y: d for y, d in docs.items() if d["races"] >= FULL}, os.path.join(METHODS, series.id))
     tested, kept = links(table)
-    both = [(e.year, e.short) for e, s in races if s == "race" and any(o is e and t == "sprint" for o, t in races)]
-    first = lambda e, s: next((n for n, r in e.stats[s].items() if fc.finish(r) == 1), None)  # noqa: E731
-    same = [first(e, "sprint") == first(e, "race") for e, s in races if s == "race" and (e.year, e.short) in both]
-    write("all.json", {
-        "seasons": list(docs), "races": len(races), "facts": {s: facts_of(races, s) for s in ("sprint", "race")},
+    # First and last race of the weekend won by the same rider
+    won = {(e.year, e.short, s): next((n for n, r in e.stats[s].items() if fc.finish(r) == 1), None) for e, s in races}
+    one, two = series.races[0], series.races[-1]
+    same = [won[y, gp, one] == w for (y, gp, s), w in won.items() if one != two and s == two and (y, gp, one) in won]
+    write(series.id, "all.json", {
+        "seasons": list(docs), "races": len(races), "facts": {s: facts_of(races, s) for s in series.races},
         "same_winner": [sum(same), len(same)],
         "repeat": {m: repeats(table, m) for m in METRICS + tuple("p_" + p for p in PRACTICE)},
         "tested": tested, "links": kept,
@@ -341,6 +345,11 @@ def main():
                          "out": round(100 * t["out"] / t["starters"], 1),
                          "drop": round(float(np.mean(t["drop"])), 2) if t["drop"] else None} for k, t in tracks.items()},
     })
+
+
+def main():
+    for series in fc.SERIES.values():
+        run(series)
 
 
 if __name__ == "__main__":

@@ -82,20 +82,6 @@ CREATE TABLE ai_commentary (season INT, series TEXT, rider TEXT, after_round INT
 CREATE TABLE ai_gp_commentary (season INT, series TEXT, gp TEXT, session TEXT, model TEXT, text TEXT);
 -- MotoGP tyres of every run, races included (S soft, M medium, H hard, W wet, I intermediate)
 CREATE TABLE motogp_tyre_runs (season INT, gp TEXT, session TEXT, rider TEXT, manufacturer TEXT, run INT, front TEXT, rear TEXT, laps INT);
--- Forecast of Sprint and race after each completed session, with the real result once known
-CREATE TABLE motogp_forecast (season INT, gp TEXT, round TEXT, target TEXT, after_session TEXT, rider TEXT, position INT,
-  front TEXT, rear TEXT, front_sure REAL, rear_sure REAL, pace_gap_pct REAL, pace_s REAL, grid INT, grid_effect_s REAL,
-  habit_places REAL, win_chance REAL, podium_chance REAL, top10_chance REAL, real_position INT, real_pace_s REAL, real_tyres TEXT);
-CREATE TABLE motogp_forecast_errors (season INT, gp TEXT, target TEXT, after_session TEXT, avg_places REAL, within_3 REAL,
-  podium_riders_right INT, winner_right INT, avg_pace_s REAL, front_right REAL, rear_right REAL);
--- How riders and manufacturers work in practice: value and average of the field in the same sessions
-CREATE TABLE motogp_practice_methods (season INT, kind TEXT, name TEXT, gps INT, metric TEXT, value REAL, field_value REAL);
--- Habits in Sprint and race (meaning of the metrics: build_race_habits.py); links between two habits, repeat from year to year, circuits
-CREATE TABLE motogp_race_habits (season INT, kind TEXT, name TEXT, races INT, metric TEXT, value REAL, field_value REAL);
-CREATE TABLE motogp_habit_links (metric_a TEXT, metric_b TEXT, correlation REAL, same_pace_correlation REAL, riders INT, solid INT);
-CREATE TABLE motogp_habit_repeat (metric TEXT, year_to_year_correlation REAL, pairs INT, without_top_rider REAL);
-CREATE TABLE motogp_circuit_races (gp TEXT, circuit TEXT, races INT, passing_pct REAL, not_finished_pct REAL, pace_drop_pct REAL);
-CREATE TABLE motogp_win_facts (season INT, session TEXT, races INT, from_pole INT, from_front_row INT, from_7th_or_back INT, led_lap1 INT, top3_lap1 INT);
 CREATE TABLE test_laps (season INT, test TEXT, test_code TEXT, session TEXT, rider TEXT, run INT, lap INT,
   lap_s REAL, s1 REAL, s2 REAL, s3 REAL, s4 REAL, top_speed REAL);
 CREATE TABLE test_stints (season INT, test TEXT, test_code TEXT, session TEXT, rider TEXT, number TEXT, run INT,
@@ -108,6 +94,25 @@ CREATE TABLE schedule_sessions (series TEXT, event TEXT, kind TEXT, circuit TEXT
 CREATE TABLE news (id TEXT, published_utc TEXT, category TEXT, source TEXT, title TEXT, link TEXT);
 CREATE TABLE site_visits_daily (date TEXT, metric TEXT, value REAL);
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT);
+"""
+
+# One set of tables for each championship with forecast and habits: motogp_forecast, moto2_forecast...
+FORECAST_SERIES = {"motogp": "MotoGP", "moto2": "Moto2", "moto3": "Moto3", "sbk": "WorldSBK"}
+FORECAST_SCHEMA = """
+-- {label}: forecast of every race after each completed session, with the real result once known (tyres only in MotoGP)
+CREATE TABLE {s}_forecast (season INT, gp TEXT, round TEXT, target TEXT, after_session TEXT, rider TEXT, position INT,
+  front TEXT, rear TEXT, front_sure REAL, rear_sure REAL, pace_gap_pct REAL, pace_s REAL, grid INT, grid_effect_s REAL,
+  habit_places REAL, win_chance REAL, podium_chance REAL, top10_chance REAL, real_position INT, real_pace_s REAL, real_tyres TEXT);
+CREATE TABLE {s}_forecast_errors (season INT, gp TEXT, target TEXT, after_session TEXT, avg_places REAL, within_3 REAL,
+  podium_riders_right INT, winner_right INT, avg_pace_s REAL, front_right REAL, rear_right REAL);
+-- How riders and manufacturers work in practice: value and average of the field in the same sessions
+CREATE TABLE {s}_practice_methods (season INT, kind TEXT, name TEXT, gps INT, metric TEXT, value REAL, field_value REAL);
+-- Habits in the races (meaning of the metrics: build_race_habits.py); links between two habits, repeat from year to year, circuits
+CREATE TABLE {s}_race_habits (season INT, kind TEXT, name TEXT, races INT, metric TEXT, value REAL, field_value REAL);
+CREATE TABLE {s}_habit_links (metric_a TEXT, metric_b TEXT, correlation REAL, same_pace_correlation REAL, riders INT, solid INT);
+CREATE TABLE {s}_habit_repeat (metric TEXT, year_to_year_correlation REAL, pairs INT, without_top_rider REAL);
+CREATE TABLE {s}_circuit_races (gp TEXT, circuit TEXT, races INT, passing_pct REAL, not_finished_pct REAL, pace_drop_pct REAL);
+CREATE TABLE {s}_win_facts (season INT, session TEXT, races INT, from_pole INT, from_front_row INT, from_7th_or_back INT, led_lap1 INT, top3_lap1 INT);
 """
 
 SERIES = {"motogp": "MotoGP", "moto2": "Moto2", "moto3": "Moto3", "sbk": "WorldSBK", "f1": "F1",
@@ -211,6 +216,8 @@ def main():
         os.remove(tmp)
     db = sqlite3.connect(tmp)
     db.executescript(SCHEMA)
+    for sid, label in FORECAST_SERIES.items():
+        db.executescript(FORECAST_SCHEMA.format(s=sid, label=label))
     ins = lambda table, rows: rows and db.executemany(  # noqa: E731
         f"INSERT INTO {table} VALUES ({','.join('?' * len(rows[0]))})", rows)
 
@@ -426,7 +433,7 @@ def main():
         ins("ai_gp_commentary", [(d.get("season"), d.get("category"), d.get("gp"), sess, d.get("model"), e["text"])
                                  for sess, e in (d.get("sessions") or {}).items() if e.get("text")])
 
-    # MotoGP tyres, forecasts and practice methods
+    # MotoGP tyres
     for path in sorted(glob.glob(os.path.join(DATA, "tyres", "motogp", "*.json"))):
         d = load(path, {})
         for gp, sessions in (d.get("rounds") or {}).items():
@@ -434,37 +441,40 @@ def main():
             ins("motogp_tyre_runs", [(d["season"], gp, sess, rider, makers.get(rider), i, *run)
                                      for sess, riders in sessions.items() for rider, runs in riders.items()
                                      for i, run in enumerate(runs, 1)])
-    for path in sorted(glob.glob(os.path.join(DATA, "forecast", "motogp", "*", "*.json"))):
-        d = load(path, {})
-        for target, t in (d.get("targets") or {}).items():
-            real = t.get("actual") or {}
-            for st in t["stages"]:
-                ins("motogp_forecast", [
-                    (d["season"], d["gp"], d["round"], target, st["after"], r["rider"], r["pos"], r["tyres"][0], r["tyres"][1],
-                     *r["sure"], r["gap"], r.get("pace"), r.get("grid"), r.get("bonus"), r.get("habit"), r["win"], r["podium"], r["top10"],
-                     *((real.get(r["rider"]) or {}).get(k) for k in ("pos", "pace", "tyres"))) for r in st["riders"]])
-                e = st.get("error")
-                if e:
-                    ins("motogp_forecast_errors", [(d["season"], d["gp"], target, st["after"], *(e.get(k) for k in (
-                        "places", "within3", "podium", "winner", "pace", "front", "rear")))])
-    for path in sorted(glob.glob(os.path.join(DATA, "practice_methods", "motogp", "*.json"))):
-        d = load(path, {})
-        ins("motogp_practice_methods", [(d["season"], kind, name, g["gps"], metric, *v)
-                                        for kind, groups in (("manufacturer", d["makers"]), ("rider", d["riders"]))
-                                        for name, g in groups.items() for metric, v in g["values"].items()])
 
-    habits = os.path.join(DATA, "race_habits", "motogp")
-    for path in sorted(glob.glob(os.path.join(habits, "2*.json"))):
-        d = load(path, {})
-        ins("motogp_race_habits", [(d["season"], kind, name, g["races"], metric, *v)
-                                   for kind, groups in (("manufacturer", d["makers"]), ("rider", d["riders"]))
-                                   for name, g in groups.items() for metric, v in g["values"].items()])
-        ins("motogp_win_facts", [(d["season"], s, *(f[k] for k in ("races", "pole", "front_row", "grid_out", "lap1", "lap1_top3")))
-                                 for s, f in d["facts"].items()])
-    d = load(os.path.join(habits, "all.json"), {})
-    ins("motogp_habit_links", [(x["a"], x["b"], x["r"], x["alone"], x["riders"], int(x["sure"])) for x in d.get("links", [])])
-    ins("motogp_habit_repeat", [(m, *v) for m, v in (d.get("repeat") or {}).items() if v])
-    ins("motogp_circuit_races", [(gp, c["name"], c["races"], c["passing"], c["out"], c["drop"]) for gp, c in (d.get("circuits") or {}).items()])
+    # Forecasts, practice methods and habits
+    for sid in FORECAST_SERIES:
+        for path in sorted(glob.glob(os.path.join(DATA, "forecast", sid, "*", "*.json"))):
+            d = load(path, {})
+            for target, t in (d.get("targets") or {}).items():
+                real = t.get("actual") or {}
+                for st in t["stages"]:
+                    ins(f"{sid}_forecast", [
+                        (d["season"], d["gp"], d["round"], target, st["after"], r["rider"], r["pos"], *r.get("tyres", (None, None)),
+                         *r.get("sure", (None, None)), r["gap"], r.get("pace"), r.get("grid"), r.get("bonus"), r.get("habit"), r["win"], r["podium"], r["top10"],
+                         *((real.get(r["rider"]) or {}).get(k) for k in ("pos", "pace", "tyres"))) for r in st["riders"]])
+                    e = st.get("error")
+                    if e:
+                        ins(f"{sid}_forecast_errors", [(d["season"], d["gp"], target, st["after"], *(e.get(k) for k in (
+                            "places", "within3", "podium", "winner", "pace", "front", "rear")))])
+        for path in sorted(glob.glob(os.path.join(DATA, "practice_methods", sid, "*.json"))):
+            d = load(path, {})
+            ins(f"{sid}_practice_methods", [(d["season"], kind, name, g["gps"], metric, *v)
+                                            for kind, groups in (("manufacturer", d["makers"]), ("rider", d["riders"]))
+                                            for name, g in groups.items() for metric, v in g["values"].items()])
+
+        habits = os.path.join(DATA, "race_habits", sid)
+        for path in sorted(glob.glob(os.path.join(habits, "2*.json"))):
+            d = load(path, {})
+            ins(f"{sid}_race_habits", [(d["season"], kind, name, g["races"], metric, *v)
+                                       for kind, groups in (("manufacturer", d["makers"]), ("rider", d["riders"]))
+                                       for name, g in groups.items() for metric, v in g["values"].items()])
+            ins(f"{sid}_win_facts", [(d["season"], s, *(f[k] for k in ("races", "pole", "front_row", "grid_out", "lap1", "lap1_top3")))
+                                     for s, f in d["facts"].items()])
+        d = load(os.path.join(habits, "all.json"), {})
+        ins(f"{sid}_habit_links", [(x["a"], x["b"], x["r"], x["alone"], x["riders"], int(x["sure"])) for x in d.get("links", [])])
+        ins(f"{sid}_habit_repeat", [(m, *v) for m, v in (d.get("repeat") or {}).items() if v])
+        ins(f"{sid}_circuit_races", [(gp, c["name"], c["races"], c["passing"], c["out"], c["drop"]) for gp, c in (d.get("circuits") or {}).items()])
 
     # MotoGP tests
     for path in sorted(glob.glob(os.path.join(DATA, "motogp_tests_sectors_*.json"))):
