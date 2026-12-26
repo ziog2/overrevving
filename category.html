@@ -490,6 +490,7 @@ function renderCalendar() {
         badge: ev.format === 'East/West Showdown' ? 'Showdown' : ev.format,
         weather: ev.weather, done: Boolean(ev.weather && ev.weather.includes('RACE')),
         href: catId === 'sbk' && ev.code ? `event_sbk.html?year=${SEASON_YEAR}&round=${ev.code}`
+          : siteOffroad(catId) && ev.code ? `event_mx.html?cat=${catId}&year=${SEASON_YEAR}&round=${ev.code}`
           : (page ? `${page}?year=${SEASON_YEAR}&round=${rNum}` : '')
       };
     })
@@ -566,6 +567,7 @@ document.addEventListener('DOMContentLoaded', function () {
   pageReady.then(function () { return siteSeasonYear(cat); }).then(function (y) {
     loadResultsGrid('results-grid', cat, y, {
       href: cat === 'sbk' ? function (r) { return 'event_sbk.html?year=' + y + '&round=' + r.code; }
+        : siteOffroad(cat) ? function (r) { return 'event_mx.html?cat=' + cat + '&year=' + y + '&round=' + r.code; }
         : (pages[cat] ? function (r) { return pages[cat] + '?year=' + y + '&round=' + r.round; } : null),
       colour: function (n) { return (RIDER_STYLES[n] || {}).color; }
     });
