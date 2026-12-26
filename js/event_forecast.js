@@ -1,16 +1,17 @@
-// Sprint and race forecast on the MotoGP event page: tab "Forecast" (js/session_tabs.js).
-// Data: data/forecast/motogp/<year>/<GP>.json, computed after every completed session by
+// Race forecast on the event pages of MotoGP, Moto2, Moto3 and WorldSBK: tab "Forecast" (js/session_tabs.js).
+// Data: data/forecast/<class>/<year>/<GP>.json, computed after every completed session by
 // .github/scripts/build_forecast.py (which explains the method). This file only draws it.
 (function () {
   'use strict';
-  var url = null, data = null, chosen = {}, all = {};
-  var SESSIONS = { fp1: 'FP1', pr: 'Practice', fp2: 'FP2', fp3: 'FP3', spq: 'Sprint Quali', q: 'Qualifying', sprint: 'Sprint', wup: 'Warm Up' };
-  var TARGETS = [['sprint', 'Sprint'], ['race', 'Race']];
+  var url = null, data = null, series = 'motogp', chosen = {}, all = {};
+  var SESSIONS = { fp1: 'FP1', pr: 'Practice', fp2: 'FP2', fp3: 'FP3', spq: 'Sprint Quali', q: 'Qualifying', sprint: 'Sprint', wup: 'Warm Up',
+    sp: 'Superpole', race1: 'Race 1', spr: 'SP Race' };
+  var TARGETS = [['sprint', 'Sprint'], ['race', 'Race'], ['race1', 'Race 1'], ['spr', 'Superpole Race'], ['race2', 'Race 2']];
   var SHORT_LIST = 10;
 
   // Before the page is drawn; false when the GP has no forecast yet
   window.loadEventForecast = function (cls, year, short) {
-    if (cls !== 'motogp') return Promise.resolve(false);
+    series = cls;
     url = 'data/forecast/' + cls + '/' + year + '/' + short + '.json';
     return read().then(function (d) {
       if (!d || !data || d.gp !== data.gp || d.season !== data.season) { chosen = {}; all = {}; }
@@ -32,6 +33,7 @@
       pair.split('').map(function (c) { return '<i class="tyre tyre-' + c + '">' + c + '</i>'; }).join('') + '</span>';
   };
   function signed(v, digits) { return (v < 0 ? '−' : '+') + Math.abs(v).toFixed(digits); }
+  function count() { return Object.keys(data.targets).length; }
   function pct(v) { return v < 0.005 ? '–' : Math.round(v * 100) + '%'; }
 
   function current(t) {
@@ -49,10 +51,11 @@
         done = '<td class="fc-real">' + out + (a && a.tyres ? tyreBadges(a.tyres) : '') + '</td>';
       }
       return resultRow(r.rider, posSpan(r.pos),
-        '<td class="fc-tyres">' + tyreBadges(r.tyres, 'Front ' + pct(r.sure[0]) + ' sure, rear ' + pct(r.sure[1]) + ' sure') + '</td>' +
+        (r.tyres ? '<td class="fc-tyres">' + tyreBadges(r.tyres, 'Front ' + pct(r.sure[0]) + ' sure, rear ' + pct(r.sure[1]) + ' sure') + '</td>' : '') +
         '<td class="time-cell">' + (r.pace ? formatLapTime(r.pace) : signed(r.gap, 2) + '%') + '</td>' +
         (quali ? '<td class="fc-grid ' + (r.bonus < 0 ? 'up' : 'down') + '" title="Effect of the grid, seconds per lap' + (r.grid ? ' (P' + r.grid + ')' : '') + (r.habit ? ' · starts and comebacks: ' + signed(r.habit, 1) + ' places' : '') + '">' + signed(r.bonus, 2) + '</td>' : '') +
-        '<td class="fc-podium">' + pct(r.podium) + '</td>' + done);
+        (count() === 1 ? '<td class="fc-podium fc-more-col">' + pct(r.win) + '</td>' : '') + '<td class="fc-podium">' + pct(r.podium) + '</td>' +
+        (count() === 1 ? '<td class="fc-podium fc-more-col">' + pct(r.top10) + '</td>' : '') + done);
     }).join('');
   }
 
@@ -76,27 +79,37 @@
       '<div class="fc-head"><b>' + title + '</b><div class="fp1-toggle-group" role="group" aria-label="Forecast after">' + target.stages.map(function (s) {
         return '<button type="button" class="fp1-toggle-btn' + (s === stage ? ' active' : '') + '" onclick="setForecastStage(\'' + t + '\',\'' + s.after + '\')">' + SESSIONS[s.after] + '</button>';
       }).join('') + '</div></div>' +
-      '<table class="standings-table fc-table"><thead><tr><th class="star-col"></th><th>#</th><th>Rider</th><th title="Front and rear">Tyres</th>' +
-      '<th style="text-align:right" title="Average lap with these tyres">Pace</th>' + (quali ? '<th title="Bonus or malus from the grid, seconds per lap">Grid</th>' : '') +
-      '<th title="Chance of a podium">Podium</th>' + (target.actual ? '<th>Result</th>' : '') + '</tr></thead><tbody>' + rows(t, stage) + '</tbody></table>' +
+      '<table class="standings-table fc-table"><thead><tr><th class="star-col"></th><th>#</th><th>Rider</th>' + (stage.riders[0].tyres ? '<th title="Front and rear">Tyres</th>' : '') +
+      '<th style="text-align:right" title="Average lap of the race">Pace</th>' + (quali ? '<th title="Bonus or malus from the grid, seconds per lap">Grid</th>' : '') +
+      (count() === 1 ? '<th class="fc-more-col" title="Chance of winning">Win</th>' : '') + '<th title="Chance of a podium">Podium</th>' +
+      (count() === 1 ? '<th class="fc-more-col" title="Chance of a place in the first ten">Top 10</th>' : '') + (target.actual ? '<th>Result</th>' : '') + '</tr></thead><tbody>' + rows(t, stage) + '</tbody></table>' +
       (hidden ? '<button type="button" class="fc-more" onclick="toggleForecastRiders(\'' + t + '\')">' + (all[t] ? 'Show top ' + SHORT_LIST : 'Show all riders') + '</button>' : '') +
       '<p class="fc-note">' + note(t, stage) + '</p></div>';
+  }
+
+  // How the forecast is made: what changes between the championships
+  function method() {
+    var tyres = series === 'motogp', sbk = series === 'sbk', races = count() > 1;
+    return 'The <b>pace</b> comes from the fastest laps and the long runs of the weekend, compared at the same ' + (tyres ? 'tyre and tyre age' : 'age of the run') + ', ' +
+      'and from the form of rider and bike in the last races' + (sbk ? '; for the later races also from those already run in the weekend' : races ? '; for the race also from the Sprint' : '') + '. ' +
+      (tyres ? 'The <b>tyres</b> come from what the rider and the others used in each session. ' : 'The <b>tyres</b> are not considered: the official data of this championship does not include them. ') +
+      'The <b>place</b> follows the pace; after ' + (sbk ? 'the Superpole' : 'qualifying') + ' the grid adds a ' + (series === 'moto2' ? '' : 'small ') + 'bonus or malus' +
+      (series === 'motogp' || series === 'moto3' ? ' and, for the race, the usual starts and comebacks of the rider move the place a little' : '') + '. ' +
+      (sbk ? 'The front of the Race 2 grid comes from the first nine of the Superpole Race. ' : '');
   }
 
   function inner() {
     var wet = (data.wet || []).filter(function (s) { return SESSIONS[s]; }).map(function (s) { return SESSIONS[s]; });
     return TARGETS.map(function (x) { return block(x[0], x[1]); }).join('') +
-      '<details class="fc-how"><summary>How it works</summary><p>The <b>pace</b> comes from the fastest laps and the long runs of the weekend, compared at the same tyre and tyre age, ' +
-      'and from the form of rider and bike in the last races; for the race also from the Sprint. The <b>tyres</b> come from what the rider and the others used in each session. ' +
-      'The <b>place</b> follows the pace; after qualifying the grid adds a small bonus or malus and, for the race, the usual starts and comebacks of the rider move the place a little. Wet sessions are left out' +
+      '<details class="fc-how"' + (count() === 1 && window.matchMedia('(min-width: 1000px)').matches ? ' open' : '') + '><summary>How it works</summary><p>' + method() + 'Wet sessions are left out' +
       (wet.length ? ' (here: ' + wet.join(', ') + ')' : '') + '. Each forecast only uses what was known at that moment. ' +
-      '<a href="practice.html?year=' + data.season + '">How riders and manufacturers work</a></p></details>';
+      '<a href="practice.html?' + (series === 'motogp' ? '' : 'cat=' + series + '&') + 'year=' + data.season + '">How riders and manufacturers work</a></p></details>';
   }
 
   window.forecastCard = function () {
     if (!data || !data.targets || !Object.keys(data.targets).length) return '';
     return '<div class="col-card" data-session="forecast"><div class="col-header forecast-header"><div class="col-header-title">&#x1F52E; FORECAST</div>' +
-      '<div class="col-header-sub">Tyres, race pace and finishing place</div></div><div class="fc-body" id="forecast-body">' + inner() + '</div></div>';
+      '<div class="col-header-sub">' + (series === 'motogp' ? 'Tyres, race pace' : 'Race pace') + ' and finishing place</div></div><div class="fc-body fc-n' + count() + '" id="forecast-body">' + inner() + '</div></div>';
   };
   function draw() {
     var host = document.getElementById('forecast-body'), how = host && host.querySelector('.fc-how');

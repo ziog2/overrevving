@@ -128,6 +128,7 @@
 </style>
 <script src="js/season.js"></script>
 <script src="js/team_colors.js"></script>
+<script src="js/gp_rider_styles.js"></script>
 <script src="js/results_grid.js"></script>
 <script src="js/season_charts.js"></script>
 <script src="js/season_header.js"></script>
@@ -155,7 +156,9 @@
   <div class="hero-meta" id="hero-meta"></div>
 </div>
 
-<div class="kpis-wrap"><div class="kpis" id="kpis"></div></div>
+<div class="kpis-wrap"><div class="kpis" id="kpis"></div>
+  <a class="page-link" id="practice-link" href="practice.html" hidden>How riders and manufacturers work, in practice and in the race →</a>
+</div>
 
 <div class="page-wrapper">
   <div class="layout">
@@ -326,6 +329,11 @@ async function init() {
   document.getElementById('hero-title').textContent = meta.label;
   document.getElementById('hero-sub').textContent = `${SEASON_YEAR} Season · Riders, constructors & calendar`;
   renderSeasonPicker(document.getElementById('season-picker'), catId, SEASON_YEAR);
+  if (['moto2', 'moto3', 'sbk'].includes(catId)) {
+    const link = document.getElementById('practice-link');
+    link.href = `practice.html?cat=${catId}&year=${SEASON_YEAR}`;
+    link.hidden = false;
+  }
   // RIDER_STYLES holds the GP colours of the season in progress: past seasons
   // WorldSBK and the off-road championships get the colours of their own teams (js/team_colors.js).
   if (catId === 'sbk' || siteOffroad(catId) || SEASON_YEAR !== await siteCurrentSeason(catId)) await applySeasonRiderStyles(RIDER_STYLES, catId, SEASON_YEAR);
@@ -488,98 +496,6 @@ function renderCalendar() {
     })
   });
 }
-
-const RIDER_STYLES = {
-  'Marc Marquez': { color: '#e74c3c' },
-  'Francesco Bagnaia': { color: '#e74c3c', borderDash: [6, 4] },
-  'Jorge Martin': { color: '#a8b0bd', borderDash: [6, 4] },
-  'Marco Bezzecchi': { color: '#a8b0bd' },
-  'Fabio Di Giannantonio': { color: '#d8ff00' },
-  'Franco Morbidelli': { color: '#d8ff00', borderDash: [6, 4] },
-  'Ai Ogura': { color: '#8ec0e4' },
-  'Raul Fernandez': { color: '#8ec0e4', borderDash: [6, 4] },
-  'Pedro Acosta': { color: '#ff6600' },
-  'Brad Binder': { color: '#ff6600', borderDash: [6, 4] },
-  'Luca Marini': { color: '#ff0000' },
-  'Joan Mir': { color: '#ff0000', borderDash: [6, 4] },
-  'Alex Marquez': { color: '#9cb2e6' },
-  'Fermin Aldeguer': { color: '#9cb2e6', borderDash: [6, 4] },
-  'Enea Bastianini': { color: '#ff9f43' },
-  'Maverick Viñales': { color: '#ff9f43', borderDash: [6, 4] },
-  'Fabio Quartararo': { color: '#0055ff' },
-  'Alex Rins': { color: '#0055ff', borderDash: [6, 4] },
-  'Jack Miller': { color: '#3388ff' },
-  'Toprak Razgatlioglu': { color: '#3388ff', borderDash: [6, 4] },
-  'Diogo Moreira': { color: '#ffffff' },
-  'Johann Zarco': { color: '#ffffff', borderDash: [6, 4] },
-  'Cal Crutchlow': { color: '#ffffff', borderDash: [6, 4] },
-
-  // Moto2
-  'Manuel Gonzalez': { color: '#535357' },
-  'Senna Agius': { color: '#535357', borderDash: [6, 4] },
-  'Izan Guevara': { color: '#133a72' },
-  'Alberto Ferrandez': { color: '#133a72', borderDash: [6, 4] },
-  'David Alonso': { color: '#009bb4' },
-  'Daniel Holgado': { color: '#009bb4', borderDash: [6, 4] },
-  'Ivan Ortola': { color: '#d80c24' },
-  'Angel Piqueras': { color: '#d80c24', borderDash: [6, 4] },
-  'Marcos Ramirez': { color: '#d80c24', borderDash: [6, 4] },
-  'Unai Orradre': { color: '#d80c24', borderDash: [6, 4] },
-  'Celestino Vietti': { color: '#f24d44' },
-  'Dennis Foggia': { color: '#f24d44', borderDash: [6, 4] },
-  'Luca Lunetta': { color: '#f24d44', borderDash: [6, 4] },
-  'Joe Roberts': { color: '#0d34b2' },
-  'Filip Salac': { color: '#0d34b2', borderDash: [6, 4] },
-  'Alonso Lopez': { color: '#9baee4' },
-  'Sergio Garcia': { color: '#9baee4', borderDash: [6, 4] },
-  'Milan Pawelec': { color: '#9baee4', borderDash: [6, 4] },
-  'Collin Veijer': { color: '#ff6600' },
-  'Jose Antonio Rueda': { color: '#ff6600', borderDash: [6, 4] },
-  'Daniel Muñoz': { color: '#106ba9' },
-  'Adrian Huertas': { color: '#106ba9', borderDash: [6, 4] },
-  'Tony Arbolino': { color: '#afb9b9' },
-  'Barry Baltus': { color: '#afb9b9', borderDash: [6, 4] },
-  'Jorge Navarro': { color: '#afb9b9', borderDash: [6, 4] },
-  'Alex Escrig': { color: '#73cdba' },
-  'Xabi Zurutuza': { color: '#73cdba', borderDash: [6, 4] },
-  'Aron Canet': { color: '#682a38' },
-  'Deniz Öncü': { color: '#682a38', borderDash: [6, 4] },
-  'Ayumu Sasaki': { color: '#eb5b1d' },
-  'Zonta Van Den Goorbergh': { color: '#eb5b1d', borderDash: [6, 4] },
-  'Taiyo Furusato': { color: '#fafafa' },
-  'Mario Suryo Aji': { color: '#fafafa', borderDash: [6, 4] },
-  'Jacob Roulstone': { color: '#fafafa', borderDash: [6, 4] },
-
-  // Moto3
-  'Maximo Quiles': { color: '#0285FF' },
-  'Marco Morelli': { color: '#009bb4', borderDash: [6, 4] },
-  'Adrian Fernandez': { color: '#75cbd1' },
-  'Guido Pini': { color: '#75cbd1', borderDash: [6, 4] },
-  'David Muñoz': { color: '#535357' },
-  'David Almansa': { color: '#535357', borderDash: [6, 4] },
-  'Marcos Uriarte': { color: '#535357', borderDash: [6, 4] },
-  'Alvaro Carpe': { color: '#ff6600' },
-  'Brian Uriarte': { color: '#ff6600', borderDash: [6, 4] },
-  'Ryusei Yamanaka': { color: '#ff4133' },
-  'Hakim Danish': { color: '#ff4133', borderDash: [6, 4] },
-  'Valentin Perrone': { color: '#d85700' },
-  'Rico Salmela': { color: '#d85700', borderDash: [6, 4] },
-  'Joel Kelso': { color: '#408dc5' },
-  'Eddie O\'Shea': { color: '#408dc5', borderDash: [6, 4] },
-  'Nicola Carraro': { color: '#ffe000' },
-  'Jesus Rios': { color: '#ffe000', borderDash: [6, 4] },
-  'Matteo Bertelle': { color: '#e04f4f' },
-  'Joel Esteban': { color: '#e04f4f', borderDash: [6, 4] },
-  'Casey O\'Gorman': { color: '#e42327' },
-  'Leo Rammerstorfer': { color: '#e42327', borderDash: [6, 4] },
-  'Scott Ogden': { color: '#77cd5c' },
-  'Adrian Cruces': { color: '#77cd5c', borderDash: [6, 4] },
-  'Cormac Buchanan': { color: '#ed1c24' },
-  'Eduardo Gutierrez': { color: '#ed1c24', borderDash: [6, 4] },
-  'Ruche Moodley': { color: '#ed1c24', borderDash: [6, 4] },
-  'Zen Mitani': { color: '#ffffff' },
-  'Veda Pratama': { color: '#ffffff', borderDash: [6, 4] }
-};
 
 function downloadCalendarICS(calendarData, catName) {
   if (!calendarData || !calendarData.length) return;

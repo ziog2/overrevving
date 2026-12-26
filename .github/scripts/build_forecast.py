@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Overrevving - MotoGP Sprint and race forecast, computed again after every completed session.
+Overrevving - race forecast of MotoGP, Moto2, Moto3 and WorldSBK, computed again after every completed session.
 
-For each rider: tyres (front, rear), race pace with those tyres and estimated finishing place.
-Writes data/forecast/motogp/<year>/<GP>.json (read by js/event_forecast.js and by export_sqlite.py):
-  targets.sprint / targets.race = {stages: [{after, riders: [...]}], actual, error}
+For each rider: race pace and estimated finishing place, in MotoGP also the tyres (front, rear).
+Writes data/forecast/<series>/<year>/<GP>.json (read by js/event_forecast.js and by export_sqlite.py):
+  targets.<race> = {stages: [{after, riders: [...]}], actual, error}
 
 How it works (everything is learnt from the earlier GPs only, so past forecasts are honest):
   1. Pace. Gap to the average rider (% of the lap) from: fastest laps and long runs of the dry sessions
@@ -17,10 +17,17 @@ How it works (everything is learnt from the earlier GPs only, so past forecasts 
      the Sprint only (for the race its lap times are still a sign of speed).
      Race only, after qualifying: habits of the rider at the start and in the comebacks after lap 1.
      Tried on the 2025-26 races: average error 2.05 -> 1.93 places after the Sprint; no gain for the Sprint.
-  Wet sessions never count: session called wet, or 10% or more of the laps on wet or intermediate tyres.
+  Wet sessions never count: session called wet, or 10% or more of the laps on wet or intermediate tyres,
+  or lap times more than 3.5% slower than the quickest session.
   Wet races are neither used to learn nor counted in the errors.
 
-Usage: build_forecast.py [--all] [--report]
+Moto2, Moto3 and WorldSBK have the same method without tyres, which their official data does not include.
+What changes from one to the other is in SERIES. Average error after qualifying on the 2025-26 races, next to
+copying the grid: Moto2 2.7 places (3.0), Moto3 2.6 (3.0), WorldSBK Race 1 1.5 (1.7), Superpole Race 1.9 (2.1),
+Race 2 1.7 after the Superpole Race (2.0). Tried without gain (Dec 2026): team instead of make, no make at all,
+habits in Moto2 and WorldSBK, WorldSBK Race 1 and Race 2 learnt together (0.02-0.07 places, not worth it).
+
+Usage: build_forecast.py [motogp] [moto2] [moto3] [sbk] [--all] [--report]
 GPs of the season in progress until a week after the race, plus missing files; --all rewrites every season.
 --report prints the accuracy on the 2025+ races. Files are written only when they change.
 """
@@ -29,6 +36,7 @@ import json
 import os
 import re
 import sys
+import traceback
 import unicodedata
 from datetime import date, datetime, timedelta
 
@@ -38,24 +46,59 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calendar_io  # noqa: E402
 
 DATA = os.path.join(calendar_io.BASE_DIR, "data")
-OUT = os.path.join(DATA, "forecast", "motogp")
 FIRST_TESTED = 2025           # 2024 is only used to learn
 SAME_TRACK = {"AME": "USA", "SLD": "CAT", "EMI": "RSM"}
 WET_SHARE = 0.10
-ORDER = {2024: ("fp1", "pr", "fp2", "q", "sprint", "wup"), 2027: ("fp1", "fp2", "spq", "fp3", "q", "sprint")}
+SLOW = 1.035                  # a session this much slower than the quickest one was not dry
 PRACTICE = ("fp1", "pr", "fp2", "fp3")
 # Reliability of a fastest lap as a sign of race speed: soft tyres and full attack count more
-LAP_WEIGHT = {"fp1": 1.0, "pr": 2.0, "fp2": 1.0, "fp3": 1.5, "spq": 3.0, "q": 3.0, "wup": 0.7}
+LAP_WEIGHT = {"fp1": 1.0, "pr": 2.0, "fp2": 1.0, "fp3": 1.5, "spq": 3.0, "q": 3.0, "sp": 3.0, "wup": 0.7}
 # Weight left to the form of the past at every new season. From 2027 850cc bikes and Pirelli tyres:
 # it counts less, and the compounds used in the past races do not count at all
 NEW_SEASON = 0.5
 NEW_RULES = {2027: 0.3}
 COMPOUNDS = "SMH"
-GRID_LIMIT = 0.25             # the pace decides, the grid corrects: at most a quarter of the weight (best value on 83 races)
 MIN_TRAIN = 8                 # dry races needed before the first forecast
 PROB_RUNS = 4000
 HABIT_RACES = 8               # habits (start, comeback) count fully only after many races...
 HABIT_PENALTY = 50.0          # ...and their weight in the forecast is held back
+
+
+class Series:
+    """What differs between the championships.
+
+    order    first season -> sessions before the last race, in order
+    grid     the pace decides, the grid corrects: largest share of the weight it can take. Best values on the
+             2025-26 races: a quarter (MotoGP, Moto3, WorldSBK), half in Moto2 where the pace is closer
+    habits   races where the usual starts and comebacks of the riders make the forecast better
+    """
+
+    def __init__(self, id, label, races, order, grid=0.25, habits=(), tyres=False, rounds="motogp_rounds"):
+        self.id, self.label, self.races, self.order = id, label, races, order
+        self.grid, self.habits, self.tyres, self.rounds = grid, habits, tyres, rounds
+        self.out = os.path.join(DATA, "forecast", id)
+
+    def session_order(self, year):
+        return self.order[max(y for y in self.order if y <= year)]
+
+    def stages(self, year, race):
+        order = self.session_order(year)
+        return order[:order.index(race)] if race in order else order
+
+    def before(self, race):
+        """Races of the same weekend already run."""
+        return self.races[:self.races.index(race)]
+
+    def current(self):
+        return calendar_io.series_season(self.id)
+
+
+SERIES = {s.id: s for s in (
+    Series("motogp", "MotoGP", ("sprint", "race"), {2024: ("fp1", "pr", "fp2", "q", "sprint", "wup"), 2027: ("fp1", "fp2", "spq", "fp3", "q", "sprint")}, habits=("race",), tyres=True),
+    Series("moto2", "Moto2", ("race",), {2024: ("fp1", "pr", "fp2", "q")}, grid=0.5),
+    Series("moto3", "Moto3", ("race",), {2024: ("fp1", "pr", "fp2", "q")}, habits=("race",)),
+    Series("sbk", "WorldSBK", ("race1", "spr", "race2"), {2024: ("fp1", "fp2", "fp3", "sp", "race1", "wup", "spr")}, rounds="sbk"),
+)}
 
 
 def read(path, default=None):
@@ -77,15 +120,12 @@ def key(name):
 
 
 def last_day(gp):
-    return datetime.strptime(gp["date"].split(" - ")[-1], "%d %b %Y").date()
+    text = gp["date"].split(" - ")[-1]
+    return datetime.strptime(text, "%Y-%m-%d" if text[:4].isdigit() else "%d %b %Y").date()
 
 
 def era(year):
     return max([y for y in NEW_RULES if y <= year], default=0)
-
-
-def session_order(year):
-    return ORDER[2027 if year >= 2027 else 2024]
 
 
 # ---------------------------------------------------------------- data of a GP
@@ -93,8 +133,8 @@ def session_order(year):
 class Event:
     """What is known of a GP: dry sessions, fastest laps, long runs, tyres, grids and results."""
 
-    def __init__(self, year, gp, doc, tyres, makers):
-        self.year, self.short, self.round = year, gp["short"], gp["round"]
+    def __init__(self, series, year, gp, doc, tyres, makers):
+        self.series, self.year, self.short, self.round = series, year, gp["short"], gp["round"]
         self.last_day = last_day(gp)
         self.track = SAME_TRACK.get(self.short, self.short)
         g = (doc or {}).get("globals", {})
@@ -103,32 +143,51 @@ class Event:
         self.names = {}                          # key -> name shown
         self.tyres = {s: {self.id(n): runs for n, runs in rows.items()} for s, rows in tyres.items()}
         self.makers = {self.id(n): m for n, m in makers.items()}
-        self.results = {s: [r for r in rows if r.get("rider")] for s, rows in res.items() if rows}
+        live = {s for s, i in (g.get("SESSION_INFO_DATA", {}).get(self.short) or {}).items() if i.get("status") != "FINISHED"}
+        self.results = {s: [r for r in rows if r.get("rider")] for s, rows in res.items() if rows and s not in live}
         self.cancelled = {s for s, w in weather.items() if "cancel" in str(w).lower()}
         self.wet = {s for s in set(weather) | set(self.tyres) | set(self.results) if self.is_wet(s, weather.get(s))}
 
         self.laps = {}                           # session -> rider -> fastest lap
-        for s in (*PRACTICE, "spq", "q1", "q2", "grid", "wup"):
+        for s in (*PRACTICE, "spq", "q1", "q2", "grid", "sp", "wup"):
             rows = {self.id(r["rider"]): seconds(r.get("time")) for r in self.results.get(s, [])}
             rows = {n: t for n, t in rows.items() if t and 60 < t < 200}
             if rows and s not in self.wet:
                 self.laps[s] = rows
+        race_best = {}
+        if not series.tyres:                     # no tyres to tell a wet race: the lap times do
+            for s in series.races:
+                laps = [r["bestLap"] for r in ((g.get("EVENT_STATS_DATA", {}).get(self.short) or {}).get(s) or {}).get("riders") or [] if r.get("bestLap")]
+                if laps and s not in self.wet and s not in live:
+                    race_best[s] = min(laps)
         # Sessions more than 3.5% slower than the quickest dry one: damp track, out as well
-        best = min((min(v.values()) for v in self.laps.values()), default=0)
-        for s in [s for s, v in self.laps.items() if min(v.values()) > best * 1.035]:
-            self.laps.pop(s)
+        quickest = {**{s: min(v.values()) for s, v in self.laps.items()}, **race_best}
+        best = min(quickest.values(), default=0)
+        for s in [s for s, v in quickest.items() if v > best * SLOW]:
+            self.laps.pop(s, None)
             self.wet.add(s)
         self.long_laps = {s: self.read_long_runs(g, s) for s in PRACTICE if s in self.laps}
-        self.grid = {"race": self.places("grid"), "sprint": self.places("spq" if year >= 2027 else "grid")}
         self.stats = {}
-        for s in ("sprint", "race"):
-            rows = ((g.get("EVENT_STATS_DATA", {}).get(self.short) or {}).get(s) or {}).get("riders") or []
+        for s in series.races:
+            rows = [] if s in live else ((g.get("EVENT_STATS_DATA", {}).get(self.short) or {}).get(s) or {}).get("riders") or []
             self.stats[s] = {self.id(r["rider"]): r for r in rows if r.get("status") not in ("NOTSTARTED", "NOTONRESTARTGRID")}
             for r in rows:
                 if r.get("manufacturer"):
                     self.makers.setdefault(self.id(r["rider"]), r["manufacturer"])
         self.median_pace = {}
-        self.pace = {s: self.relative_pace(s) for s in ("sprint", "race")}
+        self.pace = {s: self.relative_pace(s) for s in series.races}
+
+    def grid(self, race, sessions):
+        """Rider -> place on the grid of a race as known after these sessions, empty before its qualifying."""
+        if self.series.id == "sbk":
+            grid = self.places("sp") if "sp" in sessions else {}
+            if race == "race2" and "spr" in sessions:      # first nine of the Superpole Race, then the Superpole
+                first = [self.id(r["rider"]) for r in self.results["spr"] if r.get("pos")][:9]
+                grid = {n: i for i, n in enumerate(first + [n for n in grid if n not in first], 1)}
+            return grid
+        if race == "sprint" and self.year >= 2027:
+            return self.places("spq") if "spq" in sessions else {}
+        return self.places("grid") if "q" in sessions else {}
 
     def id(self, name):
         k = key(name)
@@ -188,17 +247,24 @@ class Event:
                 if runs and runs[0][0] in COMPOUNDS and runs[0][1] in COMPOUNDS}
 
 
-def load_events():
+def rounds_of(series, year):
+    """Grands Prix or WorldSBK rounds of a season, with the same fields."""
+    cal = calendar_io.load_calendar(year)
+    if series.rounds == "motogp_rounds":
+        return cal.get("motogp_rounds", [])
+    return [{**r, "short": r["code"], "round": f"R{r['round']:02}"} for r in cal.get("series", {}).get(series.rounds, []) if r.get("code") and r.get("date")]
+
+
+def load_events(series):
     events = []
     for year in sorted(int(y) for y in os.listdir(os.path.join(DATA, "rounds")) if y.isdigit()):
-        ty = read(os.path.join(DATA, "tyres", "motogp", f"{year}.json"), {}) or {}
-        gps = calendar_io.load_calendar(year).get("motogp_rounds", [])
-        gps.sort(key=last_day)
+        ty = read(os.path.join(DATA, "tyres", series.id, f"{year}.json"), {}) or {}
+        gps = sorted(rounds_of(series, year), key=last_day)
         for gp in gps:
-            doc = read(os.path.join(DATA, "rounds", str(year), "motogp", f"{gp['short']}.json"))
+            doc = read(os.path.join(DATA, "rounds", str(year), series.id, f"{gp['short']}.json"))
             if doc:
-                events.append(Event(year, gp, doc, ty.get("rounds", {}).get(gp["short"], {}), ty.get("makers", {}).get(gp["short"], {})))
-    return [e for e in events if any(e.done(s) for s in session_order(e.year))]
+                events.append(Event(series, year, gp, doc, ty.get("rounds", {}).get(gp["short"], {}), ty.get("makers", {}).get(gp["short"], {})))
+    return [e for e in events if any(e.done(s) for s in series.session_order(e.year))]
 
 
 # ---------------------------------------------------------------- signs of speed
@@ -265,6 +331,7 @@ class History:
 
     def __init__(self):
         self.form, self.make, self.out, self.year = {}, {}, {}, None
+        self.rides = {}                                       # rider -> make in the latest race
         self.habit_rows, self.habit = ([], []), ({}, {})      # start, comeback
 
     def new_season(self, year):
@@ -303,6 +370,8 @@ class History:
 
     def add(self, event, target):
         self.add_habits(event, target)
+        if not event.series.tyres:                            # with tyres the make is already in the tyre file
+            self.rides.update(event.makers)
         for n, v in event.pace[target].items():
             a = self.form.setdefault(n, [0.0, 0.0])
             a[0], a[1] = a[0] * 0.9 + v, a[1] * 0.9 + 1
@@ -327,19 +396,23 @@ def features(event, target, sessions, hist, tyres):
     """Rider -> signs of speed after `sessions`. Missing ones take the rider's form."""
     dry = [s for s in sessions if s in event.dry_sessions]
     lap, runs = one_lap_pace(event, [s for s in dry if s in LAP_WEIGHT]), long_run_pace(event, [s for s in dry if s in PRACTICE])
-    sprint = event.pace["sprint"] if target == "race" and "sprint" in dry else {}
+    raced = {}                                                # pace in the races of the weekend already run
+    for s in event.series.before(target):
+        for n, v in (event.pace[s] if s in dry else {}).items():
+            raced.setdefault(n, []).append(v)
+    raced = {n: sum(v) / len(v) for n, v in raced.items()}
     riders = entrants(event, sessions)
     soft = [[(tyres.get(n) or "MM")[i] == "S" for n in riders] for i in (0, 1)]
     out = {}
     for n in riders:
         form = hist.rider(n)
-        make = hist.maker(event.makers.get(n))
+        make = hist.maker(event.makers.get(n) or hist.rides.get(n))
         known = [v for v in (lap.get(n), runs.get(n)) if v is not None]
         if form is None:
             form = sum(known) / len(known) if known else make if make is not None else 0.4
         f, r = tyres.get(n) or "MM"
         out[n] = [lap.get(n, form), runs.get(n, lap.get(n, form)), form, make if make is not None else form,
-                  sprint.get(n, lap.get(n, form)),
+                  raced.get(n, lap.get(n, form)),
                   (r == "S") - float(np.mean(soft[1])), (f == "S") - float(np.mean(soft[0]))]
     return out
 
@@ -394,7 +467,7 @@ def shares(runs, axis, min_laps):
 def tyre_features(event, target, sessions, axis, last, here, habit):
     """Compounds used so far, by the rider and by everybody, in race order of importance."""
     groups = (([s for s in sessions if s in PRACTICE][-2:], 5), ([s for s in sessions if s in ("spq", "q")], 1),
-              (["sprint"] if target == "race" and "sprint" in sessions else [], 3), (["wup"] if "wup" in sessions else [], 2))
+              ([s for s in event.series.before(target) if s in sessions], 3), (["wup"] if "wup" in sessions else [], 2))
     riders, blocks = entrants(event, sessions), []
     for names, min_laps in groups:
         names = [x for s in names for x in (("q1", "q2") if s == "q" else (s,)) if x not in event.wet]
@@ -406,18 +479,13 @@ def tyre_features(event, target, sessions, axis, last, here, habit):
             for n in riders}
 
 
-def stage_match(year, target, stage):
-    """Stage of the 2024-26 format with the same information, to learn from it."""
-    if year < 2027:
+def stage_match(series, year, target, stage):
+    """MotoGP: stage of the 2024-26 format with the same information, to learn from it."""
+    if year < 2027 or series.id != "motogp":
         return stage
     if target == "sprint":
         return {"fp1": "fp1", "fp2": "pr", "spq": "q", "fp3": "q", "q": "q"}[stage]
     return {"fp1": "fp1", "fp2": "pr", "spq": "pr", "fp3": "fp2", "q": "q", "sprint": "sprint"}[stage]
-
-
-def stages_of(year, target):
-    order = session_order(year)
-    return order[:order.index("sprint")] if target == "sprint" else order
 
 
 class Target:
@@ -450,11 +518,12 @@ def grid_term(place, count):
 
 
 def references(event, target, sessions):
-    """Lap times of the weekend the race pace is worked out from, best one first: median pace of the Sprint
-    (for the race), of the quickest long runs, fastest lap. Only dry sessions."""
+    """Lap times of the weekend the race pace is worked out from, best one first: median pace of the races
+    already run, of the quickest long runs, fastest lap. Only dry sessions."""
     out = {}
-    if target == "race" and "sprint" in sessions and "sprint" in event.median_pace:
-        out["sprint"] = event.median_pace["sprint"]
+    for s in event.series.before(target):
+        if s in sessions and s in event.median_pace:
+            out[s] = event.median_pace[s]
     runs = [float(np.median([r[1] for r in event.long_laps[s]])) for s in sessions if len(event.long_laps.get(s, [])) > 40]
     if runs:
         out["long"] = min(runs)
@@ -480,9 +549,9 @@ def race_level(event, tg, sessions, match):
 
 def predict(event, tg, hist, stage):
     """Forecast of a target after `stage`: list of riders in expected order, or None without enough data."""
-    order = stages_of(event.year, tg.name)
+    order = event.series.stages(event.year, tg.name)
     sessions = [s for s in order[:order.index(stage) + 1] if event.done(s)]
-    match = stage_match(event.year, tg.name, stage)
+    match = stage_match(event.series, event.year, tg.name, stage)
     train = tg.pace_rows.get(match) or []
     riders = entrants(event, sessions)
     if not riders or tg.races < MIN_TRAIN or len(train) < 100:
@@ -490,7 +559,7 @@ def predict(event, tg, hist, stage):
 
     # Tyres
     tyres, sure = {}, {}
-    for axis, ctx in enumerate(tg.tyre_context(event)):
+    for axis, ctx in enumerate(tg.tyre_context(event) if event.series.tyres else ()):
         x = tyre_features(event, tg.name, sessions, axis, *ctx)
         rows = tg.tyre_rows.get((match, axis)) or []
         prob = classifier([r[0] for r in rows], [r[1] for r in rows])([x[n] for n in riders])
@@ -507,8 +576,7 @@ def predict(event, tg, hist, stage):
     base = race_level(event, tg, sessions, match)
 
     # Place: pace first, then the grid once the qualifying of this race is done
-    own_quali = "spq" if tg.name == "sprint" and event.year >= 2027 else "q"
-    grid = event.grid[tg.name] if own_quali in sessions else {}
+    grid = event.grid(tg.name, sessions)
     rows = tg.place_rows.get(match) or []
     use = [r for r in rows if r[1] is not None] if grid else rows
     if len(use) < 60:
@@ -519,13 +587,13 @@ def predict(event, tg, hist, stage):
     per_grid = 0.0                                     # grid effect, % of the lap for a unit of grid_term
     if grid:
         a, b = np.linalg.lstsq(np.c_[seen, start, np.ones(len(y))], y, rcond=None)[0][:2]
-        per_grid = min(b / a, GRID_LIMIT * seen.std() / start.std())
+        per_grid = min(b / a, event.series.grid * seen.std() / start.std())
     per_gap, zero = np.polyfit(seen + per_grid * start, y, 1)
     spread = float(np.std(y - zero - per_gap * (seen + per_grid * start)))
     bonus = {n: per_grid * grid_term(grid.get(n, len(grid) + 1), len(grid)) if grid else 0.0 for n in riders}
     score = {n: gap[n] + bonus[n] for n in riders}
     gained = {}                                        # places gained thanks to the habits of the rider
-    if grid and tg.name == "race":
+    if grid and tg.name in event.series.habits:
         h = np.array([r[4] for r in use])
         left = y - (zero + per_gap * (seen + per_grid * start))
         coef = np.linalg.solve(h.T @ h + HABIT_PENALTY * np.eye(2), h.T @ left)
@@ -541,7 +609,9 @@ def predict(event, tg, hist, stage):
 
     out = []
     for i, n in enumerate(riders):
-        row = {"rider": event.names[n], "tyres": tyres[n], "sure": sure[n], "gap": round(float(gap[n]), 3)}
+        row = {"rider": event.names[n], "gap": round(float(gap[n]), 3)}
+        if n in tyres:
+            row = {"rider": row["rider"], "tyres": tyres[n], "sure": sure[n], "gap": row["gap"]}
         if base:
             row["pace"] = round(base * (1 + gap[n] / 100), 3)
         if grid:
@@ -563,15 +633,14 @@ def learn(event, tg, hist):
     raced = event.race_tyres(s)
     finishers = {n: finish(r) for n, r in event.stats[s].items() if finish(r)}
     rank = {n: i for i, n in enumerate(sorted(finishers, key=finishers.get), 1)}
-    grid = event.grid[s]
     ctx = tg.tyre_context(event)
     level = {}
-    for stage in stages_of(event.year, s):
-        order = stages_of(event.year, s)
+    order = event.series.stages(event.year, s)
+    for stage in order:
         sessions = [x for x in order[:order.index(stage) + 1] if event.done(x)]
         if not entrants(event, sessions):
             continue
-        match = stage_match(event.year, s, stage)
+        match, grid = stage_match(event.series, event.year, s, stage), event.grid(s, sessions)
         x = features(event, s, sessions, hist, {n: f + r for n, (f, r) in raced.items()})
         rows = tg.pace_rows.setdefault(match, [])
         # Places are learnt from the expected gap, not from the real one: that is what the forecast will have
@@ -582,7 +651,7 @@ def learn(event, tg, hist):
                     tg.place_rows.setdefault(match, []).append(
                         (float(model([x[n]])[0]), grid_term(grid[n], len(grid)) if n in grid else None, k, tg.races, hist.habits(n)))
         rows += [(x[n], v, tg.races) for n, v in event.pace[s].items() if n in x]
-        for axis in (0, 1):
+        for axis in (0, 1) if event.series.tyres else ():
             t = tyre_features(event, s, sessions, axis, *ctx[axis])
             tg.tyre_rows.setdefault((match, axis), []).extend((t[n], raced[n][axis], era(event.year)) for n in raced if n in t)
         level[match] = {k: event.median_pace[s] / v for k, v in references(event, s, sessions).items()}
@@ -634,23 +703,23 @@ def errors(rows, real):
     return out
 
 
-def run(events):
+def run(series, events):
     """(event, document) for every GP, in calendar order: each forecast only knows what came before."""
-    hist, targets = History(), {s: Target(s) for s in ("sprint", "race")}
+    hist, targets = History(), {s: Target(s) for s in series.races}
     for e in events:
         hist.new_season(e.year)
-        e.dry_sessions = {s for s in session_order(e.year) if e.done(s) and e.dry(s)}
+        order = series.session_order(e.year)
+        e.dry_sessions = {s for s in order if e.done(s) and e.dry(s)}
         doc = {"season": e.year, "gp": e.short, "round": e.round,
-               "wet": [s for s in session_order(e.year) if e.done(s) and s not in e.dry_sessions], "targets": {}}
+               "wet": [s for s in order if e.done(s) and s not in e.dry_sessions], "targets": {}}
         for s, tg in targets.items():
-            if s == "race" and e.pace["sprint"]:
-                learn(e, targets["sprint"], hist)
             stages = []
-            for stage in stages_of(e.year, s):
+            for stage in series.stages(e.year, s):
                 if e.done(stage) and e.year >= FIRST_TESTED:
                     rows = predict(e, tg, hist, stage)
                     if rows:
                         stages.append({"after": stage, "riders": rows})
+            learn(e, tg, hist)
             if not stages:
                 continue
             t = {"stages": stages}
@@ -665,28 +734,27 @@ def run(events):
                         st["error"] = errors(st["riders"], t["actual"])
             doc["targets"][s] = t
         yield e, doc
-        learn(e, targets["race"], hist)
-        for s in ("sprint", "race"):
+        for s in series.races:
             hist.add(e, s)
 
 
-def report(docs):
-    print("target stage   n | places within3 podium winner  pace  front  rear")
-    for s in ("sprint", "race"):
-        for stage in ("fp1", "pr", "fp2", "spq", "fp3", "q", "sprint", "wup"):
+def report(series, docs):
+    print(f"{series.label}\ntarget stage   n | places within3 podium winner  pace" + ("  front  rear" if series.tyres else ""))
+    for s in series.races:
+        for stage in dict.fromkeys(x for order in series.order.values() for x in order):
             er = [st["error"] for d in docs for st in d["targets"].get(s, {}).get("stages", []) if st["after"] == stage and st.get("error")]
             if er:
                 m = lambda k: float(np.mean([x[k] for x in er if x.get(k) is not None]))  # noqa: E731
                 print(f"{s:6} {stage:6} {len(er):3} | {m('places'):.2f}   {m('within3'):.2f}   {m('podium'):.2f}   "
-                      f"{np.mean([x['winner'] == 1 for x in er]):.2f}   {m('pace'):.3f}  {m('front'):.2f}  {m('rear'):.2f}")
+                      f"{np.mean([x['winner'] == 1 for x in er]):.2f}   {m('pace'):.3f}" + (f"  {m('front'):.2f}  {m('rear'):.2f}" if series.tyres else ""))
 
 
-def main():
+def build(series):
     docs, written = [], 0
-    current, today = int(calendar_io.load_season()["year"]), date.today()
-    for e, doc in run(load_events()):
+    current, today = series.current(), date.today()
+    for e, doc in run(series, load_events(series)):
         docs.append(doc)
-        path = os.path.join(OUT, str(e.year), f"{e.short}.json")
+        path = os.path.join(series.out, str(e.year), f"{e.short}.json")
         closed = e.year != current or e.last_day + timedelta(days=7) < today   # published forecasts stay as they were
         if not doc["targets"] or (closed and os.path.exists(path) and "--all" not in sys.argv):
             continue
@@ -697,9 +765,23 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(text)
         written += 1
-    print(f"MotoGP forecast: {written} GP files updated")
+    print(f"{series.label} forecast: {written} GP files updated")
     if "--report" in sys.argv:
-        report(docs)
+        report(series, docs)
+
+
+def main():
+    chosen = [a for a in sys.argv[1:] if a in SERIES]
+    failed = False
+    for series in SERIES.values():
+        if chosen and series.id not in chosen:
+            continue
+        try:
+            build(series)
+        except Exception:                                      # a championship with bad data does not stop the others
+            traceback.print_exc()
+            failed = True
+    sys.exit(failed)
 
 
 if __name__ == "__main__":

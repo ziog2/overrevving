@@ -149,7 +149,7 @@ function renderSbkPage(year, gp) {
       ['Category', 'FIM Superbike World Championship']
     ]
   });
-  const cards = SBK_SESSIONS.map(sessionCard);
+  const cards = [forecastCard()].concat(SBK_SESSIONS.map(sessionCard));
   cards.push(resultCard('points', '&#x1F3C6; ROUND POINTS', 'R1 + SP + R2', 'roundPoints', roundPointsRows() || emptyRow(7, 'No race data available yet.')));
   document.getElementById('event-main').innerHTML = pageHtml(hero, cards, [
     practiceSection('fp1', 'FP1 - Free Practice 1'),
@@ -177,7 +177,7 @@ async function initSbkEventPage() {
   }
   SBK_GP = gp;
   setPageAddress(params, year, gp.code);
-  await loadEventRoundData('sbk', year, gp.code);
+  await Promise.all([loadEventRoundData('sbk', year, gp.code), loadEventForecast('sbk', year, gp.code)]);
   watchEventRound('sbk', year, gp.code, gp.date, initSbkEventPage);
   await applySeasonRiderStyles(RIDER_STYLES, 'sbk', year);
   setPageTitle({ year, round: roundLabel(gp), name: roundData('EVENT_SBK_INFO').name || gp.name, circuit: gp.circuit || '', location: gp.circuit, country: gp.country || '',

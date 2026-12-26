@@ -56,7 +56,8 @@ def day(s):
 
 
 def build():
-    urls = [("", None), ("calendar.html", None), ("motogp.html", None), ("practice.html", None), ("f1.html", None), ("f1_habits.html", None),
+    urls = [("", None), ("calendar.html", None), ("motogp.html", None), ("practice.html", None),
+            *((f"practice.html?cat={c}", None) for c in ("moto2", "moto3", "sbk")), ("f1.html", None), ("f1_habits.html", None),
             ("category.html?cat=moto2", None), ("category.html?cat=moto3", None), ("category.html?cat=sbk", None),
             *((f"category.html?cat={c}", None) for c in OFFROAD)]
     for year in seasons():

@@ -29,9 +29,7 @@ import numpy as np
 import build_f1_forecast as f1
 import build_race_habits as rh
 
-rh.OUT = os.path.join(f1.DATA, "race_habits", "f1")
-rh.METHODS = os.path.join(rh.OUT, "none")          # no practice habits for F1
-rh.PRACTICE = ()
+rh.PRACTICE = ()                                   # no practice habits for F1
 rh.METRICS = ("start", "passing", "passed", "comeback", "race_quali", "late", "steady", "traffic", "stop", "speed", "out", "pace", "finish")
 rh.DIGITS = {**rh.DIGITS, "stop": 2}
 rh.NEEDED = {"passing": 60, "passed": 60, "traffic": 100, "out": 10, "stop": 10}
@@ -189,13 +187,13 @@ def main():
         for g in list(docs[year]["riders"].values()):
             g["values"].pop("stop", None)               # work of the team, not of the driver
             g["text"] = rh.describe(g["values"], spread(docs[year]["riders"]))
-        rh.write(f"{year}.json", docs[year])
+        rh.write("f1", f"{year}.json", docs[year])
     table = rh.table_of({y: d for y, d in docs.items() if d["races"] >= FULL})
     tested, kept = rh.links(table)
     team_table = rh.table_of({y: {"riders": {d["colours"][n][0]: g for n, g in d["makers"].items() if n in d["colours"]}} for y, d in docs.items() if d["races"] >= FULL})
     won = {(e.year, e.round, k): next((c for c, r in e.rows[k].items() if f1.finish(r) == 1), None) for e, k, _ in races}
     both = [(won[y, n, "S"], w) for (y, n, k), w in won.items() if k == "R" and won.get((y, n, "S"))]
-    rh.write("all.json", {
+    rh.write("f1", "all.json", {
         "seasons": list(docs), "races": len(races), "facts": {s: facts_of(races, k) for s, k in (("sprint", "S"), ("race", "R"))},
         "same_winner": [sum(a == b for a, b in both), len(both)],
         "repeat": {m: rh.repeats(team_table if m == "stop" else table, m) for m in rh.METRICS},

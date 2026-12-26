@@ -112,7 +112,7 @@ jobs:
         run: |
           python3 .github/scripts/update_motogp_tyres.py
 
-      - name: Forecast Sprint e gara MotoGP, dopo ogni sessione conclusa (data/forecast)
+      - name: Forecast delle gare MotoGP, Moto2, Moto3 e SBK, dopo ogni sessione conclusa (data/forecast)
         continue-on-error: true
         run: |
           python3 .github/scripts/build_forecast.py

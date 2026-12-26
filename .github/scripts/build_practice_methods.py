@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Overrevving - how MotoGP riders and manufacturers work in practice before the races.
+Overrevving - how the riders and manufacturers of MotoGP, Moto2, Moto3 and WorldSBK work in practice before the races.
 
-Writes data/practice_methods/motogp/<year>.json, read by practice.html and by export_sqlite.py.
-Free practice sessions only (FP1, Practice, FP2; FP1-FP3 from 2027), dry ones (same rule as
+Writes data/practice_methods/<series>/<year>.json, read by practice.html and by export_sqlite.py.
+Free practice sessions only (FP1, Practice, FP2; FP1-FP3 in WorldSBK and in MotoGP from 2027), dry ones (same rule as
 build_forecast.py). Every number is an average per session, next to the average of the field in
 the same sessions, so missing a GP does not change the comparison:
   laps, runs, longest     laps, runs and longest run in a session
@@ -11,6 +11,7 @@ the same sessions, so missing a GP does not change the comparison:
   soft                    % of the laps on the soft rear, long runs (5+ laps) after FP1
   tested                  % of the GPs where the tyres of the race were used before in a long run of practice
   progress                places gained from FP1 to the starting grid
+soft and tested only in MotoGP: the tyres of the other championships are not published.
 "repeat" = how much a habit repeats: correlation between odd and even GPs (1 = always the same).
 
 Usage: build_practice_methods.py [--all]
@@ -25,9 +26,8 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_forecast as fc  # noqa: E402
-import calendar_io  # noqa: E402
 
-OUT = os.path.join(fc.DATA, "practice_methods", "motogp")
+OUT = os.path.join(fc.DATA, "practice_methods")
 MIN_GPS = 4                   # GPs needed to describe a rider; fewer only at the start of the season
 METRICS = ("laps", "runs", "longest", "pace", "soft", "tested", "progress")
 # What a clear difference from the others means (more, less). {d} = size of the difference
@@ -81,14 +81,15 @@ def collect(events):
                     continue
                 mean = float(np.mean([v for _, v in known]))
                 rows += [(i, s, n, metric, v, mean) for n, v in known]
-        raced = event.race_tyres("race")
+        raced = event.race_tyres("race") if event.series.tyres else {}
         if raced and len({r[0] for r in found}) >= 2:
             tried = {n: any((t[0], t[1]) == raced[n] and t[2] >= 5 for s in fc.PRACTICE if s in event.dry_sessions
                             for t in event.tyres.get(s, {}).get(n, [])) for n in raced}
             mean = 100 * float(np.mean(list(tried.values())))
             rows += [(i, "race", n, "tested", 100.0 * v, mean) for n, v in tried.items()]
-        fp1, grid = event.places("fp1") if "fp1" in event.dry_sessions else {}, event.grid["race"]
-        both = [n for n in fp1 if n in grid] if event.dry("q") else []
+        quali = "sp" if event.series.id == "sbk" else "q"
+        fp1, grid = event.places("fp1") if "fp1" in event.dry_sessions else {}, event.grid("race", (quali,))
+        both = [n for n in fp1 if n in grid] if event.dry(quali) else []
         rows += [(i, "grid", n, "progress", float(fp1[n] - grid[n]), 0.0) for n in both]
     return rows
 
@@ -143,7 +144,8 @@ def summarise(rows, who, min_gps):
             if v["laps"]:
                 plan[s] = [round(float(np.mean(v[m])), 1) if v[m] else None for m in v]
         out[g] = {"gps": gps, "values": values, "plan": plan}
-    spread = {m: float(np.std([g["values"][m][0] - g["values"][m][1] for g in out.values() if m in g["values"]])) for m in METRICS}
+    spread = {m: float(np.std([g["values"][m][0] - g["values"][m][1] for g in out.values() if m in g["values"]])) for m in METRICS
+              if any(m in g["values"] for g in out.values())}
     for g in out.values():
         g["text"] = describe(g["values"], spread)
     return out
@@ -172,25 +174,30 @@ def build(year, events):
     }
 
 
-def main():
-    current = int(calendar_io.load_season()["year"])
-    events = fc.load_events()
+def run(series):
+    current = series.current()
+    events = fc.load_events(series)
     for year in sorted({e.year for e in events}):
-        path = os.path.join(OUT, f"{year}.json")
+        path = os.path.join(OUT, series.id, f"{year}.json")
         if year != current and os.path.exists(path) and "--all" not in sys.argv:
             continue
         season = []
         for e in events:
             if e.year == year:
-                e.dry_sessions = {s for s in fc.session_order(year) if e.done(s) and e.dry(s)}
-                season.append((e, fc.read(os.path.join(fc.DATA, "rounds", str(year), "motogp", f"{e.short}.json"))))
+                e.dry_sessions = {s for s in series.session_order(year) if e.done(s) and e.dry(s)}
+                season.append((e, fc.read(os.path.join(fc.DATA, "rounds", str(year), series.id, f"{e.short}.json"))))
         doc = build(year, season)
         text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
         if fc.read(path) != json.loads(text):
-            os.makedirs(OUT, exist_ok=True)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:
                 f.write(text)
-            print(f"Practice methods {year}: {len(doc['riders'])} riders, {doc['gps']} GPs")
+            print(f"{series.label} practice methods {year}: {len(doc['riders'])} riders, {doc['gps']} GPs")
+
+
+def main():
+    for series in fc.SERIES.values():
+        run(series)
 
 
 if __name__ == "__main__":

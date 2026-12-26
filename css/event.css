@@ -129,6 +129,7 @@ main { max-width: 3650px;
 
 /* Weather Strip */
 /* PDF Bar */
+.pdf-bar:empty { display: none; }
 .pdf-bar {
   background: #202026;
   border: 1px solid var(--card-border);
@@ -858,6 +859,13 @@ main { max-width: 3650px;
 .st-cards:has([data-session="forecast"]) { grid-template-columns: minmax(0, 1fr); }
 .fc-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 14px; align-items: start; }
 @media (min-width: 1000px) { .fc-body { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Three races side by side (WorldSBK), or one race with the explanation beside it (Moto2, Moto3) */
+@media (min-width: 1500px) { .fc-body.fc-n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) {
+  .fc-body.fc-n1 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .fc-n1 .fc-how { grid-column: auto; }
+}
+@media (max-width: 600px) { .fc-more-col { display: none; } }
 .fc-block { min-width: 0; }
 .fc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: var(--fs-base); color: var(--text-strong); }
 .fc-head .fp1-toggle-group { flex-wrap: wrap; }

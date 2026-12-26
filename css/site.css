@@ -782,4 +782,5 @@ body.has-session-tabs .menu-btn, body.has-session-tabs #sidebar, body.has-sessio
   display: block; padding: 11px 14px; background: var(--panel-bg); border: 1px solid #2e2e34; border-radius: var(--radius);
   color: var(--text-main); font-size: var(--fs-md); font-weight: 600; text-decoration: none; margin-bottom: 20px;
 }
+.page-link[hidden] { display: none; }
 .page-link:hover { background: var(--hover-bg); color: var(--text-strong); }

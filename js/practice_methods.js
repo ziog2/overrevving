@@ -1,12 +1,14 @@
-// practice.html: how MotoGP riders and manufacturers work in practice and in the race.
+// practice.html: how riders and manufacturers work in practice and in the race, MotoGP or ?cat=moto2, moto3, sbk.
 // f1_habits.html (body data-cat="f1"): how F1 drivers and teams race, without the practice section.
-// Data: data/practice_methods/motogp/<year>.json (.github/scripts/build_practice_methods.py),
-// data/race_habits/motogp/<year>.json and all.json (.github/scripts/build_race_habits.py),
+// Data: data/practice_methods/<cat>/<year>.json (.github/scripts/build_practice_methods.py),
+// data/race_habits/<cat>/<year>.json and all.json (.github/scripts/build_race_habits.py),
 // data/race_habits/f1/ (.github/scripts/build_f1_habits.py).
 (function () {
   'use strict';
   // Same colours as the constructors' standings (js/standings_tables.js)
-  var MAKES = { Aprilia: '#a8b0bd', Ducati: '#d4001a', Honda: '#e2231a', KTM: '#ff6600', Yamaha: '#1d4ed8' };
+  var MAKES = { Aprilia: '#a8b0bd', Ducati: '#d4001a', Honda: '#e2231a', KTM: '#ff6600', Yamaha: '#1d4ed8',
+    BMW: '#3388ff', Bimota: '#2fbf4a', Kawasaki: '#2fbf4a', Kalex: '#8a8a99', Boscoscuro: '#d8c27a', Forward: '#c3c3c3',
+    GASGAS: '#e60012', Husqvarna: '#2f4b8f', CFMOTO: '#1aa7b8', Triumph: '#9aa3ad' };
   var SESSIONS = { fp1: 'FP1', pr: 'Practice', fp2: 'FP2', fp3: 'FP3' };
   // id: [label, decimals, unit, meaning, 1 = shown with its sign (0 = average), riders with more..., riders with less...]
   var PRACTICE = {
@@ -35,7 +37,9 @@
     pace: ['Race pace gap', 2, '%', 'Gap to the average race pace, % of the lap: − is faster', 1, 'are slower in the race', 'are faster in the race'],
     finish: ['Average finish', 1, '', 'Average finishing place', 0, 'finish further back', 'finish further forward']
   };
-  var CAT = document.body.dataset.cat || 'motogp', IS_F1 = CAT === 'f1';
+  var LABELS = { motogp: 'MotoGP', moto2: 'Moto2', moto3: 'Moto3', sbk: 'WorldSBK' }, COLOURS = { moto2: '#d35400', moto3: '#27ae60', sbk: '#2980b9' };      // as in category.html
+  var asked = new URLSearchParams(location.search).get('cat');
+  var CAT = document.body.dataset.cat || (LABELS.hasOwnProperty(asked) ? asked : 'motogp'), IS_F1 = CAT === 'f1', IS_GP = CAT === 'motogp';
   var WORD = IS_F1 ? { one: 'driver', many: 'drivers', makers: 'Teams', makes: 'teams' } : { one: 'rider', many: 'riders', makers: 'Manufacturers', makes: 'makes' };
   var CLOSE = IS_F1 ? '1s' : '0.5s', AHEAD = IS_F1 ? 'car' : 'rider';
   if (IS_F1) {
@@ -50,7 +54,15 @@
     RACE.traffic[6] = 'drive less in traffic';
     RACE.stop = ['Pit stop', 2, 's', 'Seconds stationary at the pit stops of the team; slow stops count as 6', 0, 'have slower pit stops', 'have quicker pit stops'];
   }
+  if (!IS_F1 && !IS_GP) {                               // tyres are published only in MotoGP
+    delete PRACTICE.soft;
+    delete PRACTICE.tested;
+    if (CAT === 'sbk') RACE.out[3] = 'Races not finished, Superpole Race included';
+    else RACE.out[3] = 'Races not finished';
+  }
   var VIEWS = IS_F1 ? { race: 'In the race', links: 'Two stats together' } : { practice: 'In practice', race: 'In the race', links: 'Two stats together' };
+  var RACES = CAT === 'sbk' ? [['race1', 'Race 1'], ['spr', 'SP Race'], ['race2', 'Race 2']] : IS_F1 || IS_GP ? [['sprint', 'Sprint'], ['race', 'Race']] : [['race', 'Race']];
+  var ALL_RACES = IS_F1 || IS_GP ? 'Sprints and races' : 'races';
   var data, race, all, year, styles = {}, favs = new Set(), who = 'all', tab = IS_F1 ? 'race' : 'practice', axes = ['start', 'finish'];
 
   function esc(s) {
@@ -63,7 +75,7 @@
   function pct(a, n) { return n ? Math.round(100 * a / n) + '%' : '–'; }
   function diff(g, id) { return g.values[id] ? g.values[id][0] - g.values[id][1] : null; }
   function isFav(name) { return favs.has(CAT + ':' + name) || favs.has(name); }
-  function panel(title, note, body) { return '<div class="pm-panel"><div class="pm-head"><span>' + title + '</span>' + (note ? '<span class="count">' + note + '</span>' : '') + '</div>' + body + '</div>'; }
+  function panel(title, note, body, half) { return '<div class="pm-panel' + (half ? ' pm-half' : '') + '"><div class="pm-head"><span>' + title + '</span>' + (note ? '<span class="count">' + note + '</span>' : '') + '</div>' + body + '</div>'; }
   function table(heads, rows) {
     return '<div class="pm-scroll"><table class="pm-table"><thead><tr>' + heads.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
@@ -130,7 +142,7 @@
       var v = all.repeat[prefix + id];                  // correlation, pairs, correlation without the rider who counts most
       return ['<b>' + metrics[id][0] + (id === 'stop' ? ' (teams)' : '') + '</b><br>' + metrics[id][3], v ? v[0].toFixed(2) : '–',
         !v ? 'too early' : v[2] < 0.2 && v[0] >= 0.35 ? 'one ' + WORD.one + ' only' : v[0] >= 0.55 ? 'steady' : v[0] >= 0.35 ? 'fairly steady' : 'changes often'];
-    })));
+    })), tab === 'race');
   }
 
   // ---------- the three views
@@ -139,7 +151,7 @@
     return panel('The usual weekend', 'average of the field', plan(data.field) +
       '<p class="pm-note">Bars and numbers below compare each one with the average of the field in the same sessions. Wet sessions are left out. ' +
       '<b>Race pace</b> is the share of laps in long, regular runs; the other laps are time attacks. ' +
-      'In 2024-26 none of these habits alone brought better results at the same grid and form.</p>') +
+      (IS_GP ? 'In 2024-26 none of these habits alone brought better results at the same grid and form.' : '') + '</p>') +
       cards(data, PRACTICE, data.gps, 'gps') + repeats(PRACTICE, 'p_');
   }
 
@@ -147,22 +159,22 @@
     var sets = [[race.facts, year]].concat(all && all.seasons.length > 1 ? [[all.facts, seasons()]] : []);
     var heads = ['The winner…'], lines = [['pole', 'started from pole'], ['front_row', 'started from the front row'], ['grid_out', 'started from 7th or further back'],
       ['lap1', 'led at the end of lap 1'], ['lap1_top3', 'was in the top 3 at the end of lap 1']];
-    sets.forEach(function (s) { heads.push('Sprint ' + s[1], 'Race ' + s[1]); });
+    sets.forEach(function (s) { RACES.forEach(function (t) { heads.push(t[1] + ' ' + s[1]); }); });
     return panel('Grid, first lap and victory', 'dry races', table(heads, lines.map(function (l) {
       var r = [l[1]];
-      sets.forEach(function (s) { ['sprint', 'race'].forEach(function (t) { r.push(pct(s[0][t][l[0]], s[0][t].races)); }); });
+      sets.forEach(function (s) { RACES.forEach(function (t) { r.push(pct(s[0][t[0]][l[0]], s[0][t[0]].races)); }); });
       return r;
-    })) + (all && all.same_winner[1] ? '<p class="pm-note">The winner of the Sprint also won the race in <b>' + pct(all.same_winner[0], all.same_winner[1]) + '</b> of the weekends (' + seasons() + ').</p>' : ''));
+    })) + (all && all.same_winner[1] ? '<p class="pm-note">The winner of ' + (CAT === 'sbk' ? 'Race 1 also won Race 2' : 'the Sprint also won the race') + ' in <b>' + pct(all.same_winner[0], all.same_winner[1]) + '</b> of the weekends (' + seasons() + ').</p>' : ''));
   }
   function circuits() {
     if (!all) return '';
     var c = all.circuits;
     var keys = Object.keys(c).filter(function (k) { return c[k].passing != null; }).sort(function (a, b) { return c[b].passing - c[a].passing; });
-    return panel('Circuits', seasons() + ' · dry Sprints and races', table(['Circuit', 'Races', 'Passing', IS_F1 ? 'Pace change' : 'Pace drop', 'Not finished'], keys.map(function (k) {
+    return panel('Circuits', seasons() + ' · dry ' + ALL_RACES, table(['Circuit', 'Races', 'Passing', IS_F1 ? 'Pace change' : 'Pace drop', 'Not finished'], keys.map(function (k) {
       return [esc(c[k].name), c[k].races, Math.round(c[k].passing) + '%', c[k].drop == null ? '–' : signed(c[k].drop, 2) + '%', Math.round(c[k].out) + '%'];
     })) + '<p class="pm-note"><b>Passing</b>: laps started less than ' + CLOSE + ' behind a ' + AHEAD + ' that end ahead of that ' + AHEAD + '. ' + (IS_F1
       ? '<b>Pace change</b>: last third of the race against the rest, average driver; it is negative because cars get lighter and faster. With a few races per circuit these numbers are only an indication.</p>'
-      : '<b>Pace drop</b>: last quarter of the race against the rest, average rider; it repeats well from year to year on the same track. Passing and retirements change more: with a few races per circuit they are only an indication.</p>'));
+      : '<b>Pace drop</b>: last quarter of the race against the rest, average rider' + (IS_GP ? '; it repeats well from year to year on the same track. Passing and retirements change more: with' : '. With') + ' a few races per circuit ' + (IS_GP ? 'they' : 'these numbers') + ' are only an indication.</p>'), true);
   }
   function raceView() {
     if (!race) return empty();
@@ -258,6 +270,7 @@
   function empty() { return '<div class="pm-panel"><p class="pm-note">No data for ' + esc(year) + ' yet: the page fills up after the first GP.</p></div>'; }
 
   function draw() {
+    document.getElementById('methods').dataset.tab = tab;
     document.getElementById('methods').innerHTML = '<div class="toggle-bar pm-tabs" role="group" aria-label="Section">' + Object.keys(VIEWS).map(function (v) {
       return '<button type="button" class="toggle-btn' + (v === tab ? ' active' : '') + '" data-tab="' + v + '">' + VIEWS[v] + '</button>';
     }).join('') + '</div>' + (tab === 'race' ? raceView() : tab === 'links' ? linksView() : practiceView());
@@ -287,24 +300,41 @@
   function read(path) {
     return fetch(path, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
+  // Titles of the page for the championships other than MotoGP
+  function nameSeries() {
+    var name = LABELS[CAT];
+    document.documentElement.style.setProperty('--series', COLOURS[CAT]);
+    document.getElementById('back-link').textContent = '← ' + name + ' season';
+    document.querySelector('[data-series]').textContent = name;
+    SEO.update({
+      title: name + ' ' + year + ': how riders work in practice and race · Overrevving',
+      description: 'How ' + name + ' riders and manufacturers work: laps and runs in practice, starts, passing and comebacks in the race, and which habits go together.'
+    });
+  }
   async function init() {
-    year = await siteSeasonYear(CAT === 'f1' ? 'f1' : undefined);
+    year = await siteSeasonYear(IS_GP ? undefined : CAT);
     var view = new URLSearchParams(location.search).get('view');
     if (VIEWS[view]) tab = view;
+    if (!IS_F1 && !IS_GP) nameSeries();
     showSeasonYear(year);
     renderSeasonPicker(document.getElementById('season-picker'), CAT, year);
-    document.getElementById('back-link').href = CAT + '.html?year=' + year;
-    var docs = await Promise.all([IS_F1 ? null : read('data/practice_methods/motogp/' + year + '.json'), read('data/race_habits/' + CAT + '/' + year + '.json'), read('data/race_habits/' + CAT + '/all.json')]);
+    document.getElementById('back-link').href = (IS_F1 || IS_GP ? CAT + '.html?' : 'category.html?cat=' + CAT + '&') + 'year=' + year;
+    var docs = await Promise.all([IS_F1 ? null : read('data/practice_methods/' + CAT + '/' + year + '.json'), read('data/race_habits/' + CAT + '/' + year + '.json'), read('data/race_habits/' + CAT + '/all.json')]);
     data = docs[0] && Object.keys(docs[0].field).length ? docs[0] : null;
     race = docs[1];
     all = docs[2];
     favs = siteLoadFavs(year);
     if (IS_F1) {
       if (race) Object.keys(race.riders).forEach(function (n) { var d = race.riders[n]; styles[n] = { code: d.code, color: teamColour(d.maker) }; });
-    } else if (hasMotoGPRiderStyles(year)) styles = getMotoGPRiderStyles(year);
-    else await applySeasonRiderStyles(styles, 'motogp', year);
-    if (data) document.getElementById('hero-meta').innerHTML = '<span><b>' + data.gps + '</b> Grands Prix</span><span><b>' + data.wet + '</b> wet practice sessions left out</span>';
-    else if (race) document.getElementById('hero-meta').innerHTML = '<span><b>' + race.races + '</b> dry Sprints and races</span>';
+    } else if (IS_GP && hasMotoGPRiderStyles(year)) styles = getMotoGPRiderStyles(year);
+    else {
+      await applySeasonRiderStyles(styles, CAT, year);
+      if (CAT !== 'sbk' && Number(year) === RIDER_STYLES_SEASON) {      // same colours as the season and event pages
+        Object.keys(RIDER_STYLES).forEach(function (n) { styles[n] = Object.assign({}, styles[n], RIDER_STYLES[n]); });
+      }
+    }
+    if (data) document.getElementById('hero-meta').innerHTML = '<span><b>' + data.gps + '</b> ' + (CAT === 'sbk' ? 'rounds' : 'Grands Prix') + '</span><span><b>' + data.wet + '</b> wet practice sessions left out</span>';
+    else if (race) document.getElementById('hero-meta').innerHTML = '<span><b>' + race.races + '</b> dry ' + ALL_RACES + '</span>';
     draw();
   }
   init();
