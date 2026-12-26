@@ -218,7 +218,7 @@ function computeSessionStats(cls, results, grid, laps, lapChart, weather) {
   Object.entries((lapChart && lapChart.riders) || {}).forEach(([k, v]) => { chartBy[normName(k)] = v; });
   const riders = results.map(r => {
     const key = normName(r.rider);
-    const t = teams[key] || (cls === 'sbk' ? { team: r.team, manufacturer: r.manufacturer, number: String(r.number || '') } : {});
+    const t = teams[key] || (cls === 'sbk' || OFFROAD.includes(cls) ? { team: r.team, manufacturer: r.manufacturer, number: String(r.number || '') } : {});
     const rl = (lapsBy[key] || []).map(l => ({ lap: l.lap, sec: lapSec(l.time), speed: typeof l.speed === 'number' ? l.speed : null, cancelled: l.cancelled })).filter(l => l.sec > 0);
     let best = null, top = null;
     rl.forEach(l => {
@@ -544,6 +544,138 @@ function writeSbkStats() {
   return n;
 }
 
+// 7. MXGP, MX2 and Supercross (files written by update_offroad.py and update_offroad_events.py): the same
+//    numbers from EVENT_TIMING_DATA, plus what only these races have: gate pick, order at the first
+//    crossing of the line, holeshot, laps led, and the points of the weekend. "--offroad" does only this.
+//    A track has 4 sectors in motocross and 6-9 splits in Supercross: all of them count for the ideal lap.
+const OFFROAD = ['mxgp', 'mx2', 'sx450', 'sx250e', 'sx250w'];
+const OFFROAD_RACES = ['qr', 'race1', 'race2', 'heat1', 'heat2', 'lcq', 'main1', 'main2', 'main3', 'race'];
+const raceTime = sec => { const m = Math.floor(sec / 60); return `${m}:${(sec - m * 60).toFixed(3).padStart(6, '0')}`; };
+const median = list => { const s = list.slice().sort((a, b) => a - b); return s.length ? s[s.length >> 1] : null; };
+// Best splits and their sum. laps = { rider: [[sec, split 1, ...], ...] }
+function splitStats(laps) {
+  const all = Object.values(laps).flat(), n = Math.max(0, ...all.map(l => l.length - 1));
+  const limit = 1.5 * (median(all.map(l => l[0]).filter(v => v > 0)) || 0);
+  const adds = l => l[0] > 0 && l[0] <= limit && l.length - 1 === n && l.slice(1).every(v => v > 0) && Math.abs(l.slice(1).reduce((a, b) => a + b, 0) - l[0]) < 0.05;
+  const full = Object.fromEntries(Object.entries(laps).map(([r, ls]) => [r, ls.filter(adds)]));
+  // A split far too quick (cut track, wrong reading): below 95% of the fourth best rider
+  const floor = Array.from({ length: n }, (_, k) => {
+    const best = Object.values(full).filter(ls => ls.length).map(ls => Math.min(...ls.map(l => l[k + 1]))).sort((a, b) => a - b);
+    return best.length ? best[Math.min(3, best.length - 1)] * 0.95 : 0;
+  });
+  const out = {};
+  for (const [rider, ls] of Object.entries(full)) {
+    const ok = ls.filter(l => floor.every((f, k) => l[k + 1] >= f));
+    if (!ok.length || n < 2) continue;
+    const sectors = floor.map((_, k) => r3(Math.min(...ok.map(l => l[k + 1]))));
+    out[rider] = { sectors, ideal: r3(sectors.reduce((a, b) => a + b, 0)) };
+  }
+  return out;
+}
+function offroadRace(cls, key, rows, gates, timing) {
+  const riders = (timing && timing.riders) || {}, overall = key === 'race' && rows.some(r => /^\d+-\d+-\d+$/.test(r.time || ''));
+  const list = rows.map(r => {
+    const t = riders[r.rider] || {}, laps = t.n || r.laps || (t.laps || []).length;
+    const secs = t.total || totalSec(r.time);
+    return { ...r, manufacturer: r.bike, laps, time: secs && !overall ? raceTime(secs) : r.time, status: r.status === 'Classified' ? 'INSTND' : 'NOTSTARTED' };
+  });
+  const laps = {}, chart = { totalLaps: 0, riders: {} };
+  for (const [name, t] of Object.entries(riders)) {
+    laps[name] = (t.laps || []).map((l, i) => ({ lap: i + 1, time: raceTime(l[0]) }));
+    chart.riders[name] = (t.laps || []).map(l => l[1]);
+    chart.totalLaps = Math.max(chart.totalLaps, laps[name].length);
+  }
+  const stats = computeSessionStats(cls, list, gates, laps, chart, '');
+  if (!stats) return null;
+  const splits = splitStats(Object.fromEntries(Object.entries(riders).map(([n, t]) => [n, (t.laps || []).slice(1).map(l => [l[0], ...l.slice(3)])])));
+  stats.riders.forEach(r => {
+    const t = riders[r.rider] || {}, start = t.start || r.lap1Pos;
+    r.laps = r.laps || 0;
+    if (splits[r.rider]) Object.assign(r, splits[r.rider]);
+    if (!t.laps) return;
+    Object.assign(r, { start: start || null, comeback: start && r.pos ? start - r.pos : null, lapsLed: t.laps.filter(l => l[1] === 1).length,
+      bestPos: Math.min(...t.laps.map(l => l[1] || 99)), ...(t.holeshot ? { holeshot: true } : {}) });
+  });
+  const by = f => stats.riders.filter(f), top = (list, f) => list.sort((a, b) => b[f] - a[f])[0];
+  const led = top(by(r => r.lapsLed > 0), 'lapsLed'), back = top(by(r => r.comeback > 0), 'comeback');
+  const hole = by(r => r.holeshot)[0] || by(r => r.start === 1)[0];
+  Object.assign(stats.kpi, {
+    holeshot: hole ? hole.rider : null, ...(hole && hole.holeshot ? { officialHoleshot: true } : {}), mostLed: led ? { rider: led.rider, laps: led.lapsLed } : null,
+    comeback: back ? { rider: back.rider, places: back.comeback, from: back.start, pos: back.pos } : null,
+  });
+  if (timing && timing.names) stats.splitNames = timing.names;
+  // Without laps (Supercross 2024) margins and laps are not known
+  if (!stats.kpi.margin) { const m = String((rows[1] || {}).time || '').match(/^\+(?:(\d+):)?(\d+\.\d+)$/); if (m) stats.kpi.margin = r3((m[1] || 0) * 60 + Number(m[2])); }
+  return stats;
+}
+function offroadPractice(rows, timing) {
+  const riders = (timing && timing.riders) || {};
+  const flying = Object.fromEntries(Object.entries(riders).map(([n, t]) => [n, t.runs.flat().filter(l => l[0] > 0)]));
+  const stats = practiceStats(rows.map(r => ({ ...r, laps: (flying[r.rider] || []).length || r.laps, time: /^\d+\.\d+$/.test(r.time || '') ? '0:' + r.time : r.time })), null, '');
+  if (!stats) return null;
+  const splits = splitStats(flying);
+  stats.riders.forEach(r => {
+    if (splits[r.rider]) Object.assign(r, splits[r.rider]);
+    // Average of the best three laps: the speed a rider can repeat, not only the best lap
+    const best = (flying[r.rider] || []).map(l => l[0]).filter(v => r.bestLap && v >= r.bestLap - 0.002).sort((a, b) => a - b).slice(0, 3);
+    if (best.length === 3) r.best3 = r3(best.reduce((a, b) => a + b, 0) / 3);
+  });
+  if (timing && timing.names) stats.splitNames = timing.names;
+  const ideal = stats.riders.filter(r => r.ideal).sort((a, b) => a.ideal - b.ideal)[0];
+  stats.kpi.ideal = ideal ? { rider: ideal.rider, sec: ideal.ideal } : null;
+  const steady = stats.riders.filter(r => r.best3).sort((a, b) => a.best3 - b.best3)[0];
+  if (steady) stats.kpi.best3 = { rider: steady.rider, sec: steady.best3 };
+  return stats;
+}
+// Grand Prix classification of motocross: points of the two races, the better Race 2 decides a tie;
+// the points of the Qualifying Race only count for the championship.
+function grandPrix(st) {
+  const by = {}, add = key => (st[key] || []).forEach(r => {
+    const e = by[r.rider] = by[r.rider] || { rider: r.rider, bike: r.bike, qr: null, race1: null, race2: null, pos1: 99, pos2: 99 };
+    e[key] = r.pts || 0;
+    if (key === 'race1') e.pos1 = r.pos || 99;
+    if (key === 'race2') e.pos2 = r.pos || 99;
+  });
+  ['race1', 'race2', 'qr'].forEach(add);
+  return Object.values(by).filter(e => e.race1 != null || e.race2 != null).map(e => ({ ...e, pts: (e.race1 || 0) + (e.race2 || 0) }))
+    .sort((a, b) => b.pts - a.pts || a.pos2 - b.pos2 || a.pos1 - b.pos1).map(({ pos1, pos2, ...e }, i) => ({ pos: i + 1, ...e }));
+}
+function addOffroadStats(cls, data, short) {
+  const st = (data.STATIC_EVENT_DATA && data.STATIC_EVENT_DATA[short]) || {}, timing = (data.EVENT_TIMING_DATA && data.EVENT_TIMING_DATA[short]) || {};
+  const races = {}, practice = {};
+  for (const [key, rows] of Object.entries(st)) {
+    if (!Array.isArray(rows) || !rows.length) continue;
+    if (!OFFROAD_RACES.includes(key)) {
+      const stats = offroadPractice(rows, timing[key]);
+      if (stats) practice[key] = stats;
+      continue;
+    }
+    // Gate pick: Time Practice for the Qualifying Race, Qualifying Race for the two races, lap 0 of the official laps in Supercross
+    const gates = cls.startsWith('mx') ? (st[key === 'qr' ? 'tp' : 'qr'] || []) : Object.entries((timing[key] || {}).riders || {}).map(([rider, t]) => ({ rider, pos: t.gate }));
+    const stats = offroadRace(cls, key, rows, gates, timing[key]);
+    if (stats) races[key] = stats;
+  }
+  data.EVENT_STATS_DATA = { [short]: races };
+  data.EVENT_PRACTICE_STATS_DATA = { [short]: practice };
+  if (cls.startsWith('mx')) data.EVENT_GP_POINTS_DATA = { [short]: grandPrix(st) };
+}
+function writeOffroadStats() {
+  const base = path.join(ROOT, 'data', 'rounds');
+  let n = 0;
+  for (const year of fs.readdirSync(base)) for (const cls of OFFROAD) {
+    const dir = path.join(base, year, cls);
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir).filter(x => x !== 'index.json')) {
+      const file = path.join(dir, f), text = fs.readFileSync(file, 'utf8'), doc = JSON.parse(text);
+      addOffroadStats(cls, doc.globals, doc.short);
+      if (text === JSON.stringify(doc)) continue;
+      fs.writeFileSync(file, JSON.stringify(doc));
+      n++;
+    }
+  }
+  return n;
+}
+
 // Time of the last real change of a GP file (Rome time, like the other "_updated"
 // fields), shown on the event page. Kept as is when the data did not change.
 function romeNow() {
@@ -565,6 +697,11 @@ let written = 0;
 
 if (process.argv.includes('--sbk')) {
   console.log(`WorldSBK: numbers updated in ${writeSbkStats()} files`);
+  process.exit(0);
+}
+
+if (process.argv.includes('--offroad')) {
+  console.log(`MXGP, MX2, Supercross: numbers updated in ${writeOffroadStats()} files`);
   process.exit(0);
 }
 

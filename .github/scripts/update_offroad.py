@@ -168,12 +168,21 @@ def sessions_of(year, cat, code):
     return doc, (doc.get("globals", {}).get("STATIC_EVENT_DATA", {}) or {}).get(code) or {}
 
 
+def rome_now():
+    return datetime.now(ZoneInfo("Europe/Rome")).strftime("%Y-%m-%d %H:%M")
+
+
 def save_round(year, cat, code, sessions, complete, extra=None):
-    old, _ = sessions_of(year, cat, code)
-    doc = {"year": year, "cls": cat, "short": code, "version": 1, "complete": complete, "updated": old.get("updated"),
-           **(extra or {}), "globals": {"STATIC_EVENT_DATA": {code: sessions}}}
+    """Classifications of a round. Laps and numbers (update_offroad_events.py) and the sessions only
+    that script has found stay in the file; "live" lists the classifications this one replaces."""
+    old, stored = sessions_of(year, cat, code)
+    doc = {**old, "year": year, "cls": cat, "short": code, "version": 1, "complete": complete, "updated": old.get("updated"),
+           **(extra or {}), "globals": {**(old.get("globals") or {}), "STATIC_EVENT_DATA": {code: {**stored, **sessions}}}}
+    live = [k for k in doc.pop("live", []) if k not in sessions]
+    if live:
+        doc["live"] = live
     if doc != old:
-        doc["updated"] = TODAY.strftime("%d/%m/%Y")
+        doc["updated"] = rome_now()
         write_json_if_changed(rounds_path(year, cat, code), doc)
 
 
@@ -728,7 +737,11 @@ def update_sx(cat, year, doc, stored, live, shared):
             r["format"] = fmt
     doc["series"][cat] = [{k: v for k, v in r.items() if v} for r in calendar if r.get("date")]
     calendar = doc["series"][cat]
-    done = max((r["round"] for r in calendar if sessions_of(year, cat, r["code"])[1].get("race")), default=0)
+    # A main event known only from the live timing waits for the standings of the same round
+    def raced(r):
+        doc, sessions = sessions_of(year, cat, r["code"])
+        return sessions.get("race") and "race" not in doc.get("live", [])
+    done = max((r["round"] for r in calendar if raced(r)), default=0)
     if not table or not done:
         return None
 

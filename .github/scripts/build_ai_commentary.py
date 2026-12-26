@@ -9,7 +9,8 @@ Writes data/commentary/<year>/<category>.json:
                                        visitor's favourite riders
 Writes data/commentary/gp/<year>/<class>/<GP>.json:
   sessions  sprint | race -> {the same}   a short text on the Sprint and one on the race (WorldSBK:
-                                       race1 | spr | race2, <GP> = code of the round), from the
+                                       race1 | spr | race2, MXGP and MX2: race1 | race2, Supercross:
+                                       race, or main1-3; <GP> = code of the round), from the
                                        numbers of build_round_files.js (index.json lists the GPs)
 The favourites are known only to the visitor's browser and an API key cannot go in a public
 page, so every text is written here once and the page picks the ones it needs.
@@ -19,7 +20,7 @@ Actions secret GROQ_API_KEY: without it this script does nothing.
 Free plan limits (Dec 2026): 10 requests/min, 100/day, 8,000 tokens/min, 200,000/day. So a text
 is written again only when the facts behind it change, requests are spaced out, a run makes at
 most MAX_REQUESTS of them and the following runs carry on. Order: seasons in progress, their
-Grands Prix from the latest, past seasons, past Grands Prix.
+Grands Prix from the latest, past seasons, past Grands Prix, events of MXGP, MX2 and Supercross.
 
 The model receives only facts computed from the results, already interpreted ("beaten by team-mate
 ... in qualifying 4-15"): asked to compare by itself, it gets the direction wrong. Each text is then
@@ -82,7 +83,9 @@ CHECKER = (
 )
 
 GP_CLASSES = ("motogp", "moto2", "moto3", "sbk", "f1")
-GP_SESSIONS = {"sprint": "Sprint", "race": "race", "race1": "Race 1", "spr": "Superpole Race", "race2": "Race 2"}
+GP_OFFROAD = ("mxgp", "mx2", "sx450", "sx250e", "sx250w")  # after everything else: the daily quota is small
+GP_SESSIONS = {"sprint": "Sprint", "race": "race", "race1": "Race 1", "spr": "Superpole Race", "race2": "Race 2",
+               "main1": "Race 1", "main2": "Race 2", "main3": "Race 3"}  # main1-3: Supercross Triple Crown
 GP_SYSTEM = (
     "You write short race reports in English for a motorcycle racing statistics site. The readers already see the "
     "classification: explain how the race went. Use ONLY the facts given: no outside knowledge (nationality, home race, "
@@ -455,7 +458,7 @@ def update(cat, year, live):
 
 
 def lap_text(sec):
-    return f"{int(sec // 60)}'{sec % 60:06.3f}"
+    return f"{sec:.3f} seconds" if sec < 60 else f"{int(sec // 60)}'{sec % 60:06.3f}"
 
 
 def gp_facts(doc, sess):
@@ -512,6 +515,49 @@ def gp_facts(doc, sess):
     track = str(k.get("weather") or "").split("|")[0].strip()
     if track:
         out.append(f"Track condition: {track.lower()}")
+    return "\n".join(out)
+
+
+def offroad_facts(doc, sess):
+    """Facts of a motocross race or Supercross main event, or None until its lap times are in the round file."""
+    gp = doc.get("short")
+    stats = ((doc.get("globals") or {}).get("EVENT_STATS_DATA") or {}).get(gp) or {}
+    st = stats.get(sess)
+    if not st or (sess == "race" and "main1" in stats):  # Triple Crown: one text for each of the three races
+        return None
+    riders, k = st["riders"], st["kpi"]
+    home = sorted((r for r in riders if isinstance(r.get("pos"), int)), key=lambda r: r["pos"])
+    if len(home) < 3 or not home[0].get("avgPace"):
+        return None
+    name = {"race": "the main event"}.get(sess) or GP_SESSIONS[sess]
+    both = doc.get("format") == "East/West Showdown"  # one race for both coasts, this page shows one of them
+    win = home[0]
+
+    def gate(r):
+        return f" with gate pick number {r['grid']}" if r.get("grid") else ""
+
+    out = ["Riders of the East and West championships raced together: these facts are about one of the two only"] if both else []
+    if win["pos"] == 1:
+        lead = k.get("margin") is not None and home[1]["pos"] == 2
+        out.append(f"{win['rider']} won {name}{gate(win)}" + (f", {k['margin']:.3f} seconds ahead of {home[1]['rider']}" if lead else ""))
+    out += [f"Number {r['pos']}: {r['rider']}{gate(r)}" for r in home[win["pos"] == 1:3]]
+    out.append(f"Distance: {k['laps']} laps")
+    if k.get("holeshot"):
+        out.append(f"{'Holeshot (first out of the first turn)' if k.get('officialHoleshot') else 'First across the line after the start'}: {k['holeshot']}")
+    led = k.get("mostLed")
+    if led:
+        out.append(f"{led['rider']} led every lap" if led["laps"] == k["laps"] else f"Most laps in the lead: {led['rider']}, {led['laps']} of {k['laps']}")
+    if k.get("fastestLap"):
+        out.append(f"Fastest lap: {k['fastestLap']['rider']}, {lap_text(k['fastestLap']['sec'])} on lap {k['fastestLap']['lap']}")
+    back = k.get("comeback") or {}
+    if back.get("places", 0) >= 3:
+        out.append(f"Best comeback: {back['rider']}, number {back['from']} after the start and number {back['pos']} at the finish ({back['places']} places)")
+    pace = min((r for r in home if r.get("avgPace") and (r.get("cleanLaps") or 0) >= (k["laps"] or 0) * 0.6), key=lambda r: r["avgPace"], default=None)
+    if pace:
+        out.append(f"Best average race pace: {pace['rider']}" + ("" if pace is win else f", better than {win['rider']}"))
+    lost = [r["rider"] for r in riders if r.get("status") == "OUTSTND" and r not in home and (r.get("start") or 99) <= 10]
+    if lost:
+        out.append("Did not finish, among the first 10 after the start: " + ", ".join(lost))
     return "\n".join(out)
 
 
@@ -572,7 +618,8 @@ def update_gp(cat, year, path):
     """The texts of one Grand Prix that are missing or out of date."""
     src = read(path) or {}
     gp = src.get("short")
-    facts_of = {s: f for s in GP_SESSIONS if (f := (f1_facts if cat == "f1" else gp_facts)(src, s))}
+    facts_for = f1_facts if cat == "f1" else offroad_facts if cat in GP_OFFROAD else gp_facts
+    facts_of = {s: f for s in GP_SESSIONS if (f := facts_for(src, s))}
     folder = os.path.join(DATA, "commentary", "gp", str(year), cat)
     target = os.path.join(folder, f"{gp}.json")
     doc = read(target) or {"season": year, "category": cat, "gp": gp, "sessions": {}}
@@ -583,7 +630,9 @@ def update_gp(cat, year, path):
             return
         name = src["race"] if cat == "f1" else ((src["globals"].get("EVENT_SBK_INFO") or {}).get(gp) or {}).get("name") or next(
             (r.get("name") for r in calendar_io.load_calendar(year).get("motogp_rounds", []) if r.get("short") == gp), gp)
-        title = f"{LABELS[cat]} {name} {year}"
+        if cat in GP_OFFROAD:
+            name = next((r["name"] for r in (calendar_io.load_calendar(year).get("series") or {}).get(cat, []) if r.get("code") == gp), gp)
+        title = f"{(LABELS | OFFROAD)[cat]} {name} {year}"
         listed = "\n\n".join(f"[{s}]\n{facts_of[s]}" for s in todo)
         out = ask(f"{title}. Facts of each session:\n{listed}\n\nFor each session write 45 to 70 words on how it went."
                   + "".join(again(s, doc["sessions"].get(s)) for s in todo),
@@ -603,9 +652,10 @@ def update_gp(cat, year, path):
 def gp_jobs(year, classes=GP_CLASSES):
     """(class, year, GP file) of a season, latest round first and the MotoGP classes together."""
     cal = calendar_io.load_calendar(year)
-    gps = [(r["short"], c) for r in reversed(cal.get("motogp_rounds", [])) for c in classes if c not in ("sbk", "f1")]
+    gps = [(r["short"], c) for r in reversed(cal.get("motogp_rounds", [])) for c in classes if c in ("motogp", "moto2", "moto3")]
     if "sbk" in classes:
         gps += [(r["code"], "sbk") for r in reversed((cal.get("series") or {}).get("sbk", [])) if r.get("code")]
+    gps += [(r["code"], c) for c in classes if c in GP_OFFROAD for r in reversed((cal.get("series") or {}).get(c, [])) if r.get("code")]
     jobs = [(c, year, p) for short, c in gps if os.path.exists(p := os.path.join(DATA, "rounds", str(year), c, f"{short}.json"))]
     folder = os.path.join(DATA, "f1", "stats", str(year))
     if "f1" in classes and os.path.isdir(folder):
@@ -616,7 +666,7 @@ def gp_jobs(year, classes=GP_CLASSES):
 def write_gp_indexes(years):
     """index.json = GPs with a text: the event page asks only for files that exist."""
     for year in years:
-        for cat in GP_CLASSES:
+        for cat in GP_CLASSES + GP_OFFROAD:
             folder = os.path.join(DATA, "commentary", "gp", str(year), cat)
             os.makedirs(folder, exist_ok=True)
             done = sorted(f[:-5] for f in os.listdir(folder) if f != "index.json" and
@@ -641,6 +691,7 @@ def main():
     past = [(c, y) for y in years for c in LABELS if y != live[c]] + [(c, live[c]) for c in OFFROAD]
     gp_years = [y for y in years if os.path.isdir(os.path.join(DATA, "rounds", str(y), "motogp"))]
     jobs = [(c, live[c]) for c in LABELS] + gp_jobs(live["motogp"]) + past + [j for y in gp_years if y != live["motogp"] for j in gp_jobs(y)]
+    jobs += [j for y in sorted({*gp_years, *(live[c] for c in GP_OFFROAD)}, reverse=True) for j in gp_jobs(y, GP_OFFROAD)]
     if len(sys.argv) > 1:
         jobs = [j for j in jobs if j[0] == sys.argv[1]]
     try:
@@ -652,7 +703,7 @@ def main():
     except Stop as e:
         print(f"AI commentary: {e} (continues at the next run)")
     finally:
-        write_gp_indexes(sorted({*gp_years, live["motogp"]}))
+        write_gp_indexes(sorted({*gp_years, live["motogp"], *(live[c] for c in GP_OFFROAD)}))
 
 
 if __name__ == "__main__":
