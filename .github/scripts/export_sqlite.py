@@ -45,7 +45,7 @@ CREATE TABLE sx_manufacturer_points (season INT, round_no INT, round TEXT, manuf
   rider_450 TEXT, points_450 INT, rider_250 TEXT, points_250 INT);
 CREATE TABLE offroad_results (season INT, series TEXT, round TEXT, format TEXT, session TEXT, position INT, number TEXT, rider TEXT,
   nationality TEXT, bike TEXT, team TEXT, laps INT, time TEXT, gap TEXT, status TEXT, best_lap_s REAL, avg_speed REAL, points INT);
-CREATE TABLE session_weather (season INT, series TEXT, gp TEXT, session TEXT, track_condition TEXT, air_c REAL, track_c REAL);
+CREATE TABLE session_weather (season INT, series TEXT, gp TEXT, session TEXT, track_condition TEXT, air_c REAL, track_c REAL, humidity_pct REAL);
 CREATE TABLE race_laps (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, lap INT, lap_time TEXT, lap_s REAL,
   s1 REAL, s2 REAL, s3 REAL, s4 REAL, top_speed REAL, gap_ahead_s REAL, slipstream INT);
 CREATE TABLE race_positions (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, lap INT, position INT, gap_s REAL);
@@ -125,6 +125,12 @@ CREATE TABLE {s}_habit_repeat (metric TEXT, year_to_year_correlation REAL, pairs
 CREATE TABLE {s}_circuit_races (gp TEXT, circuit TEXT, races INT, passing_pct REAL, not_finished_pct REAL, pace_drop_pct REAL);
 CREATE TABLE {s}_win_facts (season INT, session TEXT, races INT, from_pole INT, from_front_row INT, from_7th_or_back INT, led_lap1 INT, top3_lap1 INT);
 """
+# Forecast and real average lap of every rider, with the weather of the race: one view for all the classes
+PACE_VIEW = "CREATE VIEW forecast_pace AS " + " UNION ALL ".join(f"""
+SELECT f.season, '{s}' AS series, f.gp, f.round, f.target, f.after_session, f.rider, f.pace_s AS forecast_pace_s, f.real_pace_s,
+  ROUND(f.real_pace_s - f.pace_s, 3) AS difference_s, w.track_condition, w.air_c, w.track_c, w.humidity_pct
+FROM {s}_forecast f LEFT JOIN session_weather w ON w.season = f.season AND w.series = '{s}' AND w.gp = f.gp AND w.session = f.target
+WHERE f.pace_s IS NOT NULL AND f.real_pace_s IS NOT NULL""" for s in FORECAST_SERIES)
 
 SERIES = {"motogp": "MotoGP", "moto2": "Moto2", "moto3": "Moto3", "sbk": "WorldSBK", "f1": "F1",
           "mxgp": "MXGP", "mx2": "MX2", "sx450": "SX 450", "sx250e": "SX 250 East", "sx250w": "SX 250 West"}
@@ -194,13 +200,14 @@ def slipstream(laps, point, official):
 
 
 def weather(w):
-    """'Dry | Air: 16°C | Track: 19°C' -> ('Dry', 16, 19)."""
+    """'Dry | Air: 16°C | Track: 19°C' -> ('Dry', 16, 19, None). Humidity: WorldSBK only."""
     if not isinstance(w, str):
-        return None, None, None
+        return None, None, None, None
     cond = w.split("|")[0].strip()
     air = re.search(r"Air:\s*(-?[\d.]+)", w)
     trk = re.search(r"Track:\s*(-?[\d.]+)", w)
-    return cond, (float(air.group(1)) if air else None), (float(trk.group(1)) if trk else None)
+    hum = re.search(r"Humidity:\s*([\d.]+)", w)
+    return (cond, *(float(m.group(1)) if m else None for m in (air, trk, hum)))
 
 
 def tow_columns(tow, rider, lp):
@@ -291,6 +298,7 @@ def main():
     db.executescript(SCHEMA)
     for sid, label in FORECAST_SERIES.items():
         db.executescript(FORECAST_SCHEMA.format(s=sid, label=label))
+    db.execute(PACE_VIEW)
     ins = lambda table, rows: rows and db.executemany(  # noqa: E731
         f"INSERT INTO {table} VALUES ({','.join('?' * len(rows[0]))})", rows)
 
@@ -372,7 +380,7 @@ def main():
                                      r.get("pts")) for sess, lst in res.items() for r in lst])
             offroad_laps(ins, y, cls, gp, g)
         w = (g.get("SESSION_WEATHER_DATA") or {}).get(gp) or {}
-        ins("session_weather", [(y, cls, gp, s) + weather(v) for s, v in w.items()])
+        ins("session_weather", [(y, cls, gp, s) + weather(v) for s, v in w.items() if v])
         for key, sess in (("EVENT_LAPS_DATA", "race"), ("EVENT_SPR_LAPS_DATA", "sprint")):
             rows = []
             by_rider = (g.get(key) or {}).get(gp) or {}

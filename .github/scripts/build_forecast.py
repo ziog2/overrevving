@@ -20,6 +20,8 @@ How it works (everything is learnt from the earlier GPs only, so past forecasts 
   Wet sessions never count: session called wet, or 10% or more of the laps on wet or intermediate tyres,
   or lap times more than 3.5% slower than the quickest session.
   Wet races are neither used to learn nor counted in the errors.
+  Temperatures are written next to the forecast (weather) but not used: race track minus practice track against
+  the error of the pace, 233 races 2025-26: correlation 0.0-0.1, WorldSBK 0.2 (Dec 2026).
 
 Moto2, Moto3 and WorldSBK have the same method without tyres, which their official data does not include.
 What changes from one to the other is in SERIES. Average error after qualifying on the 2025-26 races, next to
@@ -166,6 +168,11 @@ class Event:
         for s in [s for s, v in quickest.items() if v > best * SLOW]:
             self.laps.pop(s, None)
             self.wet.add(s)
+        self.weather = {}                        # session held -> air and track temperature, wet or dry
+        for s, text in weather.items():
+            temps = [re.search(name + r":\s*(-?\d+)", str(text)) for name in ("Air", "Track")]
+            if all(temps) and self.results.get(s) and s not in self.cancelled:
+                self.weather[s] = {"air": int(temps[0].group(1)), "track": int(temps[1].group(1))} | ({"wet": True} if s in self.wet else {})
         self.long_laps = {s: self.read_long_runs(g, s) for s in PRACTICE if s in self.laps}
         self.stats = {}
         for s in series.races:
@@ -711,7 +718,9 @@ def run(series, events):
         order = series.session_order(e.year)
         e.dry_sessions = {s for s in order if e.done(s) and e.dry(s)}
         doc = {"season": e.year, "gp": e.short, "round": e.round,
-               "wet": [s for s in order if e.done(s) and s not in e.dry_sessions], "targets": {}}
+               "wet": [s for s in order if e.done(s) and s not in e.dry_sessions],
+               "weather": {s: e.weather[k] for s, k in ((s, "q2" if s == "q" else s) for s in (*order, *series.races)) if k in e.weather},
+               "targets": {}}
         for s, tg in targets.items():
             stages = []
             for stage in series.stages(e.year, s):

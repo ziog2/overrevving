@@ -11,6 +11,7 @@ Sources (both free, no key):
                             (files/results/<year>/<ROUND>/SBK/<session>/LAP/
                             ChronologicalAnalysis.pdf or Analysis.pdf, session =
                             L1A, L2A, L3A, Q1A, W1A, 001, 002, 003)
+                            CLA/Results.pdf = weather of the session
 
     python3 .github/scripts/update_sbk_events.py            season in progress
     python3 .github/scripts/update_sbk_events.py 2025 2024  past seasons
@@ -311,6 +312,36 @@ def session_results(year, code, sid, key, laps_total):
     return rows
 
 
+def add_weather(year, code, g):
+    """Weather of the sessions held, from the AIR and TRACK boxes of their results PDF, written like MotoGP
+    ("Dry | Air: 23°C | Track: 40°C") plus the humidity. Empty text = the PDF has none: not asked again."""
+    weather, changed = g["SESSION_WEATHER_DATA"].setdefault(code, {}), False
+    for key, info in g["SESSION_INFO_DATA"][code].items():
+        if key in weather or not info.get("sid") or not g["STATIC_EVENT_DATA"][code].get(key):
+            continue
+        try:
+            pdf = pypdf.PdfReader(io.BytesIO(get_bytes(f"{PDF_BASE}/{year}/{code}/SBK/{info['sid']}/CLA/Results.pdf")))
+            text = "\n".join(page.extract_text() for page in pdf.pages)
+        except Exception as e:  # noqa: BLE001
+            print(f"SBK {year} {code} {key}: meteo non letto ({e})")
+            continue
+        # The cells come in a different order in races and practice, but air before track; now and then all backwards
+        box = re.search(r"AIR\s+Humidity:.{0,160}", text, re.S)
+        back = None if box else re.search(r".{0,80}Humidity:\s*AIR", text, re.S)
+        box = (box or back).group(0) if box or back else ""
+        temps = re.findall(r"(-?\d+)\s*°C", box)[::-1 if back else 1]
+        humidity = re.findall(r"(\d+)\s*%", box)[::-1 if back else 1]
+        state = re.search(r"\b(Dry|Wet|Damp|Mixed)\b", box, re.I)
+        if len(temps) < 2 or not state:
+            if info.get("status") == "FINISHED":
+                weather[key] = ""
+                changed = True
+            continue
+        weather[key] = f"{state.group(1).capitalize()} | Air: {temps[0]}°C | Track: {temps[1]}°C" + (f" | Humidity: {humidity[0]}%" if humidity else "")
+        changed = True
+    return changed
+
+
 def pick_sessions(sessions):
     """SBK sessions of the round by key; a race stopped and restarted has two
     sessions with the same short name ("003", restart "103"): the restart counts."""
@@ -404,6 +435,7 @@ def build_round(year, rnd, old):
             pass  # results only
         done.add(key)
         print(f"SBK {year} {code} {key}: {len(results)} piloti, {sum(len(r['laps']) for r in parsed)} giri")
+    changed = add_weather(year, code, g) or changed
     all_keys = [k for _, k in SESSIONS if k in sessions]
     complete = a.get("status") == "FINISHED" and bool(all_keys) and all(k in done for k in all_keys)
     return {"year": year, "cls": "sbk", "short": code, "version": SBK_EVENTS_VERSION, "roundStatus": a.get("status"),
@@ -498,6 +530,18 @@ def repair_stored():
                 f.write(new)
 
 
+def fill_weather():
+    """--weather: weather of the rounds stored without it (every season); nothing else is downloaded."""
+    for path in sorted(glob.glob(os.path.join(ROOT_DIR, "*", "sbk", "*.json"))):
+        if os.path.basename(path) == "index.json":
+            continue
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+        if add_weather(doc["year"], doc["short"], doc["globals"]):
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+
+
 def rome_now():
     return datetime.now(timezone.utc).astimezone(ZoneInfo("Europe/Rome")).strftime("%d/%m/%Y %H:%M")
 
@@ -554,6 +598,10 @@ def update_year(year):
 
 
 def main():
+    if "--weather" in sys.argv:
+        fill_weather()
+        round_stats()
+        return
     if "--repair" in sys.argv:
         repair_stored()
         round_stats()
