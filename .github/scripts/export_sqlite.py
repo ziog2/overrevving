@@ -56,7 +56,9 @@ CREATE TABLE practice_laps (season INT, series TEXT, gp TEXT, session TEXT, ride
 CREATE TABLE race_rider_stats (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, number TEXT, team TEXT,
   manufacturer TEXT, position INT, status TEXT, laps INT, points REAL, grid INT, positions_gained INT, lap1_position INT,
   lap1_gain INT, best_lap_s REAL, best_lap_no INT, top_speed REAL, top_speed_lap INT, avg_pace_s REAL, pace_std_s REAL,
-  clean_laps INT, ideal_lap_s REAL, best_s1 REAL, best_s2 REAL, best_s3 REAL, best_s4 REAL);
+  clean_laps INT, ideal_lap_s REAL, best_s1 REAL, best_s2 REAL, best_s3 REAL, best_s4 REAL,
+  -- MXGP, MX2 and Supercross only: place at the first crossing of the line, places won from there, laps led
+  start_position INT, comeback_places INT, laps_led INT, best_running_position INT);
 CREATE TABLE race_manufacturer_stats (season INT, series TEXT, gp TEXT, session TEXT, manufacturer TEXT, riders INT,
   finishers INT, best_position INT, points REAL, avg_pace_s REAL, best_lap_s REAL, top_speed REAL);
 CREATE TABLE race_teammate_stats (season INT, series TEXT, gp TEXT, session TEXT, team TEXT, manufacturer TEXT,
@@ -64,13 +66,22 @@ CREATE TABLE race_teammate_stats (season INT, series TEXT, gp TEXT, session TEXT
   pace_delta_s REAL, best_lap_delta_s REAL);
 CREATE TABLE race_session_stats (season INT, series TEXT, gp TEXT, session TEXT, winner TEXT, laps INT, margin_s REAL,
   fastest_lap_rider TEXT, fastest_lap_s REAL, fastest_lap_no INT, top_speed_rider TEXT, top_speed REAL,
-  most_gained_rider TEXT, most_gained INT, starters INT, finishers INT);
+  most_gained_rider TEXT, most_gained INT, starters INT, finishers INT,
+  holeshot_rider TEXT, holeshot_official INT, most_laps_led_rider TEXT, most_laps_led INT, comeback_rider TEXT, comeback_places INT);
+-- MXGP and MX2: points of the weekend. Grand Prix = Race 1 + Race 2, the Qualifying Race counts for the championship only
+CREATE TABLE mx_gp_classification (season INT, series TEXT, gp TEXT, position INT, rider TEXT, manufacturer TEXT,
+  race1_points INT, race2_points INT, gp_points INT, qualifying_race_points INT);
+-- Supercross: every timing split of every lap (6 to 9 by track; s1-s4 of race_laps and practice_laps group them in 4 parts)
+CREATE TABLE sx_lap_splits (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, run INT, lap INT, split1 REAL, split2 REAL,
+  split3 REAL, split4 REAL, split5 REAL, split6 REAL, split7 REAL, split8 REAL, split9 REAL);
+CREATE TABLE sx_best_splits (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, split1 REAL, split2 REAL,
+  split3 REAL, split4 REAL, split5 REAL, split6 REAL, split7 REAL, split8 REAL, split9 REAL);
 CREATE TABLE practice_rider_stats (season INT, series TEXT, gp TEXT, session TEXT, rider TEXT, laps INT,
   best_lap_s REAL, ideal_lap_s REAL, best5_avg_s REAL, best_s1 REAL, best_s2 REAL, best_s3 REAL, best_s4 REAL,
-  max_speed REAL, min_speed REAL, top5_avg_speed REAL);
+  max_speed REAL, min_speed REAL, top5_avg_speed REAL, best3_avg_s REAL);
 CREATE TABLE practice_session_stats (season INT, series TEXT, gp TEXT, session TEXT, fastest_rider TEXT, fastest_lap_s REAL,
   margin_s REAL, second_rider TEXT, ideal_lap_rider TEXT, ideal_lap_s REAL, top_speed_rider TEXT, top_speed REAL,
-  most_laps_rider TEXT, most_laps INT, riders_within_1s INT, riders INT);
+  most_laps_rider TEXT, most_laps INT, riders_within_1s INT, riders INT, best3_rider TEXT, best3_avg_s REAL);
 CREATE TABLE season_rider_stats (season INT, series TEXT, rider TEXT, race_wins INT, race_podiums INT, sprint_wins INT,
   poles INT, races_without_points INT, sprints_without_points INT, avg_positions_gained REAL, races_with_grid INT);
 CREATE TABLE season_teammate_stats (season INT, series TEXT, team TEXT, rider_a TEXT, rider_b TEXT, quali_a INT, quali_b INT,
@@ -197,6 +208,68 @@ def name_key(name):
     return " ".join("".join(c for c in text if not unicodedata.combining(c)).lower().split())
 
 
+def four_sectors(splits, names=None):
+    """The best sectors of a rider in the columns s1-s4. Motocross with two sectors measured as one ("T1-2"): both empty.
+    Supercross has more splits than columns: they are in sx_best_splits."""
+    if not splits or (len(splits) > 4 and not names):
+        return [None] * 4
+    out = dict(zip(names or ("T1", "T2", "T3", "T4"), splits))
+    return [out.get(f"T{i}") for i in (1, 2, 3, 4)]
+
+
+def lap_text(sec):
+    m, ms = divmod(round(sec * 1000), 60000)
+    return f"{m}'{ms // 1000:02d}.{ms % 1000:03d}"
+
+
+def offroad_laps(ins, y, cls, gp, g):
+    """Laps of MXGP, MX2 and Supercross (update_offroad_events.py): races, practice and qualifying."""
+    stats = (g.get("EVENT_STATS_DATA") or {}).get(gp) or {}
+    practice = (g.get("EVENT_PRACTICE_STATS_DATA") or {}).get(gp) or {}
+    race_laps, positions, practice_laps, splits, best = [], [], [], [], []
+    for sess, t in ((g.get("EVENT_TIMING_DATA") or {}).get(gp) or {}).items():
+        names, cuts, count = t.get("names"), t.get("cuts"), t.get("splits")
+
+        def sectors(values):
+            if not cuts:
+                return four_sectors(values, names)
+            edges = [0, *cuts, count]
+            parts = [values[a:b] for a, b in zip(edges, edges[1:])]
+            return [round(sum(p), 3) if p and all(v is not None for v in p) else None for p in parts]
+
+        def add_splits(rider, run, lap, values):
+            if cls.startswith("sx") and any(v is not None for v in values):
+                splits.append((y, cls, gp, sess, rider, run, lap, *(list(values) + [None] * 9)[:9]))
+
+        for rider, d in t["riders"].items():
+            for i, (sec, pos, gap, *values) in enumerate(d.get("laps") or [], 1):
+                if sec:
+                    race_laps.append((y, cls, gp, sess, rider, i, lap_text(sec), sec, *sectors(values), None, None, None))
+                if pos:
+                    positions.append((y, cls, gp, sess, rider, i, pos, gap))
+                add_splits(rider, None, i, values)
+            lap = 0
+            for run, laps in enumerate(d.get("runs") or [], 1):
+                for sec, *values in laps:
+                    lap += 1
+                    practice_laps.append((y, cls, gp, sess, rider, run, None, None, lap, lap_text(sec) if sec else None, sec, *sectors(values), 0, None))
+                    add_splits(rider, run, lap, values)
+    if cls.startswith("sx"):
+        for sess, st in (*stats.items(), *practice.items()):
+            best += [(y, cls, gp, sess, r["rider"], *(r["sectors"] + [None] * 9)[:9]) for r in st.get("riders") or [] if r.get("sectors")]
+    ins("race_laps", race_laps)
+    ins("race_positions", positions)
+    ins("practice_laps", practice_laps)
+    ins("sx_lap_splits", splits)
+    ins("sx_best_splits", best)
+    for sess, st in practice.items():
+        ins("practice_rider_stats", [(y, cls, gp, sess, r["rider"], r.get("laps"), r.get("bestLap"), r.get("ideal"), None,
+                                      *four_sectors(r.get("sectors"), st.get("splitNames")), None, None, None, r.get("best3"))
+                                     for r in st.get("riders") or []])
+    ins("mx_gp_classification", [(y, cls, gp, r.get("pos"), r["rider"], r.get("bike"), r.get("race1"), r.get("race2"), r.get("pts"), r.get("qr"))
+                                 for r in (g.get("EVENT_GP_POINTS_DATA") or {}).get(gp) or []])
+
+
 def num(v):
     try:
         return int(v)
@@ -290,6 +363,7 @@ def main():
             ins("offroad_results", [(y, cls, gp, doc.get("format"), sess, r.get("pos"), r.get("number"), r.get("rider"), r.get("nat"), r.get("bike"),
                                      r.get("team"), r.get("laps"), r.get("time"), r.get("gap"), r.get("status"), r.get("best_lap_s"), r.get("avg_speed"),
                                      r.get("pts")) for sess, lst in res.items() for r in lst])
+            offroad_laps(ins, y, cls, gp, g)
         w = (g.get("SESSION_WEATHER_DATA") or {}).get(gp) or {}
         ins("session_weather", [(y, cls, gp, s) + weather(v) for s, v in w.items()])
         for key, sess in (("EVENT_LAPS_DATA", "race"), ("EVENT_SPR_LAPS_DATA", "sprint")):
@@ -359,7 +433,7 @@ def main():
                               if isinstance(lp.get("speed"), (int, float)) and lp.get("speed") > 0), reverse=True)
                 spd = [x for x in spd if x >= spd[0] * 0.85] if spd else spd  # slow laps out, as on the page
                 sp = (spd[0], spd[-1], round(sum(spd[:5]) / len(spd[:5]), 1)) if spd else (None, None, None)
-                rows.append((y, cls, gp, sess.lower(), rider, len(laps), round(times[0], 3), ideal, b5) + tuple(best_sec) + sp)
+                rows.append((y, cls, gp, sess.lower(), rider, len(laps), round(times[0], 3), ideal, b5) + tuple(best_sec) + sp + (None,))
             ins("practice_rider_stats", rows)
         rows = []
         for sess, st in practice.items():
@@ -367,7 +441,7 @@ def main():
             fast, idl, top, most = (k.get(x) or {} for x in ("fastest", "ideal", "topSpeed", "mostLaps"))
             rows.append((y, cls, gp, sess, fast.get("rider"), fast.get("sec"), k.get("margin"), k.get("second"), idl.get("rider"),
                          idl.get("sec"), top.get("rider"), top.get("kmh"), most.get("rider"), most.get("laps"),
-                         k.get("within1s"), k.get("riders")))
+                         k.get("within1s"), k.get("riders"), (k.get("best3") or {}).get("rider"), (k.get("best3") or {}).get("sec")))
         ins("practice_session_stats", rows)
         # Race / sprint statistics computed by build_round_files.js (the same numbers the event page shows)
         for sess, st in ((g.get("EVENT_STATS_DATA") or {}).get(gp) or {}).items():
@@ -375,12 +449,16 @@ def main():
             fl, ts, mg = k.get("fastestLap") or {}, k.get("topSpeed") or {}, k.get("mostGained") or {}
             ins("race_session_stats", [(y, cls, gp, sess, k.get("winner"), k.get("laps"), k.get("margin"), fl.get("rider"),
                                         fl.get("sec"), fl.get("lap"), ts.get("rider"), ts.get("kmh"), mg.get("rider"),
-                                        mg.get("gained"), k.get("starters"), k.get("finishers"))])
+                                        mg.get("gained"), k.get("starters"), k.get("finishers"), k.get("holeshot"),
+                                        int(bool(k.get("officialHoleshot"))) if k.get("holeshot") else None,
+                                        *((k.get("mostLed") or {}).get(x) for x in ("rider", "laps")),
+                                        *((k.get("comeback") or {}).get(x) for x in ("rider", "places")))])
             ins("race_rider_stats", [(y, cls, gp, sess, r.get("rider"), r.get("number"), r.get("team"), r.get("manufacturer"),
                                       r.get("pos"), r.get("status"), r.get("laps"), r.get("pts"), r.get("grid"), r.get("gained"),
                                       r.get("lap1Pos"), r.get("lap1Gain"), r.get("bestLap"), r.get("bestLapNo"), r.get("topSpeed"),
                                       r.get("topSpeedLap"), r.get("avgPace"), r.get("paceStd"), r.get("cleanLaps"),
-                                      r.get("ideal"), *(r.get("sectors") or [None] * 4))
+                                      r.get("ideal"), *four_sectors(r.get("sectors"), st.get("splitNames")),
+                                      r.get("start"), r.get("comeback"), r.get("lapsLed"), r.get("bestPos"))
                                      for r in st.get("riders") or []])
             ins("race_manufacturer_stats", [(y, cls, gp, sess, m.get("manufacturer"), m.get("riders"), m.get("finishers"),
                                              m.get("bestPos"), m.get("points"), m.get("avgPace"), m.get("bestLap"), m.get("topSpeed"))

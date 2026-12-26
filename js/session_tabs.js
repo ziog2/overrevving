@@ -23,6 +23,9 @@
     { id: 'race', label: 'Race', cards: ['race', 'gp'], sections: ['rac-progression-section', 'sector-section'], race: true }
   ];
 
+  // event_mx.html has its own list (js/event_mx.js)
+  if (window.EVENT_SESSION_TABS) GROUPS = window.EVENT_SESSION_TABS;
+
   // On a computer the classification stands beside the first charts of its section
   var wide = window.matchMedia('(min-width: 1200px)');
   function place(panel) {

@@ -1,7 +1,7 @@
 // Event pages of MotoGP, Moto2, Moto3 and WorldSBK: everything they have in common.
 // Favourites, formats, result tables, page header, analysis sections, drawing of the races.
-// What differs: EVENT_CLASS in each page, js/event_gp.js (MotoGP, Moto2, Moto3) and js/event_sbk.js
-// (WorldSBK), which give RACE_SESSIONS, RACE_RESULTS and raceLaps() and build the page.
+// What differs: EVENT_CLASS in each page, js/event_gp.js (MotoGP, Moto2, Moto3), js/event_sbk.js
+// (WorldSBK) and js/event_mx.js (MXGP, MX2, Supercross), which give RACE_SESSIONS, RACE_RESULTS and raceLaps() and build the page.
 // Charts: js/fp1_analysis.js (practice, top speed), js/race_charts.js, js/race_laptimes.js.
 // Key numbers, pickers and PDFs: js/event_stats.js. Style: css/event.css.
 
@@ -491,5 +491,5 @@ function setPageTitle({ year, round, name, circuit, location, country, date, con
   });
 }
 
-// The practice charts are drawn by hand on the canvas: redraw them at the new size
-window.addEventListener('resize', () => { if (window.CURRENT_EVENT_SHORT) renderAllPracticeAnalysisSections(window.CURRENT_EVENT_SHORT); });
+// The practice charts are drawn by hand on the canvas: redraw them at the new size (event_mx.html uses Chart.js, which does it by itself)
+window.addEventListener('resize', () => { if (window.CURRENT_EVENT_SHORT && !EVENT_CLASS.chartsResize) renderAllPracticeAnalysisSections(window.CURRENT_EVENT_SHORT); });

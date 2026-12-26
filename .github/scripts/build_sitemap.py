@@ -5,6 +5,7 @@ sitemap.xml for search engines, rebuilt from the data already in the repository 
 Lists the main pages and every event page that really has data:
   MotoGP/Moto2/Moto3  event*.html?year=<y>&round=<Rnn>   when data/rounds/<y>/<class>/<SHORT>.json exists
   WorldSBK            event_sbk.html?year=<y>&round=<code> rounds of data/rounds/<y>/sbk with results
+  MXGP, MX2, SX       event_mx.html?cat=<class>&year=<y>&round=<code>   same rule
   MotoGP tests        test_event.html?year=<y>&test=<Tnn> tests of the current season already started
   Formula 1           f1_event.html?year=<y>&round=<n>     rounds of data/f1/<y>_season.json with data
 Also: standings of past seasons and the static results pages (results/).
@@ -73,6 +74,11 @@ def build():
             rf = load(f"data/rounds/{year}/sbk/{r.get('code')}.json") if r.get("code") else None
             if rf and any((rf.get("globals", {}).get("STATIC_EVENT_DATA", {}).get(r["code"]) or {}).values()):
                 urls.append((f"event_sbk.html?year={year}&round={r['code']}", day(r.get("date"))))
+        for cls in OFFROAD:
+            for r in cal.get("series", {}).get(cls, []):
+                rf = load(f"data/rounds/{year}/{cls}/{r.get('code')}.json") if r.get("code") else None
+                if rf and any((rf.get("globals", {}).get("STATIC_EVENT_DATA", {}).get(r["code"]) or {}).values()):
+                    urls.append((f"event_mx.html?cat={cls}&year={year}&round={r['code']}", day(r.get("date"))))
         if year == SEASON_YEAR:
             for t in cal.get("motogp_tests", []):
                 if day(t.get("date")):

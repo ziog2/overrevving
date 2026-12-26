@@ -834,6 +834,26 @@ main { max-width: 3650px;
 .race1-header, .race2-header { background: #c0392b; color: #fff; }
 .spr-header { background: #d35400; color: #fff; }
 
+/* MXGP, MX2 and Supercross (event_mx.html) */
+.fp-header { background: #8e44ad; color: #fff; }
+.tp-header, .q-header { background: #0984e3; color: #fff; }
+.qr-header, .heat1-header, .heat2-header { background: #e67e22; color: #fff; }
+.lcq-header { background: #d35400; color: #fff; }
+.main1-header, .main2-header, .main3-header { background: #c0392b; color: #fff; }
+.practice-mx > .ideal-card { grid-column: 1 / -1 !important; }
+.pdf-bar:empty { display: none; }
+/* Race 2 of motocross has two classifications in the left column: every block of the race beside them */
+@media (min-width: 1200px) {
+  #race2-progression-section.st-wide.st-tall { grid-template-rows: auto auto auto auto 1fr !important; }
+  #race2-progression-section.st-tall > .st-cards { grid-row: 1 / span 5; }
+  #race2-progression-section.st-tall > .ins-man-block { grid-column: 2; grid-row: 5; }
+}
+.hole-tag { margin-left: 6px; padding: 1px 5px; border-radius: 4px; background: var(--class-accent-soft); color: var(--class-accent-text); font-size: 9.5px; font-weight: 700; text-transform: uppercase; }
+.lead-strip { display: flex; gap: 2px; margin-bottom: 12px; }
+.lead-strip span { flex: 1 1 0; min-width: 0; height: 26px; border-radius: 3px; background: var(--c); color: #111114; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.lead-dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin-right: 8px; vertical-align: -1px; }
+.lead-strip .dashed, .lead-dot.dashed { background: repeating-linear-gradient(135deg, var(--c) 0 5px, color-mix(in srgb, var(--c) 55%, #18181c) 5px 9px); }
+
 /* ---------- Forecast tab (js/event_forecast.js) ---------- */
 .st-cards:has([data-session="forecast"]) { grid-template-columns: minmax(0, 1fr); }
 .fc-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 14px; align-items: start; }
@@ -874,3 +894,5 @@ main { max-width: 3650px;
   .fc-table thead th:nth-child(2) { width: 20px; }
   .fc-real .tyres { display: none; }
 }
+/* Supercross heats: next race of the rider in place of the points */
+[id^="heat"] td.pts-scored { font-size: 11px; font-weight: 600; padding-left: 4px; }

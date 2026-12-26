@@ -80,6 +80,12 @@ jobs:
         run: |
           python3 .github/scripts/update_offroad.py
 
+      - name: Pagine evento MXGP, MX2 e Supercross (giri, settori e numeri di ogni sessione)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          python3 .github/scripts/update_offroad_events.py
+
       - name: Pagine evento WorldSBK (tutte le sessioni, giri, settori e velocita' dai PDF ufficiali)
         continue-on-error: true
         run: |

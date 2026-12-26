@@ -1,5 +1,5 @@
 // Numbers of a Grand Prix on the MotoGP / Moto2 / Moto3 / WorldSBK event pages.
-// The races of the page are in its RACE_SESSIONS (js/event_gp.js, js/event_sbk.js).
+// The races of the page are in its RACE_SESSIONS (js/event_gp.js, js/event_sbk.js, js/event_mx.js).
 // They are computed by .github/scripts/build_round_files.js and stored in each GP file
 // (the same values go to the database), so this file only draws them:
 //   EVENT_STATS_DATA           Sprint / Race
@@ -21,6 +21,7 @@
   function lap(sec) {
     if (sec == null) return '–';
     var m = Math.floor(sec / 60), s = (sec - m * 60).toFixed(3);
+    if (!m) return s;   // Supercross laps under a minute
     return m + "'" + (s.length < 6 ? '0' : '') + s;
   }
   function delta(v) { return v == null ? '–' : (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(3); }
@@ -34,7 +35,11 @@
     if (k.winner) items.push(['Winner', short(k.winner), k.margin != null ? 'by ' + k.margin.toFixed(3) + 's' : '']);
     if (k.fastestLap) items.push(['Fastest lap', lap(k.fastestLap.sec), short(k.fastestLap.rider) + ' · lap ' + k.fastestLap.lap]);
     if (k.topSpeed) items.push(['Top speed', k.topSpeed.kmh.toFixed(1) + ' km/h', short(k.topSpeed.rider) + ' · lap ' + k.topSpeed.lap]);
-    if (k.mostGained) items.push(['Most places gained', '+' + k.mostGained.gained, short(k.mostGained.rider) + ' · P' + k.mostGained.grid + ' → P' + k.mostGained.pos]);
+    if (k.mostGained) items.push(['Most places gained', '+' + k.mostGained.gained, short(k.mostGained.rider) + ' · ' + (EVENT_CLASS.gridWord ? 'gate ' : 'P') + k.mostGained.grid + ' → P' + k.mostGained.pos]);
+    // Motocross and Supercross (js/event_mx.js)
+    if (k.holeshot) items.push([k.officialHoleshot ? 'Holeshot' : 'First at the line', short(k.holeshot), k.officialHoleshot ? 'first out of turn 1' : 'first crossing']);
+    if (k.mostLed) items.push(['Most laps led', k.mostLed.laps, short(k.mostLed.rider)]);
+    if (k.comeback) items.push(['Best comeback', '+' + k.comeback.places, short(k.comeback.rider) + ' · P' + k.comeback.from + ' → P' + k.comeback.pos]);
     if (k.laps) items.push(['Laps', k.laps, k.finishers + ' of ' + k.starters + ' finished']);
     weatherItem(items, k.weather);
     return items;
@@ -50,14 +55,15 @@
     var ms = st.manufacturers || [];
     if (ms.length < 2) return '';
     var bestPace = Math.min.apply(null, ms.map(function (m) { return m.avgPace || Infinity; }));
+    var speed = ms.some(function (m) { return m.topSpeed; });   // not measured in motocross and Supercross
     return '<div class="ins-scroll"><table class="data-table ins-table"><thead><tr><th>Manufacturer</th><th class="c">Riders</th><th class="c">Best</th>' +
-      '<th class="r">Pts</th><th class="r" title="Average of the riders\' clean-lap pace (riders with at least half the race distance)">Avg pace</th><th class="r">Gap</th><th class="r">Best lap</th><th class="r">Top km/h</th></tr></thead><tbody>' +
+      '<th class="r">Pts</th><th class="r" title="Average of the riders\' clean-lap pace (riders with at least half the race distance)">Avg pace</th><th class="r">Gap</th><th class="r">Best lap</th>' + (speed ? '<th class="r">Top km/h</th>' : '') + '</tr></thead><tbody>' +
       ms.map(function (m) {
         return '<tr><td><b>' + esc(m.manufacturer) + '</b></td><td class="c">' + m.finishers + '/' + m.riders + '</td>' +
           '<td class="c">' + (m.bestPos != null ? 'P' + m.bestPos : '–') + '</td><td class="r">' + m.points + '</td>' +
           '<td class="r' + (m.avgPace === bestPace ? ' best' : '') + '">' + lap(m.avgPace) + '</td>' +
           '<td class="r">' + (m.avgPace != null && isFinite(bestPace) ? (m.avgPace === bestPace ? '–' : delta(m.avgPace - bestPace)) : '–') + '</td>' +
-          '<td class="r">' + lap(m.bestLap) + '</td><td class="r">' + (m.topSpeed ? m.topSpeed.toFixed(1) : '–') + '</td></tr>';
+          '<td class="r">' + lap(m.bestLap) + '</td>' + (speed ? '<td class="r">' + (m.topSpeed ? m.topSpeed.toFixed(1) : '–') + '</td>' : '') + '</tr>';
       }).join('') + '</tbody></table></div>';
   }
 
@@ -84,6 +90,7 @@
     if (k.margin != null) items.push(['Margin', k.margin.toFixed(3) + 's', 'over ' + short(k.second)]);
     if (k.ideal) items.push(['Best ideal lap', lap(k.ideal.sec), short(k.ideal.rider)]);
     if (k.topSpeed) items.push(['Top speed', k.topSpeed.kmh.toFixed(1) + ' km/h', short(k.topSpeed.rider)]);
+    if (k.best3) items.push(['Best 3-lap average', lap(k.best3.sec), short(k.best3.rider)]);
     if (k.mostLaps) items.push(['Most laps', k.mostLaps.laps, short(k.mostLaps.rider)]);
     if (k.within1s != null) items.push(['Within 1 second', k.within1s, 'of ' + k.riders + ' riders']);
     weatherItem(items, k.weather);
@@ -116,15 +123,15 @@
     if (race) {
       var st = raceStats(gpShort, race);
       if (st) items = raceItems(st.kpi || {});
-    } else if (tab === 'q') items = qualifyingItems(practice);
+    } else if (tab === 'q' && !practice.q) items = qualifyingItems(practice);
     else if (practice[tab]) {
       var k = practice[tab].kpi, grid = { spq: 'Sprint pole', sp: 'Superpole' }[tab];
       items = grid ? gridItems(practice[tab], grid) : practiceItems(k);
       if (tab === 'sp') items = items.concat(practiceItems(k).slice(2));
       if (tab === 'spq') weatherItem(items, k.weather);
     }
-    host.innerHTML = !items.length ? '' : '<div class="ins-kpi-bar" id="insights-section"><div class="ins-kpi-head"><span class="ins-kpi-title">&#x1F3C1; ' +
-      (race ? RACE_SESSIONS[race].name : TAB_NAMES[tab]) + ' &middot; key numbers</span></div>' + kpiHtml(items) + '</div>';
+    host.innerHTML = items.length < 2 ? '' : '<div class="ins-kpi-bar" id="insights-section"><div class="ins-kpi-head"><span class="ins-kpi-title">&#x1F3C1; ' +
+      (race ? RACE_SESSIONS[race].name : (window.EVENT_TAB_NAMES || TAB_NAMES)[tab]) + ' &middot; key numbers</span></div>' + kpiHtml(items) + '</div>';
   }
 
   // ---- Official PDFs of the open tab ----
@@ -175,6 +182,7 @@
     var t = seconds(r.time), t0 = seconds(first.time), gap = '–';
     if (isDNF) gap = laps(r) ? laps(r) + (laps(r) === 1 ? ' lap' : ' laps') : '–';
     else if (r === first && t != null) gap = String(r.time);
+    else if (t == null && r.gapText) gap = r.gapText;   // Supercross 2024: only the gaps are published
     else if (laps(first) && laps(r) && laps(r) < laps(first)) gap = '+' + (laps(first) - laps(r)) + (laps(first) - laps(r) === 1 ? ' lap' : ' laps');
     else if (t != null && t0 != null && t >= t0) gap = '+' + (t - t0).toFixed(3);
     return '<td class="gap-cell' + (isDNF ? ' muted' : '') + '"' + (isDNF && laps(r) ? ' title="Laps completed"' : '') + '>' + gap + '</td>' +
@@ -207,7 +215,9 @@
     Object.keys(RACE_SESSIONS).forEach(function (k) { renderRaceSession(k); });
   };
   function renderPicker(gpShort, sessionKey) {
-    var section = document.getElementById(RACE_SESSIONS[sessionKey].p + '-progression-section');
+    window.renderRiderPicker(document.getElementById(RACE_SESSIONS[sessionKey].p + '-progression-section'), gpShort, RACE_SESSIONS[sessionKey].key);
+  }
+  window.renderRiderPicker = function (section, gpShort, staticKey) {
     var head = section && section.querySelector('.sector-header');
     if (!head) return;
     var box = head.querySelector('.race-pick');
@@ -216,13 +226,13 @@
       box.className = 'fp1-toggle-group race-pick';
       head.insertBefore(box, head.querySelector('.win-btn'));
     }
-    var names = (globalOf('STATIC_EVENT_DATA', gpShort)[RACE_SESSIONS[sessionKey].key] || []).map(function (r) { return r.rider; });
+    var names = (globalOf('STATIC_EVENT_DATA', gpShort)[staticKey] || []).map(function (r) { return r.rider; });
     var mode = window.racePickMode(names), favs = names.some(function (n) { return isRiderFavorite(n); });
     box.innerHTML = [['favs', 'Favorites (&#x2605;)'], ['top5', 'Top 5']].map(function (m) {
       return '<button type="button" class="fp1-toggle-btn' + (m[0] === mode ? ' active' : '') + '" onclick="setRacePick(\'' + m[0] + '\')"' +
         (m[0] === 'favs' && !favs ? ' disabled title="Tap ★ next to a name to pick your riders"' : '') + '>' + m[1] + '</button>';
     }).join('');
-  }
+  };
 
   // +/- column of the Sprint / Race result tables: places gained or lost from the grid.
   function normName(n) { return String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
@@ -241,7 +251,7 @@
     var p = Number(posNum);
     if (isDNF || !g || !(p > 0)) return '<td class="gain-cell"></td>';
     var d = g - p;
-    var title = ' title="Grid P' + g + '"';
+    var title = ' title="' + (EVENT_CLASS.gridWord || 'Grid') + ' P' + g + '"';
     if (d > 0) return '<td class="gain-cell ins-up"' + title + '>▲' + d + '</td>';
     if (d < 0) return '<td class="gain-cell ins-down"' + title + '>▼' + (-d) + '</td>';
     return '<td class="gain-cell muted"' + title + '>=</td>';
@@ -265,15 +275,16 @@
   };
 
   // ---- Ideal lap: every rider's best sectors, their sum and the best lap ----
-  function idealHtml(riders, badge) {
+  function idealHtml(riders, badge, names) {
     var rows = (riders || []).filter(function (r) { return r.ideal; }).sort(function (a, b) { return a.ideal - b.ideal; });
     if (!rows.length) return '';
     var low = function (f) { return Math.min.apply(null, rows.map(f).filter(function (v) { return v > 0; })); };
-    var best = [0, 1, 2, 3].map(function (k) { return low(function (r) { return r.sectors[k]; }); });
+    var parts = rows[0].sectors.map(function (_, k) { return k; });   // 4, or the 6-9 splits of a Supercross track
+    var best = parts.map(function (k) { return low(function (r) { return r.sectors[k]; }); });
     var bestLap = low(function (r) { return r.bestLap; });
     return '<div class="sector-card-title"><span>Best Sectors &amp; Ideal Lap</span><span class="sector-card-badge" title="' + esc(badge) + '">Purple = best</span></div>' +
-      '<div class="ideal-scroll"><table class="data-table ins-table ideal-table"><thead><tr><th>Rider</th><th class="r" title="Sum of the rider\'s four best sectors">Ideal</th><th class="r">Best lap</th>' +
-      '<th class="r">T1</th><th class="r">T2</th><th class="r">T3</th><th class="r">T4</th></tr></thead><tbody>' +
+      '<div class="ideal-scroll"><table class="data-table ins-table ideal-table"><thead><tr><th>Rider</th><th class="r" title="Sum of the rider\'s best sectors">Ideal</th><th class="r">Best lap</th>' +
+      parts.map(function (k) { return '<th class="r">' + (names ? names[k] : 'T' + (k + 1)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function (r, i) {
         return '<tr' + (isRiderFavorite(r.rider) ? ' class="fav-row"' : '') + '><td title="' + esc(r.rider) + '">' + esc(short(r.rider)) + '</td>' +
           '<td class="r' + (i ? '' : ' best') + '"><b>' + lap(r.ideal) + '</b></td><td class="r' + (r.bestLap === bestLap ? ' best' : '') + '">' + lap(r.bestLap) + '</td>' +
@@ -285,7 +296,7 @@
     var grid = document.getElementById(p + '-analysis-grid');
     if (!grid) return;
     var st = globalOf('EVENT_PRACTICE_STATS_DATA', gpShort)[p];
-    var html = st ? idealHtml(st.riders, 'All laps of the session, laps cut short left out') : '';
+    var html = st ? idealHtml(st.riders, 'All laps of the session, laps cut short left out', st.splitNames) : '';
     var card = document.getElementById(p + '-ideal-card');
     if (!html) { if (card) card.remove(); return; }
     if (!card) {
@@ -303,7 +314,7 @@
     var host = document.getElementById(RACE_SESSIONS[sessionKey].p + '-manufacturers');
     if (!host) return;
     var st = raceStats(gpShort, sessionKey);
-    var man = st ? manufacturersHtml(st) : '', ideal = st ? idealHtml(st.riders, 'All laps except lap 1 and laps cut short') : '';
+    var man = st ? manufacturersHtml(st) : '', ideal = st ? idealHtml(st.riders, 'All laps except lap 1 and laps cut short', st.splitNames) : '';
     host.innerHTML = man || ideal ? '<div class="ins-pair">' + (man ? '<div class="sector-card"><div class="sector-card-title"><span>Manufacturers</span>' +
       '<span class="sector-card-badge">Avg pace · best result · ' + RACE_SESSIONS[sessionKey].name + '</span></div>' + man + '</div>' : '') +
       (ideal ? '<div class="sector-card ideal-card">' + ideal + '</div>' : '') + '</div>' : '';

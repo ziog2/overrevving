@@ -6,7 +6,8 @@ f1.html?year=). Free public sources, no key:
             data/f1/<year>_season.json, data/rounds/<year>/f1/<NN>.json,
             data/f1/<year>.json (final standings), series.f1 of data/calendars/<year>.json
   MXGP, MX2, Supercross  update_offroad.py: calendar, every session of every round
-            (data/rounds/<year>/<class>/), final standings (data/<class>/<year>.json)
+            (data/rounds/<year>/<class>/), final standings (data/<class>/<year>.json);
+            update_offroad_events.py: laps, sectors and statistics of the event pages
 Every series loaded joins "archive" of data/season.json.
 
 Usage: backfill_series.py 2025 2024
@@ -20,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calendar_io  # noqa: E402
 import update_f1  # noqa: E402
 import update_offroad  # noqa: E402
+import update_offroad_events  # noqa: E402
 
 BASE_DIR = calendar_io.BASE_DIR
 
@@ -42,6 +44,10 @@ def main():
     loaded = {y: load_f1(y) for y in years}
     for y, cats in update_offroad.main(years).items():
         loaded[y] += cats
+    try:  # laps and statistics of the event pages
+        update_offroad_events.main(years)
+    except Exception as e:  # noqa: BLE001
+        print(f"! laps MXGP/MX2/SX: {e}")
 
     path = os.path.join(BASE_DIR, "data", "season.json")
     with open(path, encoding="utf-8") as f:
