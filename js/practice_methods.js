@@ -146,11 +146,18 @@
   }
 
   // ---------- the three views
+  // Columns of the table "The usual weekend"
+  var LEGEND = [
+    ['Laps', 'Laps a rider does in the session.'],
+    ['Runs', 'Times a rider leaves the pits for a series of laps.'],
+    ['Longest', 'Laps in the longest run of each rider.'],
+    ['Race pace', 'Share of laps in long, regular runs, to prepare the race. The rest are time attacks; other runs, such as practice starts, do not count.']
+  ];
   function practiceView() {
     if (!data) return empty();
     return panel('The usual weekend', 'average of the field', plan(data.field) +
+      '<ul class="pm-legend">' + LEGEND.map(function (l) { return '<li><b>' + l[0] + '</b>' + l[1] + '</li>'; }).join('') + '</ul>' +
       '<p class="pm-note">Bars and numbers below compare each one with the average of the field in the same sessions. Wet sessions are left out. ' +
-      '<b>Race pace</b> is the share of laps in long, regular runs; the other laps are time attacks. ' +
       (IS_GP ? 'In 2024-26 none of these habits alone brought better results at the same grid and form.' : '') + '</p>') +
       cards(data, PRACTICE, data.gps, 'gps') + repeats(PRACTICE, 'p_');
   }
