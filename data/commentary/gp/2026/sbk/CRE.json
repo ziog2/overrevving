@@ -1,0 +1,27 @@
+{
+ "season": 2026,
+ "category": "sbk",
+ "gp": "CRE",
+ "sessions": {
+  "race1": {
+   "round": "CRE",
+   "version": 5,
+   "hash": "1af519006ba5",
+   "text": "Iker Lecuona won Race 1 from pole, staying ahead for the whole 23-lap distance and finishing 5.591 seconds clear of Nicolo Bulega. Nicolo Bulega held second from the front row and Sam Lowes completed the podium from fourth on the grid. Jake Dixon recovered from 18 to ninth, gaining nine places. The race stayed dry and Lecuona set the fastest lap of 1'28.077 on lap five."
+  },
+  "spr": {
+   "round": "CRE",
+   "version": 5,
+   "hash": "13a20c25c69b",
+   "text": "Iker Lecuona clinched the Superpole Race from pole, winning by 2.005 seconds over Nicolo Bulega. Nicolo Bulega kept second from the front row while Alberto Surra finished third from his starting spot. Jake Dixon moved up from 18 to ninth, a gain of nine places. The ten-lap sprint stayed dry and Nicolo Bulega recorded the fastest lap of 1'27.783 on lap two."
+  },
+  "race2": {
+   "round": "CRE",
+   "version": 5,
+   "hash": "7722c1dcca9c",
+   "text": "Iker Lecuona repeated his dominance in Race 2, taking the win from pole and finishing 8.590 seconds ahead of Nicolo Bulega over the 23-lap distance. Nicolo Bulega stayed second from the front row and Yari Montella completed the podium from fourth on the grid. Danilo Petrucci climbed from 19 to twelfth, gaining seven places. The race was dry and Lecuona set the fastest lap of 1'28.122 on lap two."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-27T19:04:31Z"
+}

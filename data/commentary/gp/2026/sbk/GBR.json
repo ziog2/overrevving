@@ -1,0 +1,27 @@
+{
+ "season": 2026,
+ "category": "sbk",
+ "gp": "GBR",
+ "sessions": {
+  "race1": {
+   "round": "GBR",
+   "version": 5,
+   "hash": "39c759d46bd9",
+   "text": "Iker Lecuona claimed Race 1, starting from second and finishing 0.165 seconds ahead of Nicolo Bulega, who had taken pole. Yari Montella completed the podium from third. The 23-lap contest saw Lecuona lead every lap, while Bulega set the fastest lap of 1'25.491 on lap 12. Thomas Bridewell recovered from ninth to fifth, and Xavi Vierge dropped to tenth. Jonathan Rea did not finish. The track was dry."
+  },
+  "spr": {
+   "round": "GBR",
+   "version": 5,
+   "hash": "3a0aef685de4",
+   "text": "Nicolo Bulega dominated the Superpole Race, winning from pole and beating Yari Montella by 1.581 seconds. Montella moved up from third to second, while Sam Lowes secured third after starting fourth. The 10-lap sprint saw Sam Lowes post the fastest lap of 1'25.124 on lap 3. Stefano Manzi climbed from nineteenth to thirteenth, and Miguel Oliveira fell to twentieth. Iker Lecuona did not finish. The track stayed dry."
+  },
+  "race2": {
+   "round": "GBR",
+   "version": 5,
+   "hash": "39679d53753f",
+   "text": "Nicolo Bulega took a clear win in Race 2, starting from pole and finishing 4.161 seconds ahead of Iker Lecuona, who rose from tenth to second. Yari Montella claimed third after beginning second. The 23-lap battle was led by Bulega throughout, and he set the fastest lap of 1'25.249 on lap 3. Sam Lowes slipped from third to seventh, and Thomas Bridewell did not finish. The track was dry."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-27T19:06:32Z"
+}

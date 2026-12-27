@@ -4,30 +4,24 @@
  "gp": "EST",
  "sessions": {
   "race1": {
-   "version": 5,
    "round": "EST",
-   "text": "",
-   "tries": 1,
-   "failed": "7e90501cee22",
-   "error": "The text misspells the rider name as 'Alberto Surja' whereas the fact lists 'Alberto Surra'."
+   "version": 5,
+   "hash": "7e90501cee22",
+   "text": "Nicolo Bulega took the win from pole, finishing 3.870 seconds ahead of Iker Lecuona, with Alberto Surra completing the podium. The 21-lap race saw Iker Lecuona lead the opening lap before Bulega took control on lap 3 and never looked back. Bulega also set the fastest lap of 1'34.964."
   },
   "spr": {
-   "version": 5,
    "round": "EST",
-   "text": "",
-   "tries": 1,
-   "failed": "999f159bed88",
-   "error": "The text misspells the rider name as 'Iker Lucuona' whereas the fact lists 'Iker Lecuona'.; The text misspells the rider name as 'Alberto Surja' whereas the fact lists 'Alberto Surra'."
+   "version": 5,
+   "hash": "999f159bed88",
+   "text": "Nicolo Bulega won the Superpole Race from pole, 0.734 seconds clear of Iker Lecuona, with Alberto Surra third. Over ten laps Iker led the first lap, Bulega seized the lead on lap 3 and kept it. Bulega recorded the quickest lap, 1'34.525, and posted the best average race pace."
   },
   "race2": {
-   "version": 5,
    "round": "EST",
-   "text": "",
-   "tries": 1,
-   "failed": "1c87d5a4bd40",
-   "error": "The text misspells the rider name as 'Alberto Surja' whereas the fact lists 'Alberto Surra'."
+   "version": 5,
+   "hash": "1c87d5a4bd40",
+   "text": "Nicolo Bulega dominated Race 2 from pole, finishing 4.888 seconds ahead of Iker Lecuona, while Alberto Surra took third. The 21-lap sprint was led by Bulega from start to finish, and he set the fastest lap of 1'34.696 on lap 3. Thomas Bridewell climbed from 19th on the grid to eleventh."
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-27T12:57:36Z"
+ "updated": "2026-12-27T19:03:07Z"
 }

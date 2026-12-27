@@ -1,0 +1,27 @@
+{
+ "season": 2026,
+ "category": "sbk",
+ "gp": "FRA",
+ "sessions": {
+  "race1": {
+   "round": "FRA",
+   "version": 5,
+   "hash": "cae830cee27b",
+   "text": "Nicolo Bulega converted pole into a win, finishing 3.118 seconds ahead of Iker Lecuona. Lecuona started from third on the grid while Bulega led the race. The 12-lap event featured Bulega’s fastest lap of 1'35.030 and Axel Bassani’s recovery from 17 to 7. Thomas Bridewell retired and the track was dry."
+  },
+  "spr": {
+   "round": "FRA",
+   "version": 5,
+   "hash": "a45ab9df584f",
+   "text": "Nicolo Bulega started from pole and took the win, 2.073 seconds clear of Iker Lecuona. Lecuona led the first lap, Bulega claimed the lead from lap 3 and never looked back. Bulega set the fastest lap, 1'34.750 on lap 5, in a ten-lap sprint. Miguel Oliveira recovered from nineteenth to twelfth, while Jake Dixon fell from tenth to fourteenth. Sam Lowes did not finish."
+  },
+  "race2": {
+   "round": "FRA",
+   "version": 5,
+   "hash": "456dc90c408f",
+   "text": "Nicolo Bulega dominated Race 2, winning from pole and finishing 5.458 seconds clear of Iker Lecuona. Starting from second, Lecuona could not challenge Bulega, who led every lap. The 19-lap race featured Bulega’s fastest lap of 1'35.159 and Alvaro Bautista’s climb from 14 to 6. Thomas Bridewell, Jake Dixon and Andrea Locatelli retired, track dry."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-27T19:05:50Z"
+}

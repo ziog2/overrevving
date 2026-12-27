@@ -1,0 +1,27 @@
+{
+ "season": 2026,
+ "category": "sbk",
+ "gp": "ITA",
+ "sessions": {
+  "race1": {
+   "round": "ITA",
+   "version": 5,
+   "hash": "7f9b1dcb6616",
+   "text": "Nicolo Bulega won from pole, leading every lap of the 21-lap race and finishing 6.117 seconds ahead of Iker Lecuona. Iker Lecuona started second, Yari Montella from fourth took third. Bulega set the fastest lap of 1'32.552 on lap five. Alvaro Bautista climbed from 17 to ninth, gaining eight places, while Thomas Bridewell fell from ninth to thirteenth. Sam Lowes and Lorenzo Baldassarri did not finish on the dry track."
+  },
+  "spr": {
+   "round": "ITA",
+   "version": 5,
+   "hash": "70a52ddf270b",
+   "text": "Nicolo Bulega claimed the Superpole win from pole, staying in front for all ten laps and ending 1.133 seconds clear of Iker Lecuona. Iker Lecuona started second, Yari Montella from fourth completed the podium. Bulega recorded the fastest lap of 1'31.945 on lap four. Miguel Oliveira rose from 11 to sixth, gaining five places. Alex Lowes, Thomas Bridewell and Sam Lowes did not finish on the dry circuit."
+  },
+  "race2": {
+   "round": "ITA",
+   "version": 5,
+   "hash": "829bedbbd5c4",
+   "text": "Nicolo Bulega won from pole, leading every lap of the 21-lap race and finishing 5.101 seconds ahead of Iker Lecuona. Iker Lecuona started second, Yari Montella from third took third. Bulega set fastest lap of 1'32.735 on lap five. Michael van der Mark rose from 16 to ninth, gaining seven places, while Lorenzo Baldassarri fell from fifth to fifteenth. Axel Bassani and Miguel Oliveira did not finish on dry track."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-27T19:07:31Z"
+}

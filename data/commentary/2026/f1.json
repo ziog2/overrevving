@@ -36,13 +36,13 @@
    "round": 23,
    "version": 5,
    "hash": "06e83b4bfcfa",
-   "text": "Hamilton secured one win and seven podiums, showing solid race performance. His Barcelona weekend produced 25 points, the season’s top single-event haul. Qualifying often left Hamilton 0.044 seconds slower than Leclerc, a margin that kept him behind on the grid."
+   "text": "Hamilton finished the season 5 in the championship, earning 1 race win. The best weekend came at Barcelona, where Hamilton scored 25 points. The second half delivered 114 points, a drop from earlier performance overall season."
   },
   "Charles Leclerc": {
    "round": 23,
    "version": 5,
    "hash": "aa384f67b9f6",
-   "text": "Leclerc added one win and six podiums, maintaining a steady presence at the front. His Great Britain weekend delivered 29 points, the highest total of the season. Qualifying usually saw Leclerc 0.044 seconds faster than Hamilton, securing the edge that kept him ahead on the grid."
+   "text": "Leclerc closed the year 6 in the championship, adding 1 race win to the tally. The standout weekend was Great Britain, where Leclerc amassed 29 points. Consistency showed as Leclerc left only 3 races without points, maintaining a steady pace all season."
   },
   "Oscar Piastri": {
    "round": 23,
@@ -101,38 +101,38 @@
   "Carlos Sainz": {
    "round": 23,
    "version": 5,
-   "hash": "55d054f0dba5",
-   "text": "Sainz ended the year in position 16, with his strongest performance coming at Las Vegas where he secured 4 points. Sainz usually gained 1.57 positions per race and was 0.227 seconds quicker than Alexander Albon in qualifying, a margin that helped maintain parity in race finishes."
+   "hash": "8efc85df8300",
+   "text": "Sainz finished the season 16 in the championship, enduring a tough year. His top result was Las Vegas, where Sainz collected just 4 points. Across the calendar Sainz gained 1.57 positions per race on average, yet he left 18 races without points."
   },
   "Esteban Ocon": {
    "round": 23,
    "version": 5,
-   "hash": "025c6d70582f",
-   "text": "Ocon finished the campaign in position 17, with his top result in Azerbaijan delivering 4 points. Ocon typically gained 1.59 places per race but was 0.253 seconds slower than Oliver Bearman in qualifying, a gap that often left him trailing in the final order."
+   "hash": "085d68f23327",
+   "text": "Ocon ended the campaign 17 in the championship, battling a challenging season. The highlight arrived in Azerbaijan, where Ocon earned 4 points. Overall Ocon improved by 1.59 positions per race, though he left 15 races without points."
   },
   "Fernando Alonso": {
    "round": 23,
    "version": 5,
-   "hash": "4cb8c5b0aa83",
-   "text": "Alonso wrapped the season in position 18, with his most rewarding weekend in Malaysia netting 4 points. Alonso typically improved by 2.67 places per race and was 0.346 seconds quicker than Lance Stroll in qualifying, a speed edge that often translated into stronger race finishes."
+   "hash": "7c6b9978a98d",
+   "text": "Alonso finished the season in 18th place after a long struggle for points. Alonso endured 20 races without points, showing perseverance despite the lack of rewards. Alonso’s best weekend came in Malaysia, delivering 4 points. Alonso averaged a gain of 2.67 positions per race, indicating consistent improvement."
   },
   "Alexander Albon": {
    "round": 23,
    "version": 5,
-   "hash": "d81ad5b96dd2",
-   "text": "Albon finished the season in nineteenth place overall, yet showed more pace in sprint events, ranking thirteenth among all drivers on points. The Monaco weekend delivered his highest haul with four points, while nineteen races ended without scoring. Consistency remained elusive despite a strong sprint showing."
+   "hash": "d4ef4653c49c",
+   "text": "Albon finished the season in 19th place, reflecting the overall ranking. Albon endured 19 races without points and managed a best weekend in Monaco, delivering 4 points. Albon was usually 0.227 seconds slower than teammate Carlos Sainz in qualifying, showing a slim deficit."
   },
   "Yuki Tsunoda": {
    "round": 23,
    "version": 5,
-   "hash": "a8dd7d07e018",
-   "text": "Tsunoda ended the year twentieth in the standings, yet proved sharper in sprints, placing thirteenth on the points list. Only two races concluded without points, and the Italian round supplied his sole point of the campaign. On average he lifted the grid by 2.33 positions per race."
+   "hash": "643360e89938",
+   "text": "Tsunoda finished the season in 20th place, a modest overall standing. Tsunoda saw only 2 races without points, keeping scoring regular. Tsunoda’s best weekend arrived in Italy, delivering 1 point. Tsunoda gained an average of 2.33 positions per race, showing steady progress."
   },
   "Ryo Hirakawa": {
    "round": 23,
    "version": 5,
-   "hash": "20870323aa4f",
-   "text": "Hirakawa closed the campaign in twenty-first place overall while holding thirteenth in sprint points. The Mexican event delivered his lone point of the season, and in the main races he ranked twentieth, underscoring a modest return despite occasional sprint competitiveness."
+   "hash": "912a1ac73bd4",
+   "text": "Hirakawa finished the season in 21st place, marking the lowest ranking among the listed drivers. Hirakawa never achieved a win, podium or pole, underscoring the difficulty of reaching the top step. Hirakawa’s best weekend occurred in Mexico, delivering 1 point for the team. Hirakawa remained consistent throughout the year, keeping effort high."
   },
   "Lance Stroll": {
    "round": 23,
@@ -160,5 +160,5 @@
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-27T06:45:35Z"
+ "updated": "2026-12-27T19:02:34Z"
 }
