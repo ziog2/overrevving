@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "THA",
+ "sessions": {
+  "sprint": {
+   "round": "THA",
+   "version": 5,
+   "hash": "ef4260b19806",
+   "text": "Pedro Acosta surged from sixth on the grid to take the sprint win, edging Marc Marquez by 0.108 seconds. Marc Marquez completed the podium in second and Raul Fernandez was third. The sprint covered 13 laps, with the fastest lap set by Marc Marquez on lap 4. Acosta achieved the best recovery, gaining five places, and the track was dry."
+  },
+  "race": {
+   "round": "THA",
+   "version": 5,
+   "hash": "3f394c84d358",
+   "text": "Marco Bezzecchi claimed victory after starting from pole, finishing 5.543 seconds ahead of Pedro Acosta who moved up from sixth on the grid to second. Raul Fernandez completed the podium in third. The race ran for 26 laps, with Bezzecchi leading every lap and setting the fastest time on lap 5. The dry circuit stayed consistent."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-27T12:55:25Z"
+}

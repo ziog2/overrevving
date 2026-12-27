@@ -1,0 +1,27 @@
+{
+ "season": 2026,
+ "category": "sbk",
+ "gp": "JER",
+ "sessions": {
+  "race1": {
+   "round": "JER",
+   "version": 5,
+   "hash": "366e890f8968",
+   "text": "Bulega took the win from pole, finishing 1.657 seconds ahead of Lowes. Lowes started from second, Lecuona from third. The 20-lap race stayed dry and Bulega led every lap. He set the fastest lap of 1'38.195 on lap 2. Locatelli recovered 7 places, moving from 20th to 13th."
+  },
+  "spr": {
+   "round": "JER",
+   "version": 5,
+   "hash": "56d746ef4eb5",
+   "text": "Bulega claimed the Superpole win from pole, 0.797 seconds clear of Lecuona. Lecuona started from third, Lowes from second. Over the 10-lap sprint Bulega led every lap and posted the fastest time of 1'37.196 on lap 3. Manzi recovered 5 places, climbing from 19th to 14th."
+  },
+  "race2": {
+   "round": "JER",
+   "version": 5,
+   "hash": "2735809e37f0",
+   "text": "Bulega dominated Race 2 from pole, finishing 4.696 seconds ahead of Lecuona. Lecuona began from second, Lowes from third. The 20-lap contest stayed dry as Bulega led every lap and recorded the fastest lap of 1'37.573 on lap 2. Chantra recovered 4 places, moving from 18th to 14th."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-27T12:56:48Z"
+}

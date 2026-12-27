@@ -1,0 +1,33 @@
+{
+ "season": 2026,
+ "category": "sbk",
+ "gp": "EST",
+ "sessions": {
+  "race1": {
+   "version": 5,
+   "round": "EST",
+   "text": "",
+   "tries": 1,
+   "failed": "7e90501cee22",
+   "error": "The text misspells the rider name as 'Alberto Surja' whereas the fact lists 'Alberto Surra'."
+  },
+  "spr": {
+   "version": 5,
+   "round": "EST",
+   "text": "",
+   "tries": 1,
+   "failed": "999f159bed88",
+   "error": "The text misspells the rider name as 'Iker Lucuona' whereas the fact lists 'Iker Lecuona'.; The text misspells the rider name as 'Alberto Surja' whereas the fact lists 'Alberto Surra'."
+  },
+  "race2": {
+   "version": 5,
+   "round": "EST",
+   "text": "",
+   "tries": 1,
+   "failed": "1c87d5a4bd40",
+   "error": "The text misspells the rider name as 'Alberto Surja' whereas the fact lists 'Alberto Surra'."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-27T12:57:36Z"
+}
