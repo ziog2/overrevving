@@ -5,7 +5,7 @@
   "round": 22,
   "version": 5,
   "hash": "bfeb61970c57",
-  "text": "The championship boiled down to a razor-thin margin. Manuel Gonzalez secured the title by 0.5 over Izan Guevara after the leader’s mantle swapped twice early in the season. Gonzalez’s consistency, highlighted by 5 main-race wins, kept him ahead of a challenger who collected 4 victories and the most poles. Meanwhile, the constructors battle was dominated by Kalex, but the rider duel defined the narrative. The final standings reflected how every point mattered, with the narrow half-point gap turning the season into a suspense-filled finale that kept fans on edge until the last lap."
+  "text": "Gonzalez seized the early lead in round one, lost it briefly after a hand-over in round two, then reclaimed it in round three and rode to the finish line ahead of Guevara by just 0.5 points. Gonzalez’s five victories and ten podium finishes underlined a season-long consistency that proved decisive in a championship where the lead changed only twice, and Kalex’s dominance in the constructors’ table reinforced the pattern. Guevara’s strong qualifying pace kept the battle alive, yet the half-point gap left Guevara just short of the title, and the season’s 9 different race winners highlighted the depth of the field."
  },
  "riders": {
   "Manuel Gonzalez": {
@@ -54,7 +54,7 @@
    "round": 22,
    "version": 5,
    "hash": "a49f94a45e33",
-   "text": "Vietti kept Vietti's eye on the podiums, securing three in total and a pole. Five races without points marked the season’s low, while a 20-point USA weekend shone bright. Averaging a gain of 1.67 positions per race, Vietti edged teammate Lunetta in qualifying and races."
+   "text": "Vietti secured three main race podiums and a pole, showing front-runner speed. Vietti’s best weekend in the USA delivered twenty points. Vietti averaged a gain of 1.67 positions per main race, but the second half produced far fewer points than the first."
   },
   "Alonso Lopez": {
    "round": 22,
@@ -120,7 +120,7 @@
    "round": 22,
    "version": 5,
    "hash": "940030f455bb",
-   "text": "Lunetta showed steady improvement despite a dry spell. He recorded no wins, podiums or poles and sat out twelve main races without points. The second half delivered twenty-three points compared with seventeen earlier, while Valencia delivered his peak thirteen points, even as Vietti edged him in qualifying and races."
+   "text": "Lunetta finished the season in nineteenth place despite no wins, podiums or poles. Lunetta’s best weekend in Valencia yielded thirteen points. Lunetta improved in the second half, adding twenty-three points compared with seventeen early on. Lunetta gained an average of 4.29 positions per main race, yet the tally remained modest."
   },
   "Angel Piqueras": {
    "round": 22,
@@ -138,13 +138,13 @@
    "round": 22,
    "version": 5,
    "hash": "9b68dbd22523",
-   "text": "Ferrandez ended the campaign in 22nd spot, battling through eleven scoreless races. The first half delivered fourteen-point-five, while a seven-point surge at Hungary stood out. Despite strong recovery attempts, Ferrandez remained behind teammate Guevara in both qualifying and race finishes."
+   "text": "Ferrandez ended the campaign in twenty-second place without a win, podium or pole. Ferrandez’s best weekend in Hungary produced seven points. Ferrandez struggled in the second half, scoring far fewer points than the first. Ferrandez advanced an average of 4.18 positions per main race, yet many outings yielded no points."
   },
   "Aron Canet": {
    "round": 22,
    "version": 5,
    "hash": "756f001ff876",
-   "text": "Canet concluded the year in 23rd place after twelve barren outings. He gathered thirteen-point-five early on, with a modest six-point performance at France as his highlight. Throughout the season Canet stayed behind teammate Öncü in qualifying and race results."
+   "text": "Canet concluded the year in twenty-third place without any wins, podiums or poles. Canet’s top weekend in France delivered six points. Canet’s performance dipped in the latter half, producing far fewer points than the earlier races. Canet improved by an average of 3.33 positions per main race, yet the points haul remained modest."
   },
   "Zonta Vd Goorbergh": {
    "round": 22,
@@ -178,5 +178,5 @@
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-23T10:50:38Z"
+ "updated": "2026-12-27T00:32:10Z"
 }

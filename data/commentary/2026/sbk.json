@@ -54,7 +54,7 @@
    "round": 12,
    "version": 5,
    "hash": "cced98f11757",
-   "text": "Surra turned the tide after the halfway mark, taking two main-race podiums while Surra's second-half haul jumped to 126 points against just 72 in the opening half. Surra still loses about 1.15 positions per main race on average, keeping the championship tight."
+   "text": "Surra ended the season 8 in the championship and secured 2 main race podiums. Surra’s best weekend arrived at Estoril, delivering 39 points. Surra collected 126 points in the second half, a sharp rise from earlier performance."
   },
   "Alvaro Bautista": {
    "round": 12,
@@ -72,7 +72,7 @@
    "round": 12,
    "version": 5,
    "hash": "bd6fcd1ecba0",
-   "text": "Oliveira opened the year strongly, collecting three podiums while Oliveira's first half yielded 85 points compared with just 57 later on. Oliveira still endured five point-free outings, but Oliveira's pace kept Oliveira competitive throughout the campaign."
+   "text": "Oliveira ended the season 11 in the championship and secured 3 main race podiums. Oliveira’s best weekend arrived at Portimao, delivering 39 points. Oliveira collected only 57 points in the second half, a drop from the stronger first half."
   },
   "Andrea Locatelli": {
    "round": 12,
@@ -102,13 +102,13 @@
    "round": 12,
    "version": 5,
    "hash": "97eb0cbeab72",
-   "text": "Gardner ran a consistent season, scoring at the same pace across twelve rounds. Gardner collected Gardner's highest haul of nine points at Portimao and left six main races without points. In qualifying Gardner out-qualified teammate Manzi 10-1, while in the Superpole and main races Manzi finished ahead, 5-6 and 5-14 respectively."
+   "text": "Gardner finished the season 16 in the championship without any wins, podiums or poles. Gardner’s most productive weekend was at Portimao, earning 9 points. Gardner left 6 main races without points, a steady pattern across the whole season."
   },
   "Danilo Petrucci": {
    "round": 12,
    "version": 5,
    "hash": "ccae5fc974db",
-   "text": "Petrucci maintained a flat tempo, never reaching wins, podiums or poles. He missed six main races, and his season split sharply: the first half delivered 46 points, the latter just 15. The high point arrived at Phillip Island with 16 points, yet he lagged behind Oliveira overall."
+   "text": "Petrucci finished the season 17 in the championship, without any wins, podiums or poles. Petrucci’s best weekend arrived at Phillip Island, bringing 16 points. Petrucci earned 46 points in the first half but only 15 points in the second half, showing a sharp decline."
   },
   "Stefano Manzi": {
    "round": 12,
@@ -132,7 +132,7 @@
    "round": 12,
    "version": 5,
    "hash": "7ac0b311d593",
-   "text": "Chantra fought from number 21 with no wins, podiums or poles. He missed the points in eight main races, yet the second half delivered nineteen points compared with four early on. His best weekend was Cremona with six points, and he averaged a gain of three-point-eleven positions per race."
+   "text": "Chantra finished the season in position 21 with no wins, podiums or poles. Chantra improved dramatically in the second half, collecting 19 points compared with just 4 points earlier. Chantra’s best weekend came at Cremona, where the rider earned 6 points."
   },
   "Tetsuta Nagashima": {
    "round": 12,
@@ -172,5 +172,5 @@
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-24T09:03:54Z"
+ "updated": "2026-12-27T00:34:18Z"
 }

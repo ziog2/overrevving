@@ -84,13 +84,13 @@
    "round": 22,
    "version": 5,
    "hash": "abd193834b3b",
-   "text": "Cruces ended thirteenth in the championship, never tasting a win, podium or pole. He left six main races without points, yet the second half produced fifty points, driven by an average gain of five-point-twelve positions per race. Consistency improved his tally."
+   "text": "Cruces finished thirteenth with no wins, podiums or poles, yet the second half yielded 50 points against 41 in the first half. His Hungarian weekend produced 10 points and an average gain of 5.12 positions per main race, turning qualifying setbacks into on-point results."
   },
   "Joel Esteban": {
    "round": 22,
    "version": 5,
    "hash": "40c9d2431050",
-   "text": "Esteban secured fourteenth overall, highlighted by a single pole. He missed seven main races without points but maintained a steady pace, climaxing with an eleven-point performance in France. Over the final quartet he ranked ninth on points, outpacing his championship slot despite qualifying setbacks."
+   "text": "Esteban ended the season in fourteenth place with 1 pole, yet he kept a steady pace throughout. His French weekend delivered 11 points, he ranked 9 on points over the last rounds—better than his championship slot—and averaged a gain of 3.33 positions per main race."
   },
   "Joel Kelso": {
    "round": 22,
@@ -172,5 +172,5 @@
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-23T18:12:26Z"
+ "updated": "2026-12-27T00:32:54Z"
 }
