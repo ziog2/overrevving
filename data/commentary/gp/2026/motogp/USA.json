@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "USA",
+ "sessions": {
+  "sprint": {
+   "round": "USA",
+   "version": 5,
+   "hash": "649717d3137d",
+   "text": "Jorge Martin claimed the sprint victory after starting seventh, finishing 0.755 seconds ahead of Francesco Bagnaia. The ten-lap sprint saw Martin also set the fastest lap of 2'01.268 on lap two. Enea Bastianini impressed with a nine-place recovery to finish third. The track remained dry throughout."
+  },
+  "race": {
+   "round": "USA",
+   "version": 5,
+   "hash": "84b81fa9edc9",
+   "text": "Marco Bezzecchi secured the race win after starting second, finishing 2.036 seconds ahead of Jorge Martin. Over the twenty-lap distance Bezzecchi led every lap. Ai Ogura recorded the fastest lap of 2'02.037 on lap nine. Enea Bastianini achieved a six-place recovery to finish sixth. The dry track stayed consistent."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-27T12:50:33Z"
+}

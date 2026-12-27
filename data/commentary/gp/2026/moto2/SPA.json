@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto2",
+ "gp": "SPA",
+ "sessions": {
+  "race": {
+   "round": "SPA",
+   "version": 5,
+   "hash": "027f95217ffa",
+   "text": "Senna Agius won the race after starting from fourth on the grid, finishing 0.885 seconds ahead of Manuel Gonzalez, who started from third. Collin Veijer, who had pole position, completed the podium in third place. Veijer led the early stages before Agius took over and never looked back, maintaining the lead to the checkered flag after 21 laps."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-27T12:49:39Z"
+}

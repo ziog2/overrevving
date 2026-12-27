@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "BRA",
+ "sessions": {
+  "sprint": {
+   "round": "BRA",
+   "version": 5,
+   "hash": "c0b632bd4f93",
+   "text": "Marc Marquez claimed the sprint victory after starting third, edging Fabio Di Giannantonio by 0.213 seconds. The race covered 15 laps, with Marquez posting the fastest lap of 1'18.136. Luca Marini made an impressive recovery, climbing from 19 on the grid to 11. The dry track kept the action smooth."
+  },
+  "race": {
+   "round": "BRA",
+   "version": 5,
+   "hash": "20855fd51087",
+   "text": "Marco Bezzecchi dominated the main race, winning from second on the grid and finishing 3.231 seconds clear of Jorge Martin. Over 23 laps he led every circuit, while also setting the fastest lap of 1'18.654. Luca Marini improved again, moving from 19 to 11, and the dry conditions produced a clean contest."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-27T12:52:32Z"
+}

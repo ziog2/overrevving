@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto3",
+ "gp": "BRA",
+ "sessions": {
+  "race": {
+   "round": "BRA",
+   "version": 5,
+   "hash": "967a66864256",
+   "text": "Maximo Quiles claimed victory, leading every lap of the five-lap sprint and edging Marco Morelli by 0.143 seconds. Morelli, who set the fastest lap of 1’26.252 on lap 2, finished second, while Veda Pratama took third. Pole-sitter Joel Esteban retired, and the dry track kept the action steady."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-27T12:54:02Z"
+}
