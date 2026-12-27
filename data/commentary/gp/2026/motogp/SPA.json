@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "motogp",
+ "gp": "SPA",
+ "sessions": {
+  "sprint": {
+   "round": "SPA",
+   "version": 5,
+   "hash": "c2ed5834f047",
+   "text": "Marc Marquez took the sprint win from pole, finishing 3.050 seconds ahead of Francesco Bagnaia. Bagnaia started from 10 on the grid, while Franco Morbidelli climbed from 18 to third. The 12-lap sprint saw Alex Marquez set the fastest lap of 1'37.156. Johann Zarco dropped from 2 to eighth. Marco Bezzecchi, Alex Marquez and Jorge Martin did not finish."
+  },
+  "race": {
+   "round": "SPA",
+   "version": 5,
+   "hash": "f85e0ec0b8ec",
+   "text": "Alex Marquez claimed victory, starting from fifth on the grid and beating Marco Bezzecchi by 1.903 seconds. Marco Bezzecchi had started from fourth, while Fabio Di Giannantonio began from third. The 25-lap race featured Alex Marquez’s fastest lap of 1'37.081 on lap two. Ai Ogura improved from eleventh to fifth. Johann Zarco fell from second to seventh. Francesco Bagnaia and Marc Marquez did not finish."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-27T06:46:33Z"
+}

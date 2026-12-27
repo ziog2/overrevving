@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "moto3",
+ "gp": "FRA",
+ "sessions": {
+  "race": {
+   "round": "FRA",
+   "version": 5,
+   "hash": "e04a841b7973",
+   "text": "Maximo Quiles took the win, leading every one of the 13 wet laps and finishing 1.888 seconds clear of pole-sitter Adrian Fernandez, who held second. Matteo Bertelle completed the podium from ninth on the grid. Joel Esteban made a strong climb, while David Muñoz fell back among the finishers."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-27T06:45:59Z"
+}

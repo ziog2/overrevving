@@ -7,7 +7,158 @@
   "hash": "d2f6df288cad",
   "text": "Antonelli sealed the title with 442 points, a 101-point margin over the nearest rival. Verstappen collected 341 points, adding five victories and a sprint win to the tally. Russell started the season in the lead but ended third with 294 points. Norris finished fourth with 284 points, matching three wins and a sprint triumph. Hamilton claimed fifth place with a single win and one pole. Leclerc took sixth, also with one win and six podiums. Mercedes dominated the constructors, earning 736 points to outpace Ferrari’s 545. Russell held the early lead after round 1, the sole shift before the title settled. Antonelli’s ten wins and eighteen podiums underpinned a commanding championship."
  },
- "riders": {},
+ "riders": {
+  "Andrea Kimi Antonelli": {
+   "round": 23,
+   "version": 5,
+   "hash": "704db66e14b1",
+   "text": "Antonelli dominated the season with 10 race wins and 1 sprint win, while his best weekend in Canada yielded 31 points. He left only 2 races without points and consistently out-paced rivals. In head-to-head qualifying he edged teammate Russell, and his race form topped the field."
+  },
+  "Max Verstappen": {
+   "round": 23,
+   "version": 5,
+   "hash": "8bc6d92346b3",
+   "text": "Verstappen improved dramatically after the mid-season, adding 232 points to his tally while his best weekend in Singapore produced 33 points. He secured 5 race wins and averaged a gain of 2.25 positions per race. Compared with teammate Hadjar he often started ahead in qualifying."
+  },
+  "George Russell": {
+   "round": 23,
+   "version": 5,
+   "hash": "2ccf3383fdb2",
+   "text": "Russell excelled in sprints, yet his race form placed him third overall. He claimed 3 race wins, collected a best-weekend haul of 26 points and secured 6 poles. Despite losing 1.05 positions on average, he topped sprint points and challenged teammate Antonelli."
+  },
+  "Lando Norris": {
+   "round": 23,
+   "version": 5,
+   "hash": "715e337092ef",
+   "text": "Norris finished strong, with his second half delivering 156 points and a best weekend in the Netherlands worth 31 points. He added 3 race wins and usually edged teammate Piastri by 0.070 seconds in qualifying, confirming his sprint strength."
+  },
+  "Lewis Hamilton": {
+   "round": 23,
+   "version": 5,
+   "hash": "06e83b4bfcfa",
+   "text": "Hamilton secured one win and seven podiums, showing solid race performance. His Barcelona weekend produced 25 points, the season’s top single-event haul. Qualifying often left Hamilton 0.044 seconds slower than Leclerc, a margin that kept him behind on the grid."
+  },
+  "Charles Leclerc": {
+   "round": 23,
+   "version": 5,
+   "hash": "aa384f67b9f6",
+   "text": "Leclerc added one win and six podiums, maintaining a steady presence at the front. His Great Britain weekend delivered 29 points, the highest total of the season. Qualifying usually saw Leclerc 0.044 seconds faster than Hamilton, securing the edge that kept him ahead on the grid."
+  },
+  "Oscar Piastri": {
+   "round": 23,
+   "version": 5,
+   "hash": "76e3d6d50867",
+   "text": "Piastri achieved 5 podiums, proving his consistency despite 5 races without points. His Miami weekend produced 22 points, the season’s personal best. Qualifying often left Piastri 0.070 seconds slower than Norris, a gap that hampered his grid starts."
+  },
+  "Isack Hadjar": {
+   "round": 23,
+   "version": 5,
+   "hash": "57a4881d8262",
+   "text": "Hadjar secured 3 podiums and 1 pole, marking his most successful campaign to date. His Monaco weekend yielded 15 points, the highest single-event total he achieved. Qualifying typically left Hadjar 0.119 seconds slower than Verstappen, a margin that kept him off the front rows."
+  },
+  "Liam Lawson": {
+   "round": 23,
+   "version": 5,
+   "hash": "5b72db92e85d",
+   "text": "Lawson never reached a win, podium or pole, maintaining a constant rhythm throughout the year. Lawson left 7 races without points, yet a 10-point Monaco weekend proved his peak performance. Lawson gains 2.45 positions per race on average and beat teammate Arvid Lindblad in the sprints."
+  },
+  "Pierre Gasly": {
+   "round": 23,
+   "version": 5,
+   "hash": "280cbfd9fa2f",
+   "text": "Gasly secured a pole but never added a win or podium, keeping his campaign modest. Gasly left 11 races without points, while a 10-point Las Vegas weekend marked his top scoring effort. Gasly usually out-qualified Franco Colapinto by 0.209 seconds and beat him in the sprints, showing intra-team speed."
+  },
+  "Arvid Lindblad": {
+   "round": 23,
+   "version": 5,
+   "hash": "6f749c4c49b5",
+   "text": "Lindblad turned a bright Monaco weekend into an eight-point haul, yet the first half of the campaign yielded only twenty-five points overall. Lindblad struggled in the latter stages, adding merely thirteen points while climbing an average of 1.94 places per race."
+  },
+  "Franco Colapinto": {
+   "round": 23,
+   "version": 5,
+   "hash": "87c02cac3334",
+   "text": "Colapinto never achieved a win, podium or pole, maintaining a low-key presence all year. Colapinto left 14 races without points, while an 8-point Canadian weekend offered his brightest moment. Colapinto gains 1.55 positions per race on average and is usually 0.209 seconds slower than teammate Gasly."
+  },
+  "Oliver Bearman": {
+   "round": 23,
+   "version": 5,
+   "hash": "587716a48620",
+   "text": "Bearman’s peak came in China with an eleven-point weekend, yet the opening half delivered only eighteen points overall. Bearman’s pace faded later, contributing merely six points in the second half while still improving an average of 1.06 places per race."
+  },
+  "Gabriel Bortoleto": {
+   "round": 23,
+   "version": 5,
+   "hash": "de32c07d683f",
+   "text": "Bortoleto’s highlight was a four-point showing at Great Britain, yet the first half of the year only produced ten points. Bortoleto slipped later, adding just five points in the latter stages while gaining an average of 1.7 places per race."
+  },
+  "Nico Hülkenberg": {
+   "round": 23,
+   "version": 5,
+   "hash": "c7a15c31bd8e",
+   "text": "Hülkenberg finished the season in position 15, never reaching the podium but remaining a solid midfield contender. Hülkenberg added 12 points in the latter half, highlighted by a 6-point Singapore sprint and usually beating Gabriel Bortoleto by 0.165 seconds in qualifying."
+  },
+  "Carlos Sainz": {
+   "round": 23,
+   "version": 5,
+   "hash": "55d054f0dba5",
+   "text": "Sainz ended the year in position 16, with his strongest performance coming at Las Vegas where he secured 4 points. Sainz usually gained 1.57 positions per race and was 0.227 seconds quicker than Alexander Albon in qualifying, a margin that helped maintain parity in race finishes."
+  },
+  "Esteban Ocon": {
+   "round": 23,
+   "version": 5,
+   "hash": "025c6d70582f",
+   "text": "Ocon finished the campaign in position 17, with his top result in Azerbaijan delivering 4 points. Ocon typically gained 1.59 places per race but was 0.253 seconds slower than Oliver Bearman in qualifying, a gap that often left him trailing in the final order."
+  },
+  "Fernando Alonso": {
+   "round": 23,
+   "version": 5,
+   "hash": "4cb8c5b0aa83",
+   "text": "Alonso wrapped the season in position 18, with his most rewarding weekend in Malaysia netting 4 points. Alonso typically improved by 2.67 places per race and was 0.346 seconds quicker than Lance Stroll in qualifying, a speed edge that often translated into stronger race finishes."
+  },
+  "Alexander Albon": {
+   "round": 23,
+   "version": 5,
+   "hash": "d81ad5b96dd2",
+   "text": "Albon finished the season in nineteenth place overall, yet showed more pace in sprint events, ranking thirteenth among all drivers on points. The Monaco weekend delivered his highest haul with four points, while nineteen races ended without scoring. Consistency remained elusive despite a strong sprint showing."
+  },
+  "Yuki Tsunoda": {
+   "round": 23,
+   "version": 5,
+   "hash": "a8dd7d07e018",
+   "text": "Tsunoda ended the year twentieth in the standings, yet proved sharper in sprints, placing thirteenth on the points list. Only two races concluded without points, and the Italian round supplied his sole point of the campaign. On average he lifted the grid by 2.33 positions per race."
+  },
+  "Ryo Hirakawa": {
+   "round": 23,
+   "version": 5,
+   "hash": "20870323aa4f",
+   "text": "Hirakawa closed the campaign in twenty-first place overall while holding thirteenth in sprint points. The Mexican event delivered his lone point of the season, and in the main races he ranked twentieth, underscoring a modest return despite occasional sprint competitiveness."
+  },
+  "Lance Stroll": {
+   "round": 23,
+   "version": 5,
+   "hash": "7ace8afa129c",
+   "text": "Stroll finished the year twenty-second in the standings and endured a barren stretch of twenty-three races without points. He nevertheless improved his racecraft, climbing an average of 4.12 positions per event, yet typically remained 0.346 seconds slower to teammate Fernando Alonso in qualifying."
+  },
+  "Valtteri Bottas": {
+   "round": 23,
+   "version": 5,
+   "hash": "06ea59e53deb",
+   "text": "Bottas finished the season ranked number 23 with no podiums. Bottas endured 22 races without points yet still managed to gain 1.42 positions per race on average. Bottas was usually 0.085 seconds slower than teammate in qualifying, showing consistent but modest progress throughout."
+  },
+  "Sergio Pérez": {
+   "round": 23,
+   "version": 5,
+   "hash": "924f30bf02aa",
+   "text": "Pérez closed the season in position number 24, also without wins. Pérez spent 23 races without points but still lifted 3.24 positions per race on average. Pérez was usually 0.085 seconds faster than teammate in qualifying, highlighting a strong single-lap edge despite overall scorelessness."
+  },
+  "Rafael Camara": {
+   "round": 23,
+   "version": 5,
+   "hash": "ded26aa4d7ce",
+   "text": "Camara finished the year at number 25 with no podiums. Camara recorded only four races without points, yet the average trend showed a loss of 1.25 positions per race. Camara's season reflected a struggle to improve grid placement, resulting in a steady decline across the calendar."
+  }
+ },
  "model": "gpt-oss-120b",
- "updated": "2026-12-27T00:36:16Z"
+ "updated": "2026-12-27T06:45:35Z"
 }
