@@ -19,9 +19,16 @@
 
   // Season in progress (data/season.json). Also exposes the past seasons with
   // data (season.archive = { "2025": ["motogp", "moto2", "moto3"], ... }).
-  function seasonInfo() {
-    if (!seasonPromise) {
-      seasonPromise = getJson('data/season.json')
+  // fresh: read the file again (a page left open while a season starts).
+  function seasonInfo(fresh) {
+    if (!seasonPromise || fresh) {
+      var before = seasonPromise;
+      seasonPromise = getJson('data/season.json' + (fresh ? '?t=' + Date.now() : ''))
+        .catch(function () { return before; })
+        .then(function (s) {
+          if (!s) throw new Error('no season');
+          return s;
+        })
         .catch(function () { return { year: new Date().getFullYear() }; })
         .then(function (s) {
           window.OVR_SEASON_YEAR = String(s.year);

@@ -120,6 +120,14 @@
     return groups.sort(function (a, b) { return (b.st.live - a.st.live) || (a.st.at - b.st.at); }).slice(0, 4);
   }
 
+  // Minutes between two checks for new data while the page is open: often from one
+  // hour before an event to 12 hours after it, seldom on the other days
+  window.homeRefreshMinutes = function (events, now) {
+    return (events || []).some(function (e) {
+      return Date.parse(e.start) - HOUR <= now && now <= Date.parse(e.end) + 12 * HOUR;
+    }) ? 2 : 10;
+  };
+
   window.renderHomeStrip = function (el, home, visible) {
     var now = Date.now();
     var cards = nextUp(home && home.events, visible, now).map(function (g) {

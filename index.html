@@ -559,9 +559,9 @@ function seriesSeason(id) { return siteSeriesSeason(SEASON_INFO, id); }
 //   past seasons       -> final standings in data/<category>/<year>.json
 //   not started yet, or without points -> final standings of the year before
 // rec._years[id] = season of the standings shown.
-async function standingsFor(year) {
+async function standingsFor(year, quiet) {
   const latest = await getJsonOrNull('data/standings_latest.json?t=' + Date.now());
-  if (!latest && year === CURRENT_SEASON) throw new Error('Failed to load standings data');
+  if (!latest && (quiet || year === CURRENT_SEASON)) throw new Error('Failed to load standings data');
   const rec = { _years: {}, _updated: (latest && latest._updated) || '' };
   const ridersOf = async (id, y) => (y > seriesSeason(id) ? []
     : y === seriesSeason(id) ? (latest && latest[id]) || []
@@ -588,6 +588,8 @@ function renderYearMenu() {
   const slot = document.getElementById('home-year');
   const years = homeYears();
   if (years.length < 2) { slot.innerHTML = ''; return; }
+  if (slot.dataset.years === years + '|' + YEAR) return;   // the same menu is already there, maybe open
+  slot.dataset.years = years + '|' + YEAR;
   slot.innerHTML = '<select class="season-picker home-year-picker" aria-label="Season">' +
     years.map(y => `<option value="${y}"${y === YEAR ? ' selected' : ''}>${y}</option>`).join('') + '</select>';
   document.querySelector('.page-title [data-season-year]').hidden = true;
@@ -601,19 +603,28 @@ function renderYearMenu() {
   });
 }
 
-async function loadAndRender() {
+// quiet: new data for a page already open (see checkForUpdates). If something cannot be
+// downloaded the page stays as it is and the function returns false.
+async function loadAndRender(quiet) {
+  const year = YEAR;
   try {
-    window.OVR_PAGE_YEAR = YEAR;
-    showSeasonYear(YEAR);
-    SEASON_INFO = await siteSeasonInfo();
+    if (!quiet) {
+      window.OVR_PAGE_YEAR = YEAR;
+      showSeasonYear(YEAR);
+    }
+    SEASON_INFO = await siteSeasonInfo(quiet);
     CURRENT_SEASON = String(SEASON_INFO.year);
     renderYearMenu();
-    const [all, seasonCal, currentCal, home] = await Promise.all([standingsFor(YEAR), loadSeasonCalendar(YEAR),
+    const [all, seasonCal, currentCal, home] = await Promise.all([standingsFor(YEAR, quiet), loadSeasonCalendar(YEAR),
       loadSeasonCalendar(CURRENT_SEASON), getJsonOrNull('data/home.json')]);
+    if (year !== YEAR) return false;   // another season chosen in the meantime
+    if (quiet && (!home || CATEGORIES.some(({ id }) => !all[id].length && (LAST_STANDINGS[id] || []).length))) return false;
     SEASON_CALENDARS = { ...((YEAR > CURRENT_SEASON && currentCal && currentCal.series) || {}), ...((seasonCal && seasonCal.series) || {}) };
     HOME_DATA = home || {};
     renderAll(all);
+    return true;
   } catch(e) {
+    if (quiet || year !== YEAR) return false;
     document.getElementById('standings-grid').innerHTML =
       '<div class="loading" style="color:#ca5f5f">⚠ Error loading standings</div>';
     document.getElementById('last-updated').textContent = '';
@@ -632,6 +643,10 @@ function renderAll(all) {
   const isPast = YEAR < CURRENT_SEASON;
   const isFuture = YEAR > CURRENT_SEASON;
   const grid = document.getElementById('standings-grid');
+  // Scroll positions, kept when the standings are drawn again with new data
+  const scrolled = {};
+  grid.querySelectorAll('.column').forEach(col => { scrolled[col.className] = col.querySelector('.col-table-wrapper').scrollTop; });
+  const pageY = window.scrollY, gridX = grid.parentElement.scrollLeft;
   grid.innerHTML = '';
   CATEGORIES.forEach(cat => {
     const riders = all[cat.id] || [];
@@ -686,6 +701,9 @@ function renderAll(all) {
   applyOrder();
   applyVisibility();
   initSortable();
+  grid.querySelectorAll('.column').forEach(col => { if (scrolled[col.className]) col.querySelector('.col-table-wrapper').scrollTop = scrolled[col.className]; });
+  grid.parentElement.scrollLeft = gridX;
+  if (window.scrollY !== pageY) window.scrollTo({ top: pageY, behavior: 'instant' });
 }
 
 // ---- Sidebar championship selector ----
@@ -906,6 +924,36 @@ function loadCountdown(isPast) {
   countdownTimer = setInterval(() => { tick(); renderStrip(); }, 60 * 1000);
 }
 
+// ---- New data while the page stays open ----
+// Only with the page in view: every 2 minutes on race days, every 10 otherwise
+// (js/home.js), and at once when the visitor comes back to it. Two small files are
+// read; the standings only when data/home.json says that they have changed.
+let lastCheck = Date.now();
+let checking = false;
+
+async function checkForUpdates() {
+  const minutes = homeRefreshMinutes(HOME_DATA.events, Date.now());
+  if (document.hidden || checking || Date.now() - lastCheck < minutes * 60 * 1000 - 5000) return;
+  if (document.querySelector('.sortable-chosen')) return;   // a column is being moved
+  checking = true;
+  lastCheck = Date.now();
+  try {
+    const [home] = await Promise.all([getJsonOrNull('data/home.json'), loadNews()]);
+    if (!home || !CURRENT_SEASON) return;
+    if (home.standings !== HOME_DATA.standings) {
+      await loadAndRender(true);
+    } else if (JSON.stringify(home) !== JSON.stringify(HOME_DATA)) {
+      HOME_DATA = home;
+      loadCountdown(YEAR < CURRENT_SEASON);
+      renderStrip();
+    }
+  } finally {
+    checking = false;
+  }
+}
+setInterval(checkForUpdates, 60 * 1000);
+document.addEventListener('visibilitychange', checkForUpdates);
+
 // ---- Favourites: one list per season (js/season.js) ----
 let favorites = {};   // season -> Set of "<series>:<full name>"
 function favsOf(year) { return favorites[year] || (favorites[year] = siteLoadFavs(year)); }
@@ -1114,21 +1162,23 @@ function renderNews() {
     `;
   });
 
+  const x = container.scrollLeft;
   container.innerHTML = html;
+  container.scrollLeft = x;
   updateNewsLastUpdatedUI();
 }
 
-async function initNews() {
+// Draws the news only when there is something new
+async function loadNews() {
   const data = await getJsonOrNull('data/news_home.json');
-  if (data && Array.isArray(data.items)) {
-    allNewsItems = data.items;
-    newsLastUpdated = data.lastUpdated || '';
-  }
+  const isNew = data && Array.isArray(data.items) && JSON.stringify(data.items) !== JSON.stringify(allNewsItems);
+  if (data) newsLastUpdated = data.lastUpdated || '';
+  if (isNew) allNewsItems = data.items;
+  if (isNew || !allNewsItems.length) renderNews();
   updateNewsLastUpdatedUI();
-  renderNews();
 }
 
-initNews();
+loadNews();
 
 // ---- Contatori Visite ----
 async function initVisitorCounters() {

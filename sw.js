@@ -1,7 +1,7 @@
 // Overrevving service worker: offline copy of the pages, fresh data first,
 // and "results available" notifications (js/site_tools.js).
 'use strict';
-const VERSION = 'v4';
+const VERSION = 'v5';
 const STATIC = 'static-' + VERSION;
 const PAGES = 'pages-' + VERSION;
 const SHELL = [
@@ -30,11 +30,13 @@ self.addEventListener('fetch', e => {
   const isData = url.pathname.includes('/data/') || req.mode === 'navigate' || url.pathname.endsWith('.html');
   const isCode = /\.(css|js)$/.test(url.pathname);
   if (isData || isCode) {
+    // data/x.json?t=<now>: one offline copy per file, not one per visit
+    const key = url.pathname.includes('/data/') ? url.origin + url.pathname : req;
     const net = req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req, { cache: 'no-cache' });
     e.respondWith(net.then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(isCode ? STATIC : PAGES).then(c => c.put(req, copy)); }
+      if (res.ok) { const copy = res.clone(); caches.open(isCode ? STATIC : PAGES).then(c => c.put(key, copy)); }
       return res;
-    }).catch(() => caches.match(req, { ignoreSearch: req.mode === 'navigate' }).then(r => r || caches.match('index.html'))));
+    }).catch(() => caches.match(key, { ignoreSearch: req.mode === 'navigate' }).then(r => r || caches.match('index.html'))));
     return;
   }
   e.respondWith(caches.open(STATIC).then(c => c.match(req).then(hit => {
