@@ -6,11 +6,14 @@ Small data file of the home page: data/home.json (written only when it changes).
            times (UTC) -> countdowns and "Next up" strip (js/home.js)
   winners  winners of the latest event of MotoGP/Moto2/Moto3, WorldSBK and F1
            -> "Latest winners"
+  standings  fingerprint of the riders' standings and of the seasons in progress:
+           a page left open downloads the standings again only when it changes
 
 Built from data already in the repository (no network): data/schedule.json,
-data/calendars/, data/grid/, data/f1/. Run after build_schedule.py and
-build_results_grid.py.
+data/calendars/, data/grid/, data/f1/, data/standings_latest.json. Run after
+the standings, build_schedule.py and build_results_grid.py.
 """
+import hashlib
 import json
 import os
 import re
@@ -140,8 +143,17 @@ def latest_winners():
     return sorted(cards, key=lambda c: c["date"] or "", reverse=True)
 
 
+def standings_stamp():
+    """Changes with the names and points shown in the home page, not with the update time."""
+    latest = load("data/standings_latest.json") or {}
+    shown = {k: [[r.get("name"), r.get("pts")] for r in v] for k, v in latest.items()
+             if isinstance(v, list) and not k.endswith(("_constructors", "_teams"))}
+    text = json.dumps([shown, SEASON.get("year"), SEASON.get("series"), SEASON.get("archive")], sort_keys=True)
+    return hashlib.sha256(text.encode()).hexdigest()[:12]
+
+
 def main():
-    doc = {"events": next_events(datetime.now(timezone.utc)), "winners": latest_winners()}
+    doc = {"standings": standings_stamp(), "events": next_events(datetime.now(timezone.utc)), "winners": latest_winners()}
     text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
     try:
         with open(OUT, encoding="utf-8") as f:
