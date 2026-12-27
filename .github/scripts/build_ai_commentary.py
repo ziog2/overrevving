@@ -192,7 +192,8 @@ def facts(cat, year, live):
         if i < 6:
             top6.append("; ".join([f"{bits[0]} with {fmt(pts)} points"] + bits[1:]))
         a, b = spr_rank[n], race_rank[n]
-        if stats["sprintWins"] and pts and abs(a - b) >= 2 and min(a, b) <= 15:
+        # Many riders share the last place of the ranking with no points at all: that is not a strength
+        if stats["sprintWins"] and r.get("sprint_pts" if a < b else "long_pts") and abs(a - b) >= 2 and min(a, b) <= 15:
             strong, weak = (f"{sprint}s", f"{long}s") if a < b else (f"{long}s", f"{sprint}s")
             bits.append(f"stronger in {strong} (number {min(a, b)} of all {wording(cat, "riders")} on points) than in {weak} (number {max(a, b)})")
         zero = sum(stats["zeros"].get(n, []))
@@ -256,6 +257,9 @@ BEHIND = r"behind|beaten by|lost to|losing to|trailed|trailing|second to|out-?\w
 
 
 MISSED = r"sat out|sitting out|absen\w+|miss(?:ed|ing) (?:\w+ ){0,2}(?:races?|rounds?|events?|weekends?)"  # those races were ridden
+# The best weekend in the facts is the best one of that rider, not of everybody
+RECORD = (r"\b(?:season|year)['\u2019]s (?:top|best|highest|biggest|largest|strongest)\b(?! personal)|"
+          r"\b(?:highest|biggest|largest|top|best) (?:[\w-]+ ){0,3}(?:of|in|across) the (?:season|year|championship)\b")
 INVENTED = r"last lap|final lap|last corner|final corner|fans|crowds?"
 
 
@@ -274,6 +278,8 @@ def problems(text, source):
         found = re.search(rf"\b(?:{pattern})\b", text, re.I)
         if found and found.group(0).lower() not in source.lower():
             out.append(f"{why}: {found.group(0)}")
+    if "best weekend:" in source and (found := re.search(RECORD, text, re.I)):
+        out.append(f"the best weekend is only the best of that rider, not of the championship: {found.group(0)}")
     if re.search(r"\w-point-\w", text):
         out.append("figures with decimals must be written as digits")
     if re.search(r"\b([A-Z][^\W\d_]{2,})\b[^.;]*\b\1['\u2019]s\b", text):
