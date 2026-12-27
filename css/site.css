@@ -635,6 +635,7 @@ body .round-nav-bar { justify-content: center; }
 .site-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; padding: 22px 16px 28px; border-top: 1px solid #2a2a30; margin-top: 24px; font-size: var(--fs-sm); }
 .site-links a { color: var(--text-sub); text-decoration: none; }
 .site-links a:hover { color: var(--text-strong); }
+.site-copy { margin: 0; padding: 0 16px 28px; text-align: center; font-size: var(--fs-xs); color: var(--text-muted); }
 
 /* ---------- Toggle bar (standings mode, sessions) ---------- */
 .toggle-bar {

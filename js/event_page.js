@@ -215,6 +215,9 @@ function renderRaceSession(sessionKey, currentGpShort) {
 }
 
 // ---- Classifications ----
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
 function riderNameOf(r) {
   return r.rider ? (typeof r.rider === 'string' ? r.rider : (r.rider.full_name || r.name)) : (r.name || 'Rider');
 }
@@ -223,13 +226,13 @@ function posSpan(pos) {
 }
 function resultRow(name, posCell, cells, extra) {
   const isFav = isRiderFavorite(name);
-  return `<tr class="${isFav ? 'favorite' : ''}" data-rider-name="${name.replace(/"/g, '&quot;')}">
+  return `<tr class="${isFav ? 'favorite' : ''}" data-rider-name="${escHtml(name)}">
     <td class="star-col">
-      <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(this, '${name.replace(/'/g, "\\'")}')" title="Favorite">&#x2605;</button>
+      <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(this, this.closest('tr').dataset.riderName)" title="Favorite">&#x2605;</button>
     </td>
     <td class="pos-cell">${posCell}</td>
     <td>
-      <div class="rider-name">${formatName(name)}${extra || ''}</div>
+      <div class="rider-name">${escHtml(formatName(name))}${extra || ''}</div>
     </td>
     ${cells}
   </tr>`;
@@ -475,7 +478,7 @@ function pageHtml(hero, cards, sections) {
       </div>`;
 }
 function pageMessage(text) {
-  document.getElementById('event-main').innerHTML = `<p style="text-align:center;padding:40px;color:var(--text-sub)">${text}</p>`;
+  document.getElementById('event-main').innerHTML = `<p style="text-align:center;padding:40px;color:var(--text-sub)">${escHtml(text)}</p>`;
 }
 // Shareable address: put year and round in the link if they were not there
 function setPageAddress(params, year, round) {

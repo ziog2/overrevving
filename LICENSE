@@ -1,0 +1,17 @@
+Copyright (c) 2026 Overrevving (https://overrevving.it). All rights reserved.
+
+The code, design, texts, charts and computed statistics of this repository and of
+overrevving.it may not be copied, republished, redistributed or used to make
+another site or product without written permission from the owner.
+
+The repository is public so that the site can be published with GitHub Pages.
+Viewing it and forking it within GitHub are allowed as set out in the GitHub Terms
+of Service; no other licence is granted.
+
+What does not belong to Overrevving stays under its own terms:
+
+- Results, timing data, official documents, news titles and pictures, series and
+  team names and trademarks belong to their respective owners.
+- js/chart.min.js (Chart.js) and js/sortable.min.js (SortableJS): MIT licence.
+- js/pdf.min.js and js/pdf.worker.min.js (PDF.js): Apache License 2.0.
+- fonts/ (Inter): SIL Open Font License 1.1.

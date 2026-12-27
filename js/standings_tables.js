@@ -87,7 +87,7 @@
         (team ? '<span class="sub">' + esc(team) + '</span>' : '') + '</span></td>' +
         '<td class="r muted">' + (showWins && wins[r.name] ? wins[r.name] : '') + '</td>' + gapCell(i, lead, x.pts) +
         '<td class="star-col"><button class="fav-btn' + (fav ? ' active' : '') + '" onclick="' + (opts.onFav || 'toggleFav') +
-        '(\'' + esc(key).replace(/'/g, "\\'") + '\')" title="Favourite rider">★</button></td></tr>';
+        '(this.closest(\'tr\').dataset.fav)" title="Favourite rider">★</button></td></tr>';
     });
     // Phones: first 15 (and the favourites), the others behind a button (css .rows-more)
     var more = rows.length > PHONE_ROWS && !el.classList.contains('show-all');
