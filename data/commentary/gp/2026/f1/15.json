@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "15",
+ "sessions": {
+  "race": {
+   "round": "15",
+   "version": 5,
+   "hash": "1adbd14e62f6",
+   "text": "George Russell took the win from pole, edging Max Verstappen by 0.196 seconds, with Isack Hadjar completing the podium. The 51-lap contest featured a safety car from lap 31 to 38. Russell also set the fastest lap, 1'44.916 on lap 49. Franco Colapinto, Pierre Gasly, Lando Norris and Alexander Albon did not finish."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T08:25:28Z"
+}

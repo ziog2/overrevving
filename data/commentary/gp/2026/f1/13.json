@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "13",
+ "sessions": {
+  "race": {
+   "round": "13",
+   "version": 5,
+   "hash": "f3db8c42bec0",
+   "text": "Andrea Kimi Antonelli surged from 19 on the grid to claim victory, finishing 3.857 seconds ahead of teammate George Russell, who started from 2. Max Verstappen completed the podium from a fifth-grid position. The 53-lap contest saw multiple lead swaps and a red-flag interruption, while pole-sitter Pierre Gasly dropped to seventh."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T08:26:18Z"
+}

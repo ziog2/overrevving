@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "10",
+ "sessions": {
+  "race": {
+   "round": "10",
+   "version": 5,
+   "hash": "74101bcf4f69",
+   "text": "Antonelli converted his pole to a win, finishing 1.952 seconds ahead of Leclerc. Verstappen completed the podium in third. The race covered 44 laps, with Norris taking the fastest lap on the final circuit. Hadjar rose from 21st on the grid to sixth, the best recovery. Russell did not finish despite starting among the first dozen."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T08:27:44Z"
+}
