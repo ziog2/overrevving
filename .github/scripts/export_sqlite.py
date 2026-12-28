@@ -102,6 +102,7 @@ CREATE TABLE sbk_race_results (season INT, round INT, round_code TEXT, event TEX
   top_speed REAL, points INT, air_c REAL, track_c REAL);
 CREATE TABLE schedule_sessions (series TEXT, event TEXT, kind TEXT, circuit TEXT, country TEXT, session_code TEXT,
   session TEXT, start_utc TEXT, end_utc TEXT, status TEXT);
+CREATE TABLE translations (lang TEXT, source TEXT, english TEXT, text TEXT);
 CREATE TABLE news (id TEXT, published_utc TEXT, category TEXT, source TEXT, title TEXT, link TEXT);
 CREATE TABLE site_visits_daily (date TEXT, metric TEXT, value REAL);
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT);
@@ -534,6 +535,11 @@ def main():
         d = load(path, {})
         ins("ai_gp_commentary", [(d.get("season"), d.get("category"), d.get("gp"), sess, d.get("model"), e["text"])
                                  for sess, e in (d.get("sessions") or {}).items() if e.get("text")])
+
+    # News and AI commentary in Italian, German and French (translate_texts.py)
+    for path in sorted(glob.glob(os.path.join(DATA, "i18n", "*", "**", "*.json"), recursive=True)):
+        lang, source = os.path.relpath(path, os.path.join(DATA, "i18n")).replace(os.sep, "/")[:-5].split("/", 1)
+        ins("translations", [(lang, source, en, text) for en, text in load(path, {}).items()])
 
     # MotoGP tyres
     for path in sorted(glob.glob(os.path.join(DATA, "tyres", "motogp", "*.json"))):

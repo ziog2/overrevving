@@ -22,7 +22,7 @@ permissions:
 jobs:
   commentary:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -34,11 +34,20 @@ jobs:
         run: |
           python3 .github/scripts/build_ai_commentary.py
 
+      # Italiano, tedesco e francese (js/i18n.js), con un altro modello che ha la sua quota gratuita
+      - name: Traduci i commenti
+        if: always()
+        continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          python3 .github/scripts/translate_texts.py commentary
+
       - name: Commit e push
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add -A data/commentary
+          git add -A data/commentary data/i18n
           if git diff --staged --quiet; then echo "Nessun testo nuovo."; exit 0; fi
           git commit -m "Update AI season commentary [skip ci]"
           for i in 1 2 3 4 5; do

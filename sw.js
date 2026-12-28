@@ -1,11 +1,11 @@
 // Overrevving service worker: offline copy of the pages, fresh data first,
 // and "results available" notifications (js/site_tools.js).
 'use strict';
-const VERSION = 'v5';
+const VERSION = 'v6';
 const STATIC = 'static-' + VERSION;
 const PAGES = 'pages-' + VERSION;
 const SHELL = [
-  'index.html', 'calendar.html', 'css/site.css', 'js/season.js', 'js/site_tools.js',
+  'index.html', 'calendar.html', 'css/site.css', 'js/i18n.js', 'js/season.js', 'js/site_tools.js',
   'fonts/inter-latin.woff2', 'logo.png', 'img/icon-192.png'
 ];
 

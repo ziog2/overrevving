@@ -165,6 +165,12 @@ def surname(name):
 
 
 # ------------------------------------------------------------- page layout --
+def alternates(url):
+    """The same page in the other languages of the site (js/i18n.js, build_sitemap.py)."""
+    links = [("x-default", url), ("en", url)] + [(l, f"{url}?lang={l}") for l in ("it", "de", "fr")]
+    return "\n".join(f'<link rel="alternate" hreflang="{l}" href="{u}">' for l, u in links)
+
+
 def page(path, title, description, h1, sub, body, breadcrumb, series="motogp", og_image=None, ld_event=None, canonical=None):
     url = canonical or f"{SITE}/{path}".replace("/index.html", "/")
     img = f"{SITE}/{og_image}" if og_image else f"{SITE}/img/og-image.png"
@@ -183,9 +189,11 @@ def page(path, title, description, h1, sub, body, breadcrumb, series="motogp", o
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://countapi.mileshilliard.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/js/i18n.js"></script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{url}">
+{alternates(url)}
 <meta name="theme-color" content="#18181c">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">

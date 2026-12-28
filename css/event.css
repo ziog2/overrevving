@@ -421,7 +421,6 @@ main { max-width: 3650px;
     flex-direction: column;
     gap: 20px;
   }
-  .nav-spacer { display: none; }
 }
 
 .loading-spinner {

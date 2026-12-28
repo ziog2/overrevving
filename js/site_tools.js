@@ -41,7 +41,7 @@
   }
 
   function share() {
-    var url = location.href.replace(/([?&])source=pwa&?/, '$1').replace(/[?&]$/, '');
+    var url = location.href.replace(/([?&])(?:source=pwa|lang=[a-z]*)&?/g, '$1').replace(/[?&]$/, '');
     var data = { title: document.title, url: url };
     if (navigator.share) { navigator.share(data).catch(function () {}); return; }
     if (navigator.clipboard) {
@@ -125,6 +125,7 @@
         e.stopPropagation();
         var q = new URLSearchParams(location.search);
         q.set('session', col.dataset.session);
+        q.delete('lang');  // whoever opens it reads their own language
         var url = location.origin + location.pathname + '?' + q.toString();
         if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('Session link copied'); });
         else prompt('Copy this link', url);

@@ -1,6 +1,7 @@
 // Overrevving – search engine and social preview tags, shared by every public page.
 // Loaded in <head> (no defer, ~3 KB) so the canonical URL is in place before the page renders.
 //  - canonical URL + og:url: clean address, only the parameters that change the content (year, round, cat, test)
+//  - the same page in the other languages (?lang=, js/i18n.js): hreflang links, canonical of the language shown
 //  - SEO.update({title, description, event, breadcrumb}): page scripts call it once they know which
 //    GP / championship is shown; it sets <title>, description, Open Graph / Twitter text and schema.org JSON-LD.
 (function () {
@@ -9,10 +10,13 @@
   var KEEP = ['cat', 'year', 'round', 'test'];
   var MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 
-  function canonicalUrl() {
+  var LANGS = { en: 'en_GB', it: 'it_IT', de: 'de_DE', fr: 'fr_FR' };
+
+  function canonicalUrl(lang) {
     var path = location.pathname.replace(/\/index\.html$/, '/');
     var q = new URLSearchParams(location.search), out = [];
     KEEP.forEach(function (k) { var v = q.get(k); if (v) out.push(k + '=' + encodeURIComponent(v)); });
+    if (lang && lang !== 'en') out.push('lang=' + lang);
     return SITE + path + (out.length ? '?' + out.join('&') : '');
   }
 
@@ -33,11 +37,18 @@
     s.textContent = JSON.stringify(data);
   }
 
-  var url = canonicalUrl();
+  var asked = new URLSearchParams(location.search).get('lang');
+  var url = canonicalUrl(LANGS[asked] && asked);
   tag('link[rel="canonical"]', function () {
     var l = document.createElement('link'); l.rel = 'canonical'; return l;
   }).href = url;
   meta('property', 'og:url', url);
+  if (window.I18N) meta('property', 'og:locale', LANGS[I18N.lang]);
+  ['x-default'].concat(Object.keys(LANGS)).forEach(function (l) {
+    var a = document.createElement('link');
+    a.rel = 'alternate'; a.hreflang = l; a.href = canonicalUrl(l === 'x-default' ? 'en' : l);
+    document.head.appendChild(a);
+  });
 
   // "27 Feb - 01 Mar 2026" / "06 - 08 Mar 2026" / "2026-03-08" -> {start, end} as YYYY-MM-DD
   function parseRange(str) {
