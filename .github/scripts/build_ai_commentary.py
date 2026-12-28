@@ -92,7 +92,9 @@ GP_SYSTEM = (
     "championship, injuries, tyres, overtaking places) and no causes that are not in the facts. Never calculate new "
     "numbers: every figure you write must appear in the facts, as digits. At most five figures per text. Keep every "
     "comparison exactly as the facts state it. A rider who 'did not finish' retired or crashed: do not say which. "
-    "Repeat the surname instead of using pronouns. Plain, lively sentences, no emojis, no markdown, no headings."
+    "Write first name and surname the first time a rider appears, then the surname (never the first name alone) instead "
+    "of pronouns. Say that a rider led from start to finish only when the facts say 'led every lap'. "
+    "Plain, lively sentences, no emojis, no markdown, no headings."
 )
 
 
@@ -298,6 +300,30 @@ def problems(text, source):
     return out
 
 
+WHOLE_LEAD = (r"\b(?:led|leading|ahead|in front|in the lead)\b(?: \w+){0,3}? (?:from (?:the )?start|from lights|throughout|every (?:lap|circuit)|"
+              r"all (?:the )?(?:\w+ )?laps|the whole|the entire)(?! until)|\b(?:from )?(?:start|lights|pole) to (?:finish|flag|the flag|the line)\b")
+
+
+def gp_problems(text, source, riders):
+    """What the code finds wrong in the report of a race; riders = names of everybody in it."""
+    out = []
+    found = re.search(WHOLE_LEAD, text, re.I)
+    if found and "Leader at the end of the lap" in source:
+        out.append(f"the lead changed during the race, see the leaders in the facts: {found.group(0)}")
+    found = re.search(r"\b(?:all|every|the other) (?:the )?riders?\b", text, re.I)
+    if found:
+        out.append(f"the facts say nothing on all the riders: {found.group(0)}")
+    surnames = [n.split()[-1] for n in riders]
+    for name in sorted({n for n in surnames if surnames.count(n) > 1}):
+        if re.search(rf"\b{re.escape(name)}\b", text) and not any(n in text for n in riders if n.split()[-1] == name):
+            out.append(f"two riders are called {name}: write the first name")
+    words = {w for n in riders for w in n.split()[1:]}
+    for first in sorted({n.split()[0] for n in riders} - words):
+        if re.search(rf"\b{re.escape(first)}\b(?! [^\W\d_a-z]| (?:van|de|di|del|vd)\b)", text):
+            out.append(f"first name alone, use the surname: {first}")
+    return out
+
+
 calls = 0
 ready_at = 0.0
 
@@ -378,10 +404,10 @@ def check(source, texts, cat):
     return {n: found.get(n, []) for n in texts}
 
 
-def approve(source, facts_of, texts, cat):
+def approve(source, facts_of, texts, cat, more=lambda n, text: []):
     """(name -> text that passed every check, name -> why it was thrown away)."""
     texts = {n: clean(t) for n, t in texts.items()}
-    bad = {n: found for n, t in texts.items() if (found := problems(t, facts_of[n]))}
+    bad = {n: found for n, t in texts.items() if (found := problems(t, facts_of[n]) + more(n, t))}
     good = {n: t for n, t in texts.items() if n not in bad}
     if good:
         bad.update({n: errors for n, errors in check(source, good, cat).items() if errors})
@@ -630,6 +656,15 @@ def update_gp(cat, year, path):
     target = os.path.join(folder, f"{gp}.json")
     doc = read(target) or {"season": year, "category": cat, "gp": gp, "sessions": {}}
     doc["sessions"] = {s: e for s, e in doc["sessions"].items() if e.get("version") == VERSION}
+
+    def wrong(s, text):
+        stats = (((src.get("globals") or {}).get("EVENT_STATS_DATA") or {}).get(gp) or {}).get(s)
+        return gp_problems(text, facts_of[s], [r["rider"] for r in stats["riders"]]) if stats and facts_for is gp_facts else []
+
+    # Texts written before a check was added: the old one stays on the page until the new one is ready
+    for s, e in doc["sessions"].items():
+        if s in facts_of and e.get("text") and e.get("hash") and (found := wrong(s, e["text"])):
+            e["hash"], e["error"] = None, "; ".join(found)[:300]
     while True:
         todo = [s for s, f in facts_of.items() if due(doc["sessions"].get(s), digest(f))]
         if not todo:
@@ -644,7 +679,7 @@ def update_gp(cat, year, path):
                   + "".join(again(s, doc["sessions"].get(s)) for s in todo),
                   {"type": "object", "properties": {s: {"type": "string"} for s in todo}, "required": todo, "additionalProperties": False},
                   system=wording(cat, GP_SYSTEM))
-        ok, bad = approve(f"{title}\n{listed}", {s: f"{title}\n{facts_of[s]}" for s in todo}, {s: out.get(s) for s in todo}, cat)
+        ok, bad = approve(f"{title}\n{listed}", {s: f"{title}\n{facts_of[s]}" for s in todo}, {s: out.get(s) for s in todo}, cat, wrong)
         for s in todo:
             doc["sessions"][s] = entry(doc["sessions"].get(s), ok.get(s), digest(facts_of[s]), gp, bad.get(s, ""))
         doc["model"] = MODEL.split("/")[-1]
