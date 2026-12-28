@@ -195,7 +195,7 @@ def facts(cat, year, live):
         # Many riders share the last place of the ranking with no points at all: that is not a strength
         if stats["sprintWins"] and r.get("sprint_pts" if a < b else "long_pts") and abs(a - b) >= 2 and min(a, b) <= 15:
             strong, weak = (f"{sprint}s", f"{long}s") if a < b else (f"{long}s", f"{sprint}s")
-            bits.append(f"stronger in {strong} (number {min(a, b)} of all {wording(cat, "riders")} on points) than in {weak} (number {max(a, b)})")
+            bits.append(f"stronger in {strong} (number {min(a, b)} of all {wording(cat, 'riders')} on points) than in {weak} (number {max(a, b)})")
         zero = sum(stats["zeros"].get(n, []))
         if zero:
             bits.append(f"left {count(zero, race)} without points")
