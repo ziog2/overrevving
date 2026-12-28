@@ -1319,7 +1319,7 @@ I18N.add({
 "Top # of #.":"Primi # di #.",
 "{} won the MotoGP race of the {} at {}, on {}, # s ahead of {} and {}.":"{} ha vinto la gara MotoGP del {} a {}, il {}, con # s su {} e {}.",
 "{} won the MotoGP race of the {} at {}, on {}.":"{} ha vinto la gara MotoGP del {} a {}, il {}.",
-"{} won the MotoGP {} ahead of {} and {}.":"{} ha vinto il {2} MotoGP davanti a {} e {}.",
+"{} won the MotoGP {} ahead of {} and {}.":"{1} ha vinto il {2} MotoGP davanti a {3} e {4}.",
 "The MotoGP race of the {} was cancelled.":"La gara MotoGP del {} è stata annullata.",
 "{} won the Sprint.":"{} ha vinto la Sprint.",
 "Pole position: {} in {}.":"Pole position: {} in {}.",
