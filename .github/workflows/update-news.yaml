@@ -16,7 +16,7 @@ permissions:
 jobs:
   update-news:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
@@ -34,6 +34,15 @@ jobs:
         run: |
           python3 .github/scripts/fetch_news.py
 
+      # Italiano, tedesco e francese (js/i18n.js). Senza il secret GROQ_API_KEY le notizie restano in inglese
+      - name: Traduci le notizie della home
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          python3 .github/scripts/translate_texts.py news
+
       - name: Salva statistiche visite (CountAPI) nel database
         continue-on-error: true
         timeout-minutes: 5
@@ -47,6 +56,7 @@ jobs:
           git add data/news.json data/news_home.json
           # Vecchia copia delle notizie, non piu' usata: rimossa al primo run
           git rm -q --ignore-unmatch js/news.js
+          git add -A data/i18n 2>/dev/null || true
           git add data/analytics exports/csv 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Nessuna nuova notizia da inviare."
