@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "17",
+ "sessions": {
+  "sprint": {
+   "round": "17",
+   "version": 5,
+   "hash": "128cb805e815",
+   "text": "Verstappen started from pole and held the lead for all 20 laps, winning the Sprint by 2.591 seconds over Hamilton. Hamilton set the fastest lap of 1'45.457. A safety car ran from lap 2 to 6. Leclerc completed the podium in third place."
+  },
+  "race": {
+   "round": "17",
+   "version": 5,
+   "hash": "f2035859de1c",
+   "text": "Verstappen started from pole and led every lap of the 62-lap race, finishing 7.335 seconds ahead of Leclerc. Leclerc recorded the fastest lap of 1'35.202. A virtual safety car was deployed from lap 8 to 9. Antonelli completed the podium in third place overall position."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T08:24:22Z"
+}

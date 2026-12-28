@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "14",
+ "sessions": {
+  "race": {
+   "round": "14",
+   "version": 5,
+   "hash": "c55b727437db",
+   "text": "Andrea Kimi Antonelli claimed victory after starting from 2 on the grid, finishing 4.351 seconds clear of Max Verstappen, who began from 3. Lando Norris, on pole, completed the podium in third place. The race covered 57 laps, with George Russell posting the fastest lap of 1'35.587."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T08:25:53Z"
+}

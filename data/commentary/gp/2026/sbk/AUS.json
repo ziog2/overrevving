@@ -1,0 +1,27 @@
+{
+ "season": 2026,
+ "category": "sbk",
+ "gp": "AUS",
+ "sessions": {
+  "race1": {
+   "round": "AUS",
+   "version": 5,
+   "hash": "15c7ce588063",
+   "text": "Nicolo Bulega took a clean victory in Race 1, starting from pole and leading every lap of the 22-lap sprint. Bulega finished 4.776 seconds ahead of Yari Montella, while Lorenzo Baldassarri completed the podium. The fastest lap was set by Bulega, 1′29.168 on lap 2. Iker Lecuona climbed to sixth, Danilo Petrucci fell to tenth, and Xavi Vierge and Alvaro Bautista did not finish. The track was dry."
+  },
+  "spr": {
+   "round": "AUS",
+   "version": 5,
+   "hash": "84a6d88456ac",
+   "text": "Nicolo Bulega won the Superpole Race from pole, 2.752 seconds ahead of Axel Bassani. Over the ten-lap distance Bulega recorded the fastest lap, 1′28.688. Axel Bassani finished second, Alex Lowes third. Danilo Petrucci was the biggest drop among finishers, while Alvaro Bautista made the best recovery. Xavi Vierge did not finish and the track stayed dry."
+  },
+  "race2": {
+   "round": "AUS",
+   "version": 5,
+   "hash": "3db9b88b2114",
+   "text": "Nicolo Bulega dominated Race 2, starting from pole and leading every lap of the 22-lap event. Bulega finished 11.336 seconds ahead of Axel Bassani, while Alvaro Bautista took third. Bulega also set the fastest lap, 1′40.406. Andrea Locatelli made the best recovery, and Garrett Gerloff was the biggest drop among finishers. Alex Lowes, Yari Montella, Xavi Vierge and Sam Lowes did not finish. The track was wet."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T01:30:21Z"
+}

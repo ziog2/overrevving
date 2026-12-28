@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "19",
+ "sessions": {
+  "race": {
+   "round": "19",
+   "version": 5,
+   "hash": "ea242763bdbe",
+   "text": "Verstappen claimed victory after starting fifth, edging Hamilton by 0.799 seconds. Hamilton, who began on pole, held second place, while Antonelli completed the podium from fourth. The 71-lap contest featured a safety-car period, a red-flag stop, and a virtual safety car, and Hamilton recorded the fastest lap on lap 50."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T08:23:05Z"
+}

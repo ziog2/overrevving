@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "16",
+ "sessions": {
+  "race": {
+   "round": "16",
+   "version": 5,
+   "hash": "d8a89579c2a9",
+   "text": "Max Verstappen started from pole and led to win after 55 laps, finishing 2.307 seconds ahead of Andrea Kimi Antonelli. Antonelli, starting third, took second. Rain fell and the race saw two safety car periods and a virtual safety car. Max set the fastest lap, 1'38.220. Arvid Lindblad rose from 22 on the grid to top ten, a gain of 12 places, while Gabriel Bortoleto dropped the most among finishers."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T08:25:02Z"
+}

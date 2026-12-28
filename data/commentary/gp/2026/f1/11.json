@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "11",
+ "sessions": {
+  "race": {
+   "round": "11",
+   "version": 5,
+   "hash": "103cd80120a5",
+   "text": "Lando Norris took victory after starting from pole, holding off Max Verstappen to finish 15.080 seconds ahead. Andrea Kimi Antonelli completed the podium in third. The 70-lap race saw the lead change hands 7 times, including during pit stops. Charles Leclerc set the fastest lap with a 1'22.000 time on the final stage. Lewis Hamilton crossed in fourth but was classified fifth after a 5-second penalty."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T08:27:14Z"
+}

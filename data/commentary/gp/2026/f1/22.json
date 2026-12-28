@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "22",
+ "sessions": {
+  "race": {
+   "round": "22",
+   "version": 5,
+   "hash": "2b019ece8e2d",
+   "text": "Antonelli claimed victory after starting second, finishing 31.476 seconds ahead of Russell, who had led from pole. Piastri completed the podium from fourth on the grid. The 57-lap race saw the lead change five times, ending with Antonelli’s charge. Antonelli also set fastest lap of 1'25.407 on lap 37. Pérez achieved the best recovery, gaining four places, while Lindblad was the only starter among first twelve not to finish."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T01:32:02Z"
+}

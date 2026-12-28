@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "18",
+ "sessions": {
+  "race": {
+   "round": "18",
+   "version": 5,
+   "hash": "ac07a0aa0d01",
+   "text": "Andrea Kimi Antonelli claimed victory from pole, finishing 13.078 seconds ahead of Charles Leclerc. Leclerc, who started, took second place and set the fastest lap of 1'37.976 on lap 42. Max Verstappen, starting second, completed the podium. The race ran 56 laps, with Antonelli leading from the start, yielding to Verstappen before reclaiming the lead. Gabriel Bortoleto recovered eight places to finish thirteenth, while Fernando Alonso slipped down order."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T08:23:44Z"
+}

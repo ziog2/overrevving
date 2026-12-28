@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "20",
+ "sessions": {
+  "race": {
+   "round": "20",
+   "version": 5,
+   "hash": "46681cf71d31",
+   "text": "Norris claimed victory from pole, finishing 14.602 seconds ahead of Verstappen. Hadjar completed the podium. The race covered 71 laps and featured changing leaders, with Antonelli leading early and mid-race before Norris retook the front. Antonelli set the fastest lap at 1'12.689. Verstappen recovered from 21 on the grid, while Leclerc received a 5-second penalty, dropping to classified eighth."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T01:33:02Z"
+}
