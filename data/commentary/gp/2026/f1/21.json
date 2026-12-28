@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "21",
+ "sessions": {
+  "race": {
+   "round": "21",
+   "version": 5,
+   "hash": "0479e4c44046",
+   "text": "Max Verstappen converted his pole into a win, edging Lando Norris by 0.639 seconds. The lead swapped eight times, even as a safety car ran from lap 19. Liam Lawson set the fastest lap, 1'35.591 on the final circuit. Charles Leclerc crossed sixth but was re-classified tenth after a ten-second penalty."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T01:32:33Z"
+}

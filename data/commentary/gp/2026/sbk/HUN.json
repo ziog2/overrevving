@@ -1,0 +1,27 @@
+{
+ "season": 2026,
+ "category": "sbk",
+ "gp": "HUN",
+ "sessions": {
+  "race1": {
+   "round": "HUN",
+   "version": 5,
+   "hash": "3a8f92573b83",
+   "text": "Nicolo Bulega took a clean victory from pole, finishing 2.538 seconds clear of Iker Lecuona. Lecuona started from 5 on the grid and held second place, while Miguel Oliveira claimed the final podium spot. The dry race covered 21 laps, with Bulega leading every lap and setting the fastest lap of 1'38.783 on lap 2."
+  },
+  "spr": {
+   "round": "HUN",
+   "version": 5,
+   "hash": "01467fa4f529",
+   "text": "Nicolo Bulega secured the Superpole win from pole, 0.894 seconds ahead of Iker Lecuona. Lecuona started from 5 on the grid and stayed second, while Lorenzo Baldassarri, who began 2, completed the podium. The dry eight-lap sprint saw Bulega lead all laps and record the fastest lap of 1'38.230 on lap 3."
+  },
+  "race2": {
+   "round": "HUN",
+   "version": 5,
+   "hash": "7253426ec13e",
+   "text": "Nicolo Bulega dominated Race 2 from pole, finishing 2.557 seconds ahead of Iker Lecuona. Lecuona started from 2 and held second, while Yari Montella, who began 5, took third. The dry 21-lap contest saw Bulega lead every lap and post the fastest lap of 1'38.569. All riders kept the pace on the dry surface."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T01:28:14Z"
+}

@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "23",
+ "sessions": {
+  "race": {
+   "round": "23",
+   "version": 5,
+   "hash": "10e5da5ffe5b",
+   "text": "Max Verstappen claimed victory, starting from fourth on the grid and finishing 1.672 seconds ahead of Oscar Piastri. Andrea Kimi Antonelli completed the podium in third. The contest ran over 58 laps, with the lead swapping eight times, including during pit stops. Verstappen also set the fastest lap, a 1'27.335 effort on lap 36."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T01:30:58Z"
+}

@@ -1,0 +1,27 @@
+{
+ "season": 2026,
+ "category": "sbk",
+ "gp": "CZE",
+ "sessions": {
+  "race1": {
+   "round": "CZE",
+   "version": 5,
+   "hash": "3ecf9854e58c",
+   "text": "Nicolo Bulega converted pole into a win, finishing 1.330 seconds ahead of Iker Lecuona. Iker Lecuona started from third on the grid and Yari Montella from second, while Bulega led from the start. The race covered 21 laps and the fastest lap was set by Iker Lecuona with 1'30.562."
+  },
+  "spr": {
+   "round": "CZE",
+   "version": 5,
+   "hash": "0f677e2628f1",
+   "text": "Nicolo Bulega won the Superpole Race from pole, 1.959 seconds clear of Iker Lecuona. Iker Lecuona began from third and Yari Montella from second. Over the 10-lap sprint Bulega took the lead on lap 2 after Iker led the opening lap. The quickest lap belonged to Bulega, 1'29.920."
+  },
+  "race2": {
+   "round": "CZE",
+   "version": 5,
+   "hash": "4a33f75ac642",
+   "text": "Nicolo Bulega dominated Race 2, holding pole to the line and winning by 0.594 seconds over Iker Lecuona. Iker Lecuona started from second, Yari Montella from third. The event ran for 22 laps with Bulega leading every circuit. He also set the fastest lap, 1'30.109 on lap 2."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T01:27:21Z"
+}

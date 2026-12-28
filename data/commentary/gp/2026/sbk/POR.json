@@ -1,0 +1,27 @@
+{
+ "season": 2026,
+ "category": "sbk",
+ "gp": "POR",
+ "sessions": {
+  "race1": {
+   "round": "POR",
+   "version": 5,
+   "hash": "1b750061f205",
+   "text": "Bulega took the win from pole, finishing 2.522 seconds ahead of Lecuona. The 20-lap race stayed dry and Bulega led every lap, also setting the fastest lap of 1'39.962 on lap three. Gerloff climbed from 13 on the grid to seventh, while Montella fell from third to sixteenth."
+  },
+  "spr": {
+   "round": "POR",
+   "version": 5,
+   "hash": "ab8bde8b0e2b",
+   "text": "Superpole saw Bulega claim victory from pole, 1.882 seconds clear of Lecuona. Over a dry 10-lap sprint Bulega led all laps and posted the quickest time of 1'39.107 on lap four. Lowes improved from 7 on the grid to fourth, while Gardner dropped from 12 to sixteenth."
+  },
+  "race2": {
+   "round": "POR",
+   "version": 5,
+   "hash": "36de3edf7e7a",
+   "text": "Race two was another dry 20-lap affair with Bulega dominating from pole and finishing 1.967 seconds ahead of Lecuona. Bulega led every lap while Lecuona set the fastest time of 1'39.792. Bridewell rose from 20 on the grid to thirteenth, and Vierge slipped from seventh to fourteenth. Alvaro Bautista did not finish."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T01:29:36Z"
+}
