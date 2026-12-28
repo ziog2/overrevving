@@ -1,0 +1,17 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "03",
+ "sessions": {
+  "race": {
+   "version": 5,
+   "round": "03",
+   "text": "",
+   "tries": 1,
+   "failed": "0cdc99404309",
+   "error": "the same surname twice in a sentence"
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T14:56:36Z"
+}

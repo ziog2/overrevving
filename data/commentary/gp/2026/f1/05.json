@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "05",
+ "sessions": {
+  "sprint": {
+   "round": "05",
+   "version": 5,
+   "hash": "f6b6df8f984a",
+   "text": "George Russell took the Sprint win from pole, finishing 1.272 seconds ahead of Lando Norris. Russell led all 23 laps. Andrea Kimi Antonelli set the strong fastest lap of 1'14.380 and completed the podium. Liam Lawson recovered seven places hard, while Isack Hadjar dropped to 21st."
+  },
+  "race": {
+   "round": "05",
+   "version": 5,
+   "hash": "6bbcb2b9c3a3",
+   "text": "Andrea Kimi Antonelli won the race from second on the grid, 10.768 seconds ahead of Lewis Hamilton. Antonelli also set the fastest lap of 1'14.210 on lap 68. Lance Stroll climbed to 15th, the best recovery. Oscar Piastri fell to 11th, the biggest drop among finishers. Russell started from pole but did not finish, as did Norris."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T14:55:46Z"
+}
