@@ -9,6 +9,8 @@ Writes data/forecast/<series>/<year>/<GP>.json (read by js/event_forecast.js and
 How it works (everything is learnt from the earlier GPs only, so past forecasts are honest):
   1. Pace. Gap to the average rider (% of the lap) from: fastest laps and long runs of the dry sessions
      so far, form in the previous races (rider and make), Sprint pace (race only) and the tyres.
+     FP1 gives the pace only while it is the only dry session: from the next dry one it is left out (asked by
+     Andrea, Dec 2026; accuracy practically the same). For the tyres it still counts, see 2.
      Long runs are compared at the same tyre age, compound and session. Results on the same track and
      the type of track were tried (Dec 2026, 83 races): they do not make the forecast better.
   2. Tyres. Only the compounds used in this weekend, by the rider and by the others, in the sessions so far.
@@ -409,9 +411,15 @@ def finish(r):
     return r.get("pos") if r.get("status") == "INSTND" else None
 
 
+def pace_sessions(event, sessions):
+    """Dry sessions the pace comes from: FP1 only until another dry session has been held."""
+    dry = [s for s in sessions if s in event.dry_sessions]
+    return [s for s in dry if s != "fp1"] or dry
+
+
 def features(event, target, sessions, hist, tyres):
     """Rider -> signs of speed after `sessions`. Missing ones take the rider's form."""
-    dry = [s for s in sessions if s in event.dry_sessions]
+    dry = pace_sessions(event, sessions)
     lap, runs = one_lap_pace(event, [s for s in dry if s in LAP_WEIGHT]), long_run_pace(event, [s for s in dry if s in PRACTICE])
     raced = {}                                                # pace in the races of the weekend already run
     for s in event.series.before(target):
@@ -523,8 +531,8 @@ def grid_term(place, count):
 
 def references(event, target, sessions):
     """Lap times of the weekend the race pace is worked out from, best one first: median pace of the races
-    already run, of the quickest long runs, fastest lap. Only dry sessions."""
-    out = {}
+    already run, of the quickest long runs, fastest lap. Only the sessions of pace_sessions."""
+    out, sessions = {}, pace_sessions(event, sessions)
     for s in event.series.before(target):
         if s in sessions and s in event.median_pace:
             out[s] = event.median_pace[s]

@@ -70,10 +70,11 @@
     return parts.join(' · ');
   }
 
-  // Weather: of the race, and of the dry sessions the chosen forecast is based on
+  // Weather: of the race, and of the dry sessions the pace of the chosen forecast is based on
   function conditions(t, stage) {
     var all = data.weather || {}, race = all[t], after = data.targets[t].stages.map(function (s) { return s.after; });
-    var used = after.slice(0, after.indexOf(stage.after) + 1).map(function (s) { return all[s]; }).filter(function (w) { return w && !w.wet; });
+    var dry = after.slice(0, after.indexOf(stage.after) + 1).filter(function (s) { return all[s] && !all[s].wet; });
+    var used = dry.filter(function (s) { return s !== 'fp1' || dry.length === 1; }).map(function (s) { return all[s]; });   // FP1 only when alone
     var tiles = [];
     function range(k) {
       var v = used.map(function (w) { return w[k]; }), lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
@@ -134,6 +135,7 @@
     var tyres = series === 'motogp', sbk = series === 'sbk', races = count() > 1;
     return 'The <b>pace</b> comes from the fastest laps and the long runs of the weekend, compared at the same ' + (tyres ? 'tyre and tyre age' : 'age of the run') + ', ' +
       'and from the form of rider and bike in the last races' + (sbk ? '; for the later races also from those already run in the weekend' : races ? '; for the race also from the Sprint' : '') + '. ' +
+      'For the pace, FP1 counts only until the next dry session. ' +
       (tyres ? 'The <b>tyres</b> come only from what the rider and the others used in this weekend, session by session: the choices made at other GPs do not count. ' : 'The <b>tyres</b> are not considered: the official data of this championship does not include them. ') +
       'The <b>place</b> follows the pace; after ' + (sbk ? 'the Superpole' : 'qualifying') + ' the grid adds a ' + (series === 'moto2' ? '' : 'small ') + 'bonus or malus' +
       (series === 'motogp' || series === 'moto3' ? ' and, for the race, the usual starts and comebacks of the rider move the place a little' : '') + '. ' +
