@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://countapi.mileshilliard.com https://api.motogp.pulselive.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/js/i18n.js"></script>
+<meta name="description" content="Risultati, posizioni giro per giro, settori, stint e velocità massima di ogni sessione WorldSBK.">
+<meta name="theme-color" content="#18181c">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Overrevving">
+<meta property="og:title" content="Risultati e analisi dei round WorldSBK · Overrevving">
+<meta property="og:description" content="Risultati, posizioni giro per giro, settori, stint e velocità massima di ogni sessione WorldSBK.">
+<meta property="og:image" content="https://overrevving.it/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://overrevving.it/it/event_sbk.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="Overrevving – classifiche motorsport, risultati e analisi delle gare">
+  <title>Risultati e analisi dei round WorldSBK · Overrevving</title>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<style>body { --series: #2980b9; }</style>
+<script src="/js/seo.js"></script>
+  <script src="/js/chart.min.js"></script>
+  <script src="/js/chart_legend.js"></script>
+  <script src="/js/event_nav.js"></script>
+  <script src="/js/season.js"></script>
+  <script src="/js/team_colors.js"></script>
+  <script src="/js/event_round_data.js"></script>
+  <script src="/js/stint_classifier.js"></script>
+  <script src="/js/chart_shapes.js"></script>
+  <script src="/js/fp1_analysis.js"></script>
+  <script src="/js/race_laptimes.js"></script>
+  <script src="/js/race_charts.js"></script>
+  <script src="/js/event_stats.js"></script>
+  <script src="/js/event_forecast.js"></script>
+  <link rel="stylesheet" href="/css/event.css">
+  <style>
+    :root {
+      --class-accent: #2980b9;
+      --class-accent-soft: rgba(41, 128, 185, 0.2);
+      --class-accent-text: #5dade2;
+      --class-glow: rgba(41, 128, 185, 0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="category.html?cat=sbk" class="back-btn">
+        ← Torna alla classifica
+      </a>
+      <a href="index.html" class="header-logo-link" title="Home di Overrevving">
+        <img src="/logo.png" alt="Logo Overrevving" class="header-logo-img">
+      </a>
+      <div class="nav-spacer"></div>
+    </div>
+  </header>
+
+  <main id="event-main">
+    <div class="loading-spinner">Caricamento dettagli WorldSBK round...</div>
+  </main>
+
+  <script>
+    // WorldSBK settings used by js/event_page.js
+    const EVENT_CLASS = {
+      id: 'sbk',
+      label: 'WorldSBK',
+      page: 'event_sbk.html',
+      standings: 'category.html?cat=sbk',
+      ownFavorites: true,    // stars of the MotoGP classes do not count here
+      trapPrefix: 'SBK_'     // speed trap points of js/fp1_analysis.js
+    };
+  </script>
+  <script src="/js/event_page.js"></script>
+  <script src="/js/event_sbk.js"></script>
+<script src="/js/session_tabs.js" defer></script>
+<script src="/js/site_tools.js" defer></script>
+<script src="/js/stats.js" defer></script>
+<nav class="site-links" aria-label="Sito">
+  <a href="/it/">Classifiche</a><a href="/it/motogp.html">MotoGP</a><a href="/it/category.html?cat=moto2">Moto2</a><a href="/it/category.html?cat=moto3">Moto3</a><a href="/it/category.html?cat=sbk">WorldSBK</a><a href="/it/category.html?cat=mxgp">MXGP</a><a href="/it/category.html?cat=mx2">MX2</a><a href="/it/category.html?cat=sx450">Supercross</a><a href="/it/f1.html">Formula 1</a><a href="/it/calendar.html">Calendario gare</a><a href="/it/results/">Archivio risultati</a>
+</nav>
+<p class="site-copy">© 2026 Overrevving. Tutti i diritti riservati. Risultati e tempi appartengono ai rispettivi proprietari.</p>
+</body>
+</html>

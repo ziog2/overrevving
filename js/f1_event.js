@@ -871,14 +871,14 @@
 
   // The text of the round: only the rounds in the list have a file
   function loadCommentary() {
-    var dir = 'data/commentary/gp/' + YEAR + '/f1/', nn = String(ROUND).padStart(2, '0');
+    var dir = '/data/commentary/gp/' + YEAR + '/f1/', nn = String(ROUND).padStart(2, '0');
     return F1.getJson(dir + 'index.json').then(function (list) { return list.indexOf(nn) < 0 ? null : F1.getJson(dir + nn + '.json'); });
   }
 
   function load(first) {
     var none = function () { return null; };
     var file = String(ROUND).padStart(2, '0') + '.json';
-    return Promise.all([F1.loadSeason(YEAR), F1.loadRound(YEAR, ROUND).catch(none), F1.getJson('data/f1/stats/' + YEAR + '/' + file).catch(none), loadCommentary().catch(none), F1.getJson('data/forecast/f1/' + YEAR + '/' + file).catch(none)]).then(function (res) {
+    return Promise.all([F1.loadSeason(YEAR), F1.loadRound(YEAR, ROUND).catch(none), F1.getJson('/data/f1/stats/' + YEAR + '/' + file).catch(none), loadCommentary().catch(none), F1.getJson('/data/forecast/f1/' + YEAR + '/' + file).catch(none)]).then(function (res) {
       S = res[0];
       EV = S.rounds.filter(function (r) { return r.round === ROUND; })[0];
       if (!EV) throw new Error('Round not found');

@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://countapi.mileshilliard.com https://api.motogp.pulselive.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/js/i18n.js"></script>
+<meta name="description" content="Temps au tour, relais et secteurs des essais officiels MotoGP.">
+<meta name="theme-color" content="#18181c">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Overrevving">
+<meta property="og:title" content="Essais officiels MotoGP : temps au tour et relais · Overrevving">
+<meta property="og:description" content="Temps au tour, relais et secteurs des essais officiels MotoGP.">
+<meta property="og:image" content="https://overrevving.it/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://overrevving.it/fr/test_event.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="Overrevving – classements sports mécaniques, résultats et analyses des courses">
+  <title>Essais officiels MotoGP : temps au tour et relais · Overrevving</title>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/seo.js"></script>
+  <script src="/js/chart.min.js"></script>
+  <script src="/js/chart_legend.js"></script>
+  <script src="/js/motogp_rider_styles.js"></script>
+  <script src="/js/season.js"></script>
+  <script src="/js/motogp_tests_data.js"></script>
+  <script src="/js/motogp_tests_laps.js"></script>
+  <script src="/js/motogp_tests_stints.js"></script>
+  <script src="/js/motogp_tests_sectors.js"></script>
+  <script src="/js/stint_classifier.js"></script>
+  <script src="/js/test_analysis.js"></script>
+  <style>
+    body { display: flex; flex-direction: column; }
+
+    main {
+      max-width: 3650px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* Hero Test Card */
+    .hero-card {
+      background: linear-gradient(135deg, #1c1c24 0%, #252532 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(231, 76, 60, 0.15) 0%, rgba(0,0,0,0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .cat-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: var(--accent-red);
+      color: #fff;
+      border-radius: 6px;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      margin-right: 8px;
+    }
+
+    .round-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(231, 76, 60, 0.2);
+      border: 1px solid var(--accent-red);
+      color: var(--accent-red);
+      border-radius: 20px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .event-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .event-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flag-img {
+      width: 22px;
+      height: 15px;
+      object-fit: cover;
+      border-radius: 3px;
+      vertical-align: middle;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .event-details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .detail-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .detail-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Session Columns Grid (Identical to event.html timed sessions) */
+    .grid-wrapper-event {
+      overflow-x: auto;
+      padding: 0 0 16px 0;
+      width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .grid-five-col {
+      display: grid;
+      gap: 16px;
+      width: fit-content;
+      margin: 0 auto 32px;
+    }
+
+    .col-card {
+      background: #2c2c32;
+      border: 1px solid #3a3a42;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      box-sizing: border-box;
+    }
+
+    .col-header {
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-bottom: 1px solid #3a3a42;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      min-height: 52px;
+      box-sizing: border-box;
+    }
+
+    .col-header-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .col-header-sub {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.88;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      text-align: right;
+    }
+
+    .s1-header { background: #8e44ad; color: #fff; }
+    .s2-header { background: #d35400; color: #fff; }
+    .s3-header { background: #16a085; color: #fff; }
+    .s4-header { background: #0984e3; color: #fff; }
+    .s5-header { background: #6c5ce7; color: #fff; }
+    .s6-header { background: #00b894; color: #fff; }
+    .combined-header { background: #b8860b; color: #fff; }
+    .pace-header { background: #2980b9; color: #fff; }
+
+    .pace-toggle-bar {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .pace-toggle-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 4px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      font-family: inherit;
+      text-transform: none;
+      transition: background 0.15s, color 0.15s;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .pace-toggle-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .pace-toggle-btn.active {
+      background: #fff;
+      color: #1b4f72;
+    }
+
+    .pace-note {
+      padding: 7px 12px;
+      background: rgba(243, 156, 18, 0.12);
+      border-bottom: 1px solid rgba(243, 156, 18, 0.28);
+      color: #f5c56b;
+      font-size: 11px;
+      line-height: 1.35;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    /* Standings Tables (Identical to event.html) */
+    .standings-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .standings-table thead th {
+      padding: 7px 8px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #888;
+      border-bottom: 1px solid #3a3a42;
+      background: #252528;
+      height: 34px;
+      box-sizing: border-box;
+    }
+
+    .standings-table thead th.star-col { width: 28px; text-align: center; }
+    .standings-table thead th:nth-child(2) { text-align: center; width: 34px; }
+    .standings-table thead th:last-child { text-align: right; }
+
+    .standings-table tbody tr {
+      border-bottom: 1px solid #3a3a42;
+      height: 38px;
+    }
+
+    .standings-table tbody tr:nth-child(even) {
+      background: #28282e;
+    }
+
+    .standings-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .standings-table tbody tr:hover {
+      background: #333340;
+    }
+
+    .standings-table tbody tr.favorite {
+      background: #2a1f3a !important;
+    }
+
+    .standings-table tbody tr.favorite:hover {
+      background: #332545 !important;
+    }
+
+    .standings-table tbody tr.favorite td {
+      background: transparent !important;
+    }
+
+    .standings-table tbody td {
+      padding: 6px 8px;
+      color: #ddd;
+      vertical-align: middle;
+      height: 38px;
+      box-sizing: border-box;
+    }
+
+    .star-col { width: 28px; text-align: center !important; }
+
+    .fav-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      padding: 0 4px;
+      opacity: 0.3;
+      transition: opacity 0.15s, color 0.15s;
+      line-height: 1;
+      color: #999;
+    }
+
+    .fav-btn.active {
+      opacity: 1;
+      color: #ffd700;
+    }
+
+    .fav-btn:hover {
+      opacity: 0.8;
+    }
+
+    .pos-cell {
+      text-align: center !important;
+      font-weight: 700;
+      color: #aaa;
+      font-size: 12px;
+      width: 28px;
+    }
+
+    .pos-1 { color: #f1c40f; font-weight: 700; }
+    .pos-2 { color: #bdc3c7; font-weight: 700; }
+    .pos-3 { color: #e67e22; font-weight: 700; }
+
+    .pos-dnf {
+      color: #ff5555 !important;
+      background: rgba(255, 85, 85, 0.15);
+      border: 1px solid rgba(255, 85, 85, 0.3);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 10px;
+      display: inline-block;
+      line-height: 1.2;
+    }
+
+    .rider-name {
+      font-weight: 400;
+      color: #ddd;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .laps-cell {
+      text-align: center !important;
+      font-family: 'Inter', monospace;
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    .time-cell {
+      text-align: right !important;
+      font-family: 'Inter', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e0e0e0;
+    }
+
+    .gap-cell {
+      text-align: right !important;
+      font-family: 'Inter', monospace;
+      font-size: 11px;
+      color: #999;
+    }
+
+    /* Bottom Test Navigation */
+    .round-nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: #282832;
+      border-color: var(--accent-red);
+      color: #fff;
+    }
+
+    .nav-link.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .footer-social-inline {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-social-title {
+      font-size: 11px;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    .loading-spinner {
+      text-align: center;
+      padding: 60px 0;
+      color: var(--text-sub);
+      font-size: 16px;
+    }
+
+    /* Sidebar menu (Identical to event.html) */
+
+    /* Session Analysis & Stints Strategy Sections (Identical to event_moto2.html) */
+    .sector-section {
+      background: #202026;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .sector-section.minimized {
+      padding-bottom: 18px;
+    }
+
+    .sector-section.minimized .sector-header {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .sector-section.minimized .sector-subtitle,
+    .sector-section.minimized .test-analysis-grid,
+    .sector-section.minimized .fp1-sectors-block,
+    .sector-section.minimized .test-speed-block {
+      display: none !important;
+    }
+
+    .sector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 12px;
+    }
+
+    .sector-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #eee;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .fp1-weather-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    .sector-subtitle {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .win-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 6px;
+      cursor: pointer;
+      color: var(--text-sub);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .win-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .test-analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+
+    @media (max-width: 1400px) {
+      .test-analysis-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .sector-card {
+      background: #272730;
+      border: 1px solid #363642;
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .sector-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #bbb;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sector-card-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.06);
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    .progression-canvas-container {
+      position: relative;
+      height: 330px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .stints-tooltip {
+      position: absolute;
+      display: none;
+      pointer-events: none;
+      z-index: 100;
+      background: #181c24;
+      border: 1px solid #384252;
+      border-radius: 8px;
+      padding: 10px 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      font-size: 11px;
+      color: #e6edf3;
+      min-width: 185px;
+    }
+
+    .stints-tooltip .tt-title {
+      font-weight: 800;
+      font-size: 12px;
+      color: #fff;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #2d3542;
+      padding-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stints-tooltip .tt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 3px;
+      color: #8b949e;
+    }
+
+    .stints-tooltip .tt-val {
+      font-weight: 700;
+      color: #f0f6fc;
+    }
+
+    .stints-empty-msg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: #888;
+      font-size: 12.5px;
+      line-height: 1.5;
+      gap: 6px;
+    }
+
+    .fp1-toggle-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .fp1-toggle-btn {
+      background: transparent;
+      border: none;
+      color: #8b949e;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: inherit;
+      padding: 2px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.3;
+    }
+
+    .fp1-toggle-btn:hover {
+      color: #ffffff;
+    }
+
+    .fp1-toggle-btn.active {
+      background: #8e44ad;
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(142, 68, 173, 0.4);
+    }
+
+    .deg-stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .deg-stat-pill {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 5px;
+      padding: 4px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .deg-stat-head {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      color: #cbd5e1;
+    }
+    .deg-stat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .deg-stat-val {
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffffff;
+      font-feature-settings: "tnum";
+    }
+    .deg-stat-sub {
+      font-size: 8px;
+      color: #8b949e;
+    }
+
+    .fp1-sectors-block,
+    .test-speed-block {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sector-grid-1row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+
+    @media (max-width: 1300px) {
+      .sector-grid-1row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .sector-canvas-container {
+      position: relative;
+      height: 250px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .speed-canvas-container {
+      position: relative;
+      height: 220px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .badge-t1 { background: rgba(52, 152, 219, 0.2); color: #3498db; }
+    .badge-t2 { background: rgba(230, 126, 34, 0.2); color: #e67e22; }
+    .badge-t3 { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
+    .badge-t4 { background: rgba(155, 89, 182, 0.2); color: #9b59b6; }
+
+    .stints-empty-msg-inline {
+      background: #272730;
+      border: 1px solid #363642;
+      border-radius: 10px;
+      padding: 18px 20px;
+      text-align: center;
+      color: #888;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .round-nav-bar { flex-direction: column; gap: 20px; }
+      .test-analysis-grid,
+      .sector-grid-1row { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Menu button -->
+  <button class="menu-btn" onclick="toggleSidebar()" title="Choisir les séances">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- Sidebar overlay -->
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <button class="sidebar-close" onclick="toggleSidebar()">&#x2715;</button>
+    <h3>Séances</h3>
+    <div class="sidebar-actions">
+      <button class="sidebar-btn" onclick="selectAllSessions()">Tout sélectionner</button>
+      <button class="sidebar-btn" onclick="clearAllSessions()">Tout désélectionner</button>
+    </div>
+    <div id="session-list"></div>
+    <div class="sidebar-social">
+      <h4>Contacter ZioG</h4>
+      <div class="social-icons">
+        <a class="social-icon" href="https://www.instagram.com/ziog.2/" target="_blank" rel="noopener" title="Instagram" style="color:#e1306c">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a class="social-icon" href="https://www.youtube.com/@ZioG91" target="_blank" rel="noopener" title="YouTube" style="color:#ff0000">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        </a>
+        <a class="social-icon" href="https://www.tiktok.com/@ziog91" target="_blank" rel="noopener" title="TikTok" style="color:#ccc">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+        </a>
+        <a class="social-icon" href="https://www.facebook.com/mrandreagalassi/" target="_blank" rel="noopener" title="Facebook" style="color:#1877f2">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="motogp.html" class="back-btn">
+        ← Retour au classement
+      </a>
+      <a href="index.html" class="header-logo-link" title="Accueil Overrevving">
+        <img src="/logo.png" alt="Logo Overrevving" class="header-logo-img">
+      </a>
+      <div class="nav-spacer"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="loading-spinner">Chargement des détails : Essais officiels...</div>
+  </main>
+
+  <script>
+    const TEST_EVENTS = [
+      {
+        round: 'T01',
+        code: 'MY2',
+        apiSeason: 2026,
+        short: 'MAL',
+        countryCode: 'my',
+        name: 'Sepang Official Test',
+        circuit: 'PETRONAS Sepang International Circuit',
+        location: 'Sepang',
+        date: '03 Feb - 05 Feb 2026'
+      },
+      {
+        round: 'T02',
+        code: 'TH1',
+        apiSeason: 2026,
+        short: 'THA',
+        countryCode: 'th',
+        name: 'Buriram Official Test',
+        circuit: 'Chang International Circuit',
+        location: 'Buriram',
+        date: '21 Feb - 22 Feb 2026'
+      },
+      {
+        round: 'T03',
+        code: 'ES3',
+        apiSeason: 2026,
+        short: 'SPA',
+        countryCode: 'es',
+        name: 'Jerez Official Test',
+        circuit: 'Circuito de Jerez',
+        location: 'Jerez de la Frontera',
+        date: '27 Apr 2026'
+      },
+      {
+        round: 'T04',
+        code: 'CT1',
+        apiSeason: 2026,
+        short: 'CAT',
+        countryCode: 'es',
+        name: 'Barcelona Official Test',
+        circuit: 'Circuit de Barcelona-Catalunya',
+        location: 'Montmeló',
+        date: '18 May 2026'
+      },
+      {
+        round: 'T05',
+        code: 'VC1',
+        apiSeason: 2027,
+        short: 'VAL',
+        countryCode: 'es',
+        name: 'Valencia Official Test',
+        circuit: 'Circuit Ricardo Tormo',
+        location: 'Cheste',
+        date: '01 Dec 2026'
+      }
+    ];
+
+    const CIRCUIT_SPECS = {
+      MAL: { length: '5.54 km', corners: '15 (5 left &middot; 10 right)', straight: '920 m' },
+      THA: { length: '4.55 km', corners: '12 (5 left &middot; 7 right)', straight: '1000 m' },
+      SPA: { length: '4.42 km', corners: '13 (5 left &middot; 8 right)', straight: '607 m' },
+      CAT: { length: '4.66 km', corners: '14 (6 left &middot; 8 right)', straight: '1047 m' },
+      VAL: { length: '4.01 km', corners: '14 (9 left &middot; 5 right)', straight: '876 m' }
+    };
+
+    const SESSION_HEADER_STYLES = [
+      { cls: 's1-header', color: '#8e44ad' },
+      { cls: 's2-header', color: '#d35400' },
+      { cls: 's3-header', color: '#16a085' },
+      { cls: 's4-header', color: '#0984e3' },
+      { cls: 's5-header', color: '#6c5ce7' },
+      { cls: 's6-header', color: '#00b894' }
+    ];
+
+        let currentSessionDefs = [];
+    let visibleSessions = new Set();
+
+    function getFavoritesSet() {
+      try {
+        return siteLoadFavs(); // favourites of the season shown (js/season.js)
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function isRiderFavorite(riderName) {
+      if (!riderName) return false;
+      const favs = getFavoritesSet();
+      const nameTrim = riderName.trim();
+      if (favs.has(`motogp:${nameTrim}`) || favs.has(nameTrim)) return true;
+      for (const item of favs) {
+        const cleanItem = item.includes(':') ? item.split(':')[1] : item;
+        if (cleanItem.toLowerCase() === nameTrim.toLowerCase()) return true;
+      }
+      return false;
+    }
+
+    function toggleFav(btn, riderName) {
+      if (!riderName) return;
+      const nameTrim = riderName.trim();
+      const favKey = `motogp:${nameTrim}`;
+      const favs = getFavoritesSet();
+
+      let isFavNow = false;
+      if (isRiderFavorite(nameTrim)) {
+        favs.delete(favKey);
+        favs.delete(nameTrim);
+        for (const item of Array.from(favs)) {
+          const cleanItem = item.includes(':') ? item.split(':')[1] : item;
+          if (cleanItem.toLowerCase() === nameTrim.toLowerCase()) favs.delete(item);
+        }
+      } else {
+        favs.add(favKey);
+        isFavNow = true;
+      }
+
+      siteSaveFavs(favs);
+
+      document.querySelectorAll('.standings-table tbody tr').forEach(tr => {
+        if (tr.dataset.riderName && tr.dataset.riderName.toLowerCase() === nameTrim.toLowerCase()) {
+          tr.classList.toggle('favorite', isFavNow);
+          const b = tr.querySelector('.fav-btn');
+          if (b) b.classList.toggle('active', isFavNow);
+        }
+      });
+
+      renderAllTestStintsCharts();
+    }
+
+    function formatName(fullName) {
+      if (!fullName) return '';
+      const parts = fullName.trim().split(' ');
+      if (parts.length < 2) return fullName;
+      const normalized = parts.map(w =>
+        w === w.toUpperCase() && w.length > 1 ? w.charAt(0) + w.slice(1).toLowerCase() : w
+      );
+      return normalized[0][0].toUpperCase() + '. ' + normalized.slice(1).join(' ');
+    }
+
+    function parseLapTimeToSeconds(timeStr) {
+      if (!timeStr || timeStr === '-' || !timeStr.includes(':')) return null;
+      const parts = timeStr.trim().split(':');
+      if (parts.length < 2) return null;
+      const min = parseFloat(parts[0]);
+      const sec = parseFloat(parts[1]);
+      if (isNaN(min) || isNaN(sec)) return null;
+      return min * 60 + sec;
+    }
+
+    function calculateGap(p1TimeStr, riderTimeStr) {
+      const p1Sec = parseLapTimeToSeconds(p1TimeStr);
+      const rSec = parseLapTimeToSeconds(riderTimeStr);
+      if (p1Sec === null || rSec === null) return '-';
+      const diff = rSec - p1Sec;
+      if (diff <= 0.0001) return '-';
+      return '+' + diff.toFixed(3);
+    }
+
+    function buildCombinedResults(sessions) {
+      const riderMap = new Map();
+      sessions.forEach(sess => {
+        (sess.results || []).forEach(r => {
+          const rawName = (r.rider || '').trim();
+          if (!rawName) return;
+          const key = rawName.toLowerCase();
+          const sec = parseLapTimeToSeconds(r.time);
+          const laps = Number.isFinite(Number(r.laps)) ? Number(r.laps) : 0;
+
+          if (!riderMap.has(key)) {
+            riderMap.set(key, {
+              rider: rawName,
+              bestSec: sec,
+              time: sec !== null ? r.time : '-',
+              laps: laps
+            });
+          } else {
+            const entry = riderMap.get(key);
+            entry.laps += laps;
+            if (sec !== null && (entry.bestSec === null || sec < entry.bestSec)) {
+              entry.bestSec = sec;
+              entry.time = r.time;
+            }
+          }
+        });
+      });
+
+      const list = Array.from(riderMap.values()).sort((a, b) => {
+        if (a.bestSec === null && b.bestSec === null) return b.laps - a.laps || a.rider.localeCompare(b.rider);
+        if (a.bestSec === null) return 1;
+        if (b.bestSec === null) return -1;
+        return a.bestSec - b.bestSec;
+      });
+
+      return list.map((r, idx) => ({
+        pos: r.bestSec !== null ? idx + 1 : 'NC',
+        rider: r.rider,
+        laps: r.laps,
+        time: r.time,
+        status: r.bestSec !== null ? 'INSTND' : 'OUTSTND'
+      }));
+    }
+
+    function buildTimedRowsHtml(results, emptyMsg) {
+      if (!results || !results.length) {
+        return `<tr><td colspan="6" style="text-align:center; padding: 24px; color: var(--text-sub);">${emptyMsg}</td></tr>`;
+      }
+
+      const firstTimed = results.find(r => parseLapTimeToSeconds(r.time) !== null);
+      const p1TimeStr = firstTimed ? firstTimed.time : null;
+      let rowsHtml = '';
+
+      results.forEach((r, idx) => {
+        const hasTime = parseLapTimeToSeconds(r.time) !== null;
+        const isNC = r.pos === 'NC' || r.status === 'OUTSTND' || r.pos === null || !hasTime;
+        const posNum = isNC ? 'NC' : (r.pos || idx + 1);
+        const posCell = isNC
+          ? `<span class="pos-dnf">NC</span>`
+          : `<span class="${posNum === 1 ? 'pos-1' : posNum === 2 ? 'pos-2' : posNum === 3 ? 'pos-3' : ''}">${posNum}</span>`;
+
+        const rawName = r.rider || 'Rider';
+        const safeAttrName = rawName.replace(/"/g, '&quot;');
+        const safeJsName = rawName.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const isFav = isRiderFavorite(rawName);
+        const totalLaps = r.laps !== undefined && r.laps !== null ? r.laps : '-';
+        const lapTime = hasTime ? r.time : '-';
+        const gapStr = hasTime ? calculateGap(p1TimeStr, lapTime) : '-';
+
+        rowsHtml += `<tr class="${isFav ? 'favorite' : ''}" data-rider-name="${safeAttrName}">
+          <td class="star-col">
+            <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(this, '${safeJsName}')" title="Favorite">&#x2605;</button>
+          </td>
+          <td class="pos-cell">${posCell}</td>
+          <td>
+            <div class="rider-name">${formatName(rawName)}</div>
+          </td>
+          <td class="laps-cell">${totalLaps}</td>
+          <td class="time-cell">${lapTime}</td>
+          <td class="gap-cell">${gapStr}</td>
+        </tr>`;
+      });
+
+      return rowsHtml;
+    }
+
+    function buildTimedColumnCardHtml(id, headerClass, titleHtml, subHtml, results, emptyMsg) {
+      const subMarkup = subHtml ? `<div class="col-header-sub">${subHtml}</div>` : '';
+      return `
+        <div class="col-card" data-session="${id}">
+          <div class="col-header ${headerClass}">
+            <div class="col-header-title">${titleHtml}</div>
+            ${subMarkup}
+          </div>
+          <table class="standings-table" style="table-layout: fixed;">
+            <colgroup><col style="width: 22px;"><col style="width: 22px;"><col style="width: 130px;"><col style="width: 42px;"><col style="width: 72px;"><col style="width: 62px;"></colgroup>
+            <thead>
+              <tr>
+                <th class="star-col"></th>
+                <th style="text-align:center">#</th>
+                <th>Rider</th>
+                <th style="text-align:center">Laps</th>
+                <th style="text-align:right">Time</th>
+                <th style="text-align:right">Gap</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${buildTimedRowsHtml(results, emptyMsg)}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    let currentPaceN = 3;
+    let currentTestLapsData = null;
+
+    function formatSecondsToLapTime(sec) {
+      if (sec === null || sec === undefined || isNaN(sec)) return '-';
+      const mins = Math.floor(sec / 60);
+      const rem = sec - mins * 60;
+      const minStr = String(mins).padStart(2, '0');
+      const secStr = rem.toFixed(3).padStart(6, '0');
+      return `${minStr}:${secStr}`;
+    }
+
+    function buildPaceAvgResults(lapsData, topN) {
+      if (!lapsData || !lapsData.riders) return [];
+      const entries = Object.entries(lapsData.riders).map(([rider, laps]) => {
+        const sorted = Array.isArray(laps) ? laps : [];
+        if (sorted.length >= topN) {
+          let sum = 0;
+          for (let i = 0; i < topN; i++) sum += sorted[i];
+          const avg = sum / topN;
+          return { rider, avgSec: avg, time: formatSecondsToLapTime(avg), laps: sorted.length };
+        }
+        return { rider, avgSec: null, time: '-', laps: sorted.length };
+      });
+
+      entries.sort((a, b) => {
+        if (a.avgSec === null && b.avgSec === null) return b.laps - a.laps || a.rider.localeCompare(b.rider);
+        if (a.avgSec === null) return 1;
+        if (b.avgSec === null) return -1;
+        return a.avgSec - b.avgSec;
+      });
+
+      return entries.map((r, idx) => ({
+        pos: r.avgSec !== null ? idx + 1 : 'NC',
+        rider: r.rider,
+        laps: r.laps,
+        time: r.time,
+        status: r.avgSec !== null ? 'INSTND' : 'OUTSTND'
+      }));
+    }
+
+    function buildPaceColumnCardHtml(lapsData, topN) {
+      const results = buildPaceAvgResults(lapsData, topN);
+      const missing = (lapsData && Array.isArray(lapsData.missingSessions)) ? lapsData.missingSessions : [];
+      const avail = (lapsData && Array.isArray(lapsData.availableSessions)) ? lapsData.availableSessions : [];
+
+      let noteHtml = '';
+      if (missing.length > 0) {
+        const missNames = missing.map(s => s.label).join(', ');
+        const availNames = avail.map(s => s.label).join(', ');
+        const detail = availNames
+          ? `Lap-by-lap data unavailable for <strong>${missNames}</strong> (calculated on ${availNames} only).`
+          : `Lap-by-lap data unavailable for <strong>${missNames}</strong>.`;
+        noteHtml = `<div class="pace-note"><span>&#x26A0;&#xFE0F;</span><span>${detail}</span></div>`;
+      }
+
+      return `
+        <div class="col-card" data-session="pace">
+          <div class="col-header pace-header">
+            <div class="col-header-title">&#x1F4CA; AVG PACE</div>
+            <div class="pace-toggle-bar" role="group" aria-label="Average best laps">
+              <button class="pace-toggle-btn${topN === 3 ? ' active' : ''}" data-pace-n="3" onclick="switchPaceAvg(3)">Top 3</button>
+              <button class="pace-toggle-btn${topN === 5 ? ' active' : ''}" data-pace-n="5" onclick="switchPaceAvg(5)">Top 5</button>
+              <button class="pace-toggle-btn${topN === 8 ? ' active' : ''}" data-pace-n="8" onclick="switchPaceAvg(8)">Top 8</button>
+              <button class="pace-toggle-btn${topN === 10 ? ' active' : ''}" data-pace-n="10" onclick="switchPaceAvg(10)">Top 10</button>
+            </div>
+          </div>
+          ${noteHtml}
+          <table class="standings-table" style="table-layout: fixed;">
+            <colgroup><col style="width: 22px;"><col style="width: 22px;"><col style="width: 130px;"><col style="width: 42px;"><col style="width: 72px;"><col style="width: 62px;"></colgroup>
+            <thead>
+              <tr>
+                <th class="star-col"></th>
+                <th style="text-align:center">#</th>
+                <th>Rider</th>
+                <th style="text-align:center" title="Valid full flying laps">Laps</th>
+                <th style="text-align:right">Avg</th>
+                <th style="text-align:right">Gap</th>
+              </tr>
+            </thead>
+            <tbody id="pace-avg-tbody">
+              ${buildTimedRowsHtml(results, 'No lap-by-lap data available for this test.')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function switchPaceAvg(topN) {
+      currentPaceN = topN;
+      document.querySelectorAll('.pace-toggle-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.paceN) === topN);
+      });
+      const tbody = document.getElementById('pace-avg-tbody');
+      if (tbody && currentTestLapsData) {
+        const results = buildPaceAvgResults(currentTestLapsData, topN);
+        tbody.innerHTML = buildTimedRowsHtml(results, 'No lap-by-lap data available for this test.');
+      }
+    }
+
+    window.isRiderFavorite = isRiderFavorite;
+    window.formatName = formatName;
+
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar');
+      const sbo = document.getElementById('sidebar-overlay');
+      if (sb) sb.classList.toggle('open');
+      if (sbo) sbo.classList.toggle('open');
+    }
+
+    function buildSidebarList() {
+      const list = document.getElementById('session-list');
+      if (!list) return;
+      list.innerHTML = '';
+      currentSessionDefs.forEach(sess => {
+        const active = visibleSessions.has(sess.id);
+        const div = document.createElement('div');
+        div.className = 'champ-toggle' + (active ? ' active' : '');
+        div.dataset.id = sess.id;
+        div.innerHTML = `
+          <div class="champ-dot" style="background:${sess.color}"></div>
+          <span class="champ-label">${sess.label}</span>
+          <div class="champ-check"></div>`;
+        div.onclick = () => toggleSession(sess.id, div);
+        list.appendChild(div);
+      });
+    }
+
+    function toggleSession(id, el) {
+      if (visibleSessions.has(id)) {
+        visibleSessions.delete(id);
+        el.classList.remove('active');
+      } else {
+        visibleSessions.add(id);
+        el.classList.add('active');
+      }
+      applySessionVisibility();
+    }
+
+    function selectAllSessions() {
+      currentSessionDefs.forEach(s => visibleSessions.add(s.id));
+      buildSidebarList();
+      applySessionVisibility();
+    }
+
+    function clearAllSessions() {
+      visibleSessions.clear();
+      buildSidebarList();
+      applySessionVisibility();
+    }
+
+    function applySessionVisibility() {
+      currentSessionDefs.forEach(sess => {
+        const col = document.querySelector(`.col-card[data-session="${sess.id}"]`);
+        if (col) col.style.display = visibleSessions.has(sess.id) ? '' : 'none';
+        const analysisSec = document.querySelector(`.sector-section[data-analysis-session="${sess.id}"]`);
+        if (analysisSec) analysisSec.style.display = visibleSessions.has(sess.id) ? '' : 'none';
+      });
+      const activeWidths = currentSessionDefs.filter(s => visibleSessions.has(s.id)).map(s => s.width);
+      const gridEl = document.querySelector('.grid-five-col');
+      if (gridEl) {
+        gridEl.style.gridTemplateColumns = activeWidths.length ? activeWidths.join(' ') : '350px';
+      }
+      if (typeof renderAllTestAnalysisCharts === 'function') renderAllTestAnalysisCharts();
+    }
+
+    function resolveTestEvent() {
+      const params = new URLSearchParams(window.location.search);
+      const year = SITE_TESTS_YEAR; // the only season with test data, whatever the link says
+      const testParam = (params.get('test') || params.get('round') || '').toUpperCase();
+      const codeParam = (params.get('code') || '').toUpperCase();
+
+      let idx = -1;
+      if (testParam) {
+        idx = TEST_EVENTS.findIndex(t => t.round === testParam || t.code === testParam);
+      } else if (codeParam) {
+        idx = TEST_EVENTS.findIndex(t => t.code === codeParam);
+      }
+      if (idx === -1) {
+        idx = TEST_EVENTS.length - 1;
+      }
+      return {
+        ev: TEST_EVENTS[idx],
+        prevEv: idx > 0 ? TEST_EVENTS[idx - 1] : null,
+        nextEv: idx < TEST_EVENTS.length - 1 ? TEST_EVENTS[idx + 1] : null,
+        year
+      };
+    }
+
+    function renderPage() {
+      const { ev, prevEv, nextEv, year } = resolveTestEvent();
+      window.currentTestEventObj = ev;
+      window.currentDisplayYear = Number(year) || 2026;
+      window.OVR_PAGE_YEAR = String(window.currentDisplayYear); // favourites of this season
+      const specs = CIRCUIT_SPECS[ev.short] || { length: '—', corners: '—', straight: '—' };
+      const flagHtml = `<img src="https://flagcdn.com/w20/${ev.countryCode}.png" srcset="https://flagcdn.com/w40/${ev.countryCode}.png 2x" class="flag-img" alt="${ev.location}">`;
+
+      document.title = `${ev.name} · Overrevving`;
+      if (window.SEO) SEO.update({
+        title: `MotoGP ${ev.name} ${year}: lap times & stints · Overrevving`,
+        description: `MotoGP ${ev.name} ${year} at ${ev.circuit}: combined lap times, long runs, stints and sectors of every day.`,
+        event: { name: `MotoGP ${ev.name} ${year}`, circuit: ev.circuit, location: ev.location, country: (ev.countryCode || '').toUpperCase(), dateText: ev.date },
+        breadcrumb: [['Overrevving', ''], ['MotoGP', 'motogp.html'], [ev.name, null]]
+      });
+
+      const testData = (window.MOTOGP_TESTS_DATA && window.MOTOGP_TESTS_DATA[ev.round]) || { sessions: [] };
+      const sessions = testData.sessions || [];
+      window.currentTestSessions = sessions;
+      const combinedResults = buildCombinedResults(sessions);
+      currentTestLapsData = (window.MOTOGP_TESTS_LAPS && window.MOTOGP_TESTS_LAPS[ev.round]) || null;
+
+      currentSessionDefs = [];
+      let columnsHtml = '';
+      let analysisBlocksHtml = '';
+
+      sessions.forEach((sess, idx) => {
+        const styleInfo = SESSION_HEADER_STYLES[idx % SESSION_HEADER_STYLES.length];
+        currentSessionDefs.push({
+          id: sess.id,
+          label: sess.label,
+          color: styleInfo.color,
+          width: '350px'
+        });
+        columnsHtml += buildTimedColumnCardHtml(
+          sess.id,
+          styleInfo.cls,
+          `&#x23F1;&#xFE0F; ${sess.label}`,
+          sess.weather || 'Dry | Air: -- | Track: --',
+          sess.results || [],
+          `No ${sess.label} data available.`
+        );
+        analysisBlocksHtml += buildSessionAnalysisBlockHtml(sess);
+      });
+
+      currentSessionDefs.push({
+        id: 'combined',
+        label: 'Combined Session',
+        color: '#b8860b',
+        width: '350px'
+      });
+      columnsHtml += buildTimedColumnCardHtml(
+        'combined',
+        'combined-header',
+        '&#x1F3C6; COMBINED SESSION',
+        '',
+        combinedResults,
+        'No combined data available.'
+      );
+
+      currentSessionDefs.push({
+        id: 'pace',
+        label: 'Avg Pace (Top 3/5/8/10)',
+        color: '#2980b9',
+        width: '350px'
+      });
+      columnsHtml += buildPaceColumnCardHtml(currentTestLapsData, currentPaceN);
+
+      visibleSessions = new Set(currentSessionDefs.map(s => s.id));
+
+      const mainEl = document.getElementById('main-content');
+      mainEl.innerHTML = `
+        <div class="hero-card">
+          <div class="hero-top">
+            <div>
+              <span class="cat-badge">MOTOGP</span>
+              <span class="round-badge">${ev.round} &middot; ${year}</span>
+              <h1 class="event-title">${ev.name}</h1>
+              <div class="event-meta">
+                <span class="meta-item">${flagHtml} ${ev.circuit} &middot; ${ev.location}</span>
+                <span class="meta-item">📅 ${ev.date}</span>
+              </div>
+            </div>
+          </div>
+          <div class="event-details-grid">
+            <div class="detail-item">
+              <span class="detail-label">Circuit Length</span>
+              <span class="detail-val">${specs.length}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Corners</span>
+              <span class="detail-val">${specs.corners}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Longest Straight</span>
+              <span class="detail-val">${specs.straight}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Category</span>
+              <span class="detail-val">MotoGP Official Test</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-wrapper-event">
+          <div class="grid-five-col">
+            ${columnsHtml}
+          </div>
+        </div>
+
+        ${analysisBlocksHtml}
+
+        <div class="round-nav-bar">
+          ${prevEv ? `
+            <a href="test_event.html?year=${year}&test=${prevEv.round}" class="nav-link">
+              &larr; ${prevEv.round}: ${prevEv.name}
+            </a>` : `<span class="nav-link disabled">&larr; First Test</span>`}
+
+          <div class="footer-social-inline">
+            <div class="footer-social-title">Get in touch with ZioG</div>
+            <div class="social-icons">
+              <a class="social-icon" href="https://www.instagram.com/ziog.2/" target="_blank" rel="noopener" title="Instagram" style="color:#e1306c">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a class="social-icon" href="https://www.youtube.com/@ZioG91" target="_blank" rel="noopener" title="YouTube" style="color:#ff0000">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+              </a>
+              <a class="social-icon" href="https://www.tiktok.com/@ziog91" target="_blank" rel="noopener" title="TikTok" style="color:#ccc">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+              </a>
+              <a class="social-icon" href="https://www.facebook.com/mrandreagalassi/" target="_blank" rel="noopener" title="Facebook" style="color:#1877f2">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          ${nextEv ? `
+            <a href="test_event.html?year=${year}&test=${nextEv.round}" class="nav-link">
+              ${nextEv.round}: ${nextEv.name} &rarr;
+            </a>` : `<span class="nav-link disabled">Last Test &rarr;</span>`}
+        </div>
+      `;
+
+      buildSidebarList();
+      applySessionVisibility();
+    }
+
+    let stintsResizeTimer = null;
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', () => {
+        clearTimeout(stintsResizeTimer);
+        stintsResizeTimer = setTimeout(() => renderAllTestStintsCharts(), 150);
+      });
+    }
+
+    renderPage();
+  </script>
+<script src="/js/site_tools.js" defer></script>
+<script src="/js/stats.js" defer></script>
+<nav class="site-links" aria-label="Site">
+  <a href="/fr/">Classements</a><a href="/fr/motogp.html">MotoGP</a><a href="/fr/category.html?cat=moto2">Moto2</a><a href="/fr/category.html?cat=moto3">Moto3</a><a href="/fr/category.html?cat=sbk">WorldSBK</a><a href="/fr/category.html?cat=mxgp">MXGP</a><a href="/fr/category.html?cat=mx2">MX2</a><a href="/fr/category.html?cat=sx450">Supercross</a><a href="/fr/f1.html">Formule 1</a><a href="/fr/calendar.html">Calendrier des courses</a><a href="/fr/results/">Archives des résultats</a>
+</nav>
+<p class="site-copy">© 2026 Overrevving. Tous droits réservés. Les résultats et les temps appartiennent à leurs propriétaires respectifs.</p>
+</body>
+</html>

@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://countapi.mileshilliard.com https://api.motogp.pulselive.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/js/i18n.js"></script>
+<meta name="description" content="Classifiche in tempo reale di MotoGP, Moto2, Moto3, WorldSBK, F1, MXGP, MX2 e Supercross, con notizie, calendario e analisi delle gare.">
+<meta name="theme-color" content="#18181c">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Overrevving">
+<meta property="og:title" content="Classifiche motorsport 2026 · MotoGP, F1, WorldSBK, MXGP · Overrevving">
+<meta property="og:description" content="Classifiche in tempo reale di MotoGP, Moto2, Moto3, WorldSBK, F1, MXGP, MX2 e Supercross, con notizie, calendario e analisi delle gare.">
+<meta property="og:image" content="https://overrevving.it/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://overrevving.it/it/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="Overrevving – classifiche motorsport, risultati e analisi delle gare">
+<title>Classifiche motorsport 2026 · MotoGP, F1, WorldSBK, MXGP · Overrevving</title>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://overrevving.it/it/">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/seo.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://overrevving.it/#website","url":"https://overrevving.it/it/","name":"Overrevving","inLanguage":"it","description":"Classifiche in tempo reale, risultati, calendario e analisi delle gare di MotoGP, Moto2, Moto3, WorldSBK, Formula 1, MXGP e Supercross.","publisher":{"@id":"https://overrevving.it/#org"}},{"@type":"Organization","@id":"https://overrevving.it/#org","name":"Overrevving","url":"https://overrevving.it/it/","logo":"https://overrevving.it/img/icon-512.png","sameAs":["https://www.etsy.com/shop/Overrevving","https://www.instagram.com/ziog.2/","https://www.youtube.com/@ZioG91","https://www.tiktok.com/@ziog91","https://www.facebook.com/mrandreagalassi/"]}]}</script>
+<style>
+  .page-body { display: block; padding: 24px 16px 40px; }
+  /* Sidebar menu */
+  #reset-order-btn { flex: none; width: 100%; margin-top: 4px; margin-bottom: 20px; }
+  .home-year-slot { margin-left: 8px; vertical-align: middle; }
+  .home-year-picker { font-size: var(--fs-h1); font-weight: 800; padding: 1px 6px; letter-spacing: 0.04em; vertical-align: baseline; }
+  .grid-wrapper {
+    overflow-x: auto;
+    padding: 0 16px 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #444450 #252528;
+  }
+  .grid-wrapper::-webkit-scrollbar {
+    height: 8px;
+  }
+  .grid-wrapper::-webkit-scrollbar-track {
+    background: #252528;
+    border-radius: 4px;
+  }
+  .grid-wrapper::-webkit-scrollbar-thumb {
+    background: #444450;
+    border-radius: 4px;
+  }
+  .grid-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #555565;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(10, 275px);
+    gap: 16px;
+    width: fit-content;
+    margin: 0 auto;
+  }
+  .column { background: #2c2c32; border-radius: 14px; overflow: hidden; border: 1px solid #3a3a42; cursor: grab; }
+  .column:active { cursor: grabbing; }
+  .column.sortable-ghost { opacity: 0.4; }
+  .column.sortable-chosen { box-shadow: 0 0 0 2px #3d6bbd; }
+  .col-header {
+    padding: 14px 16px 12px; text-align: center; font-size: 15px;
+    font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid #3a3a42;
+  }
+  .motogp .col-header { background: #c0392b; color: #fff; }
+  .moto2  .col-header { background: #e67e22; color: #fff; }
+  .moto3  .col-header { background: #27ae60; color: #fff; }
+  .sbk    .col-header { background: #2980b9; color: #fff; }
+  .f1     .col-header { background: #e10600; color: #fff; }
+  .mxgp   .col-header { background: #ff6b00; color: #fff; }
+  .mx2    .col-header { background: #f0a500; color: #fff; }
+  .sx450  .col-header { background: #7d3c98; color: #fff; }
+  .sx250e .col-header { background: #00838f; color: #fff; }
+  .sx250w .col-header { background: #ad1457; color: #fff; }
+  .col-table-wrapper {
+    max-height: 553px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .col-table-wrapper::-webkit-scrollbar {
+    width: 5px;
+  }
+  .col-table-wrapper::-webkit-scrollbar-track {
+    background: #252528;
+  }
+  .col-table-wrapper::-webkit-scrollbar-thumb {
+    background: #444450;
+    border-radius: 4px;
+  }
+  .col-table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #555565;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 7px 8px; text-align: left; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.07em; text-transform: uppercase; color: #888;
+    border-bottom: 1px solid #3a3a42; background: #252528;
+  }
+  thead th:first-child { text-align: center; width: 28px; }
+  thead th:last-child  { text-align: right; }
+  tbody tr { border-bottom: 1px solid #3a3a42; }
+  tbody tr:nth-child(even) { background: #28282e; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #333340; }
+  tbody td { padding: 8px 8px; color: #ddd; vertical-align: middle; }
+  tbody td:first-child { text-align: center; font-weight: 700; color: #aaa; font-size: 12px; width: 28px; }
+  tbody td:last-child  { text-align: right; font-weight: 700; color: #f0c040; font-size: 14px; }
+  .pos-1 td:first-child { color: #ffd700; }
+  .pos-2 td:first-child { color: #c0c0c0; }
+  .pos-3 td:first-child { color: #cd7f32; }
+  .driver-name { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px; }
+  .next-round { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: normal; margin-top: 4px; opacity: 0.9; }
+  .visitor-counter { text-align: center; margin-top: 40px; padding-top: 20px; display: flex; justify-content: center; align-items: center; }
+  .visitor-badges-wrapper { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; }
+  .footer-social {
+    max-width: 1100px;
+    margin: 30px auto 0;
+    padding: 20px 20px 0;
+    text-align: center;
+    border-top: 1px solid #2e2e34;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .footer-social-title {
+    font-size: 11px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+  .visitor-counter-label { font-size: 11px; color: #666; font-family: 'Courier New', monospace; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; }
+  .visitor-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 4px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    height: 26px;
+    border: 1px solid #3a3a42;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .visitor-badge .badge-title {
+    background: #1e1e22;
+    color: #888;
+    padding: 0 10px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.05em;
+    border-right: 1px solid #3a3a42;
+  }
+  .visitor-badge .badge-val {
+    background: #2c2c32;
+    color: #38ef7d;
+    padding: 0 12px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  .loading { text-align: center; color: #555; padding: 60px 0; font-size: 14px; }
+  @media (max-width: 700px) {
+    .page-body { padding: 16px 20px 40px; }
+    #reset-order-btn { display: none; }
+    .visitor-badges-wrapper { flex-direction: column; gap: 10px; }
+  }
+  tbody tr.favorite { background: #2a1f3a !important; }
+  tbody tr.favorite:hover { background: #332545 !important; }
+  .fav-btn { background: none; border: none; cursor: pointer; font-size: 13px; padding: 0 4px; opacity: 0.3; transition: opacity 0.15s, color 0.15s; line-height: 1; color: #999; }
+  .fav-btn.active { opacity: 1; color: #ffd700; }
+  .fav-btn:hover { opacity: 0.8; }
+
+  /* News Section */
+  .news-section {
+    margin: 36px auto 0;
+    padding: 0 16px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .news-header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding: 0 4px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .news-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .news-section-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .news-section-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 16px;
+    background: #e10600;
+    border-radius: 2px;
+  }
+  .news-last-updated {
+    font-size: 11px;
+    color: #888;
+    background: #252528;
+    border: 1px solid #3a3a42;
+    padding: 3px 8px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .news-badge-count {
+    font-size: 11px;
+    color: #888;
+    background: #252528;
+    border: 1px solid #3a3a42;
+    padding: 3px 8px;
+    border-radius: 12px;
+  }
+  .news-grid-container {
+    display: grid;
+    grid-template-rows: repeat(2, 290px);
+    grid-auto-flow: column;
+    grid-auto-columns: 290px;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #444450 #252528;
+  }
+  .news-grid-container::-webkit-scrollbar {
+    height: 8px;
+  }
+  .news-grid-container::-webkit-scrollbar-track {
+    background: #252528;
+    border-radius: 4px;
+  }
+  .news-grid-container::-webkit-scrollbar-thumb {
+    background: #444450;
+    border-radius: 4px;
+  }
+  .news-grid-container::-webkit-scrollbar-thumb:hover {
+    background: #555565;
+  }
+
+  .news-card {
+    background: #2c2c32;
+    border: 1px solid #3a3a42;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+    height: 290px;
+    box-sizing: border-box;
+    position: relative;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .news-card:hover {
+    transform: translateY(-2px);
+    border-color: #555565;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+  }
+  .news-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    background: #1e1e22;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .news-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .news-image.no-photo { object-fit: contain; padding: 16px; box-sizing: border-box; }
+  .news-cat-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    z-index: 1;
+  }
+  .cat-motogp { background: #c0392b; }
+  .cat-moto2  { background: #e67e22; }
+  .cat-moto3  { background: #27ae60; }
+  .cat-sbk    { background: #2980b9; }
+  .cat-mxgp   { background: #ff6b00; }
+  .cat-mx2    { background: #f0a500; }
+  .cat-f1     { background: #e10600; }
+  .cat-wec    { background: #16a085; }
+  .cat-sx450  { background: #7d3c98; }
+  .cat-sx250e { background: #00838f; }
+  .cat-sx250w { background: #ad1457; }
+  .cat-default { background: #555560; }
+
+  /* "Next up" and "Latest winners" above the standings */
+  .home-strip { padding: 0 16px; margin: 0 auto 20px; }
+  .home-strip:empty { display: none; }
+  .home-strip { display: flex; justify-content: safe center; gap: 24px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #444450 #252528; padding-bottom: 6px; }
+  .hs-group { flex: none; }
+  .hs-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #888; margin: 0 0 8px; }
+  .hs-cards { display: flex; gap: 10px; }
+  .hs-card {
+    width: 178px; min-height: 88px; box-sizing: border-box; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px;
+    background: #2c2c32; border: 1px solid #3a3a42; border-radius: 12px; color: #e0e0e0; text-decoration: none;
+  }
+  a.hs-card:hover { background: #333340; }
+  .hs-top { display: flex; align-items: center; gap: 4px; min-height: 17px; }
+  .hs-badge { font-size: 10px; font-weight: 700; color: #fff; padding: 2px 5px; border-radius: 4px; white-space: nowrap; }
+  .hs-in { margin-left: auto; font-size: 11px; font-weight: 600; color: #f0c040; white-space: nowrap; }
+  .hs-in.live { color: #ff6b5e; }
+  .hs-won .hs-in { color: #888; font-weight: 400; }
+  .hs-name { font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hs-sub { font-size: 11px; color: #a8a8b2; }
+  .hs-row { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #ddd; text-decoration: none; white-space: nowrap; }
+  .hs-row:hover { color: #6ba6ff; }
+  @media (max-width: 700px) {
+    .home-strip { padding-left: 0; padding-right: 0; }
+  }
+
+  .news-content {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  .news-title {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #fff;
+    margin: 0 0 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .news-card:hover .news-title { color: #6ba6ff; }
+  .news-summary {
+    font-size: 12px;
+    line-height: 17px;
+    color: #a8a8b2;
+    margin: 0;
+    max-height: 51px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .news-meta {
+    font-size: 11px;
+    color: #888;
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .news-meta span:first-child { overflow: hidden; text-overflow: ellipsis; }
+  .news-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #777;
+    padding: 40px;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-container">
+    <div class="nav-spacer"></div>
+    <a href="https://www.etsy.com/shop/Overrevving" class="header-logo-link" title="Overrevving" target="_blank" rel="noopener">
+      <img src="/logo.png" alt="Overrevving" class="header-logo-img">
+    </a>
+    <div class="nav-spacer"></div>
+  </div>
+</header>
+<main class="page-body">
+<h1 class="page-title">Classifiche motorsport <span data-season-year>2026</span><span class="home-year-slot" id="home-year"></span></h1>
+<div class="page-updated" id="last-updated">Caricamento...</div>
+<div class="page-links"><a href="calendar.html" class="page-link">📅 Calendario gare · tutte le sessioni nel tuo fuso orario</a> <a href="results/" class="page-link">🏁 Archivio risultati · tutte le gare, stagione per stagione</a></div>
+<!-- Menu button -->
+<button class="menu-btn" onclick="toggleSidebar()" title="Scegli i campionati">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- Sidebar overlay -->
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+  <h3>Campionati</h3>
+  <div class="sidebar-actions">
+    <button class="sidebar-btn" onclick="selectAll()">Seleziona tutto</button>
+    <button class="sidebar-btn" onclick="clearAll()">Deseleziona tutto</button>
+  </div>
+  <button class="sidebar-btn" id="reset-order-btn" onclick="resetOrder()">Ripristina ordine</button>
+  <div id="champ-list"></div>
+  <!-- Social links -->
+  <div class="sidebar-social">
+    <h4>Contatta ZioG</h4>
+    <div class="social-icons">
+      <!-- Instagram -->
+      <a class="social-icon" href="https://www.instagram.com/ziog.2/" target="_blank" rel="noopener" title="Instagram" style="color:#e1306c">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <!-- YouTube -->
+      <a class="social-icon" href="https://www.youtube.com/@ZioG91" target="_blank" rel="noopener" title="YouTube" style="color:#ff0000">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+      </a>
+      <!-- TikTok -->
+      <a class="social-icon" href="https://www.tiktok.com/@ziog91" target="_blank" rel="noopener" title="TikTok" style="color:#ccc">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+      </a>
+      <!-- Facebook -->
+      <a class="social-icon" href="https://www.facebook.com/mrandreagalassi/" target="_blank" rel="noopener" title="Facebook" style="color:#1877f2">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<section class="home-strip" id="home-strip"></section>
+
+<div class="grid-wrapper"><div class="grid" id="standings-grid"><div class="loading">⏳ Caricamento classifiche...</div></div></div>
+
+<!-- News Section -->
+<section class="news-section" id="news-section">
+  <div class="news-header-container">
+    <div class="news-header-left">
+      <div class="news-section-title">Ultime notizie motorsport</div>
+      <div class="news-last-updated" id="news-last-updated">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:0.7"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <span id="news-last-updated-text">Ultimo aggiornamento: ...</span>
+      </div>
+    </div>
+    <div class="news-badge-count" id="news-count">Aggiornate ogni ora</div>
+  </div>
+  <div class="news-grid-container" id="news-grid">
+    <div class="news-empty">⏳ Caricamento notizie...</div>
+  </div>
+</section>
+
+<div class="visitor-counter">
+  <div class="visitor-badges-wrapper">
+    <div class="visitor-badge" id="daily-visitor-badge">
+      <span class="badge-title">VISITE DI OGGI</span>
+      <span class="badge-val" id="daily-visitor-count">...</span>
+    </div>
+    <div class="visitor-badge" id="unique-visitor-badge">
+      <span class="badge-title">VISITATORI UNICI</span>
+      <span class="badge-val" id="unique-visitor-count">...</span>
+    </div>
+  </div>
+</div>
+
+<footer class="footer-social">
+  <div class="footer-social-title">Contatta ZioG</div>
+  <div class="social-icons">
+    <a class="social-icon" href="https://www.instagram.com/ziog.2/" target="_blank" rel="noopener" title="Instagram" style="color:#e1306c">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <a class="social-icon" href="https://www.youtube.com/@ZioG91" target="_blank" rel="noopener" title="YouTube" style="color:#ff0000">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+    </a>
+    <a class="social-icon" href="https://www.tiktok.com/@ziog91" target="_blank" rel="noopener" title="TikTok" style="color:#ccc">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+    </a>
+    <a class="social-icon" href="https://www.facebook.com/mrandreagalassi/" target="_blank" rel="noopener" title="Facebook" style="color:#1877f2">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+  </div>
+</footer>
+
+</main>
+
+<script src="/js/season.js"></script>
+<script src="/js/home.js"></script>
+<script src="/js/sortable.min.js"></script>
+<script>
+// url: official standings of the season in progress; pastUrl: of a past season ({year})
+const CATEGORIES = [
+  { id: 'motogp', label: 'MotoGP',      cls: 'motogp', url: 'https://www.motogp.com/en/world-standing/{year}/motogp/championship-standings' },
+  { id: 'moto2',  label: 'Moto2',       cls: 'moto2',  url: 'https://www.motogp.com/en/world-standing/{year}/moto2/championship-standings' },
+  { id: 'moto3',  label: 'Moto3',       cls: 'moto3',  url: 'https://www.motogp.com/en/world-standing/{year}/moto3/championship-standings' },
+  { id: 'sbk',    label: 'SBK',         cls: 'sbk',    url: 'https://www.worldsbk.com/en/standings/riders/{year}/SBK' },
+  { id: 'mxgp',   label: 'MXGP',        cls: 'mxgp',   url: 'https://mxgpresults.com/mxgp/standings', pastUrl: 'https://mxgpresults.com/mxgp/{year}/standings' },
+  { id: 'mx2',    label: 'MX2',         cls: 'mx2',    url: 'https://mxgpresults.com/mx2/standings', pastUrl: 'https://mxgpresults.com/mx2/{year}/standings' },
+  { id: 'sx450',  label: 'SX 450',      cls: 'sx450',  url: 'https://mxgpresults.com/sx/standings', pastUrl: 'https://mxgpresults.com/sx/standings/#{year}' },
+  { id: 'sx250e', label: 'SX 250 East', cls: 'sx250e', url: 'https://mxgpresults.com/sx/standings/250sxe', pastUrl: 'https://mxgpresults.com/sx/standings/250sxe#{year}' },
+  { id: 'sx250w', label: 'SX 250 West', cls: 'sx250w', url: 'https://mxgpresults.com/sx/standings/250sxw', pastUrl: 'https://mxgpresults.com/sx/standings/250sxw#{year}' },
+  { id: 'f1',     label: 'F1',          cls: 'f1',     url: 'https://www.mclaren.com/racing/formula-1/standings/', pastUrl: 'https://www.formula1.com/en/results/{year}/drivers' },
+];
+
+// Season shown (year menu next to the title): link ?year= > season chosen
+// earlier on this browser > default season (js/season.js siteDefaultYear:
+// until 15 January the season just ended, then the new one).
+let YEAR = siteHomeYear();
+let CURRENT_SEASON = '';   // season in progress (data/season.json)
+let SEASON_INFO = {};
+
+function getJsonOrNull(url) {
+  return fetch(url, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+}
+
+// Season in progress of a championship: each one changes year at its own first
+// race (data/season.json "series").
+function seriesSeason(id) { return siteSeriesSeason(SEASON_INFO, id); }
+
+// Standings of `year` in the layout of data/standings_latest.json. For each championship:
+//   season in progress -> data/standings_latest.json
+//   past seasons       -> final standings in data/<category>/<year>.json
+//   not started yet, or without points -> final standings of the year before
+// rec._years[id] = season of the standings shown.
+async function standingsFor(year, quiet) {
+  const latest = await getJsonOrNull('/data/standings_latest.json?t=' + Date.now());
+  if (!latest && (quiet || year === CURRENT_SEASON)) throw new Error('Failed to load standings data');
+  const rec = { _years: {}, _updated: (latest && latest._updated) || '' };
+  const ridersOf = async (id, y) => (y > seriesSeason(id) ? []
+    : y === seriesSeason(id) ? (latest && latest[id]) || []
+    : ((await getJsonOrNull(`/data/${id}/${y}.json`)) || {}).riders || []);
+  await Promise.all(CATEGORIES.map(async ({ id }) => {
+    rec._years[id] = year;
+    rec[id] = await ridersOf(id, year);
+    if (year < CURRENT_SEASON || rec[id].some(r => r.pts > 0)) return;
+    const prev = String(year - 1);
+    const riders = await ridersOf(id, prev);
+    if (riders.length) { rec[id] = riders; rec._years[id] = prev; }
+  }));
+  return rec;
+}
+
+// Seasons in the menu: season in progress, past seasons with data, default season.
+function homeYears() {
+  const years = [CURRENT_SEASON, siteDefaultYear(), YEAR, ...Object.keys(SEASON_INFO.archive || {})]
+    .filter(y => /^\d{4}$/.test(String(y))).map(String);
+  return [...new Set(years)].sort().reverse();
+}
+
+function renderYearMenu() {
+  const slot = document.getElementById('home-year');
+  const years = homeYears();
+  if (years.length < 2) { slot.innerHTML = ''; return; }
+  if (slot.dataset.years === years + '|' + YEAR) return;   // the same menu is already there, maybe open
+  slot.dataset.years = years + '|' + YEAR;
+  slot.innerHTML = '<select class="season-picker home-year-picker" aria-label="Season">' +
+    years.map(y => `<option value="${y}"${y === YEAR ? ' selected' : ''}>${y}</option>`).join('') + '</select>';
+  document.querySelector('.page-title [data-season-year]').hidden = true;
+  slot.querySelector('select').addEventListener('change', e => {
+    YEAR = e.target.value;
+    siteRememberYear(YEAR);
+    // the choice is remembered: a ?year= left in the address would override it
+    const q = new URLSearchParams(location.search);
+    if (q.has('year')) { q.delete('year'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }
+    loadAndRender();
+  });
+}
+
+// quiet: new data for a page already open (see checkForUpdates). If something cannot be
+// downloaded the page stays as it is and the function returns false.
+async function loadAndRender(quiet) {
+  const year = YEAR;
+  try {
+    if (!quiet) {
+      window.OVR_PAGE_YEAR = YEAR;
+      showSeasonYear(YEAR);
+    }
+    SEASON_INFO = await siteSeasonInfo(quiet);
+    CURRENT_SEASON = String(SEASON_INFO.year);
+    renderYearMenu();
+    const [all, seasonCal, currentCal, home] = await Promise.all([standingsFor(YEAR, quiet), loadSeasonCalendar(YEAR),
+      loadSeasonCalendar(CURRENT_SEASON), getJsonOrNull('/data/home.json')]);
+    if (year !== YEAR) return false;   // another season chosen in the meantime
+    if (quiet && (!home || CATEGORIES.some(({ id }) => !all[id].length && (LAST_STANDINGS[id] || []).length))) return false;
+    SEASON_CALENDARS = { ...((YEAR > CURRENT_SEASON && currentCal && currentCal.series) || {}), ...((seasonCal && seasonCal.series) || {}) };
+    HOME_DATA = home || {};
+    renderAll(all);
+    return true;
+  } catch(e) {
+    if (quiet || year !== YEAR) return false;
+    document.getElementById('standings-grid').innerHTML =
+      '<div class="loading" style="color:#ca5f5f">⚠ Error loading standings</div>';
+    document.getElementById('last-updated').textContent = '';
+  }
+}
+
+let LAST_STANDINGS = {};
+let HOME_DATA = {};   // data/home.json: next events and latest winners
+
+// Season of the standings shown in a column (see standingsFor)
+function columnYear(id) { return (LAST_STANDINGS._years && LAST_STANDINGS._years[id]) || YEAR; }
+
+function renderAll(all) {
+  LAST_STANDINGS = all || {};
+  favorites = {};
+  const isPast = YEAR < CURRENT_SEASON;
+  const isFuture = YEAR > CURRENT_SEASON;
+  const grid = document.getElementById('standings-grid');
+  // Scroll positions, kept when the standings are drawn again with new data
+  const scrolled = {};
+  grid.querySelectorAll('.column').forEach(col => { scrolled[col.className] = col.querySelector('.col-table-wrapper').scrollTop; });
+  const pageY = window.scrollY, gridX = grid.parentElement.scrollLeft;
+  grid.innerHTML = '';
+  CATEGORIES.forEach(cat => {
+    const riders = all[cat.id] || [];
+    const colYear = columnYear(cat.id);
+    const colPast = colYear < seriesSeason(cat.id);
+    const col = document.createElement('div');
+    col.className = 'column ' + cat.cls;
+    let rows = '';
+    if (riders.length === 0) {
+      rows = `<tr><td colspan="4" style="text-align:center;color:#555;padding:20px;font-size:12px;">${isFuture ? YEAR + ' season not started yet' : 'No data available'}</td></tr>`;
+    } else {
+      const leader = riders[0].pts;
+      riders.forEach((r, i) => {
+        const pc = i===0?'pos-1':i===1?'pos-2':i===2?'pos-3':'';
+        const gap = i === 0 ? '' : `<span style="font-weight:normal;color:#666;font-size:11px;margin-left:4px">-${leader - r.pts}</span>`;
+        const shortName = formatName(r.name);
+        const favKey = escapeHtml(cat.id + ':' + r.name);
+        const isFav = favsOf(colYear).has(cat.id + ':' + r.name);
+        rows += `<tr class="${pc}${isFav ? ' favorite' : ''}" data-fav="${favKey}" data-fav-year="${colYear}">
+          <td>${i+1}</td>
+          <td><div class="driver-name" title="${escapeHtml(r.name)}">${escapeHtml(shortName)}</div></td>
+          <td>${r.pts}${gap}</td>
+          <td style="width:20px;padding:4px 6px"><button class="fav-btn${isFav ? ' active' : ''}" title="Favourite rider">★</button></td>
+        </tr>`;
+      });
+    }
+    // Detail pages of the season shown (past seasons: when they have data)
+    const pastPage = colPast && ((SEASON_INFO.archive || {})[colYear] || []).includes(cat.id);
+    const hasDetailPage = !colPast || pastPage;
+    const yq = colPast ? 'year=' + colYear : '';
+    const detailUrl = cat.id === 'motogp' ? 'motogp.html' + (yq ? '?' + yq : '')
+      : cat.id === 'f1' ? 'f1.html' + (yq ? '?' + yq : '')
+      : `category.html?cat=${cat.id}` + (yq ? '&' + yq : '');
+    const extUrl = ((colPast && cat.pastUrl) || cat.url).replace('{year}', colYear);
+    const headerLink = hasDetailPage
+      ? `<a href="${detailUrl}" style="color:inherit;text-decoration:none;">${cat.label} <span style="font-size:11px;font-weight:normal;text-transform:none;opacity:0.6;margin-left:4px">(more stats)</span></a>`
+      : `<a href="${extUrl}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">${cat.label} ↗</a>`;
+    col.innerHTML =
+      `<div class="col-header">
+        ${headerLink}
+        <div class="next-round" id="countdown-${cat.id}">🏁 → Loading...</div>
+      </div>` +
+      `<div class="col-table-wrapper"><table><thead><tr><th>#</th><th>Rider</th><th>Pts</th><th style="width:20px"></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    grid.appendChild(col);
+  });
+  const ts = all['_updated'];
+  document.getElementById('last-updated').textContent = isPast ? `Final ${YEAR} standings`
+    : isFuture ? `${YEAR} season · final ${YEAR - 1} standings until each championship starts`
+    : ts ? 'Last updated: ' + ts : '';
+  // Avvia countdown dopo che il DOM è pronto
+  loadCountdown(isPast);
+  applyOrder();
+  applyVisibility();
+  initSortable();
+  grid.querySelectorAll('.column').forEach(col => { if (scrolled[col.className]) col.querySelector('.col-table-wrapper').scrollTop = scrolled[col.className]; });
+  grid.parentElement.scrollLeft = gridX;
+  if (window.scrollY !== pageY) window.scrollTo({ top: pageY, behavior: 'instant' });
+}
+
+// ---- Sidebar championship selector ----
+const CHAMP_COLORS = {
+  motogp: '#c0392b', moto2: '#e67e22', moto3: '#27ae60',
+  sbk: '#2980b9', mxgp: '#ff6b00', mx2: '#f0a500',
+  sx450: '#7d3c98', sx250e: '#00838f', sx250w: '#ad1457',
+  f1: '#e10600'
+};
+
+const ALL_CHAMP_IDS = CATEGORIES.map(c => c.id);
+const KNOWN_CHAMPS_KEY = 'overrevving_known_champs';
+
+let visibleChamps = new Set(
+  JSON.parse(localStorage.getItem('overrevving_champs') ||
+  JSON.stringify(ALL_CHAMP_IDS))
+);
+
+// Auto-attiva una sola volta eventuali nuovi campionati aggiunti al sito
+try {
+  const hasSavedChamps = localStorage.getItem('overrevving_champs') !== null;
+  const legacyChamps = ['motogp', 'moto2', 'moto3', 'sbk', 'mxgp', 'mx2', 'f1'];
+  const rawKnown = localStorage.getItem(KNOWN_CHAMPS_KEY);
+  const knownChamps = new Set(
+    rawKnown ? JSON.parse(rawKnown) : (hasSavedChamps ? legacyChamps : ALL_CHAMP_IDS)
+  );
+  let migrated = !rawKnown;
+  ALL_CHAMP_IDS.forEach(id => {
+    if (!knownChamps.has(id)) {
+      visibleChamps.add(id);
+      knownChamps.add(id);
+      migrated = true;
+    }
+  });
+  if (migrated) {
+    localStorage.setItem(KNOWN_CHAMPS_KEY, JSON.stringify([...knownChamps]));
+    localStorage.setItem('overrevving_champs', JSON.stringify([...visibleChamps]));
+  }
+} catch(e) {}
+
+function saveChampPrefs() {
+  localStorage.setItem('overrevving_champs', JSON.stringify([...visibleChamps]));
+}
+
+function buildSidebarList() {
+  const list = document.getElementById('champ-list');
+  list.innerHTML = '';
+  CATEGORIES.forEach(cat => {
+    const active = visibleChamps.has(cat.id);
+    const div = document.createElement('div');
+    div.className = 'champ-toggle' + (active ? ' active' : '');
+    div.dataset.id = cat.id;
+    div.innerHTML = `
+      <div class="champ-dot" style="background:${CHAMP_COLORS[cat.id]}"></div>
+      <span class="champ-label">${cat.label}</span>
+      <div class="champ-check"></div>`;
+    div.onclick = () => toggleChamp(cat.id, div);
+    list.appendChild(div);
+  });
+}
+
+function toggleChamp(id, el) {
+  if (visibleChamps.has(id)) {
+    visibleChamps.delete(id);
+    el.classList.remove('active');
+  } else {
+    visibleChamps.add(id);
+    el.classList.add('active');
+  }
+  saveChampPrefs();
+  applyVisibility();
+}
+
+function selectAll() {
+  CATEGORIES.forEach(c => visibleChamps.add(c.id));
+  buildSidebarList();
+  saveChampPrefs();
+  applyVisibility();
+}
+
+function clearAll() {
+  visibleChamps.clear();
+  buildSidebarList();
+  saveChampPrefs();
+  applyVisibility();
+}
+
+function applyVisibility() {
+  CATEGORIES.forEach(cat => {
+    const col = document.querySelector('.column.' + cat.cls);
+    if (col) col.style.display = visibleChamps.has(cat.id) ? '' : 'none';
+  });
+  const visibleCount = visibleChamps.size || 1;
+  const gridEl = document.querySelector('.grid');
+  if (gridEl) gridEl.style.gridTemplateColumns = `repeat(${visibleCount}, 275px)`;
+  renderStrip();
+  if (typeof renderNews === 'function') renderNews();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebar-overlay').classList.toggle('open');
+}
+
+// ---- Drag & drop column ordering ----
+const ORDER_KEY = 'overrevving_order';
+
+function loadOrder() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(ORDER_KEY));
+    if (saved && Array.isArray(saved)) {
+      const valid = saved.filter(id => ALL_CHAMP_IDS.includes(id));
+      const missing = ALL_CHAMP_IDS.filter(id => !valid.includes(id));
+      return [...valid, ...missing];
+    }
+  } catch(e) {}
+  return ALL_CHAMP_IDS;
+}
+
+function saveOrder() {
+  const cols = [...document.querySelectorAll('.grid .column')];
+  const order = cols.map(col => {
+    const cls = [...col.classList].find(c => CATEGORIES.some(cat => cat.cls === c));
+    const cat = CATEGORIES.find(c => c.cls === cls);
+    return cat ? cat.id : null;
+  }).filter(Boolean);
+  localStorage.setItem(ORDER_KEY, JSON.stringify(order));
+}
+
+function applyOrder() {
+  // Su mobile mantieni sempre l'ordine fisso predefinito
+  const order = window.innerWidth <= 700
+    ? CATEGORIES.map(c => c.id)
+    : loadOrder();
+  const grid = document.getElementById('standings-grid');
+  order.forEach(id => {
+    const cat = CATEGORIES.find(c => c.id === id);
+    if (!cat) return;
+    const col = grid.querySelector('.column.' + cat.cls);
+    if (col) grid.appendChild(col);
+  });
+}
+
+let sortableReady = false;
+function initSortable() {
+  const grid = document.getElementById('standings-grid');
+  if (!grid || !window.Sortable || sortableReady) return;
+  sortableReady = true;
+  if (window.innerWidth <= 700) return; // disabilita drag & drop su mobile
+  Sortable.create(grid, {
+    animation: 150,
+    ghostClass: 'sortable-ghost',
+    chosenClass: 'sortable-chosen',
+    onEnd: () => {
+      saveOrder();
+      applyVisibility();
+    }
+  });
+}
+
+function resetOrder() {
+  localStorage.removeItem(ORDER_KEY);
+  location.reload();
+}
+
+buildSidebarList();
+
+// Race calendars of the season (Sunday race dates): data/calendars/<year>.json
+let SEASON_CALENDARS = {};
+let countdownTimer = null;
+
+// "Next up" and "Latest winners": season in progress or about to start only
+function renderStrip() {
+  const el = document.getElementById('home-strip');
+  if (!CURRENT_SEASON || YEAR < CURRENT_SEASON) { el.innerHTML = ''; return; }
+  const x = el.scrollLeft;
+  renderHomeStrip(el, HOME_DATA, visibleChamps);
+  el.scrollLeft = x;
+}
+
+// Next race of a championship: data/home.json, or the race day in the calendar
+function nextRace(id, now) {
+  const next = homeNextRace(HOME_DATA.events, id, now);
+  if (next) return next;
+  const e = (SEASON_CALENDARS[id] || []).find(e => new Date(e.date + 'T23:59:59') > now);
+  if (!e) return null;
+  const at = new Date(e.date + 'T00:00:00').getTime();
+  return { ev: { name: e.name, start: e.date, day: 1 }, st: { live: at <= now, session: '', at, timed: false } };
+}
+
+function countdownText(id, now) {
+  const next = nextRace(id, now);
+  const colYear = columnYear(id);
+  if (!next) return `🏁 Final ${colYear} standings`;
+  const text = homeCountdownText(next, now);
+  // Standings of a finished season: the next race belongs to the new one
+  if (homeIsClose(next, now)) return text;
+  if (next.ev.start.slice(0, 4) > colYear) return `Final ${colYear} · ${text.replace('🏁 ', '')}`;
+  const cal = (SEASON_CALENDARS[id] || []).filter(e => e.date.slice(0, 4) === colYear);
+  const done = cal.filter(e => new Date(e.date + 'T18:00:00') < now).length;
+  return !cal.length ? text : `${text} · ${Math.round(done / cal.length * 100)}%`;
+}
+
+function loadCountdown(isPast) {
+  clearInterval(countdownTimer);
+  if (isPast) {
+    document.querySelectorAll('.next-round').forEach(el => { el.textContent = `🏁 Final ${YEAR} standings`; });
+    return;
+  }
+  const tick = () => {
+    const now = Date.now();
+    ALL_CHAMP_IDS.forEach(id => {
+      const el = document.getElementById('countdown-' + id);
+      if (el) el.textContent = el.title = countdownText(id, now);
+    });
+  };
+  tick();
+  countdownTimer = setInterval(() => { tick(); renderStrip(); }, 60 * 1000);
+}
+
+// ---- New data while the page stays open ----
+// Only with the page in view: every 2 minutes on race days, every 10 otherwise
+// (js/home.js), and at once when the visitor comes back to it. Two small files are
+// read; the standings only when data/home.json says that they have changed.
+let lastCheck = Date.now();
+let checking = false;
+
+async function checkForUpdates() {
+  const minutes = homeRefreshMinutes(HOME_DATA.events, Date.now());
+  if (document.hidden || checking || Date.now() - lastCheck < minutes * 60 * 1000 - 5000) return;
+  if (document.querySelector('.sortable-chosen')) return;   // a column is being moved
+  checking = true;
+  lastCheck = Date.now();
+  try {
+    const [home] = await Promise.all([getJsonOrNull('/data/home.json'), loadNews()]);
+    if (!home || !CURRENT_SEASON) return;
+    if (home.standings !== HOME_DATA.standings) {
+      await loadAndRender(true);
+    } else if (JSON.stringify(home) !== JSON.stringify(HOME_DATA)) {
+      HOME_DATA = home;
+      loadCountdown(YEAR < CURRENT_SEASON);
+      renderStrip();
+    }
+  } finally {
+    checking = false;
+  }
+}
+setInterval(checkForUpdates, 60 * 1000);
+document.addEventListener('visibilitychange', checkForUpdates);
+
+// ---- Favourites: one list per season (js/season.js) ----
+let favorites = {};   // season -> Set of "<series>:<full name>"
+function favsOf(year) { return favorites[year] || (favorites[year] = siteLoadFavs(year)); }
+
+function toggleFav(key, year) {
+  const favs = favsOf(year);
+  if (favs.has(key)) favs.delete(key); else favs.add(key);
+  siteSaveFavs(favs, year);
+  document.querySelectorAll('tr[data-fav]').forEach(tr => {
+    if (tr.dataset.fav !== key) return;
+    tr.classList.toggle('favorite', favs.has(key));
+    const btn = tr.querySelector('.fav-btn');
+    if (btn) btn.classList.toggle('active', favs.has(key));
+  });
+}
+document.getElementById('standings-grid').addEventListener('click', e => {
+  const btn = e.target.closest('.fav-btn');
+  if (!btn) return;
+  const tr = btn.closest('tr');
+  toggleFav(tr.dataset.fav, tr.dataset.favYear);
+});
+
+loadAndRender();
+
+function formatName(fullName) {
+  const parts = fullName.trim().split(' ');
+  if (parts.length < 2) return fullName;
+  // Normalizza ogni parola: se è tutta maiuscola, la converte in Title Case
+  const normalized = parts.map(w =>
+    w === w.toUpperCase() && w.length > 1
+      ? w.charAt(0) + w.slice(1).toLowerCase()
+      : w
+  );
+  // Iniziale del nome + punto + cognome (anche composto)
+  return normalized[0][0].toUpperCase() + '. ' + normalized.slice(1).join(' ');
+}
+
+// ---- Sezione Notizie Motorsport ----
+const CHAMP_TO_NEWS_CAT = {
+  motogp: ['MOTOGP'],
+  moto2:  ['MOTO2'],
+  moto3:  ['MOTO3'],
+  sbk:    ['SBK', 'WSBK'],
+  mxgp:   ['MXGP'],
+  mx2:    ['MX2'],
+  sx450:  ['MXGP'],
+  sx250e: ['MX2'],
+  sx250w: ['MX2'],
+  f1:     ['F1']
+};
+
+let allNewsItems = [];
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatNewsDate(isoString) {
+  try {
+    const d = new Date(isoString);
+    if (isNaN(d.getTime())) return '';
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const year = d.getFullYear();
+    const hours = String(d.getHours()).padStart(2, '0');
+    const minutes = String(d.getMinutes()).padStart(2, '0');
+    return `${day}/${month}/${year} ${hours}:${minutes}`;
+  } catch(e) {
+    return '';
+  }
+}
+
+function getNewsCategoryClass(cat) {
+  if (!cat) return 'cat-default';
+  const c = cat.toLowerCase();
+  if (c.includes('motogp')) return 'cat-motogp';
+  if (c.includes('moto2')) return 'cat-moto2';
+  if (c.includes('moto3')) return 'cat-moto3';
+  if (c.includes('sbk') || c.includes('wsbk')) return 'cat-sbk';
+  if (c.includes('mx2')) return 'cat-mx2';
+  if (c.includes('mxgp')) return 'cat-mxgp';
+  if (c.includes('f1')) return 'cat-f1';
+  if (c.includes('wec')) return 'cat-wec';
+  return 'cat-default';
+}
+
+let newsLastUpdated = '';
+
+function formatLastUpdated(raw) {
+  if (!raw) return '';
+  try {
+    const m = String(raw).trim().match(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})(?::(\d{2}))?/);
+    if (m) {
+      const [, y, mo, d, h, mi] = m;
+      return `${d}/${mo}/${y} ${h}:${mi}`;
+    }
+    const d = new Date(raw);
+    if (!isNaN(d.getTime())) {
+      const day = String(d.getDate()).padStart(2, '0');
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const year = d.getFullYear();
+      const hours = String(d.getHours()).padStart(2, '0');
+      const minutes = String(d.getMinutes()).padStart(2, '0');
+      return `${day}/${month}/${year} ${hours}:${minutes}`;
+    }
+  } catch(e) {}
+  return String(raw);
+}
+
+function updateNewsLastUpdatedUI() {
+  const updatedEl = document.getElementById('news-last-updated-text');
+  if (!updatedEl) return;
+  if (newsLastUpdated) {
+    updatedEl.textContent = 'Last update: ' + formatLastUpdated(newsLastUpdated);
+  } else if (allNewsItems && allNewsItems.length > 0) {
+    const top = allNewsItems.find(i => {
+      const d = i.pubDateISO;
+      return d && !d.startsWith('0001');
+    });
+    if (top) {
+      const topDate = top.pubDateISO;
+      updatedEl.textContent = 'Last update: ' + formatLastUpdated(topDate);
+    }
+  }
+}
+
+function renderNews() {
+  const container = document.getElementById('news-grid');
+  const countEl = document.getElementById('news-count');
+  if (!container) return;
+
+  if (!allNewsItems || allNewsItems.length === 0) {
+    container.innerHTML = '<div class="news-empty">No news available at the moment.</div>';
+    if (countEl) countEl.textContent = '0 news';
+    return;
+  }
+
+  // Prendi le ultime 5 notizie per ciascuna categoria visibile nell'index
+  const selectedNews = [];
+  const activeChampsList = [...visibleChamps];
+
+  if (activeChampsList.length === 0) {
+    container.innerHTML = '<div class="news-empty">Select at least one category from the sidebar to view news.</div>';
+    if (countEl) countEl.textContent = 'No category selected';
+    return;
+  }
+
+  activeChampsList.forEach(champId => {
+    const matchTags = CHAMP_TO_NEWS_CAT[champId] || [champId.toUpperCase()];
+    const catItems = allNewsItems.filter(item => {
+      const cat = (item.category || '').toUpperCase();
+      return matchTags.some(tag => cat.includes(tag) || tag.includes(cat));
+    });
+
+    // Ordina per data decrescente e prendi le prime 5
+    catItems.sort((a, b) => new Date(b.pubDateISO) - new Date(a.pubDateISO));
+    const top5 = catItems.slice(0, 5);
+    selectedNews.push(...top5);
+  });
+
+  // Rimuovi eventuali duplicati
+  const uniqueNews = [];
+  const seenIds = new Set();
+  selectedNews.forEach(item => {
+    const key = item.id || item.link;
+    if (!seenIds.has(key)) {
+      seenIds.add(key);
+      uniqueNews.push(item);
+    }
+  });
+
+  // Ordina l'intero set cronologicamente dal più recente al più vecchio
+  uniqueNews.sort((a, b) => new Date(b.pubDateISO) - new Date(a.pubDateISO));
+
+  if (uniqueNews.length === 0) {
+    container.innerHTML = '<div class="news-empty">No news found for the selected categories.</div>';
+    if (countEl) countEl.textContent = '0 news';
+    return;
+  }
+
+  if (countEl) {
+    countEl.textContent = `${uniqueNews.length} articles (${activeChampsList.length} categories)`;
+  }
+
+  let html = '';
+  uniqueNews.forEach(item => {
+    const badgeCls = getNewsCategoryClass(item.category);
+    html += `
+      <a class="news-card" href="${escapeHtml(item.link)}" data-nid="${escapeHtml(item.id || '')}" target="_blank" rel="noopener">
+        <div class="news-image-wrapper">
+          <span class="news-cat-badge ${badgeCls}">${escapeHtml(item.category || 'NEWS')}</span>
+          <img class="news-image${item.image ? '' : ' no-photo'}" src="${item.image ? escapeHtml(item.image) : '/logo.png'}" alt="" loading="lazy" onerror="this.onerror=null;this.src='/logo.png';this.classList.add('no-photo');">
+        </div>
+        <div class="news-content">
+          <h3 class="news-title">${escapeHtml(item.title)}</h3>
+          ${item.summary ? `<p class="news-summary">${escapeHtml(item.summary)}</p>` : ''}
+          <div class="news-meta"><span>${escapeHtml(item.source || '')}</span><span>${formatNewsDate(item.pubDateISO)}</span></div>
+        </div>
+      </a>
+    `;
+  });
+
+  const x = container.scrollLeft;
+  container.innerHTML = html;
+  container.scrollLeft = x;
+  updateNewsLastUpdatedUI();
+}
+
+// Draws the news only when there is something new
+async function loadNews() {
+  const data = await getJsonOrNull('/data/news_home.json');
+  const isNew = data && Array.isArray(data.items) && JSON.stringify(data.items) !== JSON.stringify(allNewsItems);
+  if (data) newsLastUpdated = data.lastUpdated || '';
+  if (isNew) allNewsItems = data.items;
+  if (isNew || !allNewsItems.length) renderNews();
+  updateNewsLastUpdatedUI();
+}
+
+loadNews();
+
+// ---- Contatori Visite ----
+async function initVisitorCounters() {
+  const dailyCountEl = document.getElementById('daily-visitor-count');
+  const uniqueCountEl = document.getElementById('unique-visitor-count');
+
+  // 1. Visite totali del singolo giorno (fuso orario Europe/Rome)
+  if (dailyCountEl) {
+    let todayStr = '';
+    try {
+      todayStr = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
+    } catch(e) {
+      const d = new Date();
+      todayStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    const dailyKey = 'overrevving_daily_' + todayStr;
+    const dailyEndpoint = 'https://countapi.mileshilliard.com/api/v1/hit/' + dailyKey;
+
+    try {
+      const res = await fetch(dailyEndpoint);
+      if (!res.ok) throw new Error('Daily API response status ' + res.status);
+      const data = await res.json();
+      // CountAPI restituisce value come stringa ("123")
+      const raw = data ? (data.value !== undefined ? data.value : data.count) : undefined;
+      const count = Number.isFinite(Number(raw)) && raw !== undefined && raw !== null ? Number(raw) : null;
+
+      if (count !== null) {
+        dailyCountEl.textContent = Number(count).toLocaleString();
+      } else {
+        dailyCountEl.textContent = '---';
+      }
+    } catch (err) {
+      console.warn('Errore caricamento visite del giorno:', err);
+      try {
+        const fallbackRes = await fetch('https://countapi.mileshilliard.com/api/v1/get/' + dailyKey);
+        const fallbackData = await fallbackRes.json();
+        if (fallbackData && Number.isFinite(Number(fallbackData.value))) {
+          dailyCountEl.textContent = Number(fallbackData.value).toLocaleString();
+        } else {
+          dailyCountEl.textContent = '---';
+        }
+      } catch(e) {
+        dailyCountEl.textContent = '---';
+      }
+    }
+
+    // 1b. Visitatore univoco del giorno (1 sola volta al giorno per browser)
+    try {
+      const daySeenKey = 'overrevving_day_seen_' + todayStr;
+      if (!localStorage.getItem(daySeenKey)) {
+        localStorage.setItem(daySeenKey, '1');
+        fetch('https://countapi.mileshilliard.com/api/v1/hit/overrevving_daily_unique_' + todayStr).catch(() => {});
+      }
+    } catch(e) {}
+  }
+
+  // 2. Visitatori univoci totali
+  if (uniqueCountEl) {
+    const storageKey = 'overrevving_unique_visited';
+    const hasVisited = localStorage.getItem(storageKey);
+    
+    // Se già visitato in precedenza, legge solo il totale con /get; altrimenti incrementa con /hit
+    const uniqueEndpoint = hasVisited
+      ? 'https://countapi.mileshilliard.com/api/v1/get/overrevving_unique_visitors'
+      : 'https://countapi.mileshilliard.com/api/v1/hit/overrevving_unique_visitors';
+
+    try {
+      const res = await fetch(uniqueEndpoint);
+      if (!res.ok) throw new Error('Unique API response status ' + res.status);
+      const data = await res.json();
+      // CountAPI restituisce value come stringa ("123")
+      const raw = data ? (data.value !== undefined ? data.value : data.count) : undefined;
+      const count = Number.isFinite(Number(raw)) && raw !== undefined && raw !== null ? Number(raw) : null;
+
+      if (count !== null) {
+        uniqueCountEl.textContent = Number(count).toLocaleString();
+        if (!hasVisited) {
+          localStorage.setItem(storageKey, new Date().toISOString());
+        }
+      } else {
+        uniqueCountEl.textContent = '---';
+      }
+    } catch (err) {
+      console.warn('Errore caricamento visitatori unici:', err);
+      try {
+        const fallbackRes = await fetch('https://countapi.mileshilliard.com/api/v1/get/overrevving_unique_visitors');
+        const fallbackData = await fallbackRes.json();
+        if (fallbackData && Number.isFinite(Number(fallbackData.value))) {
+          uniqueCountEl.textContent = Number(fallbackData.value).toLocaleString();
+        } else {
+          uniqueCountEl.textContent = '---';
+        }
+      } catch(e) {
+        uniqueCountEl.textContent = '---';
+      }
+    }
+  }
+
+  // 3. Tracciamento anonimo device (mobile vs desktop)
+  try {
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (window.innerWidth <= 768);
+    const devKey = isMobile ? 'overrevving_device_mobile' : 'overrevving_device_desktop';
+    fetch('https://countapi.mileshilliard.com/api/v1/hit/' + devKey).catch(() => {});
+  } catch(e) {}
+
+  // 4. Tracciamento anonimo orario (00 - 23, Europe/Rome)
+  try {
+    let hr = '12';
+    try {
+      hr = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', hour: '2-digit', hour12: false }).format(new Date());
+    } catch(e) {
+      hr = String(new Date().getHours()).padStart(2, '0');
+    }
+    if (hr === '24') hr = '00';
+    fetch('https://countapi.mileshilliard.com/api/v1/hit/overrevving_hour_' + hr).catch(() => {});
+  } catch(e) {}
+}
+
+initVisitorCounters();
+</script>
+<script src="/js/site_tools.js" defer></script>
+<script src="/js/stats.js" defer></script>
+<nav class="site-links" aria-label="Sito">
+  <a href="/it/">Classifiche</a><a href="/it/motogp.html">MotoGP</a><a href="/it/category.html?cat=moto2">Moto2</a><a href="/it/category.html?cat=moto3">Moto3</a><a href="/it/category.html?cat=sbk">WorldSBK</a><a href="/it/category.html?cat=mxgp">MXGP</a><a href="/it/category.html?cat=mx2">MX2</a><a href="/it/category.html?cat=sx450">Supercross</a><a href="/it/f1.html">Formula 1</a><a href="/it/calendar.html">Calendario gare</a><a href="/it/results/">Archivio risultati</a>
+</nav>
+<p class="site-copy">© 2026 Overrevving. Tutti i diritti riservati. Risultati e tempi appartengono ai rispettivi proprietari.</p>
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://countapi.mileshilliard.com https://api.motogp.pulselive.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/js/i18n.js"></script>
+<meta name="theme-color" content="#18181c">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Overrevving">
+<meta property="og:title" content="Rennkalender · Sessionzeiten: MotoGP, F1, WorldSBK, MXGP · Overrevving">
+<meta property="og:description" content="Alle Sessions von MotoGP, WorldSBK, F1, MXGP und Supercross in deiner Zeitzone, mit Countdown und Kalenderdateien.">
+<meta property="og:image" content="https://overrevving.it/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://overrevving.it/de/calendar.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="Overrevving – Motorsport-Wertungen, Ergebnisse und Rennanalysen">
+<title>Rennkalender · Sessionzeiten: MotoGP, F1, WorldSBK, MXGP · Overrevving</title>
+<meta name="description" content="Alle Sessions von MotoGP, Moto2, Moto3, WorldSBK, F1, MXGP und Supercross in deiner Zeitzone, mit Countdown und Kalenderdateien.">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://overrevving.it/de/calendar.html">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/seo.js"></script>
+<style>
+  body { padding-bottom: 40px; }
+  .wrap { max-width: 1120px; margin: 24px auto 0; padding: 0 20px; }
+  .hero-band { padding: 22px 26px; border-radius: var(--radius-lg); background: var(--card-bg); display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
+  .hero-band h1 { font-size: var(--fs-h1); font-weight: 800; letter-spacing: -0.02em; }
+  .hero-sub { font-size: var(--fs-md); color: var(--text-sub); margin-top: 4px; }
+  .next-box { text-align: right; min-width: 220px; }
+  .next-label { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-sub); }
+  .next-name { font-size: var(--fs-base); font-weight: 700; margin: 4px 0; }
+  .next-count { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text-strong); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--card-border); background: var(--panel-bg); color: var(--text-main); font: 600 var(--fs-sm) var(--font-body); cursor: pointer; user-select: none; }
+  .chip .dot { width: 9px; height: 9px; border-radius: 3px; }
+  .chip.off { opacity: 0.4; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: var(--radius-sm); border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-main); font: 600 var(--fs-sm) var(--font-body); cursor: pointer; text-decoration: none; }
+  .btn:hover { background: var(--hover-bg); }
+  .tz { font-size: var(--fs-sm); color: var(--text-sub); margin-left: auto; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; }
+  .tz select { min-width: 0; max-width: 260px; padding: 7px 10px; border-radius: var(--radius-sm); border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-main); font: 600 var(--fs-sm) var(--font-body); }
+  .sheet-tz { font-size: var(--fs-sm); color: var(--text-sub); }
+  .subscribe { display: none; margin: 8px 0 14px; padding: 14px 16px; background: var(--panel-bg); border: 1px solid var(--card-border); border-radius: var(--radius); font-size: var(--fs-md); line-height: 1.6; }
+  .subscribe.open { display: block; }
+  .subscribe a { color: #9cc3ff; }
+  .month { margin: 26px 0 0; background: var(--panel-bg); border: 1px solid var(--card-border); border-radius: var(--radius-lg); overflow: hidden; }
+  .month-title { padding: 12px 16px; font-size: var(--fs-base); font-weight: 800; color: var(--text-strong); border-bottom: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: baseline; }
+  .month-title small { font-size: var(--fs-xs); font-weight: 600; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.06em; }
+  .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  /* One row per week: day cells in the background, event bars laid over them (one lane each) */
+  .week { row-gap: 3px; min-height: 96px; }
+  .dow { padding: 8px 8px 6px; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-sub); border-bottom: 1px solid var(--card-border); }
+  .dow.we { color: var(--text-main); }
+  .day { grid-row: 1 / -1; padding: 6px; border-right: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04); min-width: 0; }
+  .day:nth-child(7n) { border-right: 0; }
+  .day.out { background: rgba(0,0,0,0.18); }
+  .day.out .num { opacity: 0.35; }
+  .day.we:not(.out) { background: rgba(255,255,255,0.015); }
+  .day.has { cursor: pointer; }
+  .day.has:hover { background: var(--hover-bg); }
+  .num { font-size: var(--fs-sm); font-weight: 700; color: var(--text-sub); font-variant-numeric: tabular-nums; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
+  .day.today .num { background: var(--accent-red); color: #fff; }
+  /* Clicks go through the bar to the day underneath */
+  .bar { position: relative; pointer-events: none; margin: 0 6px; padding: 2px 6px; border-radius: 4px; border-left: 3px solid var(--c); background: color-mix(in srgb, var(--c) 18%, var(--panel-bg)); font-size: var(--fs-xs); line-height: 1.35; color: var(--text-main); min-width: 0; }
+  .bar b { color: var(--text-strong); }
+  .bar .label { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar .flag { position: absolute; top: 2px; }
+  .bar.race { background: color-mix(in srgb, var(--c) 34%, var(--panel-bg)); font-weight: 700; }
+  .bar.live { box-shadow: 0 0 0 1px var(--c); }
+  .bar.past { opacity: 0.5; }
+  .bar.from-prev { margin-left: 0; border-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  .bar.to-next { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .empty { padding: 40px; text-align: center; color: var(--text-sub); }
+  /* Day details */
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
+  .modal.open { display: flex; }
+  .sheet { width: 100%; max-width: 560px; max-height: 86vh; overflow: auto; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-lg); padding: 18px; }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .sheet-head h2 { font-size: 18px; font-weight: 800; color: var(--text-strong); }
+  .close { background: none; border: 0; color: var(--text-sub); font-size: 22px; cursor: pointer; line-height: 1; }
+  .ev { border-left: 4px solid var(--c); background: var(--panel-bg); border-radius: var(--radius); padding: 12px 14px; margin-top: 10px; }
+  .ev-series { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c); }
+  .ev-name { font-weight: 700; font-size: var(--fs-base); color: var(--text-strong); }
+  .ev-place { font-size: var(--fs-sm); color: var(--text-sub); }
+  .ev-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .badge { font-size: var(--fs-xs); font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--c); color: #fff; margin-left: 6px; vertical-align: 2px; }
+  .sess { display: grid; grid-template-columns: 92px 52px 1fr auto; gap: 10px; padding: 5px 0; font-size: var(--fs-md); border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .sess:last-child { border-bottom: 0; }
+  .sess.other { color: var(--text-muted); }
+  .sess.done { color: var(--text-muted); }
+  .sess.race { font-weight: 700; }
+  .sess .t { font-variant-numeric: tabular-nums; }
+  .sessions { margin-top: 8px; }
+  @media (max-width: 700px) {
+    .wrap { padding: 0 10px; }
+    .week { min-height: 54px; row-gap: 2px; }
+    .day { padding: 4px 2px; text-align: center; }
+    .dow { padding: 6px 0; text-align: center; font-size: 10px; }
+    .bar { margin: 0 2px; padding: 1px 3px; border-left-width: 2px; font-size: 10px; }
+    .bar .label { text-overflow: clip; }
+    .bar .flag { top: 1px; }
+    .bar .inline-flag.one { display: none; }
+    .num { width: 22px; height: 22px; }
+    .next-box { text-align: left; }
+    .tz { margin-left: 0; }
+    .sess { grid-template-columns: 84px 48px 1fr; }
+    .sess .st { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-container">
+    <a href="index.html" class="back-btn">← Alle Meisterschaften</a>
+    <a href="index.html" class="header-logo-link" title="Overrevving">
+      <img src="/logo.png" alt="Overrevving" class="header-logo-img">
+    </a>
+    <div class="nav-spacer"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero-band">
+    <div>
+      <h1>Rennkalender</h1>
+      <div class="hero-sub">Alle Sessions aller Serien in deiner Zeitzone. Tippe auf einen Tag für die Zeiten. 🏁 = Renntag.</div>
+    </div>
+    <div class="next-box" id="next-box"></div>
+  </div>
+
+  <div class="toolbar" id="chips"></div>
+  <div class="toolbar">
+    <button class="btn" id="btn-subscribe" type="button">📅 Zu meinem Kalender hinzufügen</button>
+    <button class="btn" id="btn-past" type="button">Vergangene anzeigen</button>
+    <label class="tz">Zeitzone <select id="tz"></select></label>
+  </div>
+  <div class="subscribe" id="subscribe"></div>
+
+  <div id="list"><div class="empty">⏳ Lädt…</div></div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="sheet-title"></h2><button class="close" type="button" id="close" aria-label="Schließen">×</button></div>
+    <div class="sheet-tz" id="sheet-tz"></div>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<footer class="footer-social">
+  <div class="footer-social-title">Kontakt zu ZioG</div>
+  <div class="social-icons">
+    <a class="social-icon" href="https://www.instagram.com/ziog.2/" target="_blank" rel="noopener" title="Instagram" style="color:#e1306c">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <a class="social-icon" href="https://www.youtube.com/@ZioG91" target="_blank" rel="noopener" title="YouTube" style="color:#ff0000">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+    </a>
+    <a class="social-icon" href="https://www.tiktok.com/@ziog91" target="_blank" rel="noopener" title="TikTok" style="color:#ccc">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+    </a>
+    <a class="social-icon" href="https://www.facebook.com/mrandreagalassi/" target="_blank" rel="noopener" title="Facebook" style="color:#1877f2">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script>
+'use strict';
+const COLORS = {
+  motogp: '#c0392b', moto2: '#e67e22', moto3: '#27ae60', sbk: '#2980b9', f1: '#e10600',
+  mxgp: '#ff6b00', mx2: '#f0a500', sx450: '#7d3c98', sx250e: '#00838f', sx250w: '#ad1457'
+};
+const RACE_CODES = new Set(['RAC', 'SPR', 'RC1', 'RC2', 'SPRC']);
+const FILTER_KEY = 'overrevving_calendar_series';
+let SERIES = {};
+let EVENTS = [];
+let showPast = false;
+let hidden = new Set(JSON.parse(localStorage.getItem(FILTER_KEY) || '[]'));
+
+// Time zone of the visitor's device, unless they picked another one
+const TZ_KEY = 'overrevving_calendar_tz';
+const deviceTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+let tz, fmtDay, fmtTime, fmtKey;
+function setTz(zone) {
+  try { new Intl.DateTimeFormat('en-GB', { timeZone: zone }); } catch (e) { zone = deviceTz; }
+  tz = zone;
+  fmtDay = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: tz });
+  fmtTime = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz });
+  fmtKey = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: tz });
+}
+setTz(localStorage.getItem(TZ_KEY) || deviceTz);
+// "Europe/Rome (GMT+1)"; the offset is the one of that date (summer time)
+function tzLabel(zone, date) {
+  const off = new Intl.DateTimeFormat('en-GB', { timeZone: zone, timeZoneName: 'shortOffset' }).formatToParts(date).find(p => p.type === 'timeZoneName');
+  return zone.replace(/_/g, ' ') + (off && off.value !== zone ? ` (${off.value})` : '');
+}
+const fmtMonth = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function sessionEnd(s) {
+  if (s.end && s.end > s.start) return new Date(s.end);
+  return new Date(new Date(s.start).getTime() + 45 * 60000);
+}
+
+function renderChips() {
+  const ids = Object.keys(SERIES).filter(id => EVENTS.some(e => e.series === id));
+  document.getElementById('chips').innerHTML = ids.map(id =>
+    `<span class="chip${hidden.has(id) ? ' off' : ''}" data-id="${id}"><span class="dot" style="background:${COLORS[id] || '#888'}"></span>${esc(SERIES[id])}</span>`
+  ).join('');
+  document.querySelectorAll('#chips .chip').forEach(ch => ch.onclick = () => {
+    const id = ch.dataset.id;
+    hidden.has(id) ? hidden.delete(id) : hidden.add(id);
+    localStorage.setItem(FILTER_KEY, JSON.stringify([...hidden]));
+    renderChips(); renderList(); renderSubscribe();
+  });
+}
+
+// Day (YYYY-MM-DD) of a session in the chosen time zone
+const dayKey = d => fmtKey.format(d);
+// Day (YYYY-MM-DD) of a grid cell
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const fmtLong = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+// Short label for a pill: "Thailand" from "PT Grand Prix of Thailand"
+function shortName(ev) {
+  const n = ev.name || ev.short || '';
+  let m = n.match(/Grand Prix of (?:the )?(.+)$/i);
+  if (m) return m[1];
+  m = n.match(/^(.+?) Grand Prix/i);
+  if (m) return m[1];
+  return n.replace(/\b(MotoGP|Moto2|Moto3|Official|Test|Round)\b/gi, '').replace(/\s+/g, ' ').trim() || n;
+}
+
+// Days on which an event shows up: every day from its first to its last one
+function eventDays(ev) {
+  const days = new Map();   // ymd -> { race: bool }, in date order
+  const sessions = ev.allDay ? [] : (ev.sessions || []);
+  const keys = sessions.map(s => dayKey(new Date(s.start)));
+  const races = new Set(sessions.filter(s => RACE_CODES.has(s.code)).map(s => dayKey(new Date(s.start))));
+  // No session times yet (or a test, where only some days may be listed): use the calendar
+  // dates at the circuit. Converting to local time would push a 23:59 UTC end to the next day.
+  // The +6 h covers Asia and Oceania, where Friday morning is still Thursday evening in UTC.
+  if (!keys.length || ev.kind === 'test') keys.push(new Date(Date.parse(ev.start) + 6 * 3600000).toISOString().slice(0, 10), ev.end.slice(0, 10));
+  keys.sort();
+  const end = keys[keys.length - 1];
+  for (let d = new Date(keys[0] + 'T12:00:00'); ymd(d) <= end; d.setDate(d.getDate() + 1)) {
+    const k = ymd(d);
+    days.set(k, { race: sessions.length ? races.has(k) : ev.kind !== 'test' });
+  }
+  return days;
+}
+
+let BY_DAY = new Map();
+
+// Event bars of one week. week = 7 day keys, inMonth = the ones of the month being drawn.
+// Returns the HTML and the number of lanes used.
+function weekBars(spans, week, inMonth, todayKey, now) {
+  const lanes = [];   // last column taken in each lane
+  const html = spans
+    .filter(s => inMonth.some(k => s.days.has(k)))
+    .map(s => ({ ...s, cols: week.map((k, i) => s.days.has(k) ? i : -1).filter(i => i >= 0) }))
+    .sort((a, b) => a.cols[0] - b.cols[0] || b.cols.length - a.cols.length)
+    .map(({ ev, days, first, last, cols }) => {
+      const from = cols[0], n = cols.length;
+      let lane = lanes.findIndex(end => end < from);
+      if (lane < 0) lane = lanes.length;
+      lanes[lane] = from + n - 1;
+      const raceCols = cols.filter(i => days.get(week[i]).race).map(i => i - from);
+      // Every day is a race day: one flag in the label. Otherwise a flag on each race day.
+      const all = raceCols.length === n;
+      const flags = all ? '' : raceCols.map(j => `<span class="flag" style="right:calc(${(n - 1 - j) / n * 100}% + 4px)">🏁</span>`).join('');
+      const room = flags ? ` style="max-width:calc(${(raceCols[0] + 1) / n * 100}% - 16px)"` : '';
+      const live = new Date(ev.start) <= now && now <= new Date(ev.end) && !ev.allDay;
+      const cls = ['bar', ev.kind !== 'test' && 'race', live && 'live', last < todayKey && 'past', first < week[0] && 'from-prev', last > week[6] && 'to-next'].filter(Boolean).join(' ');
+      return `<div class="${cls}" style="--c:${COLORS[ev.series] || '#888'};grid-area:${lane + 2} / ${from + 1} / auto / span ${n}"><span class="label"${room}><b>${esc(SERIES[ev.series] || ev.series)}</b> ${all ? `<span class="inline-flag${n === 1 ? ' one' : ''}">🏁 </span>` : ''}${esc(shortName(ev))}${ev.kind === 'test' ? ' (test)' : ''}</span>${flags}</div>`;
+    }).join('');
+  return { html, lanes: lanes.length };
+}
+
+function renderList() {
+  const now = new Date();
+  const todayKey = dayKey(now);
+  const list = EVENTS.filter(e => !hidden.has(e.series) && (showPast || new Date(e.end) >= new Date(now - 86400000)));
+  const el = document.getElementById('list');
+  if (!list.length) { el.innerHTML = '<div class="empty">No events for the selected series.</div>'; return; }
+
+  BY_DAY = new Map();
+  const spans = list.map(ev => {
+    const days = eventDays(ev);
+    const ks = [...days.keys()];
+    return { ev, days, first: ks[0], last: ks[ks.length - 1] };
+  });
+  spans.forEach(({ ev, days }) => {
+    days.forEach((info, k) => {
+      if (!BY_DAY.has(k)) BY_DAY.set(k, []);
+      BY_DAY.get(k).push({ ev, race: info.race });
+    });
+  });
+  const keys = [...BY_DAY.keys()].sort();
+  let first = new Date(keys[0] + 'T12:00:00');
+  if (!showPast && keys[0] < todayKey) first = new Date(todayKey + 'T12:00:00');
+  const last = new Date(keys[keys.length - 1] + 'T12:00:00');
+
+  let html = '';
+  for (let m = new Date(first.getFullYear(), first.getMonth(), 1); m <= last; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
+    let count = 0;
+    const startPad = (m.getDay() + 6) % 7;                 // Monday = 0
+    const gridStart = new Date(m.getFullYear(), m.getMonth(), 1 - startPad);
+    const daysInMonth = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+    const cells = Math.ceil((startPad + daysInMonth) / 7) * 7;
+    let weeksHtml = '';
+    for (let w = 0; w < cells; w += 7) {
+      const dates = DOW.map((_, i) => new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + w + i));
+      const week = dates.map(ymd);
+      const inMonth = week.filter((_, i) => dates[i].getMonth() === m.getMonth());
+      const bars = weekBars(spans, week, inMonth, todayKey, now);
+      const daysHtml = week.map((k, i) => {
+        const out = !inMonth.includes(k);
+        const items = out ? [] : (BY_DAY.get(k) || []);
+        if (items.some(x => x.race)) count++;
+        const cls = ['day', out && 'out', i > 4 && 'we', k === todayKey && 'today', items.length && 'has'].filter(Boolean).join(' ');
+        const names = items.map(({ ev }) => `${SERIES[ev.series] || ev.series} · ${ev.name}`);
+        const attrs = items.length ? ` data-day="${k}" role="button" tabindex="0" title="${esc(names.join('\n'))}" aria-label="${esc(fmtLong.format(dates[i]) + ': ' + names.join(', '))}"` : '';
+        return `<div class="${cls}" style="grid-column:${i + 1}"${attrs}><span class="num">${dates[i].getDate()}</span></div>`;
+      }).join('');
+      // Rows: day number, one per lane, then the free space
+      weeksHtml += `<div class="grid week" style="grid-template-rows:30px ${bars.lanes ? `repeat(${bars.lanes}, auto) ` : ''}minmax(3px, 1fr)">${daysHtml}${bars.html}</div>`;
+    }
+    const dowHtml = DOW.map((d, i) => `<div class="dow${i > 4 ? ' we' : ''}">${d}</div>`).join('');
+    html += `<section class="month"><div class="month-title">${esc(fmtMonth.format(m))}<small>${count ? count + ' race day' + (count > 1 ? 's' : '') : 'No races'}</small></div><div class="grid">${dowHtml}</div>${weeksHtml}</section>`;
+  }
+  el.innerHTML = html;
+  el.querySelectorAll('[data-day]').forEach(c => {
+    c.onclick = () => openDay(c.dataset.day);
+    c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDay(c.dataset.day); } };
+  });
+}
+
+function openDay(k) {
+  const now = new Date();
+  const items = BY_DAY.get(k) || [];
+  document.getElementById('sheet-title').textContent = fmtLong.format(new Date(k + 'T12:00:00'));
+  document.getElementById('sheet-tz').textContent = items.some(({ ev }) => (ev.sessions || []).length) ? 'Times in ' + tzLabel(tz, new Date(k + 'T12:00:00')) : '';
+  document.getElementById('sheet-body').innerHTML = items.map(({ ev }) => {
+    const live = new Date(ev.start) <= now && now <= new Date(ev.end) && !ev.allDay;
+    const place = [ev.circuit, ev.country].filter(Boolean).join(' · ');
+    const sessions = (ev.sessions || []).map(s => {
+      const d = new Date(s.start);
+      const done = sessionEnd(s) < now;
+      const other = dayKey(d) !== k;
+      return `<div class="sess${done ? ' done' : ''}${other ? ' other' : ''}${RACE_CODES.has(s.code) ? ' race' : ''}">
+        <span>${esc(fmtDay.format(d))}</span><span class="t">${esc(fmtTime.format(d))}</span>
+        <span>${esc(s.name || s.code)}</span><span class="st">${done ? '✓' : ''}</span></div>`;
+    }).join('');
+    const i = EVENTS.indexOf(ev);
+    return `<div class="ev" style="--c:${COLORS[ev.series] || '#888'}">
+      <div class="ev-series">${esc(SERIES[ev.series] || ev.series)}${ev.kind === 'test' ? ' · Test' : ''}${live ? '<span class="badge">LIVE</span>' : ''}</div>
+      <div class="ev-name">${esc(ev.name)}</div>
+      ${place ? `<div class="ev-place">${esc(place)}</div>` : ''}
+      ${sessions ? `<div class="sessions">${sessions}</div>` : '<div class="ev-place" style="margin-top:6px">Session times not published yet.</div>'}
+      <div class="ev-actions">
+        ${ev.url ? `<a class="btn" href="${esc(ev.url)}">Results</a>` : ''}
+        <button class="btn" type="button" data-ics="${i}">＋📅 Add to calendar</button>
+      </div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('#sheet-body [data-ics]').forEach(b => b.onclick = () => downloadIcs(EVENTS[+b.dataset.ics]));
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('close').focus();
+}
+
+function closeDay() { document.getElementById('modal').classList.remove('open'); }
+
+function renderNext() {
+  const now = new Date();
+  let best = null;
+  EVENTS.filter(e => !hidden.has(e.series)).forEach(ev => {
+    (ev.sessions && ev.sessions.length ? ev.sessions : [{ name: '', start: ev.start, allDay: true }]).forEach(s => {
+      // Only the date is known: counted by the day, today's race until midnight
+      const d = s.allDay ? new Date(s.start.slice(0, 10) + 'T00:00:00') : new Date(s.start);
+      if (s.allDay && d.toDateString() === now.toDateString()) d.setHours(23, 59);
+      if (d > now && (!best || d < best.d)) best = { d, ev, s };
+    });
+  });
+  const box = document.getElementById('next-box');
+  if (!best) { box.innerHTML = ''; return; }
+  const diff = best.d - now;
+  const dd = Math.floor(diff / 86400000), hh = Math.floor(diff / 3600000) % 24, mm = Math.floor(diff / 60000) % 60;
+  const days = Math.round((new Date(best.d).setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / 86400000);
+  const count = best.s.allDay ? (days ? days === 1 ? 'Tomorrow' : `${days}d` : 'Today') : `${dd ? dd + 'd ' : ''}${hh}h ${String(mm).padStart(2, '0')}m`;
+  box.innerHTML = `<div class="next-label">Next session</div>
+    <div class="next-name" style="color:${COLORS[best.ev.series]}">${esc(SERIES[best.ev.series])} ${esc(best.s.name)} · ${esc(best.ev.name)}</div>
+    <div class="next-count">${count}</div>`;
+}
+
+function renderSubscribe() {
+  const host = location.host || 'overrevving.it';
+  const sel = Object.keys(SERIES).filter(id => !hidden.has(id) && EVENTS.some(e => e.series === id));
+  const link = id => `webcal://${host}/exports/calendar/${id}.ics`;
+  document.getElementById('subscribe').innerHTML =
+    `Subscribe once and your calendar app (Google, Apple, Outlook) keeps every session updated automatically.<br>
+     <a href="${link('all')}">All series</a> · ${sel.map(id => `<a href="${link(id)}">${esc(SERIES[id])}</a>`).join(' · ')}<br>
+     <span style="color:var(--text-sub)">Google Calendar: “Other calendars → From URL” and paste
+     <code>https://${esc(host)}/exports/calendar/all.ics</code>.</span>`;
+}
+
+// Single event as an .ics file, generated in the browser
+function downloadIcs(ev) {
+  const dt = s => new Date(s).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//overrevving.it//Motorsport calendar//EN'];
+  const label = SERIES[ev.series] || ev.series;
+  const loc = [ev.circuit, ev.country].filter(Boolean).join(', ');
+  const items = ev.sessions && ev.sessions.length ? ev.sessions : [null];
+  items.forEach(s => {
+    lines.push('BEGIN:VEVENT', `UID:${ev.series}-${ev.start.slice(0, 10)}-${ev.short}-${s ? s.code : 'day'}@overrevving.it`, `DTSTAMP:${dt(new Date())}`);
+    if (!s) {
+      const d = ev.start.slice(0, 10).replace(/-/g, '');
+      const n = new Date(ev.start.slice(0, 10) + 'T12:00:00Z'); n.setUTCDate(n.getUTCDate() + 1);
+      lines.push(`DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${n.toISOString().slice(0, 10).replace(/-/g, '')}`, `SUMMARY:${label} · ${ev.name}`);
+    } else {
+      lines.push(`DTSTART:${dt(s.start)}`, `DTEND:${dt(sessionEnd(s))}`, `SUMMARY:${label} ${s.name || s.code} · ${ev.name}`);
+    }
+    if (loc) lines.push(`LOCATION:${loc.replace(/,/g, '\\,')}`);
+    lines.push('END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${ev.series}-${(ev.name || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function renderTz() {
+  const zones = Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : [];
+  const all = [...new Set([...zones, 'UTC', tz])].filter(z => z !== deviceTz).sort();
+  const sel = document.getElementById('tz');
+  sel.innerHTML = `<option value="">${esc(tzLabel(deviceTz, new Date()))} · your device</option>` +
+    all.map(z => `<option value="${esc(z)}">${esc(z.replace(/_/g, ' '))}</option>`).join('');
+  sel.value = tz === deviceTz ? '' : tz;
+  sel.onchange = () => {
+    sel.value ? localStorage.setItem(TZ_KEY, sel.value) : localStorage.removeItem(TZ_KEY);
+    setTz(sel.value || deviceTz);
+    renderList();
+  };
+}
+
+async function init() {
+  renderTz();
+  try {
+    const res = await fetch('/data/schedule.json', { cache: 'no-cache' });
+    const data = await res.json();
+    SERIES = data.series || {};
+    EVENTS = (data.events || []).filter(e => e.start && e.end);
+  } catch (e) {
+    document.getElementById('list').innerHTML = '<div class="empty">⚠ Could not load the calendar.</div>';
+    return;
+  }
+  renderChips(); renderList(); renderNext(); renderSubscribe();
+  setInterval(renderNext, 30000);
+  document.getElementById('close').onclick = closeDay;
+  document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') closeDay(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDay(); });
+  document.getElementById('btn-subscribe').onclick = () => document.getElementById('subscribe').classList.toggle('open');
+  document.getElementById('btn-past').onclick = e => {
+    showPast = !showPast;
+    e.target.textContent = showPast ? 'Hide past' : 'Show past';
+    renderList();
+  };
+}
+init();
+</script>
+<script src="/js/site_tools.js" defer></script>
+<script src="/js/stats.js" defer></script>
+<nav class="site-links" aria-label="Website">
+  <a href="/de/">Wertungen</a><a href="/de/motogp.html">MotoGP</a><a href="/de/category.html?cat=moto2">Moto2</a><a href="/de/category.html?cat=moto3">Moto3</a><a href="/de/category.html?cat=sbk">WorldSBK</a><a href="/de/category.html?cat=mxgp">MXGP</a><a href="/de/category.html?cat=mx2">MX2</a><a href="/de/category.html?cat=sx450">Supercross</a><a href="/de/f1.html">Formel 1</a><a href="/de/calendar.html">Rennkalender</a><a href="/de/results/">Ergebnisarchiv</a>
+</nav>
+<p class="site-copy">© 2026 Overrevving. Alle Rechte vorbehalten. Ergebnisse und Zeiten gehören den jeweiligen Inhabern.</p>
+</body>
+</html>

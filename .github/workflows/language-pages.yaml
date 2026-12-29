@@ -1,0 +1,48 @@
+name: Pagine nelle altre lingue
+
+# it/, de/ e fr/ sono copie delle pagine inglesi: quando cambiano le pagine o i
+# dizionari si rifanno subito, senza aspettare il prossimo aggiornamento dei dati
+# (che le rifà comunque, vedi update-f1-v3.yaml).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - 'results/**'
+      - 'js/i18n.js'
+      - 'js/lang/**'
+      - '.github/scripts/build_language_pages.js'
+
+concurrency:
+  group: language-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+
+      - name: Rifai le pagine e pubblicale se sono cambiate
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          for i in 1 2 3 4 5; do
+            node .github/scripts/build_language_pages.js
+            git add -A it de fr
+            if git diff --staged --quiet; then echo "Nessuna pagina cambiata."; exit 0; fi
+            git commit -q -m "Language pages update [skip ci]"
+            git push origin HEAD:main && exit 0
+            # main è andato avanti: si riparte dalle sue pagine
+            sleep $((i * 5))
+            git fetch -q origin main
+            git reset -q --hard origin/main
+          done
+          exit 1

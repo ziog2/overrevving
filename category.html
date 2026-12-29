@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://countapi.mileshilliard.com https://api.motogp.pulselive.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="js/i18n.js"></script>
+<script src="/js/i18n.js"></script>
 <meta name="description" content="Riders, constructors and teams standings, points progression and calendar.">
 <meta name="theme-color" content="#18181c">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overrevving">
 <meta property="og:title" content="Overrevving · Championship standings">
@@ -21,9 +21,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:alt" content="Overrevving – motorsport standings, results and race analysis">
 <title>Championship Standings 2026 · Overrevving</title>
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
-<script src="js/seo.js"></script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/seo.js"></script>
 <style>
     body { padding-bottom: 40px; }
   .layout {
@@ -128,14 +128,14 @@
     height: 12px;
   }
 </style>
-<script src="js/season.js"></script>
-<script src="js/team_colors.js"></script>
-<script src="js/gp_rider_styles.js"></script>
-<script src="js/results_grid.js"></script>
-<script src="js/season_charts.js"></script>
-<script src="js/season_header.js"></script>
-<script src="js/season_calendar.js"></script>
-<script src="js/standings_tables.js"></script>
+<script src="/js/season.js"></script>
+<script src="/js/team_colors.js"></script>
+<script src="/js/gp_rider_styles.js"></script>
+<script src="/js/results_grid.js"></script>
+<script src="/js/season_charts.js"></script>
+<script src="/js/season_header.js"></script>
+<script src="/js/season_calendar.js"></script>
+<script src="/js/standings_tables.js"></script>
 </head>
 <body class="season-page">
 
@@ -143,7 +143,7 @@
   <div class="nav-container">
     <a href="index.html" class="back-btn">← All championships</a>
     <a href="index.html" class="header-logo-link" title="Overrevving">
-      <img src="logo.png" alt="Overrevving" class="header-logo-img">
+      <img src="/logo.png" alt="Overrevving" class="header-logo-img">
     </a>
     <div class="nav-spacer"></div>
   </div>
@@ -441,7 +441,7 @@ function renderConstructorsTable(rows) {
 // Supercross: official Manufacturers Championship, one for 450 and 250 (published from 2026)
 async function loadOfficialManufacturers() {
   if (SEASON_YEAR < 2026) return;
-  const res = await fetch(`data/sx_manufacturers/${SEASON_YEAR}.json`, { cache: 'no-cache' }).catch(() => null);
+  const res = await fetch(`/data/sx_manufacturers/${SEASON_YEAR}.json`, { cache: 'no-cache' }).catch(() => null);
   if (!res || !res.ok) return; // before the first round
   const rows = (await res.json()).manufacturers;
   const wins = {}; // 25 points = main event won
@@ -580,8 +580,8 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
-<script src="js/site_tools.js" defer></script>
-<script src="js/stats.js" defer></script>
+<script src="/js/site_tools.js" defer></script>
+<script src="/js/stats.js" defer></script>
 <nav class="site-links" aria-label="Site">
   <a href="/">Standings</a><a href="/motogp.html">MotoGP</a><a href="/category.html?cat=moto2">Moto2</a><a href="/category.html?cat=moto3">Moto3</a><a href="/category.html?cat=sbk">WorldSBK</a><a href="/category.html?cat=mxgp">MXGP</a><a href="/category.html?cat=mx2">MX2</a><a href="/category.html?cat=sx450">Supercross</a><a href="/f1.html">Formula 1</a><a href="/calendar.html">Race calendar</a><a href="/results/">Results archive</a>
 </nav>

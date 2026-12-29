@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://countapi.mileshilliard.com https://api.motogp.pulselive.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/js/i18n.js"></script>
+<meta name="description" content="Risultati, posizioni giro per giro, settori, stint e meteo di ogni sessione Moto2.">
+<meta name="theme-color" content="#18181c">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Overrevving">
+<meta property="og:title" content="Risultati e analisi dei Gran Premi Moto2 · Overrevving">
+<meta property="og:description" content="Risultati, posizioni giro per giro, settori, stint e meteo di ogni sessione Moto2.">
+<meta property="og:image" content="https://overrevving.it/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://overrevving.it/it/event_moto2.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="Overrevving – classifiche motorsport, risultati e analisi delle gare">
+  <title>Risultati e analisi dei Gran Premi Moto2 · Overrevving</title>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<style>body { --series: #d35400; }</style>
+<script src="/js/seo.js"></script>
+  <script src="/js/chart.min.js"></script>
+  <script src="/js/chart_legend.js"></script>
+  <script src="/js/event_nav.js"></script>
+  <script src="/js/season.js"></script>
+  <script src="/js/team_colors.js"></script>
+  <script src="/js/event_round_data.js"></script>
+  <script src="/js/stint_classifier.js"></script>
+  <script src="/js/chart_shapes.js"></script>
+  <script src="/js/fp1_analysis.js"></script>
+  <script src="/js/race_laptimes.js"></script>
+  <script src="/js/race_charts.js"></script>
+  <script src="/js/event_stats.js"></script>
+  <script src="/js/event_forecast.js"></script>
+  <link rel="stylesheet" href="/css/event.css">
+  <style>
+    :root {
+      --class-accent: var(--accent-orange);
+      --class-accent-soft: rgba(211, 84, 0, 0.2);
+      --class-accent-text: #e67e22;
+      --class-glow: rgba(211, 84, 0, 0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="category.html?cat=moto2" class="back-btn">
+        ← Torna alla classifica
+      </a>
+      <a href="index.html" class="header-logo-link" title="Home di Overrevving">
+        <img src="/logo.png" alt="Logo Overrevving" class="header-logo-img">
+      </a>
+      <div class="nav-spacer"></div>
+    </div>
+  </header>
+
+  <main id="event-main">
+    <div class="loading-spinner">Caricamento dettagli Moto2 Grand Prix...</div>
+  </main>
+
+  <script>
+    // Moto2-specific settings used by js/event_gp.js
+    const EVENT_CLASS = {
+      id: 'moto2',
+      label: 'Moto2',
+      page: 'event_moto2.html',
+      standings: 'category.html?cat=moto2',
+      apiCategory: '549640b8-fd9c-4245-acfd-60e4bc38b25c',
+      // Season that rac2Rounds and riderStyles below refer to (other seasons:
+      // colours of their own teams, js/team_colors.js)
+      season: 2026,
+      // Rounds whose race PDFs are published under RAC2 instead of RAC
+      rac2Rounds: ['THA'],
+      riderStyles: {
+        'Manuel Gonzalez': { color: '#535357' },
+        'Senna Agius': { color: '#535357', borderDash: [6, 4] },
+        'Izan Guevara': { color: '#133a72' },
+        'Alberto Ferrandez': { color: '#133a72', borderDash: [6, 4] },
+        'David Alonso': { color: '#009bb4' },
+        'Daniel Holgado': { color: '#009bb4', borderDash: [6, 4] },
+        'Ivan Ortola': { color: '#d80c24' },
+        'Angel Piqueras': { color: '#d80c24', borderDash: [6, 4] },
+        'Marcos Ramirez': { color: '#d80c24', borderDash: [6, 4] },
+        'Unai Orradre': { color: '#d80c24', borderDash: [6, 4] },
+        'Celestino Vietti': { color: '#f24d44' },
+        'Dennis Foggia': { color: '#f24d44', borderDash: [6, 4] },
+        'Luca Lunetta': { color: '#f24d44', borderDash: [6, 4] },
+        'Joe Roberts': { color: '#0d34b2' },
+        'Filip Salac': { color: '#0d34b2', borderDash: [6, 4] },
+        'Alonso Lopez': { color: '#9baee4' },
+        'Sergio Garcia': { color: '#9baee4', borderDash: [6, 4] },
+        'Milan Pawelec': { color: '#9baee4', borderDash: [6, 4] },
+        'Collin Veijer': { color: '#ff6600' },
+        'Jose Antonio Rueda': { color: '#ff6600', borderDash: [6, 4] },
+        'Daniel Muñoz': { color: '#106ba9' },
+        'Adrian Huertas': { color: '#106ba9', borderDash: [6, 4] },
+        'Tony Arbolino': { color: '#afb9b9' },
+        'Barry Baltus': { color: '#afb9b9', borderDash: [6, 4] },
+        'Jorge Navarro': { color: '#afb9b9', borderDash: [6, 4] },
+        'Alex Escrig': { color: '#73cdba' },
+        'Xabi Zurutuza': { color: '#73cdba', borderDash: [6, 4] },
+        'Aron Canet': { color: '#682a38' },
+        'Deniz Öncü': { color: '#682a38', borderDash: [6, 4] },
+        'Ayumu Sasaki': { color: '#eb5b1d' },
+        'Zonta Van Den Goorbergh': { color: '#eb5b1d', borderDash: [6, 4] },
+        'Taiyo Furusato': { color: '#fafafa' },
+        'Mario Suryo Aji': { color: '#fafafa', borderDash: [6, 4] },
+        'Jacob Roulstone': { color: '#fafafa', borderDash: [6, 4] }
+      }
+    };
+  </script>
+  <script src="/js/event_page.js"></script>
+  <script src="/js/event_gp.js"></script>
+<script src="/js/session_tabs.js" defer></script>
+<script src="/js/site_tools.js" defer></script>
+<script src="/js/stats.js" defer></script>
+<nav class="site-links" aria-label="Sito">
+  <a href="/it/">Classifiche</a><a href="/it/motogp.html">MotoGP</a><a href="/it/category.html?cat=moto2">Moto2</a><a href="/it/category.html?cat=moto3">Moto3</a><a href="/it/category.html?cat=sbk">WorldSBK</a><a href="/it/category.html?cat=mxgp">MXGP</a><a href="/it/category.html?cat=mx2">MX2</a><a href="/it/category.html?cat=sx450">Supercross</a><a href="/it/f1.html">Formula 1</a><a href="/it/calendar.html">Calendario gare</a><a href="/it/results/">Archivio risultati</a>
+</nav>
+<p class="site-copy">© 2026 Overrevving. Tutti i diritti riservati. Risultati e tempi appartengono ai rispettivi proprietari.</p>
+</body>
+</html>
