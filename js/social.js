@@ -245,7 +245,10 @@
     text(ctx, [t(gp.name), t(card.after ? 'After ' + sessionName(session) : sessionName(session)), t(weather(session))].filter(Boolean).join(' · '), LEFT, 228, 31, 400, C.main, 'left', RIGHT - LEFT);
     card.draw(ctx, card);
     font(ctx, 22, 400);
-    wrap(ctx, noteOf(card), 660).slice(0, 3).forEach(function (l, i) { text(ctx, l, LEFT, 1262 + i * 28, 22, 400, C.sub); });
+    wrap(ctx, noteOf(card), 660).slice(0, 3).forEach(function (l, i) {
+      if (I18N.add) { var same = {}; same[l] = l; I18N.add(same); }   // already translated: its lines must not be again
+      text(ctx, l, LEFT, 1262 + i * 28, 22, 400, C.sub);
+    });
     text(ctx, 'overrevving.it', RIGHT, 1276, 32, 800, C.text, 'right');
     text(ctx, 'Unofficial analysis', RIGHT, 1306, 20, 400, C.sub, 'right');
   }
