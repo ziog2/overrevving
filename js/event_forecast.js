@@ -108,7 +108,7 @@
         '<div class="fc-pair fc-axis"><span class="fc-who"></span><span class="fc-line"><span>' + formatLapTime(lo) + '</span><span>' + formatLapTime(hi) + '</span></span><span class="fc-diff"></span></div>';
     }
     if (!tiles.length) return '';
-    return '<div class="fc-compare"><div class="fc-head"><b>' + (chart ? 'Race pace: forecast and real' : 'Weather') + '</b></div><div class="fc-tiles">' + tiles.map(function (x) {
+    return '<div class="fc-compare"><div class="fc-head"><b>' + (chart ? 'Race pace: forecast and real' : 'Weather') + '</b>' + (chart ? '<span>Forecast after ' + SESSIONS[stage.after] + '</span>' : '') + '</div><div class="fc-tiles">' + tiles.map(function (x) {
       return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>';
     }).join('') + '</div>' + chart + '</div>';
   }

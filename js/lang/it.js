@@ -615,6 +615,7 @@ I18N.add({
 "Forecast":"Pronostico",
 "Fcst":"Pron.",
 "Forecast after":"Pronostico dopo",
+"Forecast after {}":"Previsto dopo {}",
 "Front row":"Prima fila",
 "Grid P#":"Griglia P#",
 "How good the forecasts are":"Quanto sono precisi i pronostici",

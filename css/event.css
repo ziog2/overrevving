@@ -885,6 +885,7 @@ main { max-width: 3650px;
 .fc-more { display: block; width: 100%; padding: 9px; background: rgba(255, 255, 255, 0.04); border: none; color: var(--text-main); font: 600 var(--fs-sm) var(--font-body); cursor: pointer; }
 /* Forecast and real pace, with the weather */
 .fc-compare { margin-top: 18px; }
+.fc-compare .fc-head span { font-size: var(--fs-sm); color: var(--text-sub); }
 .fc-side { grid-column: 1 / -1; min-width: 0; }
 .fc-side .fc-compare { margin: 0 0 18px; }
 .fc-tiles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
