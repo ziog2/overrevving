@@ -114,9 +114,9 @@
    "version": 5,
    "round": 22,
    "text": "",
-   "tries": 2,
+   "tries": 3,
    "failed": "f0375e2d9cbb",
-   "error": "Lopez finished the season eighth-in-the-championship at number 18 overall"
+   "error": "Finishing eighth, Lopez matched teammate Vietti in qualifying at 11."
   },
   "Tony Arbolino": {
    "round": 22,
@@ -135,8 +135,28 @@
    "version": 5,
    "hash": "1d855fcd4f5a",
    "text": "Huertas ended the campaign at number 21, without any wins, podiums or poles. Huertas improved from just 5 points in the first half to 22 points later, highlighted by a 9-point showing in Hungary. Huertas gained several grid places per race but remained behind teammate Moreira in qualifying and race results."
+  },
+  "Alex Escrig": {
+   "round": 22,
+   "version": 5,
+   "hash": "8eb38905fac5",
+   "text": "Escrig lingered mid-pack all season, ending the campaign at number 22 in the standings. The rider endured 14 races without points, yet the latter half added 15 points while the Argentine weekend delivered a peak of 9 points. Beating teammate Navarro in qualifying and on race day highlighted the improvement."
+  },
+  "Ayumu Sasaki": {
+   "version": 5,
+   "round": 22,
+   "text": "",
+   "tries": 1,
+   "failed": "28a7876f7aaa",
+   "error": "out-qualified teammate Vd Goorbergh."
+  },
+  "Darryn Binder": {
+   "round": 22,
+   "version": 5,
+   "hash": "bea2d239af16",
+   "text": "Binder showed early promise, yet the latter half slipped to just 8 points. Finishing with number 24 in the standings, the rider endured 11 races without points and posted a top Argentine weekend of 10 points."
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-29T21:02:05Z"
+ "updated": "2026-12-29T22:29:36Z"
 }
