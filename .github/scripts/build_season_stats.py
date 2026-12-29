@@ -10,6 +10,7 @@ Builds data/season_stats/<year>/<category>.json for MotoGP, Moto2, Moto3 and Wor
   wins, podiums, sprintWins, poles   rider -> number
   numbers       race number of the riders who are not in the standings
   gained        [rider, average of grid - finish, races] (main races, classified finishes)
+  fewRaces      rider -> main races started, only the riders with less than 5 (no AI commentary on them)
   teammates     per team, the two riders with most races: qualifying, race, points and short race
                 ("sprint", only where the class has one)
   constructors  points after every calendar round (best bike of each make in every race)
@@ -193,7 +194,7 @@ def build(cat, year, live_year):
     info = {r["name"]: r for r in riders}
     main = MAIN.get(cat, ("race",))
     spr = SPRINT.get(cat, "sprint")
-    zeros, zeros_spr, wins, podiums, spr_wins, poles, gain = {}, {}, {}, {}, {}, {}, {}
+    zeros, zeros_spr, wins, podiums, spr_wins, poles, gain, starts = {}, {}, {}, {}, {}, {}, {}, {}
     entries, makes, numbers, events, done = {}, {}, {}, [], 0
     round_teams = [{} for _ in codes]
 
@@ -229,6 +230,8 @@ def build(cat, year, live_year):
                 p, pts = position(row, cat), row.get("pts") or 0
                 if not started(row, cat):
                     continue
+                if is_main:
+                    bump(starts, name)
                 z = zeros if is_main else zeros_spr
                 z.setdefault(name, [0] * n)
                 if not pts:
@@ -313,7 +316,7 @@ def build(cat, year, live_year):
     gained.sort(key=lambda x: (-x[1], x[0]))
     return {"season": int(year), "category": cat, "rounds": done, "zeros": trim(zeros), "zerosSprint": trim(zeros_spr),
             "wins": wins, "podiums": podiums, "sprintWins": spr_wins, "poles": poles, "numbers": numbers,
-            "gained": gained, "teammates": mates, "constructors": cons,
+            "gained": gained, "fewRaces": {k: v for k, v in sorted(starts.items()) if v < 5}, "teammates": mates, "constructors": cons,
             "teams": team_points(round_teams, riders, teams, done)}
 
 

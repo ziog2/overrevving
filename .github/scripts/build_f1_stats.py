@@ -61,7 +61,7 @@ def build(season):
     n = standings.get("rounds") or 0
     if not n:
         return None
-    zeros, zeros_spr, wins, podiums, spr_wins, poles, gain = {}, {}, {}, {}, {}, {}, {}
+    zeros, zeros_spr, wins, podiums, spr_wins, poles, gain, starts = {}, {}, {}, {}, {}, {}, {}, {}
     entries, points, events = {}, {}, []
 
     def bump(d, k, by=1):
@@ -86,6 +86,7 @@ def build(season):
                 if not pts:
                     zero[name][i] = 1
                 if sess == "R":
+                    bump(starts, name)
                     bump(entries.setdefault(team, {}), driver)
                 if not classified(row):
                     continue
@@ -137,7 +138,7 @@ def build(season):
     trim = lambda d: {k: v for k, v in sorted(d.items()) if any(v)}  # noqa: E731
     return {"season": season["season"], "category": "f1", "rounds": n, "zeros": trim(zeros), "zerosSprint": trim(zeros_spr),
             "wins": wins, "podiums": podiums, "sprintWins": spr_wins, "poles": poles, "numbers": {},
-            "gained": gained, "teammates": mates, "constructors": cons, "teams": []}
+            "gained": gained, "fewRaces": {k: v for k, v in sorted(starts.items()) if v < 5}, "teammates": mates, "constructors": cons, "teams": []}
 
 
 def main():
