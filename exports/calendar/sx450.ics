@@ -11,9 +11,9 @@ UID:sx450-2027-01-09-1-day@overrevving.it
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
-SUMMARY:SX 450 · Anaheim 1
-LOCATION:Angel Stadium of Anaheim\, CA
-URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=A1
+SUMMARY:SX 450 · Angel Stadium\, CA
+LOCATION:Angel Stadium\, CA
+URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=ANG
 END:VEVENT
 BEGIN:VEVENT
 UID:sx450-2027-01-16-2-day@overrevving.it
@@ -30,7 +30,7 @@ DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:SX 450 · Anaheim 2
-LOCATION:Angel Stadium of Anaheim\, CA
+LOCATION:Angel Stadium\, CA
 URL:https://overrevving.it/event_mx.html?cat=sx450&year=2027&round=A2
 END:VEVENT
 BEGIN:VEVENT
