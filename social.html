@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="js/i18n.js"></script>
+<!-- Working page for who runs the site: linked from admin.html only -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#18181c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Images for social media · Overrevving</title>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<style>
+  .social-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .social-bar select { height: 40px; padding: 0 10px; font: 600 var(--fs-base) var(--font-body); color: var(--text-main); background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; }
+  .social-bar [hidden] { display: none; }
+  .social-btn { min-height: 40px; padding: 0 12px; font: 600 var(--fs-md) var(--font-body); color: var(--text-main); background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; cursor: pointer; }
+  .social-btn:hover { background: var(--hover-bg); }
+  .social-btn.main { background: var(--accent-select); border-color: var(--accent-select); color: #fff; }
+  .social-row { display: flex; gap: 6px; }
+  .social-row .social-btn { flex: 1; padding: 0 4px; }
+  @media (max-width: 768px) { .social-page { padding-left: 14px; padding-right: 14px; } }
+  .social-note { color: var(--text-sub); font-size: var(--fs-md); margin: 0 0 16px; }
+  #images { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+  .social-card { background: var(--panel-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 10px; }
+  .social-card canvas { display: block; width: 100%; height: auto; border-radius: 6px; margin-bottom: 10px; }
+</style>
+<script src="js/season.js"></script>
+<script src="js/team_colors.js"></script>
+<script src="js/motogp_rider_styles.js"></script>
+<script src="js/gp_rider_styles.js"></script>
+<script src="js/social.js" defer></script>
+</head>
+<body class="season-page">
+
+<header class="site-header">
+  <div class="nav-container">
+    <a href="index.html" class="back-btn">← Home</a>
+    <a href="index.html" class="header-logo-link" title="Overrevving">
+      <img src="logo.png" alt="Overrevving" class="header-logo-img">
+    </a>
+    <div class="nav-spacer"></div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-band">
+    <h1>Images for social media</h1>
+    <div class="hero-sub">Ready after every session, to publish on Reddit, Instagram and TikTok</div>
+  </div>
+</div>
+
+<div class="page-wrapper social-page">
+  <div class="social-bar">
+    <select id="cat" aria-label="Championship">
+      <option value="motogp">MotoGP</option><option value="moto2">Moto2</option><option value="moto3">Moto3</option><option value="sbk">WorldSBK</option>
+    </select>
+    <select id="round" aria-label="Grand Prix"></select>
+    <select id="session" aria-label="Session"></select>
+    <select id="format" aria-label="Format">
+      <option value="post">Post 4:5</option><option value="tall">Story and TikTok 9:16</option>
+    </select>
+    <button type="button" class="social-btn main" id="all" hidden>Share all</button>
+  </div>
+  <p class="social-note">The images are in the language chosen at the top right: English for Reddit.</p>
+  <div id="images"><p class="social-note">Loading…</p></div>
+</div>
+</body>
+</html>
