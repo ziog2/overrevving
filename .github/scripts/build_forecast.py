@@ -11,7 +11,9 @@ How it works (everything is learnt from the earlier GPs only, so past forecasts 
      so far, form in the previous races (rider and make), Sprint pace (race only) and the tyres.
      Long runs are compared at the same tyre age, compound and session. Results on the same track and
      the type of track were tried (Dec 2026, 83 races): they do not make the forecast better.
-  2. Tyres. Compounds used by the rider and by the others in the sessions so far, plus last races.
+  2. Tyres. Only the compounds used in this weekend, by the rider and by the others, in the sessions so far.
+     Those chosen in other GPs are left out: circuit, temperatures and allocation change every time.
+     The earlier GPs only teach how much each session says about the tyres of the race.
   3. Place. Pace first; the grid adds a bonus or a malus only once the qualifying of that race is
      done. From 2027 Sprint and race have their own qualifying: Sprint Qualifying counts as grid for
      the Sprint only (for the race its lap times are still a sign of speed).
@@ -61,7 +63,7 @@ PRACTICE = ("fp1", "pr", "fp2", "fp3")
 # Reliability of a fastest lap as a sign of race speed: soft tyres and full attack count more
 LAP_WEIGHT = {"fp1": 1.0, "pr": 2.0, "fp2": 1.0, "fp3": 1.5, "spq": 3.0, "q": 3.0, "sp": 3.0, "wup": 0.7}
 # Weight left to the form of the past at every new season. From 2027 850cc bikes and Pirelli tyres:
-# it counts less, and the compounds used in the past races do not count at all
+# it counts less
 NEW_SEASON = 0.5
 NEW_RULES = {2027: 0.3}
 COMPOUNDS = "SMH"
@@ -479,8 +481,8 @@ def shares(runs, axis, min_laps):
     return v / v.sum() if v.sum() else None
 
 
-def tyre_features(event, target, sessions, axis, last, here, habit):
-    """Compounds used so far, by the rider and by everybody, in race order of importance."""
+def tyre_features(event, target, sessions, axis):
+    """Compounds used so far in this weekend, by the rider and by everybody."""
     groups = (([s for s in sessions if s in PRACTICE][-2:], 5), ([s for s in sessions if s in ("spq", "q")], 1),
               ([s for s in event.series.before(target) if s in sessions], 3), (["wup"] if "wup" in sessions else [], 2))
     riders, blocks = entrants(event, sessions), []
@@ -490,8 +492,7 @@ def tyre_features(event, target, sessions, axis, last, here, habit):
         known = [v for v in own.values() if v is not None]
         mean = np.mean(known, axis=0) if known else np.full(3, 1 / 3)
         blocks.append({n: np.r_[own[n] if own[n] is not None else mean, mean] for n in riders})
-    return {n: np.r_[tuple(b[n] for b in blocks) + (last, here if here is not None else last, float(here is not None), habit.get(n, np.zeros(3)))]
-            for n in riders}
+    return {n: np.concatenate([b[n] for b in blocks]) for n in riders}
 
 
 def stage_match(series, year, target, stage):
@@ -510,21 +511,9 @@ class Target:
         self.name = name
         self.pace_rows = {}       # stage -> [(features, gap %, race number)]
         self.place_rows = {}      # stage -> [(expected gap, grid term, place among finishers, race number, habits)]
-        self.tyre_rows = {}       # stage, axis -> [(features, compound, era)]
+        self.tyre_rows = {}       # stage, axis -> [(features, compound)]
         self.level = []           # (track, stage -> reference -> median race pace / reference, year)
-        self.last = {0: [], 1: []}  # compounds shares of the latest dry races
-        self.here = {}            # (track, axis) -> shares at the last visit
-        self.habit = ({}, {})     # rider -> how far from the others he goes
         self.races = 0
-
-    def tyre_context(self, event):
-        now = era(event.year)
-        out = []
-        for axis in (0, 1):
-            last = [v for y, v in self.last[axis] if y == now][-12:]
-            y, here = self.here.get((event.track, axis), (None, None))
-            out.append((np.mean(last, axis=0) if last else np.full(3, 1 / 3), here if y == now else None, self.habit[axis]))
-        return out
 
 
 def grid_term(place, count):
@@ -613,8 +602,8 @@ def predict(event, tg, hist, stage, luck):
 
     # Tyres
     tyres, sure = {}, {}
-    for axis, ctx in enumerate(tg.tyre_context(event) if event.series.tyres else ()):
-        x = tyre_features(event, tg.name, sessions, axis, *ctx)
+    for axis in (0, 1) if event.series.tyres else ():
+        x = tyre_features(event, tg.name, sessions, axis)
         rows = tg.tyre_rows.get((match, axis)) or []
         prob = classifier([r[0] for r in rows], [r[1] for r in rows])([x[n] for n in riders])
         for n, p in zip(riders, prob):
@@ -685,7 +674,6 @@ def learn(event, tg, hist):
     raced = event.race_tyres(s)
     finishers = {n: finish(r) for n, r in event.stats[s].items() if finish(r)}
     rank = {n: i for i, n in enumerate(sorted(finishers, key=finishers.get), 1)}
-    ctx = tg.tyre_context(event)
     level = {}
     order = event.series.stages(event.year, s)
     for stage in order:
@@ -704,18 +692,10 @@ def learn(event, tg, hist):
                         (float(model([x[n]])[0]), grid_term(grid[n], len(grid)) if n in grid else None, k, tg.races, hist.habits(n)))
         rows += [(x[n], v, tg.races) for n, v in event.pace[s].items() if n in x]
         for axis in (0, 1) if event.series.tyres else ():
-            t = tyre_features(event, s, sessions, axis, *ctx[axis])
-            tg.tyre_rows.setdefault((match, axis), []).extend((t[n], raced[n][axis], era(event.year)) for n in raced if n in t)
+            t = tyre_features(event, s, sessions, axis)
+            tg.tyre_rows.setdefault((match, axis), []).extend((t[n], raced[n][axis]) for n in raced if n in t)
         level[match] = {k: event.median_pace[s] / v for k, v in references(event, s, sessions).items()}
     tg.level.append((event.track, level, event.year))
-    for axis in (0, 1):
-        if raced:
-            share = np.mean([np.eye(3)[COMPOUNDS.index(t[axis])] for t in raced.values()], axis=0)
-            tg.last[axis].append((era(event.year), share))
-            tg.here[(event.track, axis)] = (era(event.year), share)
-            for n, t in raced.items():
-                dev = np.eye(3)[COMPOUNDS.index(t[axis])] - share
-                tg.habit[axis][n] = tg.habit[axis].get(n, np.zeros(3)) * 0.8 + dev * 0.2
     tg.races += 1
 
 
