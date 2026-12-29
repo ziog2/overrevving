@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "09",
+ "sessions": {
+  "sprint": {
+   "round": "09",
+   "version": 5,
+   "hash": "1ad468b229aa",
+   "text": "Andrea Kimi Antonelli claimed the Sprint win, finishing 2.745 seconds ahead of Lewis Hamilton. The event ran over 17 laps, with Hamilton leading from the start until Antonelli overtook him midway. Antonelli also recorded the fastest lap, 1'31.607 on the final circuit. Alexander Albon recovered to eighteenth, while Sergio Pérez fell from 18 on the grid to 22."
+  },
+  "race": {
+   "round": "09",
+   "version": 5,
+   "hash": "0006b6df88fe",
+   "text": "Charles Leclerc claimed victory for Ferrari, starting from 2 on the grid and beating George Russell by 0.427 seconds. Russell finished second and Lewis Hamilton took third. The 52-lap race featured Antonelli’s fastest lap of 1'31.777, and Antonelli was classified 15. Later the race saw a safety car period and a virtual safety car, adding strategic twists."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T14:52:34Z"
+}

@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "07",
+ "sessions": {
+  "race": {
+   "round": "07",
+   "version": 5,
+   "hash": "c356fa98de48",
+   "text": "Lewis Hamilton, starting from second on the grid, took the victory after a 66-lap battle, finishing 19.561 seconds ahead of pole-sitter George Russell. George Russell led early from pole and kept pressure, while Lando Norris completed the podium from fourth on the grid. Hamilton also set the fastest lap on lap 44 and recorded the best average race pace."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T14:53:27Z"
+}

@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "04",
+ "sessions": {
+  "sprint": {
+   "round": "04",
+   "version": 5,
+   "hash": "57bf9b10d9c8",
+   "text": "Norris took the Sprint win from pole, staying ahead for all 19 laps and finishing 3.766 seconds clear of teammate Piastri, who started third. Leclerc completed the podium from fourth on the grid. Norris also set the fastest lap, 1'31.885 on lap ten. Antonelli dropped from second to sixth after 5-second penalty."
+  },
+  "race": {
+   "round": "04",
+   "version": 5,
+   "hash": "98be9fcba6ea",
+   "text": "Antonelli claimed victory from pole, beating Norris by 3.264 seconds over a 57-lap distance. Norris, who started fourth, finished second, while Piastri took third from seventh. Norris set the fastest lap, 1'31.869 on lap 35. Leclerc received a 20-second penalty, dropping to eighth overall."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T14:56:18Z"
+}

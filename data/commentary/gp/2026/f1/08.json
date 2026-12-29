@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "08",
+ "sessions": {
+  "race": {
+   "round": "08",
+   "version": 5,
+   "hash": "16f3eb8bd077",
+   "text": "George Russell won from pole, finishing 1.611 seconds ahead of Max Verstappen. Verstappen started from 5 on the grid, while Andrea Kimi Antonelli started from 4 and completed the podium in third. The race lasted 71 laps. Antonelli recorded the fastest lap with 1'10.374 in the closing stages."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T14:53:02Z"
+}

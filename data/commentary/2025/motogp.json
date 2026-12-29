@@ -3,11 +3,90 @@
  "category": "motogp",
  "general": {
   "round": 22,
-  "version": 4,
-  "hash": "6dee8557dd73",
-  "text": "After 22 rounds the championship boiled down to the Marquez brothers. The lead swapped four times early in the season before Marc Marquez claimed it in France and never let go, finishing 78 points clear of Alex Marquez. That margin reflected not just the brothers’ duel but the depth of the field: seven different riders stood on the top step in the main races. While Ducati amassed the highest constructor tally, the battle on the track was defined by the back-and-forth at the front and the variety of winners that kept the title fight open until the final sprint."
+  "version": 5,
+  "hash": "4ea8e40a7b5e",
+  "text": "Marquez clinched the title with 545 points, 78 ahead, after 11 wins over a 22-round campaign. Alex Marquez’s early surge kept the lead swapping until the eventual champion sealed the title. Bezzecchi’s race wins highlighted Aprilia’s rise, yet his podiums were not enough to challenge the Ducati duo. Bagnaia’s pole performances showed Ducati depth, but his win tally lagged behind the leader. Ducati’s constructors crown reflected the team’s overall strength across the season. Acosta’s podium consistency added depth to KTM’s fight for third in the manufacturers table. Di Giannantonio’s steady points haul kept VR46 in the midfield battle."
  },
- "riders": {},
+ "riders": {
+  "Marc Marquez": {
+   "round": 22,
+   "version": 5,
+   "hash": "c9b2ad3543ac",
+   "text": "Marquez topped the standings and kept the championship lead with consistent qualifying strength. Marquez built a 78-point gap over Alex Marquez, helped by 11 main race wins and 14 sprint wins. Marquez also secured eight poles, but the second half of the season ran weaker than the first."
+  },
+  "Alex Marquez": {
+   "round": 22,
+   "version": 5,
+   "hash": "dfee3cd000cd",
+   "text": "Marquez finished second overall, staying within striking distance of the leader. Marquez earned three main race wins, twelve podiums and one pole. Marquez out-qualified team-mate Fermin Aldeguer 20-2, turning the grid advantage into points quickly."
+  },
+  "Marco Bezzecchi": {
+   "round": 22,
+   "version": 5,
+   "hash": "1416b7387986",
+   "text": "Bezzecchi claimed three main race wins and turned the tide in the second half, climbing to 223 points after only 130 in the first, while a San Marino weekend produced 32 points, underscoring a dramatic mid-season surge."
+  },
+  "Pedro Acosta": {
+   "round": 22,
+   "version": 5,
+   "hash": "f1ef7e88973d",
+   "text": "Acosta reached five main race podiums and surged in the latter half, earning 208 points compared with just 99 earlier, and a Malaysia weekend added 27 points, illustrating a season that blossomed after a quiet start."
+  },
+  "Francesco Bagnaia": {
+   "round": 22,
+   "version": 5,
+   "hash": "6d2d4bd97122",
+   "text": "Bagnaia secured fifth place in the championship, but lagged far behind the leader. Bagnaia collected two main race wins, eight podiums and three poles, while consistently gaining 1.47 positions per race on average. Bagnaia was out-qualified by teammate Marquez and finished behind him in sprints and main races."
+  },
+  "Fabio Di Giannantonio": {
+   "round": 22,
+   "version": 5,
+   "hash": "6d05ab6c14ab",
+   "text": "Di Giannantonio finished the season 6th in the championship, highlighted by 4 main race podiums. Di Giannantonio’s best weekend came in Australia, delivering 25 points. Di Giannantonio collected 120 points in the second half, a drop from earlier form."
+  },
+  "Franco Morbidelli": {
+   "round": 22,
+   "version": 5,
+   "hash": "3087fe01a991",
+   "text": "Morbidelli ended the season 7th overall, adding 2 main race podiums to his record. Morbidelli’s peak performance arrived in Qatar, where he amassed 23 points. Morbidelli gathered 92 points in the latter half, a slip compared with his stronger first half."
+  },
+  "Fermin Aldeguer": {
+   "round": 22,
+   "version": 5,
+   "hash": "40e20f82de96",
+   "text": "Aldeguer closed the year 8th in the standings, highlighted by a single main race win. Aldeguer’s standout weekend unfolded in Indonesia, where he scored 34 points. Aldeguer improved to 122 points in the second half, reversing a slower first half."
+  },
+  "Fabio Quartararo": {
+   "round": 22,
+   "version": 5,
+   "hash": "4dfbc7135806",
+   "text": "Quartararo finished the campaign 9th overall, securing 1 main race podium among his results. Quartararo’s best showing came in Spain, netting 20 points on the weekend. Quartararo earned 114 points in the latter half, an upswing from his opening segment."
+  },
+  "Raul Fernandez": {
+   "round": 22,
+   "version": 5,
+   "hash": "174a30da42b0",
+   "text": "Fernandez captured a single win and turned the latter half of the campaign into a 121-point surge. Fernandez’s best weekend came in Australia, delivering 34 points. Fernandez gains an average of 2.72 places per main race, reflecting the upward trend."
+  },
+  "Brad Binder": {
+   "round": 22,
+   "version": 5,
+   "hash": "c1451a836cc2",
+   "text": "Binder improved markedly after the midpoint, scoring 95 points versus 60 in the opening half. Binder’s strongest showing came in Austria, where the weekend yielded 14 points. Binder gains an average of 6.39 places per main race, underscoring the climb despite lacking wins or podiums."
+  },
+  "Johann Zarco": {
+   "round": 22,
+   "version": 5,
+   "hash": "7cb840e3f4c4",
+   "text": "Zarco achieved a win, yet the first half produced 104 points while the second half slipped to 44 points. Zarco’s best weekend unfolded in France, where the haul reached 29 points. Zarco gains positions per main race, highlighting a modest upward drift despite the late-season dip."
+  },
+  "Luca Marini": {
+   "round": 22,
+   "version": 5,
+   "hash": "d20a5de7a37d",
+   "text": "Marini reversed the early deficit, collecting 94 points after a 48-point opening stretch. Marini’s top weekend arrived in Hungary, where the effort netted 17 points. Marini gains an average of 2.94 places per main race, a sign of the upward momentum."
+  }
+ },
  "model": "gpt-oss-120b",
- "updated": "2026-12-22T23:27:14Z"
+ "updated": "2026-12-28T23:33:34Z"
 }

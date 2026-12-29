@@ -134,12 +134,6 @@
    "hash": "fac7328ff18c",
    "text": "Ogden closed the year twenty-one overall, highlighted by a single pole. Consistency defined his campaign, as he left eight races without points yet maintained the same pace throughout. The Czechia weekend produced his top haul of seven points, though he could not translate qualifying advantage over Cruces into a higher finish."
   },
-  "David Gonzalez": {
-   "round": 22,
-   "version": 5,
-   "hash": "6ba7fcf8baab",
-   "text": "Gonzalez ended the campaign twenty-two in the table, never reaching a win, podium or pole. Only a single race went without points, and his best outing at San Marino yielded five points. On average he improved by 6.67 grid spots per race, indicating strong race-craft despite modest results."
-  },
   "Zen Mitani": {
    "round": 22,
    "version": 5,
@@ -172,5 +166,5 @@
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-27T00:32:54Z"
+ "updated": "2026-12-29T00:09:28Z"
 }
