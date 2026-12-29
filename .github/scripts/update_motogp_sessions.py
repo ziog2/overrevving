@@ -253,8 +253,9 @@ def parse_analysis_pdf_all(pdf_bytes):
             # e.g. "1'52.278 15 28.537 29.593 25.041 354.0 29.107"
             # e.g. "1'32.4502 21.819 23.775 23.156 330.523.700"
             # e.g. "1'36.8456 21.410 23.905 23.122 337.0P 28.408"
+            # e.g. "8'31.74111 32.256 30.857 26.060P 23.762" (pit lap without speed, pypdf 7.x)
             lap_m = re.search(
-                r"(\d+'\d{2}\.\d{3})\*?\s*(\d{1,2})\s+(\d{1,2}\.\d{3})\*?\s+(\d{1,2}\.\d{3})\*?\s+(\d{1,2}\.\d{3})\*?\s+(?:(\d{2,3}\.\d)\s*)?(P)?\s*(\d{1,2}\.\d{3})\*?",
+                r"(\d+'\d{2}\.\d{3})\*?\s*(\d{1,2})\s+(\d{1,2}\.\d{3})\*?\s+(\d{1,2}\.\d{3})\*?\s+(\d{1,2}\.\d{3})\*?\s*(?:(\d{2,3}\.\d)\s*)?(P)?\s*(\d{1,2}\.\d{3})\*?",
                 line
             )
             if lap_m:
@@ -359,7 +360,8 @@ def parse_category_analysis_pdf(pdf_bytes, known_names_map=None):
     - Handles multi-line headers where FIM country code is glued to first name
       (e.g. '81\\nLIQUI MOLY Dynavolt AUSSenna AGIUS\\n1st Runs=2 Total laps=18')
     - Handles glued lap time + lap number and glued speed + T4
-      (e.g. "1'41.75210 22.697 31.010 15.709 284.932.336")
+      (e.g. "1'41.75210 22.697 31.010 15.709 284.932.336") and pit laps without speed
+      (e.g. "8'31.74111 32.256 30.857 26.060P 23.762")
     - Splits runs by explicit 'Run #N Slick-X Slick-Y' headers when present,
       or by Pit-lane ('P') laps when tyre headers are not published by Dorna.
     """
@@ -397,7 +399,7 @@ def parse_category_analysis_pdf(pdf_bytes, known_names_map=None):
         return parse_analysis_pdf_all(pdf_bytes)
 
     lap_re = re.compile(
-        r"(\d+'\d{2}\.\d{3})\*?\s*(\d{1,2})\s+(\d{1,2}\.\d{3})\*?\s+(\d{1,2}\.\d{3})\*?\s+(\d{1,2}\.\d{3})\*?\s+(?:(\d{2,3}\.\d)\s*)?(P)?\s*(\d{1,2}\.\d{3})\*?"
+        r"(\d+'\d{2}\.\d{3})\*?\s*(\d{1,2})\s+(\d{1,2}\.\d{3})\*?\s+(\d{1,2}\.\d{3})\*?\s+(\d{1,2}\.\d{3})\*?\s*(?:(\d{2,3}\.\d)\s*)?(P)?\s*(\d{1,2}\.\d{3})\*?"
     )
 
     riders_stints = {}
