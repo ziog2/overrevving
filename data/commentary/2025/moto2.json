@@ -111,12 +111,10 @@
    "text": "Salac left 7 main races without points, exposing a vulnerability early in the campaign. Salac’s first half produced 58 points but the second half slipped to 27, indicating a marked slowdown. Salac’s best weekend unfolded at Aragon with 11 points, a highlight in a season lacking wins, podiums or poles."
   },
   "Alonso Lopez": {
-   "version": 5,
    "round": 22,
-   "text": "",
-   "tries": 3,
-   "failed": "f0375e2d9cbb",
-   "error": "Finishing eighth, Lopez matched teammate Vietti in qualifying at 11."
+   "version": 5,
+   "hash": "f0375e2d9cbb",
+   "text": "Lopez secured a single main-race podium, the highlight of a campaign that saw him finish 58 points ahead in the first half but dip to 25 in the latter stage. Lopez also endured seven main races without points, underscoring the contrast between early consistency and late struggles."
   },
   "Tony Arbolino": {
    "round": 22,
@@ -143,20 +141,44 @@
    "text": "Escrig lingered mid-pack all season, ending the campaign at number 22 in the standings. The rider endured 14 races without points, yet the latter half added 15 points while the Argentine weekend delivered a peak of 9 points. Beating teammate Navarro in qualifying and on race day highlighted the improvement."
   },
   "Ayumu Sasaki": {
-   "version": 5,
    "round": 22,
-   "text": "",
-   "tries": 1,
-   "failed": "28a7876f7aaa",
-   "error": "out-qualified teammate Vd Goorbergh."
+   "version": 5,
+   "hash": "28a7876f7aaa",
+   "text": "Sasaki turned the season around after the midpoint, pulling 16 points when the calendar heated up. Sasaki’s best weekend came in Germany, where he collected 7 points. Sasaki edged teammate Zonta Vd Goorbergh in qualifying 10-9, and both finished on the points."
   },
   "Darryn Binder": {
    "round": 22,
    "version": 5,
    "hash": "bea2d239af16",
    "text": "Binder showed early promise, yet the latter half slipped to just 8 points. Finishing with number 24 in the standings, the rider endured 11 races without points and posted a top Argentine weekend of 10 points."
+  },
+  "Zonta Vd Goorbergh": {
+   "round": 22,
+   "version": 5,
+   "hash": "8db7f77ec41a",
+   "text": "Vd Goorbergh carried number 25 but failed to score in 15 races. The first half produced 14 points while the second half slumped to just 5, reversing the early promise. Vd Goorbergh was out-paced by Sasaki in qualifying and then finished behind him in the race, both on-point."
+  },
+  "Mario Aji": {
+   "round": 22,
+   "version": 5,
+   "hash": "dad3e548fae7",
+   "text": "Aji navigated a season that included ten main races without points, yet managed to extract a useful seven-point haul at the Americas weekend. Aji finished twenty-sixth overall, showing flashes of speed despite the long point-free stretches."
+  },
+  "Jorge Navarro": {
+   "version": 5,
+   "round": 22,
+   "text": "",
+   "tries": 5,
+   "failed": "2b2d475659a7",
+   "error": "Beaten by teammate Alex Escrig in qualifying and the main races, both still finished on points."
+  },
+  "Sergio Garcia": {
+   "round": 22,
+   "version": 5,
+   "hash": "0c1b66ccbf3f",
+   "text": "Garcia closed the season in 29, without a win, podium or pole. After only 7 races without points, the rider amassed a modest 3 points during a French weekend. Impressively, Garcia gained 5.29 places per race on average, turning qualifying into better finishes."
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-29T22:29:36Z"
+ "updated": "2026-12-29T22:49:22Z"
 }

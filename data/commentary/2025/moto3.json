@@ -1,0 +1,82 @@
+{
+ "season": 2025,
+ "category": "moto3",
+ "general": {
+  "round": 22,
+  "version": 5,
+  "hash": "6bc952a9151a",
+  "text": "Rueda clinched the title as the 22-round campaign unfolded, his dominance reflected in a ten-win tally. Piqueras briefly took the lead after the first change of hands but finished 84 points behind when the champion reclaimed the lead in round five. Quiles kept pace in the top three, adding valuable podiums and a pole to his season. Carpe contributed to the team effort with multiple podiums and a pole, helping KTM secure the constructors crown. KTM’s strong results earned the constructors title, outpacing Honda by a clear margin through the season."
+ },
+ "riders": {
+  "Jose Antonio Rueda": {
+   "round": 22,
+   "version": 5,
+   "hash": "b7f2d3a06cdb",
+   "text": "Rueda clinched the title, finishing first in the championship. Rueda outscored Piqueras by 84 points, a margin built on ten main race wins. Rueda added fourteen podiums to his record, reinforcing the dominance that secured his number 1 standing."
+  },
+  "Angel Piqueras": {
+   "round": 22,
+   "version": 5,
+   "hash": "661da9a15e82",
+   "text": "Piqueras finished the season in second, confirming his number 2 ranking. Piqueras trailed the champion by 84 points, yet his four race wins kept him in contention. Piqueras also collected seven podiums, a consistency that highlighted his challenge for the title."
+  },
+  "Maximo Quiles": {
+   "round": 22,
+   "version": 5,
+   "hash": "b565f31d1b48",
+   "text": "Quiles ended the campaign in third, confirming his number 3 place. Quiles remained 91 points shy of the champion, yet his nine podiums demonstrated steady performance. Quiles also earned two poles, showing speed even without ever missing points."
+  },
+  "Alvaro Carpe": {
+   "round": 22,
+   "version": 5,
+   "hash": "c70fe1f1e112",
+   "text": "Carpe finished the season fourth, reflecting his number 4 ranking. Carpe trailed the leader by 150 points, yet he secured five podiums across the year. Carpe added one pole to his tally, highlighting occasional pace despite the overall gap."
+  },
+  "David Muñoz": {
+   "round": 22,
+   "version": 5,
+   "hash": "b1b79bee2f40",
+   "text": "Muñoz turned three victories and eight podiums into a season highlight, with a 25-point haul at Aragon defining his peak performance. Muñoz also endured six races without points, a factor that kept the championship rank lower than the early-season form."
+  },
+  "Joel Kelso": {
+   "version": 5,
+   "round": 22,
+   "text": "",
+   "tries": 2,
+   "failed": "557e403bbef3",
+   "error": "The text claims Kelso beat teammate Marcos Uriarte in the races, but the facts only state they both finished on points without indicating Kelso was ahead."
+  },
+  "Adrian Fernandez": {
+   "version": 5,
+   "round": 22,
+   "text": "",
+   "tries": 2,
+   "failed": "970531f3bb2e",
+   "error": "The text says Fernandez out‑finished teammate David Almansa in the races, but the facts show Almansa finished ahead (10‑2)."
+  },
+  "Taiyo Furusato": {
+   "round": 22,
+   "version": 5,
+   "hash": "e5ceb22fa213",
+   "text": "Furusato collected one win and five podiums, with a 25-point haul in Malaysia showcasing his top form. Furusato also suffered seven races without points, yet the second-half surge outscored the opening stage and propelled Furusato to the top of the points tally in the final four rounds."
+  },
+  "Ryusei Yamanaka": {
+   "version": 5,
+   "round": 22,
+   "text": "",
+   "tries": 1,
+   "failed": "0e4f3797ea60",
+   "error": "The text states Yamanaka finished behind teammate Angel Piqueras in the races, but the facts do not indicate Yamanaka was behind; they only note both finished on points with positions 1‑16."
+  },
+  "David Almansa": {
+   "version": 5,
+   "round": 22,
+   "text": "",
+   "tries": 1,
+   "failed": "3621224edc82",
+   "error": ""
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-29T22:53:01Z"
+}
