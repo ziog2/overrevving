@@ -50,6 +50,7 @@ URL = os.environ.get("AI_API_URL", "https://api.groq.com/openai/v1/chat/completi
 MODEL = os.environ.get("AI_MODEL") or "openai/gpt-oss-120b"
 MAX_REQUESTS = 20
 TOKENS_PER_MINUTE = 8000
+OUTPUT_PER_MINUTE = 0  # set by translate_texts.py: some models have a limit on the answers too
 VERSION = 5  # raise it when the prompts or the facts change: every text is written again
 MAX_TRIES = 5
 BATCH = 4
@@ -113,6 +114,10 @@ class Stop(Exception):
 
 class Unusable(Stop):
     """The model did not answer in the right shape to this request; the next one can go well."""
+
+
+class TooLarge(Stop):
+    """Over the limits of the model for a single request: to ask in smaller parts."""
 
 
 def fmt(v):
@@ -371,8 +376,11 @@ def ask(prompt, schema, system=SYSTEM, effort="medium"):
         try:
             with urllib.request.urlopen(req, timeout=60) as res:
                 doc = json.load(res)
-            used = (doc.get("usage") or {}).get("total_tokens") or 4000
-            ready_at = time.time() + used * 60 / TOKENS_PER_MINUTE + 1
+            usage = doc.get("usage") or {}
+            wait = (usage.get("total_tokens") or 4000) * 60 / TOKENS_PER_MINUTE
+            if OUTPUT_PER_MINUTE:
+                wait = max(wait, (usage.get("completion_tokens") or OUTPUT_PER_MINUTE) * 60 / OUTPUT_PER_MINUTE)
+            ready_at = time.time() + wait + 1
             return json.loads(doc["choices"][0]["message"]["content"])
         except urllib.error.HTTPError as e:
             detail = e.read().decode(errors="replace")
@@ -382,6 +390,8 @@ def ask(prompt, schema, system=SYSTEM, effort="medium"):
                 continue
             if invalid:
                 raise Unusable(detail) from e
+            if "Request too large" in detail:
+                raise TooLarge(detail) from e
             wait = float(e.headers.get("retry-after") or 60)
             if e.code == 429 and "per day" in detail:
                 pause()

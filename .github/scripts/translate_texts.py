@@ -32,9 +32,10 @@ from build_season_stats import read  # noqa: E402
 DATA = ai.DATA
 OUT = os.path.join(DATA, "i18n")
 LANGS = ("it", "de", "fr")
-MAX_REQUESTS = {"news": 6, "commentary": 20}
+MAX_REQUESTS = {"news": 5, "commentary": 14}  # about one a minute, within the time of the workflows
 MAX_TRIES = 3
-BATCH_CHARS, BATCH_TEXTS = 1800, 6  # the answer is three times as long and must stay in 4,000 tokens
+BATCH_CHARS, BATCH_TEXTS = 900, 6  # the answer is three times as long and the model writes 1,000 tokens a minute
+ai.OUTPUT_PER_MINUTE = 1000
 # With their reasoning effort. Not gpt-oss-20b: tried on 28 Dec 2026, too many mistakes in the three languages
 MODELS = (("qwen/qwen3.8-27b", "none"),)
 
@@ -143,11 +144,11 @@ def main():
         if until := ai.paused():
             print(f"{name}: daily quota used up, next request after {until}")
             continue
-        unusable = 0
+        unusable, size = 0, BATCH_CHARS
         while todo and ai.calls < ai.MAX_REQUESTS:
             batch = [todo[0]]
             for t in todo[1:BATCH_TEXTS]:
-                if sum(map(len, batch)) + len(t) > BATCH_CHARS:
+                if sum(map(len, batch)) + len(t) > size:
                     break
                 batch.append(t)
             try:
@@ -157,6 +158,12 @@ def main():
                 doc, unusable = {}, unusable + 1
                 if unusable > 1:
                     break
+            except ai.TooLarge as e:
+                if len(batch) > 1:
+                    size //= 2
+                    continue
+                print(f"{name}: {e}")
+                doc = {}
             except ai.Stop as e:
                 print(f"{name}: {e}")
                 break
@@ -170,6 +177,7 @@ def main():
                     done += 1
                 else:
                     failed[key_of(t)] = failed.get(key_of(t), 0) + 1
+            save()  # at every answer: the workflow can run out of time
     save()
     if failed or os.path.exists(failed_path):
         write(failed_path, dict(list(failed.items())[-300:]))
