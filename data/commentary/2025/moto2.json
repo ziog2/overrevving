@@ -2,14 +2,141 @@
  "season": 2025,
  "category": "moto2",
  "general": {
-  "version": 5,
   "round": 22,
-  "text": "",
-  "tries": 2,
-  "failed": "d4abe538d8fe",
-  "error": "the same surname twice in a sentence"
+  "version": 5,
+  "hash": "d4abe538d8fe",
+  "text": "Moreira claimed the title after seizing the championship lead in round 20 and never looking back. Gonzalez opened the season in the lead and later retook it, yet the final gap of 30 points left the runner-up spot. Moreira logged 4 main race wins, matching Gonzalez's tally and underscoring the duel at the front. Kalex secured the constructors crown with 518 points, a clear margin over Boscoscuro. The lead changed hands several times, with Dixon and Canet each briefly topping the standings before the final showdown. A spread of different race winners added depth to a battle that hinged on consistency."
  },
- "riders": {},
+ "riders": {
+  "Diogo Moreira": {
+   "round": 22,
+   "version": 5,
+   "hash": "8888076e4512",
+   "text": "Moreira amassed four wins and nine podiums, anchoring the championship lead. A standout weekend in the Netherlands delivered 25 points, underscoring his pace. Across the season he improved by an average of 1.16 positions per race, turning qualifying into race success."
+  },
+  "Manuel Gonzalez": {
+   "round": 22,
+   "version": 5,
+   "hash": "d020c42b270f",
+   "text": "Gonzalez ended the season in position 2, remaining 30 points behind the champion. Gonzalez secured 4 main race wins but left 6 races without points, showing a sharper first half compared with a weaker second half."
+  },
+  "Barry Baltus": {
+   "round": 22,
+   "version": 5,
+   "hash": "d6b294759938",
+   "text": "Baltus collected seven podiums and a single pole, showing consistent front-row presence. His performance never wavered, delivering the same pace throughout the year. The best weekend in Spain produced 20 points, confirming his steady threat."
+  },
+  "Aron Canet": {
+   "round": 22,
+   "version": 5,
+   "hash": "99b88fe17974",
+   "text": "Canet finished the season in position 4, staying 60 points off the leader. Canet recorded 1 main race win but left 2 races without points, and the second half of the campaign delivered far fewer points than the first half."
+  },
+  "Jake Dixon": {
+   "round": 22,
+   "version": 5,
+   "hash": "545279ce0b55",
+   "text": "Dixon closed the season in position 5, trailing the champion by 62 points. Dixon achieved 3 main race wins yet left 5 races without points, maintaining a consistent pace throughout the year. Dixon out-qualified Salac and finished ahead of him in the races, turning qualifying speed into race results."
+  },
+  "Daniel Holgado": {
+   "round": 22,
+   "version": 5,
+   "hash": "b9b16c53095e",
+   "text": "Holgado finished the season in position 6, securing 2 main race wins while leaving 5 races without points, and dramatically improved in the second half. Holgado out-scored rivals over the last four rounds, ending 3 positions higher on points than his overall championship placement."
+  },
+  "Celestino Vietti": {
+   "round": 22,
+   "version": 5,
+   "hash": "7e4f9786ba02",
+   "text": "Vietti finished seventh in the championship, highlighted by a single main race win and a best weekend in San Marino that delivered twenty-five points. Across the season Vietti gained an average of 4.39 grid positions per main race, showing consistent progress despite leaving several races without points."
+  },
+  "Albert Arenas": {
+   "round": 22,
+   "version": 5,
+   "hash": "bac07d957d3e",
+   "text": "Arenas ended the season eighth in the championship, his sole podium complemented by a best weekend in Italy that earned twenty points. He left three races without points but maintained the same pace throughout, and he consistently out-qualified teammate Darryn Binder while also finishing ahead of him in the main races."
+  },
+  "David Alonso": {
+   "round": 22,
+   "version": 5,
+   "hash": "e9905b3365ab",
+   "text": "Alonso finished ninth in the championship, highlighted by a single main race win and a best weekend in Hungary that produced twenty-five points. He amassed 117 points in the latter half, a marked improvement over the first half, and kept the same pace despite leaving several races without points."
+  },
+  "Senna Agius": {
+   "round": 22,
+   "version": 5,
+   "hash": "f196c9f344ee",
+   "text": "Agius closed the season tenth in the championship, securing two main race wins and a best weekend in Great Britain that delivered twenty-five points. The first half outscored the second half, showing a decline despite staying on points with teammate Manuel Gonzalez."
+  },
+  "Izan Guevara": {
+   "round": 22,
+   "version": 5,
+   "hash": "000be0806563",
+   "text": "Guevara captured a race win and added two podiums, proving he can convert speed into results. Guevara amassed 89 points in the second half compared with 45 earlier, showing a clear turnaround after round twelve. Guevara averages a 4.65-position climb per race highlights his consistent improvement on track."
+  },
+  "Marcos Ramirez": {
+   "round": 22,
+   "version": 5,
+   "hash": "8c45e7f7c02f",
+   "text": "Ramirez left 6 main races without points, highlighting consistency gaps. Ramirez’s first half yielded 71 points while the second half fell to 29, showing a sharp drop in form. Ramirez’s best weekend came in Thailand with 11 points, a bright spot amid a season that otherwise lacked wins, podiums or poles."
+  },
+  "Deniz Öncü": {
+   "round": 22,
+   "version": 5,
+   "hash": "bc71342a9e0b",
+   "text": "Öncü opened the year with dominance but faded later. Öncü’s first half amassed 97 points, while Öncü’s second half managed only 3 points, a sharp contrast. Öncü’s Aragon weekend delivered 25 points, the season’s highlight. Four races ended without points despite two wins and three podiums."
+  },
+  "Joe Roberts": {
+   "round": 22,
+   "version": 5,
+   "hash": "6e4ea4fc9a06",
+   "text": "Roberts turned a race win into a season-highlight alongside a single podium, proving he can strike at the right moments. Roberts earned 55 points before the midway break but only 42 afterwards, signalling reduced pace in the latter races. Roberts recorded a 25-point Czechia weekend and a 4.47-position average climb, underscoring his race-day strength."
+  },
+  "Collin Veijer": {
+   "round": 22,
+   "version": 5,
+   "hash": "ceabd08a8bf9",
+   "text": "Veijer exploded after the midway point, rising from 13 points to 84 and climbing to fifth on points in the final quartet, surpassing the championship rank of fifteenth. Veijer’s highlight was a 20-point Portuguese weekend, and the rider out-qualified Muñoz 9-2 before beating him 6-3 in the race."
+  },
+  "Ivan Ortola": {
+   "round": 22,
+   "version": 5,
+   "hash": "26b3c86922df",
+   "text": "Ortola surged from 22 points early on to 66 in the second half, showing a dramatic reversal after round twelve. Ortola’s best weekend in Valencia produced 16 points, highlighting his peak performance. Averaging a 4.4-position gain per race illustrates his consistent upward trajectory."
+  },
+  "Filip Salac": {
+   "round": 22,
+   "version": 5,
+   "hash": "fb06f54fa041",
+   "text": "Salac left 7 main races without points, exposing a vulnerability early in the campaign. Salac’s first half produced 58 points but the second half slipped to 27, indicating a marked slowdown. Salac’s best weekend unfolded at Aragon with 11 points, a highlight in a season lacking wins, podiums or poles."
+  },
+  "Alonso Lopez": {
+   "version": 5,
+   "round": 22,
+   "text": "",
+   "tries": 2,
+   "failed": "f0375e2d9cbb",
+   "error": "Lopez finished the season eighth-in-the-championship at number 18 overall"
+  },
+  "Tony Arbolino": {
+   "round": 22,
+   "version": 5,
+   "hash": "4bdab7ef0682",
+   "text": "Arbolino closed the championship at number 19, adding a single main-race podium to his tally. Arbolino gathered 42 points in the latter half, improving on the 34 points earned earlier, and still faced a stretch of ten races without points. Arbolino out-qualified teammate Guevara while finishing behind him in the races."
+  },
+  "Daniel Muñoz": {
+   "round": 22,
+   "version": 5,
+   "hash": "acb00e3d2133",
+   "text": "Muñoz finished the season in the top twenty at number 20, earning one main-race podium. Muñoz collected just 1 point in the opening half but surged to 36 points later, highlighted by a 16-point performance at Catalonia. Muñoz was out-qualified by teammate Veijer and also trailed him in race finishes."
+  },
+  "Adrian Huertas": {
+   "round": 22,
+   "version": 5,
+   "hash": "1d855fcd4f5a",
+   "text": "Huertas ended the campaign at number 21, without any wins, podiums or poles. Huertas improved from just 5 points in the first half to 22 points later, highlighted by a 9-point showing in Hungary. Huertas gained several grid places per race but remained behind teammate Moreira in qualifying and race results."
+  }
+ },
  "model": "gpt-oss-120b",
- "updated": "2026-12-29T14:07:07Z"
+ "updated": "2026-12-29T21:02:05Z"
 }
