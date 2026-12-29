@@ -12,8 +12,11 @@
   "spr": {
    "round": "ARA",
    "version": 5,
-   "hash": "e3c3f78a3550",
-   "text": "Nicolo Bulega turned pole into victory, beating Iker Lecuona by 0.594 seconds. Lecuona kept second, Sam Lowes, starting fourth, finished third. Over a 10-lap race, Iker led from lap 1, Sam took over on lap 5, Iker reclaimed it on lap 6 before Bulega moved ahead. Bulega set fastest lap. Alvaro Bautista recovered eight places; Michael van der Mark dropped among finishers. Lorenzo Baldassarri and Andrea Locatelli did not finish."
+   "hash": null,
+   "text": "Nicolo Bulega turned pole into victory, beating Iker Lecuona by 0.594 seconds. Lecuona kept second, Sam Lowes, starting fourth, finished third. Over a 10-lap race, Iker led from lap 1, Sam took over on lap 5, Iker reclaimed it on lap 6 before Bulega moved ahead. Bulega set fastest lap. Alvaro Bautista recovered eight places; Michael van der Mark dropped among finishers. Lorenzo Baldassarri and Andrea Locatelli did not finish.",
+   "error": "not in the facts: final lap; first name alone, use the surname: Iker; first name alone, use the surname: Sam",
+   "tries": 5,
+   "failed": "e3c3f78a3550"
   },
   "race2": {
    "round": "ARA",
@@ -23,5 +26,5 @@
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-27T19:09:37Z"
+ "updated": "2026-12-29T08:34:38Z"
 }

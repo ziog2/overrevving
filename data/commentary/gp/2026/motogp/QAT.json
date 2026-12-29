@@ -7,7 +7,7 @@
    "round": "QAT",
    "version": 5,
    "hash": "7414752a2dca",
-   "text": "Marc Marquez won the sprint, starting second and leading every lap of the 10-lap dry race. He finished 0.862 seconds ahead of Fabio Di Giannantonio, who had started third. Jorge Martin recovered from 11 on the grid to take third place. Marco Bezzecchi, on pole, did not finish. Marc set the fastest lap, 1'52.218 on lap 7, and posted the best average pace."
+   "text": "Marc Marquez started second and led every lap to claim victory in the ten-lap sprint, finishing 0.862 seconds ahead of Fabio Di Giannantonio, who had started third. Jorge Martin recovered from eleventh on the grid to finish third, a gain of eight places. Marco Bezzecchi began from pole but did not finish. The fastest lap was set by Marquez, 1'52.218 on lap seven."
   },
   "race": {
    "round": "QAT",
@@ -17,5 +17,5 @@
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-24T12:52:05Z"
+ "updated": "2026-12-29T08:29:29Z"
 }
