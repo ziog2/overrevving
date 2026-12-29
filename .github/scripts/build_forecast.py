@@ -11,11 +11,14 @@ How it works (everything is learnt from the earlier GPs only, so past forecasts 
      so far, form in the previous races (rider and make), Sprint pace (race only) and the tyres.
      FP1 gives the pace only while it is the only dry session: from the next dry one it is left out (asked by
      Andrea, Dec 2026; accuracy practically the same). For the tyres it still counts, see 2.
+     The best lap of qualifying is worth a quarter of the fastest-lap signal (QUALIFYING_SHARE, asked by Andrea,
+     Dec 2026; it was a half, accuracy practically the same; at zero the places after qualifying get worse).
      Long runs are compared at the same tyre age, compound and session. Results on the same track and
      the type of track were tried (Dec 2026, 83 races): they do not make the forecast better.
   2. Tyres. Only the compounds used in this weekend, by the rider and by the others, in the sessions so far.
      Those chosen in other GPs are left out: circuit, temperatures and allocation change every time.
      The earlier GPs only teach how much each session says about the tyres of the race.
+     The tyres of qualifying are left out (asked by Andrea, Dec 2026; accuracy practically the same).
   3. Place. Pace first; the grid adds a bonus or a malus only once the qualifying of that race is
      done. From 2027 Sprint and race have their own qualifying: Sprint Qualifying counts as grid for
      the Sprint only (for the race its lap times are still a sign of speed).
@@ -63,7 +66,9 @@ WET_SHARE = 0.10
 SLOW = 1.035                  # a session this much slower than the quickest one was not dry
 PRACTICE = ("fp1", "pr", "fp2", "fp3")
 # Reliability of a fastest lap as a sign of race speed: soft tyres and full attack count more
-LAP_WEIGHT = {"fp1": 1.0, "pr": 2.0, "fp2": 1.0, "fp3": 1.5, "spq": 3.0, "q": 3.0, "sp": 3.0, "wup": 0.7}
+LAP_WEIGHT = {"fp1": 1.0, "pr": 2.0, "fp2": 1.0, "fp3": 1.5, "wup": 0.7}
+QUALIFYING = ("spq", "q", "sp")
+QUALIFYING_SHARE = 0.25       # of the fastest-lap signal, all the qualifying sessions together
 # Weight left to the form of the past at every new season. From 2027 850cc bikes and Pirelli tyres:
 # it counts less
 NEW_SEASON = 0.5
@@ -314,16 +319,24 @@ def long_run_pace(event, sessions):
     return {r: float(np.clip(c - mid, -3, 3)) for r, c, k in zip(riders, coef, laps) if k >= 5}
 
 
+def lap_weights(sessions):
+    """Session -> weight of its fastest laps: qualifying takes QUALIFYING_SHARE of the total, or all of it
+    when there is nothing else."""
+    out = {s: LAP_WEIGHT[s] for s in sessions if s not in QUALIFYING}
+    quali = [s for s in sessions if s in QUALIFYING]
+    others = sum(out.values()) or 1.0
+    return out | {s: others * QUALIFYING_SHARE / (1 - QUALIFYING_SHARE) / len(quali) for s in quali}
+
+
 def one_lap_pace(event, sessions):
+    laps = {s: event.laps.get("grid" if s == "q" else s) for s in sessions if event.dry(s)}
+    laps = {s: v for s, v in laps.items() if v and len(v) >= 8}
     total = {}
-    for s in sessions:
-        laps = event.laps.get("grid" if s == "q" else s) if event.dry(s) else None
-        if not laps or len(laps) < 8:
-            continue
-        for n, v in relative(laps).items():
+    for s, weight in lap_weights(laps).items():
+        for n, v in relative(laps[s]).items():
             a = total.setdefault(n, [0.0, 0.0])
-            a[0] += v * LAP_WEIGHT[s]
-            a[1] += LAP_WEIGHT[s]
+            a[0] += v * weight
+            a[1] += weight
     return {n: a / w for n, (a, w) in total.items()}
 
 
@@ -420,7 +433,7 @@ def pace_sessions(event, sessions):
 def features(event, target, sessions, hist, tyres):
     """Rider -> signs of speed after `sessions`. Missing ones take the rider's form."""
     dry = pace_sessions(event, sessions)
-    lap, runs = one_lap_pace(event, [s for s in dry if s in LAP_WEIGHT]), long_run_pace(event, [s for s in dry if s in PRACTICE])
+    lap, runs = one_lap_pace(event, [s for s in dry if s in LAP_WEIGHT or s in QUALIFYING]), long_run_pace(event, [s for s in dry if s in PRACTICE])
     raced = {}                                                # pace in the races of the weekend already run
     for s in event.series.before(target):
         for n, v in (event.pace[s] if s in dry else {}).items():
@@ -490,12 +503,12 @@ def shares(runs, axis, min_laps):
 
 
 def tyre_features(event, target, sessions, axis):
-    """Compounds used so far in this weekend, by the rider and by everybody."""
-    groups = (([s for s in sessions if s in PRACTICE][-2:], 5), ([s for s in sessions if s in ("spq", "q")], 1),
+    """Compounds used so far in this weekend, by the rider and by everybody, qualifying left out."""
+    groups = (([s for s in sessions if s in PRACTICE][-2:], 5),
               ([s for s in event.series.before(target) if s in sessions], 3), (["wup"] if "wup" in sessions else [], 2))
     riders, blocks = entrants(event, sessions), []
     for names, min_laps in groups:
-        names = [x for s in names for x in (("q1", "q2") if s == "q" else (s,)) if x not in event.wet]
+        names = [s for s in names if s not in event.wet]
         own = {n: shares([r for s in names for r in event.tyres.get(s, {}).get(n, [])], axis, min_laps) for n in riders}
         known = [v for v in own.values() if v is not None]
         mean = np.mean(known, axis=0) if known else np.full(3, 1 / 3)

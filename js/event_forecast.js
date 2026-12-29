@@ -136,7 +136,8 @@
     return 'The <b>pace</b> comes from the fastest laps and the long runs of the weekend, compared at the same ' + (tyres ? 'tyre and tyre age' : 'age of the run') + ', ' +
       'and from the form of rider and bike in the last races' + (sbk ? '; for the later races also from those already run in the weekend' : races ? '; for the race also from the Sprint' : '') + '. ' +
       'For the pace, FP1 counts only until the next dry session. ' +
-      (tyres ? 'The <b>tyres</b> come only from what the rider and the others used in this weekend, session by session: the choices made at other GPs do not count. ' : 'The <b>tyres</b> are not considered: the official data of this championship does not include them. ') +
+      'The best lap of ' + (sbk ? 'the Superpole' : 'qualifying') + ' is worth a quarter of the fastest laps. ' +
+      (tyres ? 'The <b>tyres</b> come only from what the rider and the others used in this weekend, session by session: the choices made in qualifying and at other GPs do not count. ' : 'The <b>tyres</b> are not considered: the official data of this championship does not include them. ') +
       'The <b>place</b> follows the pace; after ' + (sbk ? 'the Superpole' : 'qualifying') + ' the grid adds a ' + (series === 'moto2' ? '' : 'small ') + 'bonus or malus' +
       (series === 'motogp' || series === 'moto3' ? ' and, for the race, the usual starts and comebacks of the rider move the place a little' : '') + '. ' +
       (sbk ? 'The front of the Race 2 grid comes from the first nine of the Superpole Race. ' : '');
