@@ -7,10 +7,10 @@ Writes data/i18n/<lang>/news_home.json and data/i18n/<lang>/commentary/...json, 
 data/, as {English text: translation}. js/i18n.js reads them together with the English file: a text
 without translation stays in English. Texts no longer in the English file are removed.
 
-Models: qwen3.8-27b on the free plan of Groq and, when it has no quota left or refuses, gpt-oss-20b, with
-the same key as build_ai_commentary.py (secret GROQ_API_KEY: without it nothing is translated). Not the
-model that writes the commentary: the free daily limits seem to be counted for each model (Dec 2026:
-100 requests and 200,000 tokens a day).
+Model: qwen3.8-27b on the free plan of Groq, with the same key as build_ai_commentary.py (secret
+GROQ_API_KEY: without it nothing is translated). Not the model that writes the commentary: the free daily
+limits seem to be counted for each model (Dec 2026: 100 requests and 200,000 tokens a day). With no quota
+left the new texts stay in English until the next runs.
 One request translates a few texts into the three languages; the news come first, then the commentary
 of the latest seasons. A translation with different numbers or a strange length is thrown away and
 asked again at most MAX_TRIES times (data/i18n/failed_<kind>.json).
@@ -35,7 +35,8 @@ LANGS = ("it", "de", "fr")
 MAX_REQUESTS = {"news": 6, "commentary": 20}
 MAX_TRIES = 3
 BATCH_CHARS, BATCH_TEXTS = 1800, 6  # the answer is three times as long and must stay in 4,000 tokens
-MODELS = (("qwen/qwen3.8-27b", "none"), ("openai/gpt-oss-20b", "low"))  # with their reasoning effort
+# With their reasoning effort. Not gpt-oss-20b: tried on 28 Dec 2026, too many mistakes in the three languages
+MODELS = (("qwen/qwen3.8-27b", "none"),)
 
 SYSTEM = (
     "You translate news and race reports of a motorsport site from English into Italian (it), German (de) and French "
