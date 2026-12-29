@@ -13,6 +13,10 @@ How it works (everything is learnt from the earlier GPs only, so past forecasts 
      Andrea, Dec 2026; accuracy practically the same). For the tyres it still counts, see 2.
      The best lap of qualifying is worth a quarter of the fastest-lap signal (QUALIFYING_SHARE, asked by Andrea,
      Dec 2026; it was a half, accuracy practically the same; at zero the places after qualifying get worse).
+     The lap time of the average rider comes from the long runs times the usual ratio with the race. In FP1 the long
+     runs are often slow and say little: while it is alone, average with what the fastest lap says (Dec 2026, error
+     of the pace after FP1: MotoGP 0.57 -> 0.52 s, Moto2 0.58 -> 0.56, Moto3 0.62 -> 0.56, WorldSBK 0.44 -> 0.43).
+     Tried for the other sessions without a sure gain: tyre drop in the long runs, temperatures, race tyres, track.
      Long runs are compared at the same tyre age, compound and session. Results on the same track and
      the type of track were tried (Dec 2026, 83 races): they do not make the forecast better.
   2. Tyres. Only the compounds used in this weekend, by the rider and by the others, in the sessions so far.
@@ -73,6 +77,7 @@ QUALIFYING_SHARE = 0.25       # of the fastest-lap signal, all the qualifying se
 # it counts less
 NEW_SEASON = 0.5
 NEW_RULES = {2027: 0.3}
+LEVEL_FP1 = 2                 # references averaged for the pace of the race while FP1 is the only dry session
 COMPOUNDS = "SMH"
 MIN_TRAIN = 8                 # dry races needed before the first forecast
 PROB_RUNS = 4000
@@ -560,7 +565,9 @@ def references(event, target, sessions):
 
 def race_level(event, tg, sessions, match):
     """Expected pace of the median rider, seconds: a reference of the weekend times the usual ratio
-    (one third the ratio of the last visit to this track, two thirds the median of the last 22 races)."""
+    (one third the ratio of the last visit to this track, two thirds the median of the last 22 races).
+    With FP1 alone: average of what the long runs and the fastest lap say (LEVEL_FP1)."""
+    levels, alone = [], pace_sessions(event, sessions) == ["fp1"]
     for name, sec in references(event, tg.name, sessions).items():
         rows = [(t, v[match][name], y) for t, v, y in tg.level if name in v.get(match, {})]
         now = [r for r in rows if era(r[2]) == era(event.year)]
@@ -568,8 +575,10 @@ def race_level(event, tg, sessions, match):
         if len(rows) >= 4:
             same = [v for t, v, _ in rows if t == event.track]
             usual = float(np.median([v for _, v, _ in rows[-22:]]))
-            return sec * ((same[-1] + 2 * usual) / 3 if same else usual)
-    return None
+            levels.append(sec * ((same[-1] + 2 * usual) / 3 if same else usual))
+            if len(levels) == (LEVEL_FP1 if alone else 1):
+                break
+    return float(np.exp(np.mean(np.log(levels)))) if levels else None
 
 
 def draw(place, error, retire, runs):
