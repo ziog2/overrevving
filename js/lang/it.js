@@ -663,6 +663,7 @@ I18N.add({
 "The <c>place</c> follows the pace; after qualifying the grid adds a bonus or malus.":"La <c>posizione</c> segue il passo; dopo le qualifiche la griglia aggiunge un bonus o un malus.",
 "The <c>place</c> follows the pace; after the Superpole the grid adds a small bonus or malus.":"La <c>posizione</c> segue il passo; dopo la Superpole la griglia aggiunge un piccolo bonus o malus.",
 "The front of the Race # grid comes from the first nine of the Superpole Race.":"Le prime posizioni della griglia di gara # vengono dai primi nove della Superpole Race.",
+"For the pace, FP1 counts only until the next dry session.":"Per il passo, la FP1 conta solo fino alla sessione asciutta successiva.",
 "Wet sessions are left out.":"Le sessioni bagnate sono escluse.",
 "Wet sessions are left out (here: {}).":"Le sessioni bagnate sono escluse (qui: {}).",
 "Each forecast only uses what was known at that moment.":"Ogni pronostico usa solo ciò che si sapeva in quel momento.",
