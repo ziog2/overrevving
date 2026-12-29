@@ -6,20 +6,14 @@
   "race1": {
    "round": "CZE",
    "version": 5,
-   "hash": null,
-   "text": "Nicolo Bulega converted pole into a win, finishing 1.330 seconds ahead of Iker Lecuona. Iker Lecuona started from third on the grid and Yari Montella from second, while Bulega led from the start. The race covered 21 laps and the fastest lap was set by Iker Lecuona with 1'30.562.",
-   "error": "first name alone, use the surname: Iker",
-   "tries": 1,
-   "failed": "3ecf9854e58c"
+   "hash": "3ecf9854e58c",
+   "text": "Nicolo Bulega claimed victory from pole, finishing 1.330 seconds ahead of Iker Lecuona, while Yari Montella completed the podium. The 21-lap dry race saw Iker Lecuona set the fastest lap of 1'30.562 on lap 4. Alex Lowes made the best recovery, gaining eight places, and Alberto Surra suffered the biggest drop, losing four positions."
   },
   "spr": {
    "round": "CZE",
    "version": 5,
-   "hash": null,
-   "text": "Nicolo Bulega won the Superpole Race from pole, 1.959 seconds clear of Iker Lecuona. Iker Lecuona began from third and Yari Montella from second. Over the 10-lap sprint Bulega took the lead on lap 2 after Iker led the opening lap. The quickest lap belonged to Bulega, 1'29.920.",
-   "error": "first name alone, use the surname: Iker",
-   "tries": 1,
-   "failed": "0f677e2628f1"
+   "hash": "0f677e2628f1",
+   "text": "Nicolo Bulega dominated the Superpole Race from pole, beating Iker Lecuona by 1.959 seconds as Yari Montella rounded out the podium. Over ten dry laps the fastest time was set by Bulega, 1'29.920 on lap 3. Thomas Bridewell achieved the best recovery, climbing eight places, while Sam Lowes recorded the biggest drop, losing thirteen positions."
   },
   "race2": {
    "round": "CZE",
@@ -29,5 +23,5 @@
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-29T08:35:05Z"
+ "updated": "2026-12-29T14:00:39Z"
 }
