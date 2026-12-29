@@ -366,6 +366,7 @@ function openDay(k) {
       ${place ? `<div class="ev-place">${esc(place)}</div>` : ''}
       ${sessions ? `<div class="sessions">${sessions}</div>` : '<div class="ev-place" style="margin-top:6px">Session times not published yet.</div>'}
       <div class="ev-actions">
+        ${ev.preview && new Date(ev.end) > now ? `<a class="btn" href="${esc(ev.preview)}">Preview</a>` : ''}
         ${ev.url ? `<a class="btn" href="${esc(ev.url)}">Results</a>` : ''}
         <button class="btn" type="button" data-ics="${i}">＋📅 Add to calendar</button>
       </div>
