@@ -4,14 +4,12 @@
  "gp": "03",
  "sessions": {
   "race": {
-   "version": 5,
    "round": "03",
-   "text": "",
-   "tries": 1,
-   "failed": "0cdc99404309",
-   "error": "the same surname twice in a sentence"
+   "version": 5,
+   "hash": "0cdc99404309",
+   "text": "Antonelli took the win after starting from pole position. Antonelli finished 13.722 seconds clear of Piastri, who had started third on the grid. Leclerc completed the podium after beginning from fourth on the grid. The race covered 53 laps and featured a safety car period in the early stages. The lead swapped several times, with Piastri and Russell each taking turns before Antonelli seized control."
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-28T14:56:36Z"
+ "updated": "2026-12-28T23:27:14Z"
 }

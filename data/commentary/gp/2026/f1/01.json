@@ -1,0 +1,15 @@
+{
+ "season": 2026,
+ "category": "f1",
+ "gp": "01",
+ "sessions": {
+  "race": {
+   "round": "01",
+   "version": 5,
+   "hash": "33f601471147",
+   "text": "George Russell took the win from pole, finishing 2.974 seconds ahead of Andrea Kimi Antonelli, who claimed second. Charles Leclerc completed the podium in third. The race covered 58 laps, with Max Verstappen setting the fastest lap at 1'22.091. Verstappen recovered from 20 on the grid to finish sixth, the best recovery among the field."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-28T23:28:10Z"
+}

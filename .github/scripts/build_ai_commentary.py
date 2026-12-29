@@ -111,6 +111,10 @@ class Stop(Exception):
     """No more requests in this run."""
 
 
+class Unusable(Stop):
+    """The model did not answer in the right shape to this request; the next one can go well."""
+
+
 def fmt(v):
     return f"{v:g}"
 
@@ -180,6 +184,9 @@ def facts(cat, year, live):
         n, h = r["name"], (r.get("history") or [])[:done]
         pts = r.get("pts") or 0
         if not h or (not pts and i >= 25) or (cat in OFFROAD and i >= OFFROAD_RIDERS):
+            continue
+        # Too few races to tell a season: the model fills the text with things that are not in the facts
+        if (stats.get("fewRaces") or {}).get(n, done) * 2 < done:
             continue
         bits = [f"{n} ({r.get('team') or 'no team'}): number {i + 1} in the championship"]
         if i:
@@ -368,10 +375,13 @@ def ask(prompt, schema, system=SYSTEM, effort="medium"):
             ready_at = time.time() + used * 60 / TOKENS_PER_MINUTE + 1
             return json.loads(doc["choices"][0]["message"]["content"])
         except urllib.error.HTTPError as e:
-            detail = e.read()[:300].decode(errors="replace")
-            if "json_validate_failed" in detail and not attempt:  # the answer was cut: ask once more
+            detail = e.read().decode(errors="replace")
+            invalid, detail = "json_validate_failed" in detail, detail[:300]
+            if invalid and not attempt:  # the answer was cut or not in the right shape: ask once more
                 ready_at = time.time() + 45
                 continue
+            if invalid:
+                raise Unusable(detail) from e
             wait = float(e.headers.get("retry-after") or 60)
             if e.code == 429 and "per day" in detail:
                 pause()
@@ -443,7 +453,8 @@ def update(cat, year, live):
     # Texts of an older version are dropped at once
     if (doc["general"] or {}).get("version") != VERSION:
         doc["general"] = None
-    doc["riders"] = {n: e for n, e in doc["riders"].items() if e.get("version") == VERSION}
+    kept = {n: e for n, e in doc["riders"].items() if e.get("version") == VERSION and n in riders}
+    gone, doc["riders"] = len(kept) < len(doc["riders"]), kept
 
     def save():
         doc["model"] = MODEL.split("/")[-1]
@@ -452,6 +463,9 @@ def update(cat, year, live):
         with open(path, "w", encoding="utf-8") as f:
             json.dump(doc, f, ensure_ascii=False, indent=1)
             f.write("\n")
+
+    if gone:
+        save()
 
     # Texts written before a check was added: the old one stays on the page until the new one is ready
     for e, source in [(doc["general"], f"{title}\n{general}")] + [(doc["riders"].get(n), f"{title}\n{status}\n{f}") for n, f in riders.items()]:
