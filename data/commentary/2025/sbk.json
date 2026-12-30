@@ -1,0 +1,56 @@
+{
+ "season": 2025,
+ "category": "sbk",
+ "general": {
+  "round": 12,
+  "version": 5,
+  "hash": "c0af7def671e",
+  "text": "Razgatlioglu secured the title after seizing the lead at Donington and never relinquished it. Bulega opened the campaign with the championship lead at Phillip Island but finished 13 points behind the winner. The season stretched over 12 rounds, with only three different riders crossing the finish line first. Razgatlioglu amassed 616 points, a margin built on consistent podiums and pole positions. Bulega contributed 10 main race wins, keeping the duel alive until the final round. BMW’s strong package complemented Razgatlioglu’s pace, while Ducati remained the closest rival."
+ },
+ "riders": {
+  "Toprak Razgatlioglu": {
+   "round": 12,
+   "version": 5,
+   "hash": "af48049a69ea",
+   "text": "Razgatlioglu turned the season into a late charge, pulling ahead after a stronger second half that delivered 333 points versus 283 early on. Razgatlioglu's 13 main race wins and a 62-point Portimao weekend underscored a pace that left only a single race without points."
+  },
+  "Nicolo Bulega": {
+   "round": 12,
+   "version": 5,
+   "hash": "d8167e341741",
+   "text": "Bulega kept a steady rhythm throughout the year, matching his rivals lap for lap. Bulega's 10 main race wins and 23 podiums built a consistent record, highlighted by a 62-point Phillip Island weekend, while only 1 race slipped away without points."
+  },
+  "Alvaro Bautista": {
+   "round": 12,
+   "version": 5,
+   "hash": "c70879de087b",
+   "text": "Bautista’s season stayed level, never accelerating beyond a uniform pace. Bautista's 14 podiums and a 2.33-position jump per race showed steady improvement, yet 7 races ended without points, and the top Jerez effort delivered only 45 points."
+  },
+  "Andrea Locatelli": {
+   "round": 12,
+   "version": 5,
+   "hash": "1f52cc5b7af3",
+   "text": "Locatelli secured fourth overall, delivering a season of steady pace that never faltered. The rider earned 1 win and 3 podiums, while races ended without points. Assen provided the highlight with 51 points, and he matched teammate Rea in qualifying 4-4."
+  },
+  "Danilo Petrucci": {
+   "round": 12,
+   "version": 5,
+   "hash": "d23ef71360f6",
+   "text": "Petrucci finished fifth, never dropping a start without points. The rider collected 5 podiums, yet the second half yielded only 105 points compared with 179 in the first. Most delivered the peak performance with 39 points, highlighting the contrast between early momentum and later slowdown."
+  },
+  "Alex Lowes": {
+   "round": 12,
+   "version": 5,
+   "hash": "18a700d5e4b3",
+   "text": "Lowes secured sixth overall, showing stronger form in main races than in Superpole. He achieved 2 podiums while three races ended without points. The second half produced 133 points versus 85 early, and Magny-Cours supplied the standout weekend with 39 points."
+  },
+  "Xavi Vierge": {
+   "round": 12,
+   "version": 5,
+   "hash": "6714fc60c491",
+   "text": "Vierge finished seventh, never reaching a win or podium all season. He improved in the latter half, scoring 102 points against 83 early, while Jerez offered the peak with 28 points. The rider also gained 2.55 positions per race on average."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-30T01:48:14Z"
+}
