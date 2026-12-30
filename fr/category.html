@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://countapi.mileshilliard.com https://api.motogp.pulselive.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/js/i18n.js"></script>
+<meta name="description" content="Classements pilotes, constructeurs et équipes, évolution des points et calendrier.">
+<meta name="theme-color" content="#18181c">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Overrevving">
+<meta property="og:title" content="Classement du championnat 2026 · Overrevving">
+<meta property="og:description" content="Classements pilotes, constructeurs et équipes, évolution des points et calendrier.">
+<meta property="og:image" content="https://overrevving.it/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://overrevving.it/fr/category.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="Overrevving – classements sports mécaniques, résultats et analyses des courses">
+<title>Classement du championnat 2026 · Overrevving</title>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/seo.js"></script>
+<style>
+    body { padding-bottom: 40px; }
+  .layout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: #222226;
+    border-radius: 14px;
+    border: 1px solid #2e2e34;
+    overflow: hidden;
+  }
+  .panel-head {
+    padding: 14px 16px;
+    background: #2a2a30;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #ddd;
+    border-bottom: 1px solid #33333a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .panel-head .count {
+    font-size: 11px;
+    font-weight: 500;
+    color: #888;
+    text-transform: none;
+  }
+  .loading {
+    padding: 30px;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+  }
+  .empty {
+    padding: 30px;
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+  }
+  .footer-social {
+    max-width: 1100px;
+    margin: 40px auto 0;
+    padding: 24px 20px 0;
+    text-align: center;
+    border-top: 1px solid #2e2e34;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .footer-social-title {
+    font-size: 11px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+  .page-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+  .cal-download-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid #3a3a42;
+    color: #bbb;
+    border-radius: 6px;
+    padding: 3px 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+  }
+  .cal-download-btn:hover {
+    background: #27ae60;
+    color: #fff;
+    border-color: #2ecc71;
+    transform: translateY(-1px);
+  }
+  .cal-download-btn svg {
+    fill: currentColor;
+    width: 12px;
+    height: 12px;
+  }
+</style>
+<script src="/js/season.js"></script>
+<script src="/js/team_colors.js"></script>
+<script src="/js/gp_rider_styles.js"></script>
+<script src="/js/results_grid.js"></script>
+<script src="/js/season_charts.js"></script>
+<script src="/js/season_header.js"></script>
+<script src="/js/season_calendar.js"></script>
+<script src="/js/standings_tables.js"></script>
+</head>
+<body class="season-page">
+
+<header class="site-header">
+  <div class="nav-container">
+    <a href="index.html" class="back-btn">← Tous les championnats</a>
+    <a href="index.html" class="header-logo-link" title="Overrevving">
+      <img src="/logo.png" alt="Overrevving" class="header-logo-img">
+    </a>
+    <div class="nav-spacer"></div>
+  </div>
+</header>
+
+<div class="hero" id="hero">
+  <div class="hero-band" id="hero-band">
+    <h1 id="hero-title">Chargement…</h1>
+    <div class="season-picker-slot" id="season-picker"></div>
+    <div class="hero-sub" id="hero-sub"></div>
+  </div>
+  <div class="hero-meta" id="hero-meta"></div>
+</div>
+
+<div class="kpis-wrap"><div class="kpis" id="kpis"></div>
+  <a class="page-link" id="practice-link" href="practice.html" hidden>Comment travaillent pilotes et constructeurs, aux essais et en course →</a>
+  <a class="page-link" id="forecast-link" href="forecast.html" hidden>Bulletin des pronostics : nos pronostics et ce qui s’est passé →</a>
+</div>
+
+<div class="page-wrapper">
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div class="panel-head"><span>Classement constructeurs</span><span class="count" id="constructors-count"></span></div>
+        <div class="table-note" id="constructors-note" hidden></div>
+        <div id="constructors-table"><div class="loading">⏳ Chargement…</div></div>
+      </div>
+      <div class="panel" id="official-panel" style="margin-top:20px;" hidden>
+        <div class="panel-head"><span>Constructeurs 450 + 250</span><span class="count">Officiel</span></div>
+        <div class="table-note">Championnat constructeurs officiel : meilleur pilote 450 plus meilleur pilote 250 de chaque marque à chaque manche.</div>
+        <div id="official-table"></div>
+      </div>
+      <div class="panel" id="teams-panel" style="margin-top:20px;">
+        <div class="panel-head"><span>Classement équipes</span><span class="count" id="teams-count"></span></div>
+        <div class="table-note" id="teams-note" hidden></div>
+        <div id="teams-table"><div class="loading">⏳ Chargement…</div></div>
+      </div>
+    </div>
+    <div class="riders-col">
+      <div class="panel">
+        <div class="panel-head"><span>Classement pilotes</span><span class="count" id="riders-count"></span></div>
+        <div class="standings-toggle-bar" id="standings-toggle" style="display:none;">
+          <button class="toggle-btn active" data-mode="overall" onclick="switchStandingsMode('overall')">Général</button>
+          <button class="toggle-btn" data-mode="sprint" onclick="switchStandingsMode('sprint')">Sprint</button>
+          <button class="toggle-btn" data-mode="long" onclick="switchStandingsMode('long')">Courses principales</button>
+        </div>
+        <div id="riders-table"><div class="loading">⏳ Chargement…</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <div class="panel-head">
+          <span>Calendrier de la saison</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="cal-download-btn" onclick="downloadCalendarICS(currentCalendar, getCatId().toUpperCase())" title="Ajouter à Apple Calendrier, Outlook, Google Agenda (.ics)">
+              <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z"/></svg>
+              <span>.ICS</span>
+            </button>
+          </div>
+        </div>
+        <div class="cal-list" id="cal-list"><div class="loading">⏳ Chargement…</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts drawn by js/season_charts.js -->
+  <div class="charts-section" id="season-charts"></div>
+
+  <div class="charts-section wide">
+    <div class="charts-section" id="season-extra"></div>
+
+    <!-- Season at a glance: finishing position of every rider in every round -->
+    <div class="panel" data-results-grid style="display:none;">
+      <div class="panel-head"><span>La saison en un coup d’œil</span><span class="count" data-grid-note></span></div>
+      <div id="results-grid"><div class="loading">⏳ Chargement…</div></div>
+    </div>
+
+    <!-- Commentary written by an AI model (js/season_charts.js) -->
+    <div class="ai-insight-card" id="ai-insight-card" style="display:none;">
+      <div class="ai-insight-header">
+        <div class="ai-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/>
+          </svg>
+          <span>COMMENTAIRE IA</span>
+        </div>
+        <span class="ai-subtitle"></span>
+      </div>
+      <div class="ai-insight-body"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer-social">
+  <div class="footer-social-title">Contacter ZioG</div>
+  <div class="social-icons">
+    <a class="social-icon" href="https://www.instagram.com/ziog.2/" target="_blank" rel="noopener" title="Instagram" style="color:#e1306c">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <a class="social-icon" href="https://www.youtube.com/@ZioG91" target="_blank" rel="noopener" title="YouTube" style="color:#ff0000">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+    </a>
+    <a class="social-icon" href="https://www.tiktok.com/@ziog91" target="_blank" rel="noopener" title="TikTok" style="color:#ccc">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+    </a>
+    <a class="social-icon" href="https://www.facebook.com/mrandreagalassi/" target="_blank" rel="noopener" title="Facebook" style="color:#1877f2">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script>
+// ---- Config ----
+const CATEGORY_META = {
+  motogp: {
+    label: 'MotoGP', color: '#c0392b',
+    officialUrl: 'https://www.motogp.com/en/world-standing/{year}/motogp/championship-standings'
+  },
+  moto2: {
+    label: 'Moto2', color: '#d35400',
+    officialUrl: 'https://www.motogp.com/en/world-standing/{year}/moto2/championship-standings'
+  },
+  moto3: {
+    label: 'Moto3', color: '#27ae60',
+    officialUrl: 'https://www.motogp.com/en/world-standing/{year}/moto3/championship-standings'
+  },
+  sbk: {
+    label: 'SBK', color: '#2980b9',
+    officialUrl: 'https://www.worldsbk.com/en/standings/riders/{year}/SBK'
+  },
+  mxgp: { label: 'MXGP', color: '#ff6b00', officialUrl: 'https://results.mxgp.com/reslists.aspx' },
+  mx2: { label: 'MX2', color: '#f0a500', officialUrl: 'https://results.mxgp.com/reslists.aspx' },
+  sx450: { label: 'SX 450', fullName: 'Supercross 450SX', color: '#7d3c98', officialUrl: 'https://results.supercrosslive.com/' },
+  sx250e: { label: 'SX 250 East', fullName: 'Supercross 250SX East', color: '#00838f', officialUrl: 'https://results.supercrosslive.com/' },
+  sx250w: { label: 'SX 250 West', fullName: 'Supercross 250SX West', color: '#ad1457', officialUrl: 'https://results.supercrosslive.com/' }
+};
+
+// Season calendars of every series: data/calendars/<year>.json
+let CALENDARS = {};
+let MOTOGP_ROUNDS = [];
+let SEASON_YEAR = '';
+
+function getCatId() {
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get('cat');
+  return Object.hasOwn(CATEGORY_META, cat) ? cat : 'motogp';
+}
+
+// Favourites of the season shown (js/season.js: one list per season)
+let favorites = siteLoadFavs();
+let currentRiders = [];
+
+function toggleFav(key) {
+  if (favorites.has(key)) favorites.delete(key);
+  else favorites.add(key);
+  siteSaveFavs(favorites, SEASON_YEAR);
+  document.querySelectorAll(`[data-fav="${key}"]`).forEach(tr => {
+    tr.classList.toggle('favorite', favorites.has(key));
+    const btn = tr.querySelector('.fav-btn');
+    if (btn) btn.classList.toggle('active', favorites.has(key));
+  });
+  showCharts();
+}
+
+function showCharts() {
+  SeasonCharts.show({ cat: getCatId(), year: SEASON_YEAR, riders: currentRiders, calendar: CALENDARS[getCatId()] || [], styles: RIDER_STYLES, favorites, code: riderLabel });
+}
+
+async function init() {
+  const catId = getCatId();
+  const meta = CATEGORY_META[catId] || CATEGORY_META.motogp;
+
+  SEASON_YEAR = await siteSeasonYear(catId);
+  favorites = siteLoadFavs(SEASON_YEAR);
+  const seasonCal = await loadSeasonCalendar(SEASON_YEAR);
+  CALENDARS = (seasonCal && seasonCal.series) || {};
+  MOTOGP_ROUNDS = (seasonCal && seasonCal.motogp_rounds) || [];
+  document.documentElement.style.setProperty('--series', meta.color);
+
+  document.title = `${meta.label} · Motorsport Standings ${SEASON_YEAR}`;
+  const fullName = { motogp: 'MotoGP', moto2: 'Moto2', moto3: 'Moto3', sbk: 'WorldSBK' }[catId] || meta.fullName || meta.label;
+  if (window.SEO) SEO.update({
+    title: `${fullName} ${SEASON_YEAR} standings: riders, teams & constructors · Overrevving`,
+    description: `${fullName} ${SEASON_YEAR} championship standings for riders, constructors and teams, points progression and race calendar, updated after every session.`,
+    breadcrumb: [['Overrevving', ''], [fullName, null]]
+  });
+  document.getElementById('hero-title').textContent = meta.label;
+  document.getElementById('hero-sub').textContent = `${SEASON_YEAR} Season · Riders, constructors & calendar`;
+  renderSeasonPicker(document.getElementById('season-picker'), catId, SEASON_YEAR);
+  if (['moto2', 'moto3', 'sbk'].includes(catId)) {
+    for (const page of ['practice', 'forecast']) {
+      const link = document.getElementById(page + '-link');
+      link.href = `${page}.html?cat=${catId}&year=${SEASON_YEAR}`;
+      link.hidden = false;
+    }
+  }
+  // RIDER_STYLES holds the GP colours of the season in progress: past seasons
+  // WorldSBK and the off-road championships get the colours of their own teams (js/team_colors.js).
+  if (catId === 'sbk' || siteOffroad(catId) || SEASON_YEAR !== await siteCurrentSeason(catId)) await applySeasonRiderStyles(RIDER_STYLES, catId, SEASON_YEAR);
+  document.getElementById('hero-band').style.background = meta.color;
+  document.getElementById('hero-band').style.color = '#fff';
+
+  const noteEl = document.querySelector('.note');
+  if (noteEl) {
+    noteEl.textContent = `Constructors' and teams' standings are imported from the official ${meta.label} world championship classification. Wins/podiums breakdown and points progression chart are coming soon.`;
+  }
+
+  renderCalendar();
+  await loadRidersData(catId);
+}
+
+async function loadRidersData(catId) {
+  try {
+    // Season in progress: live standings; past seasons: final standings
+    const record = await loadSeasonRecord(SEASON_YEAR, [catId]);
+    const riders = record[catId] || [];
+    currentRiders = riders;
+
+    const constructors = record[catId + '_constructors'] || [];
+    const teams = record[catId + '_teams'] || [];
+    STANDINGS = { riders, constructors, teams };
+    setupStandingsToggle(riders);
+    renderRidersTable(riders);
+    renderConstructorsTable(constructors);
+    renderTeamsTable(teams);
+    loadWins(catId);
+    if ((siteOffroad(catId) || {}).official) loadOfficialManufacturers();
+
+    renderCalendar(); // again, now with the race numbers of the winners
+    showCharts();
+
+    renderSeasonHeader({ cat: catId, year: SEASON_YEAR, record: record, calendar: CALENDARS[catId] || [],
+      roundWord: ['motogp', 'moto2', 'moto3', 'sbk'].includes(catId) ? 'Races' : 'Rounds' });
+  } catch (e) {
+    console.error('Error loading standings from bin:', e);
+    document.getElementById('riders-table').innerHTML =
+      '<div class="empty">⚠ Could not load standings</div>';
+  }
+}
+
+let RIDER_WINS = {};
+let currentMode = 'overall';
+
+function getPtsForMode(rider, mode) {
+  if (mode === 'sprint') return rider.sprint_pts || 0;
+  if (mode === 'long') return rider.long_pts !== undefined ? rider.long_pts : (rider.pts || 0);
+  return rider.pts || 0;
+}
+
+// Overall / Sprint / Main races, only for series with sprint points (MotoGP, SBK Superpole Race)
+function setupStandingsToggle(riders) {
+  const bar = document.getElementById('standings-toggle');
+  const hasSprint = riders.some(r => r.sprint_pts > 0);
+  const words = siteOffroad(getCatId());
+  bar.style.display = hasSprint ? '' : 'none';
+  if (getCatId() === 'sbk') {
+    bar.querySelector('[data-mode="sprint"]').textContent = 'Superpole Race';
+    bar.querySelector('[data-mode="long"]').textContent = 'Race 1 + 2';
+  } else if (words && words.shortRace) {
+    bar.querySelector('[data-mode="sprint"]').textContent = words.shortRace;
+    bar.querySelector('[data-mode="long"]').textContent = words.mainTab;
+  }
+}
+
+function switchStandingsMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll('#standings-toggle .toggle-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+  renderRidersTable(STANDINGS.riders);
+}
+let STANDINGS = { riders: [], constructors: [], teams: [] };
+
+function renderRidersTable(rows) {
+  document.getElementById('riders-count').textContent = rows.length ? rows.length + ' riders' : '';
+  renderRiderStandings(document.getElementById('riders-table'), rows, {
+    cat: getCatId(), mode: currentMode, pts: getPtsForMode, wins: RIDER_WINS,
+    colour: n => (RIDER_STYLES[n] || {}).color,
+    visible: ['moto2', 'moto3', 'sbk'].includes(getCatId()) || siteOffroad(getCatId()) ? 20 : 0
+  });
+}
+
+// Supercross: standings worked out by the site say so under their title
+function showTableNote(id, text) {
+  const el = document.getElementById(id);
+  el.textContent = text || '';
+  el.hidden = !text;
+}
+
+function renderConstructorsTable(rows) {
+  showTableNote('constructors-note', (siteOffroad(getCatId()) || {}).makersNote);
+  document.getElementById('constructors-count').textContent = rows.length ? ((siteOffroad(getCatId()) || {}).makers || rows.length + ' makes') : '';
+  renderTeamStandings(document.getElementById('constructors-table'), rows,
+    { label: 'Constructor', wins: aggregateWins(STANDINGS.riders, RIDER_WINS, 'manufacturer', rows) });
+}
+
+// Supercross: official Manufacturers Championship, one for 450 and 250 (published from 2026)
+async function loadOfficialManufacturers() {
+  if (SEASON_YEAR < 2026) return;
+  const res = await fetch(`/data/sx_manufacturers/${SEASON_YEAR}.json`, { cache: 'no-cache' }).catch(() => null);
+  if (!res || !res.ok) return; // before the first round
+  const rows = (await res.json()).manufacturers;
+  const wins = {}; // 25 points = main event won
+  rows.forEach(m => { wins[m.name] = m.rounds.reduce((n, r) => n + ['450', '250'].filter(c => r[c] && r[c].pts === 25).length, 0); });
+  renderTeamStandings(document.getElementById('official-table'), rows, { label: 'Manufacturer', wins });
+  document.getElementById('official-panel').hidden = false;
+}
+
+function renderTeamsTable(rows) {
+  showTableNote('teams-note', (siteOffroad(getCatId()) || {}).teamsNote);
+  document.getElementById('teams-count').textContent = rows.length ? ((siteOffroad(getCatId()) || {}).teams || rows.length + ' teams') : '';
+  // Past MXGP, MX2 and Supercross seasons: no free source has the teams
+  document.getElementById('teams-panel').style.display = !rows.length && siteOffroad(getCatId()) ? 'none' : '';
+  renderTeamStandings(document.getElementById('teams-table'), rows,
+    { label: 'Team', visible: siteOffroad(getCatId()) ? 12 : 0, wins: aggregateWins(STANDINGS.riders, RIDER_WINS, 'team', rows),
+      colour: name => teamRiderColour(name, STANDINGS.riders, RIDER_STYLES) });
+}
+
+// Wins come from the season grid: tables are drawn again once it is loaded
+function loadWins(cat) {
+  loadStandingsWins(cat, SEASON_YEAR).then(w => {
+    RIDER_WINS = w;
+    renderRidersTable(STANDINGS.riders);
+    renderConstructorsTable(STANDINGS.constructors);
+    renderTeamsTable(STANDINGS.teams);
+  });
+}
+
+// Initials and race number: "MM93"
+function riderLabel(name) {
+  const r = currentRiders.find(x => x.name === name);
+  return (RIDER_STYLES[name] || {}).code || (r ? riderCode(name, r.number) : name);
+}
+
+function renderCalendar() {
+  const catId = getCatId();
+  const events = CALENDARS[catId] || [];
+  const page = { motogp: 'event.html', moto2: 'event_moto2.html', moto3: 'event_moto3.html' }[catId];
+  renderSeasonCalendar({
+    el: document.getElementById('cal-list'),
+    year: SEASON_YEAR,
+    gridCat: catId,
+    colour: n => (RIDER_STYLES[n] || {}).color,
+    code: riderLabel,
+    events: events.map((ev, idx) => {
+      const rNum = 'R' + String(idx + 1).padStart(2, '0');
+      const mgp = MOTOGP_ROUNDS.find(r => r.round === rNum && r.date && r.date.includes(String(new Date(ev.date + 'T12:00:00').getDate()).padStart(2, '0')));
+      return {
+        num: ev.round || idx + 1, name: ev.name, date: ev.date,
+        circuit: ev.circuit || (page && mgp ? mgp.circuit : ''),
+        start: (siteOffroad(catId) || {}).oneDay ? ev.date : undefined,
+        badge: ev.format === 'East/West Showdown' ? 'Showdown' : ev.format,
+        weather: ev.weather, done: Boolean(ev.weather && ev.weather.includes('RACE')),
+        href: catId === 'sbk' && ev.code ? `event_sbk.html?year=${SEASON_YEAR}&round=${ev.code}`
+          : siteOffroad(catId) && ev.code ? `event_mx.html?cat=${catId}&year=${SEASON_YEAR}&round=${ev.code}`
+          : (page ? `${page}?year=${SEASON_YEAR}&round=${rNum}` : ''),
+        preview: page ? gpPreviewHref(SEASON_YEAR, ev.name) : ''
+      };
+    })
+  });
+}
+
+function downloadCalendarICS(calendarData, catName) {
+  if (!calendarData || !calendarData.length) return;
+
+  const categoryTitle = catName || 'Motorsport';
+  const cleanCat = categoryTitle.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+
+  let icsLines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    `PRODID:-//Overrevving//Motorsport Calendar ${SEASON_YEAR}//EN`,
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    `X-WR-CALNAME:${categoryTitle} ${SEASON_YEAR} Season Calendar`
+  ];
+
+  const nowStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+  calendarData.forEach((ev, idx) => {
+    if (!ev.date) return;
+    
+    const startDate = new Date(ev.date);
+    const endDate = new Date(startDate);
+    endDate.setDate(endDate.getDate() + 1);
+
+    const startStr = startDate.toISOString().split('T')[0].replace(/-/g, '');
+    const endStr = endDate.toISOString().split('T')[0].replace(/-/g, '');
+
+    const eventUid = `${startStr}-${idx}@overrevving.com`;
+    const gp = categoryTitle.startsWith('SX') ? '' : 'GP ';
+    const summary = `${categoryTitle} - ${gp}${ev.name}`;
+    const description = `${SEASON_YEAR} ${categoryTitle} ${gp ? 'Grand Prix' : 'round'} at ${ev.name}. Track live standings and race statistics on Overrevving!`;
+
+    icsLines.push(
+      'BEGIN:VEVENT',
+      `UID:${eventUid}`,
+      `DTSTAMP:${nowStamp}`,
+      `DTSTART;VALUE=DATE:${startStr}`,
+      `DTEND;VALUE=DATE:${endStr}`,
+      `SUMMARY:${summary}`,
+      `DESCRIPTION:${description}`,
+      'STATUS:CONFIRMED',
+      'END:VEVENT'
+    );
+  });
+
+  icsLines.push('END:VCALENDAR');
+
+  const icsContent = icsLines.join('\r\n');
+  const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `${cleanCat}_calendar_${SEASON_YEAR}.ics`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+
+const pageReady = init().catch(e => console.warn(e));
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var cat = getCatId();
+  var pages = { motogp: 'event.html', moto2: 'event_moto2.html', moto3: 'event_moto3.html' };
+  // after init(): the grid uses the rider colours it loads
+  pageReady.then(function () { return siteSeasonYear(cat); }).then(function (y) {
+    loadResultsGrid('results-grid', cat, y, {
+      href: cat === 'sbk' ? function (r) { return 'event_sbk.html?year=' + y + '&round=' + r.code; }
+        : siteOffroad(cat) ? function (r) { return 'event_mx.html?cat=' + cat + '&year=' + y + '&round=' + r.code; }
+        : (pages[cat] ? function (r) { return pages[cat] + '?year=' + y + '&round=' + r.round; } : null),
+      colour: function (n) { return (RIDER_STYLES[n] || {}).color; }
+    });
+  });
+});
+</script>
+<script src="/js/site_tools.js" defer></script>
+<script src="/js/stats.js" defer></script>
+<nav class="site-links" aria-label="Site">
+  <a href="/fr/">Classements</a><a href="/fr/motogp.html">MotoGP</a><a href="/fr/category.html?cat=moto2">Moto2</a><a href="/fr/category.html?cat=moto3">Moto3</a><a href="/fr/category.html?cat=sbk">WorldSBK</a><a href="/fr/category.html?cat=mxgp">MXGP</a><a href="/fr/category.html?cat=mx2">MX2</a><a href="/fr/category.html?cat=sx450">Supercross</a><a href="/fr/f1.html">Formule 1</a><a href="/fr/calendar.html">Calendrier des courses</a><a href="/fr/results/">Archives des résultats</a>
+</nav>
+<p class="site-copy">© 2026 Overrevving. Tous droits réservés. Les résultats et les temps appartiennent à leurs propriétaires respectifs.</p>
+</body>
+</html>

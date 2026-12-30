@@ -226,7 +226,7 @@
     return fetch(path, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
   function load() {
-    return Promise.all([read('data/forecast_scores/' + CAT + '/' + year + '.json'), read('data/forecast_scores/' + CAT + '/all.json')]);
+    return Promise.all([read('/data/forecast_scores/' + CAT + '/' + year + '.json'), read('/data/forecast_scores/' + CAT + '/all.json')]);
   }
   async function init() {
     var s = SERIES[CAT];

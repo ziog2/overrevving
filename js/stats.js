@@ -61,6 +61,9 @@
     ss('ovr_session', '1');
     var ref = '', src = 'direct';
     try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    // Arrivato a un indirizzo inglese e passato alla cartella della sua lingua (js/i18n.js): provenienza vera
+    var from = ss('ovr_ref');
+    if (from != null) { try { ref = from ? new URL(from).hostname : ''; } catch (e) {} }
     if (ref && ref !== location.hostname) {
       if (/google\./.test(ref)) src = 'google';
       else if (/bing\.|duckduckgo|yahoo\.|ecosia|qwant|yandex|baidu/.test(ref)) src = 'search';

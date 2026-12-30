@@ -11,7 +11,7 @@ Lists the main pages and every event page that really has data:
 Also: standings of past seasons and the static results pages (results/).
 Every season found in data/calendars/ (up to the current one) is included, so past seasons added
 later appear on their own. Each address lists the same page in the other languages of the site
-(hreflang, ?lang=it|de|fr: js/i18n.js). <lastmod> = the "updated" date of the round file (or the race date),
+(hreflang, /it/ /de/ /fr/: build_language_pages.js). <lastmod> = the "updated" date of the round file (or the race date),
 so the file only changes when the data changes. Run as the last data step of the workflow.
 """
 import glob
@@ -27,7 +27,7 @@ BASE_DIR = calendar_io.BASE_DIR
 SITE_URL = "https://overrevving.it"
 SEASON = calendar_io.load_season()
 TESTS_YEAR = 2026  # SITE_TESTS_YEAR in js/season.js
-LANGS = ("it", "de", "fr")  # js/i18n.js; English is the address without ?lang=
+LANGS = ("it", "de", "fr")  # js/i18n.js; English is at the root
 TODAY = date.today().isoformat()
 MOTOGP_PAGES = {"motogp": "event.html", "moto2": "event_moto2.html", "moto3": "event_moto3.html"}
 
@@ -107,7 +107,7 @@ def build():
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for path, lastmod in urls:
         page = f"{SITE_URL}/{path}"
-        versions = {"en": page, **{l: f"{page}{'&' if '?' in path else '?'}lang={l}" for l in LANGS}}
+        versions = {"en": page, **{l: f"{SITE_URL}/{l}/{path}" for l in LANGS}}
         links = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>' for l, u in [*versions.items(), ("x-default", page)])
         for u in versions.values():
             out.append((f"  <url><loc>{u}</loc>" + (f"<lastmod>{lastmod}</lastmod>" if lastmod else "") + links + "</url>").replace("&", "&amp;"))

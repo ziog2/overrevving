@@ -171,8 +171,8 @@ def surname(name):
 
 # ------------------------------------------------------------- page layout --
 def alternates(url):
-    """The same page in the other languages of the site (js/i18n.js, build_sitemap.py)."""
-    links = [("x-default", url), ("en", url)] + [(l, f"{url}?lang={l}") for l in ("it", "de", "fr")]
+    """The same page in the other languages of the site (build_language_pages.js, build_sitemap.py)."""
+    links = [("x-default", url), ("en", url)] + [(l, url.replace(SITE, f"{SITE}/{l}", 1)) for l in ("it", "de", "fr")]
     return "\n".join(f'<link rel="alternate" hreflang="{l}" href="{u}">' for l, u in links)
 
 

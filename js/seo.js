@@ -1,7 +1,7 @@
 // Overrevving – search engine and social preview tags, shared by every public page.
 // Loaded in <head> (no defer, ~3 KB) so the canonical URL is in place before the page renders.
 //  - canonical URL + og:url: clean address, only the parameters that change the content (year, round, cat, test)
-//  - the same page in the other languages (?lang=, js/i18n.js): hreflang links, canonical of the language shown
+//  - the same page in the other languages (/it/, /de/, /fr/: js/i18n.js): hreflang links, canonical of the language shown
 //  - SEO.update({title, description, event, breadcrumb}): page scripts call it once they know which
 //    GP / championship is shown; it sets <title>, description, Open Graph / Twitter text and schema.org JSON-LD.
 (function () {
@@ -12,12 +12,14 @@
 
   var LANGS = { en: 'en_GB', it: 'it_IT', de: 'de_DE', fr: 'fr_FR' };
 
+  var FOLDER = /^\/(it|de|fr)(?=\/|$)/;
+  var LANG = (FOLDER.exec(location.pathname) || [])[1] || 'en';
+
   function canonicalUrl(lang) {
-    var path = location.pathname.replace(/\/index\.html$/, '/');
+    var path = location.pathname.replace(FOLDER, '').replace(/\/index\.html$/, '/');
     var q = new URLSearchParams(location.search), out = [];
     KEEP.forEach(function (k) { var v = q.get(k); if (v) out.push(k + '=' + encodeURIComponent(v)); });
-    if (lang && lang !== 'en') out.push('lang=' + lang);
-    return SITE + path + (out.length ? '?' + out.join('&') : '');
+    return SITE + (lang === 'en' ? '' : '/' + lang) + path + (out.length ? '?' + out.join('&') : '');
   }
 
   function tag(selector, create) {
@@ -37,13 +39,12 @@
     s.textContent = JSON.stringify(data);
   }
 
-  var asked = new URLSearchParams(location.search).get('lang');
-  var url = canonicalUrl(LANGS[asked] && asked);
+  var url = canonicalUrl(LANG);
   tag('link[rel="canonical"]', function () {
     var l = document.createElement('link'); l.rel = 'canonical'; return l;
   }).href = url;
   meta('property', 'og:url', url);
-  if (window.I18N) meta('property', 'og:locale', LANGS[I18N.lang]);
+  meta('property', 'og:locale', LANGS[LANG]);
   ['x-default'].concat(Object.keys(LANGS)).forEach(function (l) {
     var a = document.createElement('link');
     a.rel = 'alternate'; a.hreflang = l; a.href = canonicalUrl(l === 'x-default' ? 'en' : l);
@@ -98,7 +99,7 @@
       jsonLd('ld-breadcrumb', {
         '@context': 'https://schema.org', '@type': 'BreadcrumbList',
         itemListElement: o.breadcrumb.map(function (b, i) {
-          return { '@type': 'ListItem', position: i + 1, name: b[0], item: b[1] ? SITE + '/' + b[1] : url };
+          return { '@type': 'ListItem', position: i + 1, name: b[0], item: b[1] ? SITE + (LANG === 'en' ? '/' : '/' + LANG + '/') + b[1] : url };
         })
       });
     }

@@ -389,9 +389,9 @@
     if (comment.key === key + (window.EVENT_ROUND_UPDATED || '')) { renderCommentary(); return; }
     comment = { key: key + (window.EVENT_ROUND_UPDATED || ''), data: null };
     // Only the GPs in the list have a file: no request that ends in a 404
-    fetch('data/commentary/gp/' + pdf.year + '/' + pdf.cls.toLowerCase() + '/index.json', { cache: 'no-cache' })
+    fetch('/data/commentary/gp/' + pdf.year + '/' + pdf.cls.toLowerCase() + '/index.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (list) { return list.indexOf(pdf.short) < 0 ? null : fetch('data/commentary/gp/' + key + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }); })
+      .then(function (list) { return list.indexOf(pdf.short) < 0 ? null : fetch('/data/commentary/gp/' + key + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }); })
       .then(function (d) { comment.data = d; renderCommentary(); })
       .catch(function () { /* no commentary */ });
   }

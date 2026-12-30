@@ -10,7 +10,7 @@ const LINE_COLORS = ['#3498db', '#e74c3c', '#2ecc71', '#f1c40f', '#9b59b6', '#e6
   '#fdcb6e', '#6c5ce7', '#d63031', '#00b894', '#e17055', '#0984e3'];
 
 const logoImg = new Image();
-logoImg.src = 'logo.png';
+logoImg.src = '/logo.png';
 logoImg.onload = () => { if (window.CURRENT_EVENT_SHORT) drawCharts(); };
 
 // Short name in the charts (MM93): colours of the season first (numbers change every year),

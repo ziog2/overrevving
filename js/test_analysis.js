@@ -22,7 +22,7 @@
 
   const logoImg = typeof Image !== 'undefined' ? new Image() : null;
   if (logoImg) {
-    logoImg.src = 'logo.png';
+    logoImg.src = '/logo.png';
     logoImg.onload = () => {
       [state.densityCharts, state.truePaceCharts, state.sectorCharts, state.speedCharts].forEach(map => {
         Object.values(map).forEach(ch => {
