@@ -498,7 +498,8 @@ function renderCalendar() {
         weather: ev.weather, done: Boolean(ev.weather && ev.weather.includes('RACE')),
         href: catId === 'sbk' && ev.code ? `event_sbk.html?year=${SEASON_YEAR}&round=${ev.code}`
           : siteOffroad(catId) && ev.code ? `event_mx.html?cat=${catId}&year=${SEASON_YEAR}&round=${ev.code}`
-          : (page ? `${page}?year=${SEASON_YEAR}&round=${rNum}` : '')
+          : (page ? `${page}?year=${SEASON_YEAR}&round=${rNum}` : ''),
+        preview: page ? gpPreviewHref(SEASON_YEAR, ev.name) : ''
       };
     })
   });

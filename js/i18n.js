@@ -93,6 +93,10 @@
   var exact = Object.create(null), lower = Object.create(null), patterns = [], cache = new Map();
   var NUM = /\d+(?:[.,:]\d+)*/g, LETTER = /[A-Za-z]/, SYMBOL = /^[^A-Za-z0-9À-ž<'"’‘“”(+\-−–±]/;
 
+  var ready = new Set(['Overrevving']);   // the translations, numbers as #
+  function plain(s) { return s.replace(NUM, '#'); }
+  function already(s) { return ready.has(plain(s)) || s.indexOf(' · ') > 0 && s.split(' · ').every(function (p) { return ready.has(plain(p)); }); }
+
   function add(dict) {
     Object.keys(dict).forEach(function (k) {
       if (k.indexOf('{}') < 0 && !(/#/.test(k) && /\d/.test(k))) { exact[k] = dict[k]; lower[k.toLowerCase()] = dict[k]; return; }
@@ -106,7 +110,11 @@
       patterns.push({ has: longest, dots: k.indexOf(' · ') >= 0, free: k.slice(0, 2) === '{}', size: k.replace(/\{\}|#/g, '').length, re: new RegExp('^' + re + '$'), to: dict[k] });
     });
     // Pages in /it/, /de/, /fr/ arrive already translated: a translation is not to be translated again
-    Object.keys(dict).forEach(function (k) { var v = dict[k]; if (exact[v] === undefined && !/\{\d*\}/.test(v)) exact[v] = v; });
+    var keys = new Set(Object.keys(dict).map(plain));
+    Object.keys(dict).forEach(function (k) {
+      var v = dict[k], p = plain(v);
+      if (!/\{\d*\}/.test(v) && !keys.has(p)) ready.add(p);
+    });
     // The most specific first
     patterns.sort(function (a, b) { return b.size - a.size; });
     cache.clear();
@@ -157,6 +165,7 @@
   function find(s) {
     var out = exact[s];
     if (out !== undefined) return out;
+    if (already(s)) return s;
     // Several sentences one by one, before a pattern that starts in the first and ends in the last
     if (/[.!?] [A-Z0-9*±<]/.test(s) && (out = exact[s.replace(NUM, '#')]) === undefined && (out = sentences(s)) !== null) return out;
     out = look(s);

@@ -24,6 +24,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calendar_io  # noqa: E402
+from build_gp_previews import preview_path  # noqa: E402
 
 BASE_DIR = calendar_io.BASE_DIR
 SEASON_YEAR = int(calendar_io.load_season()["year"])
@@ -153,6 +154,8 @@ def motogp_events(year, feed):
                 "circuit": (ev.get("circuit") or {}).get("name"), "country": ev.get("country"),
                 "start": start, "end": end, "sessions": sessions,
                 "url": (f"{MOTOGP_PAGES[cls]}?year={year}&round={rnd}" if (kind == "GP" and rnd) else None),
+                # Times, race pace and forecast before the race, results after it (build_gp_previews.py)
+                **({"preview": preview_path(year, short)} if kind == "GP" and preview_path(year, short) else {}),
             })
     return out
 

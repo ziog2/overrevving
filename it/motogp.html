@@ -418,7 +418,7 @@ function renderCalendar() {
     events: CALENDAR.map(ev => ({
       num: parseInt(ev.round.slice(1), 10), name: ev.name, date: ev.date, circuit: circuitOf(ev.round),
       weather: ev.weather, done: Boolean(ev.weather && ev.weather.includes('RACE')),
-      href: `event.html?year=${SEASON_YEAR}&round=${ev.round}`
+      href: `event.html?year=${SEASON_YEAR}&round=${ev.round}`, preview: gpPreviewHref(SEASON_YEAR, ev.name)
     }))
   });
 }

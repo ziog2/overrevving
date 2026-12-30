@@ -23,7 +23,8 @@
     return d ? d + 'd ' + h + 'h' : h + 'h';
   }
 
-  // ev: { num, name, date (race day, ISO), start (ISO, optional), circuit, weather, href, done }
+  // ev: { num, name, date (race day, ISO), start (ISO, optional), circuit, weather, href, done,
+  //       preview (address used until the weekend starts) }
   // Returns the events with .status = past | live | next | upcoming
   function withStatus(events) {
     var now = Date.now(), nextFound = false;
@@ -62,8 +63,9 @@
         (wet ? ' <span class="cal-badge wet" title="' + esc(ev.weather) + '">WET</span>' : '');
       var end = day(ev.endDate || ev.date);
       var sub = range(ev.start ? day(ev.start) : new Date(end.getTime() - 2 * DAY), end) + (ev.circuit ? ' · ' + esc(ev.circuit) : '');
-      var tag = ev.href ? 'a' : 'div';
-      return '<' + tag + (ev.href ? ' href="' + esc(ev.href) + '"' : '') + ' class="cal-item' + cls + '"' +
+      var href = (ev.status === 'next' || ev.status === 'upcoming') && ev.preview || ev.href;
+      var tag = href ? 'a' : 'div';
+      return '<' + tag + (href ? ' href="' + esc(href) + '"' : '') + ' class="cal-item' + cls + '"' +
         (ev.weather ? ' title="' + esc(ev.weather) + '"' : '') + '>' +
         '<div><div class="cal-name">' + esc(ev.label || ev.num) + '. ' + esc(ev.name) + badges + '</div>' +
         '<div class="cal-date">' + sub + '</div></div><div class="cal-right">' + right + '</div></' + tag + '>';
@@ -74,6 +76,11 @@
       opts.countEl.textContent = n ? done + '/' + n + ' completed (' + Math.round(done / n * 100) + '%)' : '';
     }
   }
+
+  // Static preview of a MotoGP, Moto2 or Moto3 Grand Prix (build_gp_previews.py)
+  window.gpPreviewHref = function (year, name) {
+    return 'results/' + year + '/motogp/' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.html';
+  };
 
   // Renders now, then again with the winners read from data/grid/<year>/<cat>.json.
   // opts.code(name): initials and race number of the winner ("MM93")
