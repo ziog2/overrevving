@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30 04:05:46",
+  "lastUpdated": "2026-12-30 04:11:00",
   "totalItems": 210,
   "items": [
     {
@@ -228,6 +228,30 @@
       "category": "F1",
       "image": "https://www.crash.net/sites/default/files/2026-12/xpb_1415413_hires.jpg?width=1200",
       "aiSummary": "A former F1 driver has reflected on the changing landscape of Formula 1 under Liberty Media whilst delivering a damning verdict on the sport's current engine regulations",
+      "summaryLang": "en"
+    },
+    {
+      "id": "a354d502",
+      "title": "Ferrari ‘approached Horner over team principal role’ – report | Formula 1",
+      "link": "https://www.racefans.net/2026/12/29/ferrari-approached-horner-over-team-principal-role-report/",
+      "pubDate": "2026-12-29 09:55:55",
+      "pubDateISO": "2026-12-29T09:55:55+00:00",
+      "source": "RaceFans F1",
+      "category": "F1",
+      "image": "",
+      "aiSummary": "Ferrari is reportedly considering former Red Bull team principal Christian Horner as a replacement for Frederic Vasseur.",
+      "summaryLang": "en"
+    },
+    {
+      "id": "4a36738b",
+      "title": "Spotlight: New deals for key Red Bull technical staff Wache and Hodgkinson | Spotlight",
+      "link": "https://www.racefans.net/2026/12/29/spotlight-new-deals-for-key-red-bull-technical-staff-wache-and-hodgkinson/",
+      "pubDate": "2026-12-29 09:31:12",
+      "pubDateISO": "2026-12-29T09:31:12+00:00",
+      "source": "RaceFans F1",
+      "category": "F1",
+      "image": "",
+      "aiSummary": "Wache and Hodgkinson extend Red Bull contracts",
       "summaryLang": "en"
     },
     {
@@ -603,6 +627,18 @@
       "summaryLang": "en"
     },
     {
+      "id": "6fc26738",
+      "title": "Stats: How Ocon measured up against his six Formula 1 team mates, 2016-26 | Formula 1",
+      "link": "https://www.racefans.net/2026/12/28/stats-how-ocon-measured-up-against-his-six-formula-1-team-mates-2016-26/",
+      "pubDate": "2026-12-28 07:15:25",
+      "pubDateISO": "2026-12-28T07:15:25+00:00",
+      "source": "RaceFans F1",
+      "category": "F1",
+      "image": "",
+      "aiSummary": "Esteban Ocon's Formula 1 career appears to be over after almost 200 races. Here's how he stacked up against his six different team mates.",
+      "summaryLang": "en"
+    },
+    {
       "id": "d4d1107a",
       "title": "Jody Scheckter questions Lewis Hamilton’s joy for racing - and explains why he skips F1 grids",
       "link": "https://www.motorsport.com/f1/news/jody-scheckter-questions-lewis-hamiltons-joy-for-racing-and-explains-why-he-skips-f1-grids/10884493/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=www",
@@ -651,30 +687,6 @@
       "summaryLang": "en"
     },
     {
-      "id": "adc24aff",
-      "title": "Verstappen seriously considered F1 retirement in 2026",
-      "link": "https://www.autosport.com/f1/news/verstappen-considered-f1-retirement-in-2026/10885133/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=uk",
-      "pubDate": "2026-12-27 11:34:37",
-      "pubDateISO": "2026-12-27T11:34:37+00:00",
-      "source": "Autosport F1",
-      "category": "F1",
-      "image": "https://cdn-1.motorsport.com/images/amp/6O7zvoG6/s6/max-verstappen-red-bull-racing-2.jpg",
-      "aiSummary": "When Max Verstappen announced his contract extension at Zandvoort, he immediately revealed that he had been closer to walking away from Formula 1 than to switching teams. The Dutchman had been linked with McLaren – something that was blown rather out of proportion in some quarters – but particularly during the opening months of 2026, he questioned whether his future should lie in the ... Keep...",
-      "summaryLang": "en"
-    },
-    {
-      "id": "78862f7d",
-      "title": "This is how close Max Verstappen really came to retiring from F1 in 2026",
-      "link": "https://www.motorsport.com/f1/news/this-is-how-close-max-verstappen-came-to-retiring-from-f1-in-2026/10885130/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=www",
-      "pubDate": "2026-12-27 11:30:14",
-      "pubDateISO": "2026-12-27T11:30:14+00:00",
-      "source": "Motorsport.com F1",
-      "category": "F1",
-      "image": "https://cdn-1.motorsport.com/images/amp/YMXbjXm2/s6/max-verstappen-red-bull-racing.jpg",
-      "aiSummary": "When Max Verstappen announced his contract extension at Zandvoort, he immediately revealed that he had been closer to walking away from Formula 1 than to switching teams. The Dutchman had been linked with McLaren – something that was blown rather out of proportion in some quarters – but particularly during the opening months of 2026, he questioned whether his future should lie in the ... Keep...",
-      "summaryLang": "en"
-    },
-    {
       "id": "0079aa62",
       "title": "Diogo Moreira apologises for drink driving incident on Christmas Eve",
       "link": "https://www.motorsport.com/motogp/news/diogo-moreira-apologises-for-drink-driving-on-christmas-eve/10885124/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-MOTOGP&utm_term=News&utm_content=www",
@@ -684,18 +696,6 @@
       "category": "MotoGP",
       "image": "https://cdn-1.motorsport.com/images/amp/63QaOpE2/s6/diogo-moreira-team-lcr-honda-2.jpg",
       "aiSummary": "MotoGP rider Diogo Moreira has apologised for being caught driving under the influence of alcohol on Christmas Eve. The 22-year-old was involved in a serious traffic accident in the Catalan city of Lleida, in which he collided into several parked vehicles on Thursday night. This is according to Spanish newspaper Segre, who also stated that urban guard patrols, two fire brigade units and the...",
-      "summaryLang": "en"
-    },
-    {
-      "id": "d6adc87a",
-      "title": "Guenther Steiner urges F1 fans to manage expectations for 2030 V8 sound",
-      "link": "https://www.motorsport.com/f1/news/f1s-2030-turbo-v8s-wont-sound-like-the-old-days-warns-guenther-steiner-manage-expectations/10884315/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=www",
-      "pubDate": "2026-12-27 10:00:02",
-      "pubDateISO": "2026-12-27T10:00:02+00:00",
-      "source": "Motorsport.com F1",
-      "category": "F1",
-      "image": "https://cdn-1.motorsport.com/images/amp/0JXRDxpY/s6/max-verstappen-red-bull-racing-a10884315-b708-2.jpg",
-      "aiSummary": "Formula 1 fans expecting the piercing shriek of the late 2000s to roar back in 2030 should dial down the nostalgia, according to Guenther Steiner. Appearing on The Red Flags Podcast, the former Haas team principal offered a blunt check on F1’s newly approved engine roadmap: \"People think we go back to the V8s of the old days - no. These are turbocharged V8s, so it will not be a V8 like ......",
       "summaryLang": "en"
     },
     {
