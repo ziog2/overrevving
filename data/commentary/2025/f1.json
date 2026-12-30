@@ -1,0 +1,15 @@
+{
+ "season": 2025,
+ "category": "f1",
+ "general": {
+  "version": 5,
+  "round": 24,
+  "text": "",
+  "tries": 3,
+  "failed": "15cb9d626e9e",
+  "error": "the same surname twice in a sentence"
+ },
+ "riders": {},
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-30T08:10:52Z"
+}
