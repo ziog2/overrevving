@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://countapi.mileshilliard.com https://api.motogp.pulselive.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="js/i18n.js"></script>
+<script src="/js/i18n.js"></script>
 <meta name="description" content="Live standings of MotoGP, Moto2, Moto3, WorldSBK, F1, MXGP, MX2 and Supercross, with news, calendar and race analysis.">
 <meta name="theme-color" content="#18181c">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overrevving">
 <meta property="og:title" content="Overrevving · Motorsport standings">
@@ -21,10 +21,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:alt" content="Overrevving – motorsport standings, results and race analysis">
 <title>Motorsport Standings 2026 · MotoGP, F1, WorldSBK, MXGP · Overrevving</title>
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://overrevving.it/">
-<link rel="stylesheet" href="css/site.css">
-<script src="js/seo.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/seo.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://overrevving.it/#website","url":"https://overrevving.it/","name":"Overrevving","inLanguage":"en","description":"Live standings, results, calendar and race analysis of MotoGP, Moto2, Moto3, WorldSBK, Formula 1, MXGP and Supercross.","publisher":{"@id":"https://overrevving.it/#org"}},
 {"@type":"Organization","@id":"https://overrevving.it/#org","name":"Overrevving","url":"https://overrevving.it/","logo":"https://overrevving.it/img/icon-512.png","sameAs":["https://www.etsy.com/shop/Overrevving","https://www.instagram.com/ziog.2/","https://www.youtube.com/@ZioG91","https://www.tiktok.com/@ziog91","https://www.facebook.com/mrandreagalassi/"]}]}</script>
@@ -417,7 +417,7 @@
   <div class="nav-container">
     <div class="nav-spacer"></div>
     <a href="https://www.etsy.com/shop/Overrevving" class="header-logo-link" title="Overrevving" target="_blank" rel="noopener">
-      <img src="logo.png" alt="Overrevving" class="header-logo-img">
+      <img src="/logo.png" alt="Overrevving" class="header-logo-img">
     </a>
     <div class="nav-spacer"></div>
   </div>
@@ -522,9 +522,9 @@
 
 </main>
 
-<script src="js/season.js"></script>
-<script src="js/home.js"></script>
-<script src="js/sortable.min.js"></script>
+<script src="/js/season.js"></script>
+<script src="/js/home.js"></script>
+<script src="/js/sortable.min.js"></script>
 <script>
 // url: official standings of the season in progress; pastUrl: of a past season ({year})
 const CATEGORIES = [
@@ -561,12 +561,12 @@ function seriesSeason(id) { return siteSeriesSeason(SEASON_INFO, id); }
 //   not started yet, or without points -> final standings of the year before
 // rec._years[id] = season of the standings shown.
 async function standingsFor(year, quiet) {
-  const latest = await getJsonOrNull('data/standings_latest.json?t=' + Date.now());
+  const latest = await getJsonOrNull('/data/standings_latest.json?t=' + Date.now());
   if (!latest && (quiet || year === CURRENT_SEASON)) throw new Error('Failed to load standings data');
   const rec = { _years: {}, _updated: (latest && latest._updated) || '' };
   const ridersOf = async (id, y) => (y > seriesSeason(id) ? []
     : y === seriesSeason(id) ? (latest && latest[id]) || []
-    : ((await getJsonOrNull(`data/${id}/${y}.json`)) || {}).riders || []);
+    : ((await getJsonOrNull(`/data/${id}/${y}.json`)) || {}).riders || []);
   await Promise.all(CATEGORIES.map(async ({ id }) => {
     rec._years[id] = year;
     rec[id] = await ridersOf(id, year);
@@ -617,7 +617,7 @@ async function loadAndRender(quiet) {
     CURRENT_SEASON = String(SEASON_INFO.year);
     renderYearMenu();
     const [all, seasonCal, currentCal, home] = await Promise.all([standingsFor(YEAR, quiet), loadSeasonCalendar(YEAR),
-      loadSeasonCalendar(CURRENT_SEASON), getJsonOrNull('data/home.json')]);
+      loadSeasonCalendar(CURRENT_SEASON), getJsonOrNull('/data/home.json')]);
     if (year !== YEAR) return false;   // another season chosen in the meantime
     if (quiet && (!home || CATEGORIES.some(({ id }) => !all[id].length && (LAST_STANDINGS[id] || []).length))) return false;
     SEASON_CALENDARS = { ...((YEAR > CURRENT_SEASON && currentCal && currentCal.series) || {}), ...((seasonCal && seasonCal.series) || {}) };
@@ -939,7 +939,7 @@ async function checkForUpdates() {
   checking = true;
   lastCheck = Date.now();
   try {
-    const [home] = await Promise.all([getJsonOrNull('data/home.json'), loadNews()]);
+    const [home] = await Promise.all([getJsonOrNull('/data/home.json'), loadNews()]);
     if (!home || !CURRENT_SEASON) return;
     if (home.standings !== HOME_DATA.standings) {
       await loadAndRender(true);
@@ -1152,7 +1152,7 @@ function renderNews() {
       <a class="news-card" href="${escapeHtml(item.link)}" data-nid="${escapeHtml(item.id || '')}" target="_blank" rel="noopener">
         <div class="news-image-wrapper">
           <span class="news-cat-badge ${badgeCls}">${escapeHtml(item.category || 'NEWS')}</span>
-          <img class="news-image${item.image ? '' : ' no-photo'}" src="${item.image ? escapeHtml(item.image) : 'logo.png'}" alt="" loading="lazy" onerror="this.onerror=null;this.src='logo.png';this.classList.add('no-photo');">
+          <img class="news-image${item.image ? '' : ' no-photo'}" src="${item.image ? escapeHtml(item.image) : '/logo.png'}" alt="" loading="lazy" onerror="this.onerror=null;this.src='/logo.png';this.classList.add('no-photo');">
         </div>
         <div class="news-content">
           <h3 class="news-title">${escapeHtml(item.title)}</h3>
@@ -1171,7 +1171,7 @@ function renderNews() {
 
 // Draws the news only when there is something new
 async function loadNews() {
-  const data = await getJsonOrNull('data/news_home.json');
+  const data = await getJsonOrNull('/data/news_home.json');
   const isNew = data && Array.isArray(data.items) && JSON.stringify(data.items) !== JSON.stringify(allNewsItems);
   if (data) newsLastUpdated = data.lastUpdated || '';
   if (isNew) allNewsItems = data.items;
@@ -1301,8 +1301,8 @@ async function initVisitorCounters() {
 
 initVisitorCounters();
 </script>
-<script src="js/site_tools.js" defer></script>
-<script src="js/stats.js" defer></script>
+<script src="/js/site_tools.js" defer></script>
+<script src="/js/stats.js" defer></script>
 <nav class="site-links" aria-label="Site">
   <a href="/">Standings</a><a href="/motogp.html">MotoGP</a><a href="/category.html?cat=moto2">Moto2</a><a href="/category.html?cat=moto3">Moto3</a><a href="/category.html?cat=sbk">WorldSBK</a><a href="/category.html?cat=mxgp">MXGP</a><a href="/category.html?cat=mx2">MX2</a><a href="/category.html?cat=sx450">Supercross</a><a href="/f1.html">Formula 1</a><a href="/calendar.html">Race calendar</a><a href="/results/">Results archive</a>
 </nav>

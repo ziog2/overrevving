@@ -137,7 +137,7 @@
         : dates(ev) + (st.live && st.session ? ' · ' + st.session : '');
       var order = Object.keys(FAMILY);
       g.series.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
-      return '<a class="hs-card" href="' + esc(st.live && ev.url ? ev.url : 'calendar.html') + '">' +
+      return '<a class="hs-card" href="' + esc(st.live && ev.url ? ev.url : ev.preview || 'calendar.html') + '">' +
         '<span class="hs-top">' + g.series.map(badge).join('') +
         '<span class="hs-in' + (st.live ? ' live' : '') + '">' + (st.live ? (st.session ? 'LIVE' : 'NOW') : away(st, now)) + '</span></span>' +
         '<span class="hs-name">' + esc(ev.name) + '</span><span class="hs-sub">' + esc(when) + '</span></a>';

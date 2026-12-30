@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://countapi.mileshilliard.com https://api.motogp.pulselive.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/js/i18n.js"></script>
+<meta name="description" content="Ergebnisse, Positionsverlauf, Sektoren, Stints und Wetter jeder Session: MotoGP.">
+<meta name="theme-color" content="#18181c">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Overrevving">
+<meta property="og:title" content="MotoGP Grand Prix: Ergebnisse und Analyse · Overrevving">
+<meta property="og:description" content="Ergebnisse, Positionsverlauf, Sektoren, Stints und Wetter jeder Session: MotoGP.">
+<meta property="og:image" content="https://overrevving.it/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://overrevving.it/de/event.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="Overrevving – Motorsport-Wertungen, Ergebnisse und Rennanalysen">
+  <title>MotoGP Grand Prix: Ergebnisse und Analyse · Overrevving</title>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<style>body { --series: #c0392b; }</style>
+<script src="/js/seo.js"></script>
+  <script src="/js/chart.min.js"></script>
+  <script src="/js/chart_legend.js"></script>
+  <script src="/js/event_nav.js"></script>
+  <script src="/js/motogp_rider_styles.js"></script>
+  <script src="/js/season.js"></script>
+  <script src="/js/team_colors.js"></script>
+  <script src="/js/event_round_data.js"></script>
+  <script src="/js/stint_classifier.js"></script>
+  <script src="/js/chart_shapes.js"></script>
+  <script src="/js/fp1_analysis.js"></script>
+  <script src="/js/race_laptimes.js"></script>
+  <script src="/js/race_charts.js"></script>
+  <script src="/js/event_stats.js"></script>
+  <script src="/js/event_forecast.js"></script>
+  <link rel="stylesheet" href="/css/event.css">
+  <style>
+    :root {
+      --class-accent: var(--accent-red);
+      --class-accent-soft: rgba(231, 76, 60, 0.2);
+      --class-accent-text: var(--accent-red);
+      --class-glow: rgba(231, 76, 60, 0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="motogp.html" class="back-btn">
+        ← Zurück zur Wertung
+      </a>
+      <a href="index.html" class="header-logo-link" title="Overrevving-Startseite">
+        <img src="/logo.png" alt="Overrevving-Logo" class="header-logo-img">
+      </a>
+      <div class="nav-spacer"></div>
+    </div>
+  </header>
+  <main id="event-main">
+    <div class="loading-spinner">Lade Details: Grand Prix...</div>
+  </main>
+
+  <script>
+    // MotoGP-specific settings used by js/event_gp.js
+    const EVENT_CLASS = {
+      id: 'motogp',
+      label: 'MotoGP',
+      page: 'event.html',
+      standings: 'motogp.html',
+      apiCategory: 'e8c110ad-64aa-4e8e-8a86-f2f152f6a942',
+      sprint: true,  // Sprint, Warm Up and GP points
+      riderStyles: getMotoGPRiderStyles(new URLSearchParams(location.search).get('year')),
+      // Codes of riders without one in js/motogp_rider_styles.js
+      riderCodes: {
+        'Marc Marquez': 'MM93', 'Francesco Bagnaia': 'FB63', 'Jorge Martin': 'JM89', 'Marco Bezzecchi': 'MB72',
+        'Fabio Di Giannantonio': 'FG49', 'Franco Morbidelli': 'FM21', 'Ai Ogura': 'AO79', 'Raul Fernandez': 'RF25',
+        'Pedro Acosta': 'PA37', 'Brad Binder': 'BB33', 'Luca Marini': 'LM10', 'Joan Mir': 'JM36',
+        'Alex Marquez': 'AM73', 'Fermin Aldeguer': 'FA54', 'Enea Bastianini': 'EB23', 'Maverick Viñales': 'MV12',
+        'Maverick Vinales': 'MV12', 'Fabio Quartararo': 'FQ20', 'Alex Rins': 'AR42', 'Jack Miller': 'JM43',
+        'Toprak Razgatlioglu': 'TR07', 'Diogo Moreira': 'DM11', 'Johann Zarco': 'JZ5', 'Somkiat Chantra': 'SC35',
+        'Michele Pirro': 'MP51', 'Lorenzo Savadori': 'LS32', 'Pol Espargaro': 'PE44', 'Aleix Espargaro': 'AE41',
+        'Takaaki Nakagami': 'TN30', 'Augusto Fernandez': 'AF37', 'Iker Lecuona': 'IL27', 'Cal Crutchlow': 'CC35',
+        'Jonas Folger': 'JF94', 'Stefan Bradl': 'SB6', 'Dani Pedrosa': 'DP26', 'Remy Gardner': 'RG87'
+      }
+    };
+  </script>
+  <script src="/js/event_page.js"></script>
+  <script src="/js/event_gp.js"></script>
+<script src="/js/session_tabs.js" defer></script>
+<script src="/js/site_tools.js" defer></script>
+<script src="/js/stats.js" defer></script>
+<nav class="site-links" aria-label="Website">
+  <a href="/de/">Wertungen</a><a href="/de/motogp.html">MotoGP</a><a href="/de/category.html?cat=moto2">Moto2</a><a href="/de/category.html?cat=moto3">Moto3</a><a href="/de/category.html?cat=sbk">WorldSBK</a><a href="/de/category.html?cat=mxgp">MXGP</a><a href="/de/category.html?cat=mx2">MX2</a><a href="/de/category.html?cat=sx450">Supercross</a><a href="/de/f1.html">Formel 1</a><a href="/de/calendar.html">Rennkalender</a><a href="/de/results/">Ergebnisarchiv</a>
+</nav>
+<p class="site-copy">© 2026 Overrevving. Alle Rechte vorbehalten. Ergebnisse und Zeiten gehören den jeweiligen Inhabern.</p>
+</body>
+
+</html>
+

@@ -12,7 +12,7 @@
   // ---------- Service worker ----------
   var swReady = null;
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    swReady = navigator.serviceWorker.register('sw.js').then(function () {
+    swReady = navigator.serviceWorker.register('/sw.js').then(function () {
       return navigator.serviceWorker.ready;
     }).catch(function () { return null; });
   }
@@ -40,8 +40,10 @@
     t._h = setTimeout(function () { t.classList.remove('show'); }, 2600);
   }
 
+  // Shared links are the English address: whoever opens it goes to their own language (js/i18n.js)
+  function sharedPath() { return location.pathname.replace(/^\/(it|de|fr)(?=\/|$)/, ''); }
   function share() {
-    var url = location.href.replace(/([?&])(?:source=pwa|lang=[a-z]*)&?/g, '$1').replace(/[?&]$/, '');
+    var url = (location.origin + sharedPath() + location.search + location.hash).replace(/([?&])(?:source=pwa|lang=[a-z]*)&?/g, '$1').replace(/[?&]$/, '');
     var data = { title: document.title, url: url };
     if (navigator.share) { navigator.share(data).catch(function () {}); return; }
     if (navigator.clipboard) {
@@ -61,14 +63,14 @@
       return;
     }
     // No service worker (e.g. local file): notify from the page
-    fetch('data/results_feed.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    fetch('/data/results_feed.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       var items = d.items || [];
       if (!items.length) return;
       var seen = localStorage.getItem(SEEN_KEY);
       localStorage.setItem(SEEN_KEY, items[0].id);
       if (!seen) return;
       for (var i = 0; i < items.length && items[i].id !== seen && i < 3; i++) {
-        new Notification('Overrevving', { body: items[i].title, icon: 'img/icon-192.png' });
+        new Notification('Overrevving', { body: items[i].title, icon: '/img/icon-192.png' });
       }
     }).catch(function () {});
   }
@@ -125,8 +127,8 @@
         e.stopPropagation();
         var q = new URLSearchParams(location.search);
         q.set('session', col.dataset.session);
-        q.delete('lang');  // whoever opens it reads their own language
-        var url = location.origin + location.pathname + '?' + q.toString();
+        q.delete('lang');
+        var url = location.origin + sharedPath() + '?' + q.toString();
         if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('Session link copied'); });
         else prompt('Copy this link', url);
       };

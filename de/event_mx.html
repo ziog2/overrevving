@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://countapi.mileshilliard.com https://api.motogp.pulselive.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/js/i18n.js"></script>
+<meta name="description" content="Ergebnisse, Positionsverlauf, Sektoren, Starts und Rennpace jeder MXGP-, MX2- und Supercross-Session.">
+<meta name="theme-color" content="#18181c">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Overrevving">
+<meta property="og:title" content="Ergebnisse und Analyse der MXGP-, MX2- und Supercross-Runden · Overrevving">
+<meta property="og:description" content="Ergebnisse, Positionsverlauf, Sektoren, Starts und Rennpace jeder MXGP-, MX2- und Supercross-Session.">
+<meta property="og:image" content="https://overrevving.it/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://overrevving.it/de/event_mx.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="Overrevving – Motorsport-Wertungen, Ergebnisse und Rennanalysen">
+  <title>Ergebnisse und Analyse der MXGP-, MX2- und Supercross-Runden · Overrevving</title>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/seo.js"></script>
+  <script src="/js/chart.min.js"></script>
+  <script src="/js/chart_legend.js"></script>
+  <script src="/js/event_nav.js"></script>
+  <script src="/js/season.js"></script>
+  <script src="/js/team_colors.js"></script>
+  <script src="/js/event_round_data.js"></script>
+  <script src="/js/chart_shapes.js"></script>
+  <script src="/js/race_laptimes.js"></script>
+  <script src="/js/race_charts.js"></script>
+  <script src="/js/event_stats.js"></script>
+  <link rel="stylesheet" href="/css/event.css">
+  <script>
+    // Class of the page (?cat=), read by js/event_page.js. Accent colours: the ones of the season pages
+    const EVENT_CLASS = (function () {
+      const all = {
+        mxgp: { label: 'MXGP', colour: '#ff6b00', text: '#ff9a4d' }, mx2: { label: 'MX2', colour: '#f0a500', text: '#ffc64d' },
+        sx450: { label: 'Supercross 450', className: '450SX', colour: '#7d3c98', text: '#bb8fce' },
+        sx250e: { label: 'Supercross 250 East', className: '250SX East', colour: '#00838f', text: '#4dd0e1' },
+        sx250w: { label: 'Supercross 250 West', className: '250SX West', colour: '#ad1457', text: '#f06292' }
+      };
+      const cat = new URLSearchParams(location.search).get('cat'), id = all[cat] ? cat : 'mxgp', c = all[id];
+      document.documentElement.style.cssText = `--series: ${c.colour}; --class-accent: ${c.colour}; --class-accent-soft: ${c.colour}33; --class-accent-text: ${c.text}; --class-glow: ${c.colour}26`;
+      return { id, label: c.label, className: c.className, page: 'event_mx.html?cat=' + id, standings: 'category.html?cat=' + id, ownFavorites: true, gridWord: 'Gate pick', chartsResize: true };
+    })();
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="category.html?cat=mxgp" class="back-btn">
+        ← Zurück zur Wertung
+      </a>
+      <a href="index.html" class="header-logo-link" title="Overrevving-Startseite">
+        <img src="/logo.png" alt="Overrevving-Logo" class="header-logo-img">
+      </a>
+      <div class="nav-spacer"></div>
+    </div>
+  </header>
+
+  <main id="event-main">
+    <div class="loading-spinner">Lade Details: Runde...</div>
+  </main>
+
+  <script>
+    document.querySelector('.back-btn').href = EVENT_CLASS.standings;
+  </script>
+  <script src="/js/event_page.js"></script>
+  <script src="/js/event_mx.js"></script>
+<script src="/js/session_tabs.js" defer></script>
+<script src="/js/site_tools.js" defer></script>
+<script src="/js/stats.js" defer></script>
+<nav class="site-links" aria-label="Website">
+  <a href="/de/">Wertungen</a><a href="/de/motogp.html">MotoGP</a><a href="/de/category.html?cat=moto2">Moto2</a><a href="/de/category.html?cat=moto3">Moto3</a><a href="/de/category.html?cat=sbk">WorldSBK</a><a href="/de/category.html?cat=mxgp">MXGP</a><a href="/de/category.html?cat=mx2">MX2</a><a href="/de/category.html?cat=sx450">Supercross</a><a href="/de/f1.html">Formel 1</a><a href="/de/calendar.html">Rennkalender</a><a href="/de/results/">Ergebnisarchiv</a>
+</nav>
+<p class="site-copy">© 2026 Overrevving. Alle Rechte vorbehalten. Ergebnisse und Zeiten gehören den jeweiligen Inhabern.</p>
+</body>
+</html>

@@ -72,6 +72,8 @@ def next_events(now):
                                 for s in sessions]
         if e.get("url"):
             item["url"] = e["url"]
+        if e.get("preview"):
+            item["preview"] = e["preview"]
         out.append(item)
     return out
 

@@ -38,7 +38,7 @@
   };
   function downloadGrid(model) {
     var logo = new Image();
-    logo.src = 'logo.png';
+    logo.src = '/logo.png';
     logo.decode().catch(function () {}).then(function () {
       var FONT = 'Inter, system-ui, sans-serif', cat = String(model.cat || '').toUpperCase();
       var year = model.year || '';
@@ -135,7 +135,7 @@
   window.getResultsGridData = function (cat, year) {
     var key = year + '/' + cat;
     if (!gridCache[key]) {
-      gridCache[key] = fetch('data/grid/' + key + '.json', { cache: 'no-cache' })
+      gridCache[key] = fetch('/data/grid/' + key + '.json', { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     }
     return gridCache[key];

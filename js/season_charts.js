@@ -49,7 +49,7 @@
   window.getSeasonStats = function (cat, year) {
     var key = year + '/' + cat;
     if (!statsCache[key]) {
-      statsCache[key] = fetch('data/season_stats/' + key + '.json', { cache: 'no-cache' })
+      statsCache[key] = fetch('/data/season_stats/' + key + '.json', { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     }
     return statsCache[key];
@@ -65,9 +65,9 @@
   var logo = new Image();
   function loadLib() {
     if (!libPromise) {
-      logo.src = 'logo.png';
+      logo.src = '/logo.png';
       libPromise = Promise.all([
-        script('js/chart.min.js').then(function () { return script('js/chart_legend.js'); }),
+        script('/js/chart.min.js').then(function () { return script('/js/chart_legend.js'); }),
         logo.decode().catch(function () {})
       ]);
     }
@@ -412,7 +412,7 @@
         renderTeammates();
         draw();
       });
-      fetch('data/commentary/' + key + '.json', { cache: 'no-cache' })
+      fetch('/data/commentary/' + key + '.json', { cache: 'no-cache' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (c) { comment = c; renderCommentary(); })
         .catch(function () {});

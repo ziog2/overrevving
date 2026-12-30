@@ -23,7 +23,7 @@
   function seasonInfo(fresh) {
     if (!seasonPromise || fresh) {
       var before = seasonPromise;
-      seasonPromise = getJson('data/season.json' + (fresh ? '?t=' + Date.now() : ''))
+      seasonPromise = getJson('/data/season.json' + (fresh ? '?t=' + Date.now() : ''))
         .catch(function () { return before; })
         .then(function (s) {
           if (!s) throw new Error('no season');
@@ -161,9 +161,9 @@
     return seasonInfo().then(function (info) {
       var list = cats && cats.length ? cats : ['motogp', 'moto2', 'moto3'];
       var isLive = function (c) { return !year || String(year) === seriesSeason(info, c); };
-      var all = function () { return getJson('data/standings_latest.json?t=' + Date.now()); };
+      var all = function () { return getJson('/data/standings_latest.json?t=' + Date.now()); };
       var latest = !list.some(isLive) ? null
-        : list.length === 1 ? getJson('data/standings/' + list[0] + '.json').catch(all) : all();
+        : list.length === 1 ? getJson('/data/standings/' + list[0] + '.json').catch(all) : all();
       if (list.every(isLive)) return latest;
       return Promise.all(list.map(function (c) {
         if (isLive(c)) {
@@ -171,7 +171,7 @@
             return { riders: r[c], constructors: r[c + '_constructors'], teams: r[c + '_teams'], lastUpdated: r._updated };
           });
         }
-        return getJson('data/' + c + '/' + year + '.json').catch(function () { return null; });
+        return getJson('/data/' + c + '/' + year + '.json').catch(function () { return null; });
       })).then(function (docs) {
         var record = { _season: Number(year), _updated: '' };
         docs.forEach(function (d, i) {
@@ -209,7 +209,7 @@
 
   window.loadSeasonCalendar = function (year) {
     if (!calendarPromises[year]) {
-      calendarPromises[year] = getJson('data/calendars/' + year + '.json').catch(function () { return null; });
+      calendarPromises[year] = getJson('/data/calendars/' + year + '.json').catch(function () { return null; });
     }
     return calendarPromises[year];
   };

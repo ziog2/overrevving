@@ -356,7 +356,7 @@
     showSeasonYear(year);
     renderSeasonPicker(document.getElementById('season-picker'), CAT, year);
     document.getElementById('back-link').href = (IS_F1 || IS_GP ? CAT + '.html?' : 'category.html?cat=' + CAT + '&') + 'year=' + year;
-    var docs = await Promise.all([IS_F1 ? null : read('data/practice_methods/' + CAT + '/' + year + '.json'), read('data/race_habits/' + CAT + '/' + year + '.json'), read('data/race_habits/' + CAT + '/all.json')]);
+    var docs = await Promise.all([IS_F1 ? null : read('/data/practice_methods/' + CAT + '/' + year + '.json'), read('/data/race_habits/' + CAT + '/' + year + '.json'), read('/data/race_habits/' + CAT + '/all.json')]);
     data = docs[0] && Object.keys(docs[0].field).length ? docs[0] : null;
     race = docs[1];
     all = docs[2];

@@ -313,7 +313,7 @@
   }
 
   // ---------- Texts to paste ----------
-  function link() { return 'https://overrevving.it/' + CLASSES[cls].page + '?year=' + year + '&round=' + short + '&session=' + session; }
+  function link() { return 'https://overrevving.it/' + (I18N.lang === 'en' ? '' : I18N.lang + '/') + CLASSES[cls].page + '?year=' + year + '&round=' + short + '&session=' + session; }
   function postTitle(card) {
     return '[OC] ' + CLASSES[cls].label + ' ' + t(roundInfo().name) + ' ' + year + ': ' + t(card.title) + ' (' + t(card.after ? 'After ' + sessionName(session) : sessionName(session)) + ')';
   }
@@ -398,7 +398,7 @@
   }
   function loadRound(again) {
     var mine = again ? request : ++request, c = cls, y = year, s = short;
-    return Promise.all([getJson('data/rounds/' + y + '/' + c + '/' + s + '.json'), getJson('data/forecast/' + c + '/' + y + '/' + s + '.json'), c === 'motogp' ? getJson('data/tyres/motogp/' + y + '.json') : null]).then(function (d) {
+    return Promise.all([getJson('/data/rounds/' + y + '/' + c + '/' + s + '.json'), getJson('/data/forecast/' + c + '/' + y + '/' + s + '.json'), c === 'motogp' ? getJson('/data/tyres/motogp/' + y + '.json') : null]).then(function (d) {
       if (mine !== request || (again && !d[0])) return;   // another GP was chosen meanwhile
       var now = JSON.stringify([d[0], d[1], d[2] && d[2].rounds[s]]);
       if (again && now === seen) return;
@@ -413,7 +413,7 @@
   function loadClass() {
     var mine = ++request, c = cls;
     return siteSeasonYear(c).then(function (y) {
-      return Promise.all([getJson('data/calendars/' + y + '.json'), getJson('data/rounds/' + y + '/' + c + '/index.json')]).then(function (d) {
+      return Promise.all([getJson('/data/calendars/' + y + '.json'), getJson('/data/rounds/' + y + '/' + c + '/index.json')]).then(function (d) {
         if (mine !== request) return;
         year = String(y);
         var cal = d[0] || { series: {} }, names = cal.series[c === 'sbk' ? 'sbk' : 'motogp'] || [], ready = (d[1] && d[1].withResults) || [];
@@ -443,7 +443,7 @@
     $('all').textContent = canShare() ? 'Share all' : 'Download all';
     $('all').onclick = function () { Promise.all(cards.map(function (c) { return fileOf(c.canvas, c); })).then(send); };
     logo = new Image();
-    logo.src = 'logo.png';
+    logo.src = '/logo.png';
     Promise.all([logo.decode().catch(function () { logo = null; }), document.fonts.load('400 20px Inter', 'aé'), document.fonts.load('800 20px Inter', 'aě')])
       .catch(function () { /* the system font */ }).then(loadClass);
     setInterval(function () { if (!document.hidden && data && short) loadRound(true); }, 60000);

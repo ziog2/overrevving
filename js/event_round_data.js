@@ -18,7 +18,7 @@
   window.loadRoundIndex = function (cls, year) {
     var key = year + '/' + cls;
     if (!indexCache[key]) {
-      indexCache[key] = getJson('data/rounds/' + key + '/index.json').catch(function () { return null; });
+      indexCache[key] = getJson('/data/rounds/' + key + '/index.json').catch(function () { return null; });
     }
     return indexCache[key];
   };
@@ -56,7 +56,7 @@
       busy = true;
       var live = window.EVENT_LIVE;  // sessions of the official live API (event.html)
       Promise.all([
-        getJson('data/rounds/' + year + '/' + cls + '/' + short + '.json').then(function (f) { return JSON.stringify(f) !== loaded; }, function () { return false; }),
+        getJson('/data/rounds/' + year + '/' + cls + '/' + short + '.json').then(function (f) { return JSON.stringify(f) !== loaded; }, function () { return false; }),
         live ? getJson(live.url).then(function (list) {
           return list.filter(function (s) { return s.status === 'FINISHED'; }).map(function (s) { return s.id; }).sort().join() !== live.signature;
         }).catch(function () { return false; }) : false,
@@ -83,7 +83,7 @@
       // Every global exists (empty when the GP has no data yet), so the page
       // shows "no data" instead of failing.
       ((idx && idx.globals) || []).forEach(function (name) { window[name] = {}; });
-      return getJson('data/rounds/' + year + '/' + cls + '/' + short + '.json')
+      return getJson('/data/rounds/' + year + '/' + cls + '/' + short + '.json')
         .then(function (file) {
           Object.keys(file.globals || {}).forEach(function (name) { window[name] = file.globals[name]; });
           window.EVENT_ROUND_UPDATED = file.updated || '';

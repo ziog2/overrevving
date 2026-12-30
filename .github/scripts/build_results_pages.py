@@ -6,6 +6,7 @@ repository (no network). Pure HTML (~10-20 KB, no JavaScript needed to read them
   results/index.html                       archive: every season, links to results and standings
   results/<year>/index.html                season: winners of every MotoGP/Moto2/Moto3, WorldSBK and F1 round
   results/<year>/motogp/<gp>.html          Grand Prix weekend: MotoGP race + sprint, Moto2, Moto3
+                                           (before the MotoGP race: its preview, build_gp_previews.py)
   results/<year>/sbk/<round>.html          WorldSBK round: Race 1, Superpole Race, Race 2
   results/<year>/f1/<gp>.html              Formula 1 Grand Prix: race (+ sprint), pole, fastest lap
   img/og/<year>-<series>-<slug>.png        1200x630 link preview with the podium (needs Pillow)
@@ -21,9 +22,13 @@ import json
 import os
 import re
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from datetime import date
+from functools import lru_cache
+from types import SimpleNamespace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_gp_previews as previews  # noqa: E402
 import calendar_io  # noqa: E402
 
 BASE_DIR = calendar_io.BASE_DIR
@@ -166,8 +171,8 @@ def surname(name):
 
 # ------------------------------------------------------------- page layout --
 def alternates(url):
-    """The same page in the other languages of the site (js/i18n.js, build_sitemap.py)."""
-    links = [("x-default", url), ("en", url)] + [(l, f"{url}?lang={l}") for l in ("it", "de", "fr")]
+    """The same page in the other languages of the site (build_language_pages.js, build_sitemap.py)."""
+    links = [("x-default", url), ("en", url)] + [(l, url.replace(SITE, f"{SITE}/{l}", 1)) for l in ("it", "de", "fr")]
     return "\n".join(f'<link rel="alternate" hreflang="{l}" href="{u}">' for l, u in links)
 
 
@@ -313,12 +318,30 @@ def font(size, bold=False):
     return f
 
 
+pictures = []  # (path, arguments of draw_og), drawn together at the end
+
+
 def og_image(path, color, label, title, sub, podium, note=None):
-    """1200x630 PNG: series band, event name and the podium. Skipped if Pillow is missing."""
+    """Link preview of a page, drawn by save_pictures(). Skipped if Pillow is missing."""
     try:
-        from PIL import Image, ImageDraw
+        import PIL  # noqa: F401
     except ImportError:
         return None
+    pictures.append((path, (color, label, title, sub, podium, note)))
+    return path
+
+
+def save_pictures():
+    """On all the processors: drawing them is most of the time of this script."""
+    with ProcessPoolExecutor() as pool:
+        for (path, _), png in zip(pictures, pool.map(draw_og, [args for _, args in pictures], chunksize=8)):
+            write(path, png)
+
+
+def draw_og(args):
+    """1200x630 PNG: series band, event name and the podium."""
+    from PIL import Image, ImageDraw
+    color, label, title, sub, podium, note = args
     W, H = 1200, 630
     im = Image.new("RGB", (W, H), (24, 24, 28))
     d = ImageDraw.Draw(im)
@@ -354,11 +377,11 @@ def og_image(path, color, label, title, sub, podium, note=None):
     d.text((70, H - 56), "overrevving.it", font=font(26, True), fill=(120, 120, 128))
     buf = io.BytesIO()
     im.quantize(colors=96, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(buf, "PNG", optimize=True)
-    write(path, buf.getvalue())
-    return path
+    return buf.getvalue()
 
 
 # ------------------------------------------------------- MotoGP weekends ----
+@lru_cache(maxsize=None)  # the previews read the past races again
 def moto_class_data(year, cls, short):
     rf = load(f"data/rounds/{year}/{cls}/{short}.json")
     if not rf:
@@ -710,14 +733,20 @@ def f1_page(ev, prev_ev, next_ev):
 
 
 # ---------------------------------------------------------------- hubs ------
-def season_hub(year, moto, sbk, f1):
+def season_hub(year, moto, sbk, f1, coming=()):
     path = f"results/{year}/index.html"
     body = [f'<p class="res-intro">Every {year} race result on Overrevving: winners of each MotoGP, Moto2 and Moto3 Grand Prix, '
             f'every WorldSBK round and every Formula 1 Grand Prix, with links to the full classification and the lap-by-lap analysis.</p>']
+    results = bool(moto or sbk or f1)
+    if not results:
+        body = [f'<p class="res-intro">MotoGP, Moto2 and Moto3 Grands Prix of {year}: dates, session times, race pace, tyres and forecasts. '
+                'The results are added after every race.</p>']
+    body.append(previews.upcoming_table(SimpleNamespace(esc=esc, date_range=date_range), year, coming))
     std = "".join(f'<a class="page-link" href="{standings_href(year, k)}">{l} {year} standings</a>'
                   for k, l in (("motogp", "MotoGP"), ("moto2", "Moto2"), ("moto3", "Moto3"), ("sbk", "WorldSBK"), ("f1", "Formula 1"))
                   if year <= calendar_io.series_season(k, SEASON))
-    body.append(f'<div class="res-links">{std}</div>')
+    if std:
+        body.append(f'<div class="res-links">{std}</div>')
 
     def w(row):
         return row[1].split(" #")[0] if row and row[0] == 1 else ""
@@ -745,10 +774,16 @@ def season_hub(year, moto, sbk, f1):
                     f'<th class="name">Pole</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
     years_nav = years_links(year)
     body.append(years_nav)
+    if not results:
+        write(path, page(path, f"MotoGP {year}: Grand Prix dates, times and forecasts · Overrevving",
+                         f"Every MotoGP, Moto2 and Moto3 Grand Prix of {year}: dates, session times, race pace, tyres and race forecasts.",
+                         f"{year} season", f"{len(coming)} Grands Prix", "\n".join(b for b in body if b),
+                         [("Overrevving", "/"), ("Results", "/results/"), (str(year), None)], "motogp"))
+        return
     write(path, page(path, f"{year} race results: MotoGP, Moto2, Moto3, WorldSBK and F1 winners · Overrevving",
                      f"All {year} race winners and results: MotoGP, Moto2 and Moto3 Grands Prix, WorldSBK rounds and Formula 1 Grands Prix, with full classifications.",
                      f"{year} season results", f"{len(moto)} Grands Prix · {len(sbk)} WorldSBK rounds · {len(f1)} F1 races",
-                     "\n".join(body), [("Overrevving", "/"), ("Results", "/results/"), (str(year), None)], "motogp"))
+                     "\n".join(b for b in body if b), [("Overrevving", "/"), ("Results", "/results/"), (str(year), None)], "motogp"))
 
 
 ALL_YEARS = []
@@ -764,17 +799,19 @@ def archive(summary):
     body = ['<p class="res-intro">Race results archive of Overrevving: every MotoGP, Moto2, Moto3, WorldSBK and Formula 1 race since '
             f'{min(ALL_YEARS)}, with winners, full classifications, pole positions, fastest laps and links to the lap-by-lap analysis.</p>']
     for y in ALL_YEARS:
-        m, s, f = summary[y]
+        m, s, f, coming = summary[y]
+        soon = " · ".join(f'<a href="/{e["path"]}">{esc(e["name"])}</a>' for e in coming)
         std = " · ".join(f'<a href="{standings_href(y, k)}">{l}</a>' for k, l in (("motogp", "MotoGP"), ("moto2", "Moto2"), ("moto3", "Moto3"), ("sbk", "WorldSBK"), ("f1", "F1"))
                          if y <= calendar_io.series_season(k, SEASON))
         gps = " · ".join(f'<a href="/{p["path"]}">{esc(e["name"])}</a>' for e, p in m)
         sbks = " · ".join(f'<a href="/{p["path"]}">{esc(e["name"])}</a>' for e, p in s)
         f1s = " · ".join(f'<a href="/{p["path"]}">{esc(e["r"].get("name") or e["name"])}</a>' for e, p in f)
         body.append(f'<section class="res-card"><h2><a href="/results/{y}/">{y} season</a></h2><div class="res-list">'
+                    + (f"<p><b>Next Grands Prix:</b> {soon}</p>" if soon else "")
                     + (f"<p><b>MotoGP · Moto2 · Moto3:</b> {gps}</p>" if gps else "")
                     + (f"<p><b>WorldSBK:</b> {sbks}</p>" if sbks else "")
                     + (f"<p><b>Formula 1:</b> {f1s}</p>" if f1s else "")
-                    + f"<p><b>Standings {y}:</b> {std}</p></div></section>")
+                    + (f"<p><b>Standings {y}:</b> {std}</p>" if std else "") + "</div></section>")
     write(path, page(path, "Race results archive: MotoGP, WorldSBK and F1 by season · Overrevving",
                      "Every MotoGP, Moto2, Moto3, WorldSBK and Formula 1 race result by season: winners, classifications, pole positions and fastest laps.",
                      "Results archive", f"Seasons {min(ALL_YEARS)}–{max(ALL_YEARS)}", "\n".join(body),
@@ -791,19 +828,29 @@ def seasons():
 
 
 def main():
-    ALL_YEARS.extend(seasons())
+    here, past_years = SimpleNamespace(**globals()), seasons()
+    upcoming = previews.upcoming(here)
+    ALL_YEARS.extend(sorted({*past_years, *upcoming}, reverse=True))
     summary = {}
     for year in ALL_YEARS:
         cal = calendar_io.load_calendar(year)
-        out = {}
-        for key, events, fn in (("moto", moto_weekends(year, cal), moto_page), ("sbk", sbk_events(year, cal), sbk_page),
+        out, coming = {}, upcoming.get(year, [])
+        open_slugs = {e["slug"] for e in coming}
+        weekends = [e for e in moto_weekends(year, cal) if e["slug"] not in open_slugs]
+        for key, events, fn in (("moto", weekends + coming, moto_page), ("sbk", sbk_events(year, cal), sbk_page),
                                 ("f1", f1_events(year), f1_page)):
-            out[key] = [(e, fn(e, events[i - 1] if i else None, events[i + 1] if i + 1 < len(events) else None))
-                        for i, e in enumerate(events)]
-        summary[year] = (out["moto"], out["sbk"], out["f1"])
+            out[key] = []
+            for i, e in enumerate(events):
+                around = (events[i - 1] if i else None, events[i + 1] if i + 1 < len(events) else None)
+                if e.get("preview"):
+                    previews.preview_page(here, e, *around, past_years)
+                else:
+                    out[key].append((e, fn(e, *around)))
+        summary[year] = (out["moto"], out["sbk"], out["f1"], coming)
         season_hub(year, *summary[year])
     if ALL_YEARS:
         archive(summary)
+    save_pictures()
     # remove pages / images of events that no longer exist
     removed = 0
     for pattern in ("results/**/*.html", "img/og/*.png"):

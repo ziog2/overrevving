@@ -12,7 +12,7 @@
   // Before the page is drawn; false when the GP has no forecast yet
   window.loadEventForecast = function (cls, year, short) {
     series = cls;
-    url = 'data/forecast/' + cls + '/' + year + '/' + short + '.json';
+    url = '/data/forecast/' + cls + '/' + year + '/' + short + '.json';
     return read().then(function (d) {
       if (!d || !data || d.gp !== data.gp || d.season !== data.season) { chosen = {}; all = {}; }
       data = d;

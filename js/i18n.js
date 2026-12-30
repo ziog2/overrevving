@@ -4,7 +4,11 @@
 // texts, tooltips, page title and the words drawn on the charts. The pages stay written in English
 // only, so a new text shows up in English until it is added to the three dictionaries.
 //
-// Language: ?lang= in the address, else the one chosen in the menu, else the one of the browser.
+// Address: English at the root (/motogp.html), the others in their folder (/it/motogp.html), made by
+// .github/scripts/build_language_pages.js. The folder decides the language. At an English address
+// the reader goes to the folder of the language chosen in the menu, else of the browser's one.
+// Old links with ?lang=it go to /it/ too. A page with data-no-folder on this script (404.html)
+// has no copy in the folders: it is translated where it is.
 //
 // Dictionary: { 'English': 'Translation' }. In the English text
 //   #     a number (12, 1.754, 1:44.962)
@@ -18,12 +22,20 @@
   var NAMES = { en: 'English', it: 'Italiano', de: 'Deutsch', fr: 'Français' };
   var KEY = 'overrevving_lang';
 
-  function pick() {
-    var q = new URLSearchParams(location.search).get('lang'), saved = null;
-    if (NAMES[q]) {
-      try { localStorage.setItem(KEY, q); } catch (e) { /* storage blocked */ }   // the next pages too
-      return q;
-    }
+  var FOLDER = /^\/(it|de|fr)(?=\/|$)/;
+
+  function save(l) {
+    try { localStorage.setItem(KEY, l); return localStorage.getItem(KEY) === l; } catch (e) { return false; }
+  }
+  // This page in another language; ?lang=en stays only when the choice cannot be saved
+  function address(l, saved) {
+    var q = new URLSearchParams(location.search);
+    if (saved || l !== 'en') q.delete('lang'); else q.set('lang', l);
+    var s = q.toString();
+    return (l === 'en' ? '' : '/' + l) + location.pathname.replace(FOLDER, '') + (s ? '?' + s : '') + location.hash;
+  }
+  function own() {
+    var saved = null;
     try { saved = localStorage.getItem(KEY); } catch (e) { /* storage blocked */ }
     if (NAMES[saved]) return saved;
     var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
@@ -34,19 +46,24 @@
     return 'en';
   }
 
-  var LANG = pick();
+  var folder = (FOLDER.exec(location.pathname) || [])[1];
+  var asked = new URLSearchParams(location.search).get('lang');
+  if (!NAMES[asked]) asked = null;
+  var LANG = asked || folder || own();
+  var stored = asked && save(asked);   // the next pages too
   var I18N = window.I18N = { lang: LANG, t: function (s) { return s; } };
   document.documentElement.lang = LANG;
 
-  function choose(l) {
-    try { localStorage.setItem(KEY, l); } catch (e) { /* storage blocked: the address carries it */ }
-    var q = new URLSearchParams(location.search), stored = null;
-    try { stored = localStorage.getItem(KEY); } catch (e) { /* same */ }
-    if (stored === l) q.delete('lang'); else q.set('lang', l);
-    var s = q.toString();
-    if ((s ? '?' + s : '') === location.search) location.reload();
-    else location.replace(location.pathname + (s ? '?' + s : '') + location.hash);
+  var here = document.currentScript && document.currentScript.hasAttribute('data-no-folder');
+  if (LANG !== (folder || 'en') && !here) {
+    // Where the visitor came from, for js/stats.js: after the change of address it would be this site
+    try { sessionStorage.setItem('ovr_ref', document.referrer); } catch (e) { /* storage blocked */ }
+    window.stop();   // this page is not needed: no scripts, no counters
+    location.replace(address(LANG, stored));
+    return;
   }
+
+  function choose(l) { location.href = address(l, save(l)); }
 
   // ---------- Language menu, in the empty right side of the header ----------
   function addMenu() {
@@ -67,20 +84,18 @@
     if (document.querySelector('.menu-btn')) document.body.classList.add('has-menu');
     box.appendChild(s);
   }
-  // Static pages (results/): the address of the language shown, as js/seo.js does on the others
-  function canonical() {
-    var c = document.querySelector('link[rel="canonical"]');
-    if (c && !window.SEO && LANG !== 'en' && /[?&]lang=/.test(location.search)) c.href += '?lang=' + LANG;
-  }
-  function start() { addMenu(); canonical(); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addMenu);
+  else addMenu();
 
   if (LANG === 'en') return;
 
   // ---------- Dictionary ----------
   var exact = Object.create(null), lower = Object.create(null), patterns = [], cache = new Map();
   var NUM = /\d+(?:[.,:]\d+)*/g, LETTER = /[A-Za-z]/, SYMBOL = /^[^A-Za-z0-9À-ž<'"’‘“”(+\-−–±]/;
+
+  var ready = new Set(['Overrevving']);   // the translations, numbers as #
+  function plain(s) { return s.replace(NUM, '#'); }
+  function already(s) { return ready.has(plain(s)) || s.indexOf(' · ') > 0 && s.split(' · ').every(function (p) { return ready.has(plain(p)); }); }
 
   function add(dict) {
     Object.keys(dict).forEach(function (k) {
@@ -93,6 +108,12 @@
         return p.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
       }).join('');
       patterns.push({ has: longest, dots: k.indexOf(' · ') >= 0, free: k.slice(0, 2) === '{}', size: k.replace(/\{\}|#/g, '').length, re: new RegExp('^' + re + '$'), to: dict[k] });
+    });
+    // Pages in /it/, /de/, /fr/ arrive already translated: a translation is not to be translated again
+    var keys = new Set(Object.keys(dict).map(plain));
+    Object.keys(dict).forEach(function (k) {
+      var v = dict[k], p = plain(v);
+      if (!/\{\d*\}/.test(v) && !keys.has(p)) ready.add(p);
     });
     // The most specific first
     patterns.sort(function (a, b) { return b.size - a.size; });
@@ -144,6 +165,7 @@
   function find(s) {
     var out = exact[s];
     if (out !== undefined) return out;
+    if (already(s)) return s;
     // Several sentences one by one, before a pattern that starts in the first and ends in the last
     if (/[.!?] [A-Z0-9*±<]/.test(s) && (out = exact[s.replace(NUM, '#')]) === undefined && (out = sentences(s)) !== null) return out;
     out = look(s);
@@ -206,6 +228,7 @@
     return out;
   }
   I18N.t = t;
+  I18N.find = find;   // build_language_pages.js
   I18N.add = add;
 
   // ---------- Page ----------

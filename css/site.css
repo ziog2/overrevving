@@ -650,6 +650,8 @@ body .round-nav-bar { justify-content: center; }
 .res-table.pos tbody tr:nth-child(-n+3) td.num:first-child { color: var(--gold); font-weight: 700; }
 .res-note { font-size: var(--fs-md); color: var(--text-sub); padding: 0 2px; }
 .res-note b { color: var(--text-main); }
+.res-card .res-note { padding: 6px 14px 10px; }
+@media (max-width: 600px) { #gp-times th, #gp-times td { padding-left: 5px; padding-right: 5px; } #gp-times .name { padding-left: 10px; } }
 .res-list { padding: 10px 14px; font-size: var(--fs-md); line-height: 1.8; color: var(--text-sub); }
 .res-list a { color: var(--text-main); }
 .res-links { display: flex; flex-wrap: wrap; gap: 8px; }

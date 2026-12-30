@@ -16,7 +16,7 @@
   };
 
   F1.loadSeason = function (year) {
-    return F1.getJson('data/f1/' + year + '_season.json').then(function (s) {
+    return F1.getJson('/data/f1/' + year + '_season.json').then(function (s) {
       s.driverById = {}; s.teamById = {};
       (s.teams || []).forEach(function (t) { s.teamById[t.id] = t; });
       (s.drivers || []).forEach(function (d) { s.driverById[d.id] = d; });
@@ -25,7 +25,7 @@
   };
 
   F1.loadRound = function (year, round) {
-    return F1.getJson('data/rounds/' + year + '/f1/' + String(round).padStart(2, '0') + '.json');
+    return F1.getJson('/data/rounds/' + year + '/f1/' + String(round).padStart(2, '0') + '.json');
   };
 
   // Two official colours are too close to another team's (Audi to Ferrari, Cadillac to Haas): a clearer shade
@@ -195,8 +195,8 @@
   }
   function loadLibrary() {
     if (!library) {
-      logo.src = 'logo.png';
-      library = Promise.all([script('js/chart.min.js').then(function () { return script('js/chart_legend.js'); }), logo.decode().catch(function () {})]).then(F1.chartDefaults);
+      logo.src = '/logo.png';
+      library = Promise.all([script('/js/chart.min.js').then(function () { return script('/js/chart_legend.js'); }), logo.decode().catch(function () {})]).then(F1.chartDefaults);
       library.catch(function () { library = null; });
     }
     return library;
