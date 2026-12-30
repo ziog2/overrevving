@@ -7,7 +7,7 @@ repository (no network). Pure HTML (~10-20 KB, no JavaScript needed to read them
   results/<year>/index.html                season: winners of every MotoGP/Moto2/Moto3, WorldSBK and F1 round
   results/<year>/motogp/<gp>.html          Grand Prix weekend: MotoGP race + sprint, Moto2, Moto3
                                            (before the MotoGP race: its preview, build_gp_previews.py)
-  results/<year>/sbk/<round>.html          WorldSBK round: Race 1, Superpole Race, Race 2
+  results/<year>/sbk/<round>.html          WorldSBK round: Race 1, Superpole Race, Race 2 (before Race 2: its preview)
   results/<year>/f1/<gp>.html              Formula 1 Grand Prix: race (+ sprint), pole, fastest lap
   img/og/<year>-<series>-<slug>.png        1200x630 link preview with the podium (needs Pillow)
 
@@ -733,15 +733,17 @@ def f1_page(ev, prev_ev, next_ev):
 
 
 # ---------------------------------------------------------------- hubs ------
-def season_hub(year, moto, sbk, f1, coming=()):
+def season_hub(year, moto, sbk, f1, coming=(), coming_sbk=()):
     path = f"results/{year}/index.html"
     body = [f'<p class="res-intro">Every {year} race result on Overrevving: winners of each MotoGP, Moto2 and Moto3 Grand Prix, '
             f'every WorldSBK round and every Formula 1 Grand Prix, with links to the full classification and the lap-by-lap analysis.</p>']
     results = bool(moto or sbk or f1)
     if not results:
-        body = [f'<p class="res-intro">MotoGP, Moto2 and Moto3 Grands Prix of {year}: dates, session times, race pace, tyres and forecasts. '
+        body = [f'<p class="res-intro">MotoGP, Moto2 and Moto3 Grands Prix and WorldSBK rounds of {year}: dates, session times, race pace and forecasts. '
                 'The results are added after every race.</p>']
-    body.append(previews.upcoming_table(SimpleNamespace(esc=esc, date_range=date_range), year, coming))
+    tools = SimpleNamespace(esc=esc, date_range=date_range)
+    body.append(previews.upcoming_table(tools, f"Next Grands Prix of {year}", "Grand Prix", coming))
+    body.append(previews.upcoming_table(tools, f"Next WorldSBK rounds of {year}", "Round", coming_sbk))
     std = "".join(f'<a class="page-link" href="{standings_href(year, k)}">{l} {year} standings</a>'
                   for k, l in (("motogp", "MotoGP"), ("moto2", "Moto2"), ("moto3", "Moto3"), ("sbk", "WorldSBK"), ("f1", "Formula 1"))
                   if year <= calendar_io.series_season(k, SEASON))
@@ -775,9 +777,9 @@ def season_hub(year, moto, sbk, f1, coming=()):
     years_nav = years_links(year)
     body.append(years_nav)
     if not results:
-        write(path, page(path, f"MotoGP {year}: Grand Prix dates, times and forecasts · Overrevving",
-                         f"Every MotoGP, Moto2 and Moto3 Grand Prix of {year}: dates, session times, race pace, tyres and race forecasts.",
-                         f"{year} season", f"{len(coming)} Grands Prix", "\n".join(b for b in body if b),
+        write(path, page(path, f"MotoGP and WorldSBK {year}: dates, times and forecasts · Overrevving",
+                         f"Every MotoGP, Moto2 and Moto3 Grand Prix and WorldSBK round of {year}: dates, session times, race pace and race forecasts.",
+                         f"{year} season", f"{len(coming)} Grands Prix · {len(coming_sbk)} WorldSBK rounds", "\n".join(b for b in body if b),
                          [("Overrevving", "/"), ("Results", "/results/"), (str(year), None)], "motogp"))
         return
     write(path, page(path, f"{year} race results: MotoGP, Moto2, Moto3, WorldSBK and F1 winners · Overrevving",
@@ -799,7 +801,8 @@ def archive(summary):
     body = ['<p class="res-intro">Race results archive of Overrevving: every MotoGP, Moto2, Moto3, WorldSBK and Formula 1 race since '
             f'{min(ALL_YEARS)}, with winners, full classifications, pole positions, fastest laps and links to the lap-by-lap analysis.</p>']
     for y in ALL_YEARS:
-        m, s, f, coming = summary[y]
+        m, s, f, coming, coming_sbk = summary[y]
+        soon_sbk = " · ".join(f'<a href="/{e["path"]}">{esc(e["name"])}</a>' for e in coming_sbk)
         soon = " · ".join(f'<a href="/{e["path"]}">{esc(e["name"])}</a>' for e in coming)
         std = " · ".join(f'<a href="{standings_href(y, k)}">{l}</a>' for k, l in (("motogp", "MotoGP"), ("moto2", "Moto2"), ("moto3", "Moto3"), ("sbk", "WorldSBK"), ("f1", "F1"))
                          if y <= calendar_io.series_season(k, SEASON))
@@ -808,6 +811,7 @@ def archive(summary):
         f1s = " · ".join(f'<a href="/{p["path"]}">{esc(e["r"].get("name") or e["name"])}</a>' for e, p in f)
         body.append(f'<section class="res-card"><h2><a href="/results/{y}/">{y} season</a></h2><div class="res-list">'
                     + (f"<p><b>Next Grands Prix:</b> {soon}</p>" if soon else "")
+                    + (f"<p><b>Next WorldSBK rounds:</b> {soon_sbk}</p>" if soon_sbk else "")
                     + (f"<p><b>MotoGP · Moto2 · Moto3:</b> {gps}</p>" if gps else "")
                     + (f"<p><b>WorldSBK:</b> {sbks}</p>" if sbks else "")
                     + (f"<p><b>Formula 1:</b> {f1s}</p>" if f1s else "")
@@ -829,24 +833,28 @@ def seasons():
 
 def main():
     here, past_years = SimpleNamespace(**globals()), seasons()
-    upcoming = previews.upcoming(here)
-    ALL_YEARS.extend(sorted({*past_years, *upcoming}, reverse=True))
+    upcoming, sbk_archive = previews.upcoming(here), previews.sbk_past(here, past_years)
+    upcoming_sbk = previews.upcoming_sbk(here, sbk_archive)
+    ALL_YEARS.extend(sorted({*past_years, *upcoming, *upcoming_sbk}, reverse=True))
     summary = {}
     for year in ALL_YEARS:
         cal = calendar_io.load_calendar(year)
-        out, coming = {}, upcoming.get(year, [])
-        open_slugs = {e["slug"] for e in coming}
-        weekends = [e for e in moto_weekends(year, cal) if e["slug"] not in open_slugs]
-        for key, events, fn in (("moto", weekends + coming, moto_page), ("sbk", sbk_events(year, cal), sbk_page),
+        out, coming, coming_sbk = {}, upcoming.get(year, []), upcoming_sbk.get(year, [])
+        open_paths = {e["path"] for e in coming + coming_sbk}
+        weekends = [e for e in moto_weekends(year, cal) if f"results/{year}/motogp/{e['slug']}.html" not in open_paths]
+        rounds = [e for e in sbk_events(year, cal) if f"results/{year}/sbk/{e['slug']}.html" not in open_paths]
+        for key, events, fn in (("moto", weekends + coming, moto_page), ("sbk", rounds + coming_sbk, sbk_page),
                                 ("f1", f1_events(year), f1_page)):
             out[key] = []
             for i, e in enumerate(events):
                 around = (events[i - 1] if i else None, events[i + 1] if i + 1 < len(events) else None)
-                if e.get("preview"):
+                if e.get("preview") and key == "sbk":
+                    previews.sbk_page(here, e, *around, sbk_archive)
+                elif e.get("preview"):
                     previews.preview_page(here, e, *around, past_years)
                 else:
                     out[key].append((e, fn(e, *around)))
-        summary[year] = (out["moto"], out["sbk"], out["f1"], coming)
+        summary[year] = (out["moto"], out["sbk"], out["f1"], coming, coming_sbk)
         season_hub(year, *summary[year])
     if ALL_YEARS:
         archive(summary)

@@ -24,7 +24,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calendar_io  # noqa: E402
-from build_gp_previews import preview_path  # noqa: E402
+from build_gp_previews import preview_path, sbk_preview_path  # noqa: E402
 
 BASE_DIR = calendar_io.BASE_DIR
 SEASON_YEAR = int(calendar_io.load_season()["year"])
@@ -193,7 +193,10 @@ def sbk_events(year, feed):
         out.append({"series": "sbk", "kind": "race", "name": a.get("description") or a.get("brief_description"),
                     "short": code, "circuit": a.get("name"), "country": a.get("country_iso"),
                     "start": (sessions[0]["start"] if sessions and sessions[0]["start"] else f"{(a.get('start_date') or '')[:10]}T00:00:00Z"),
-                    "end": end, "sessions": sessions, "url": f"event_sbk.html?year={year}&round={code}"})
+                    "end": end, "sessions": sessions, "url": f"event_sbk.html?year={year}&round={code}",
+                    # Same name as the calendar (update_series.py), so as the results page
+                    "place": a.get("brief_description") or a.get("description"),
+                    "preview": sbk_preview_path(year, a.get("brief_description") or a.get("description"))})
     return out
 
 

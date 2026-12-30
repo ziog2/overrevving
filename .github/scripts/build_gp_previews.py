@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-Static preview of every MotoGP, Moto2 and Moto3 Grand Prix still to be raced, for search engines.
+Static preview of every MotoGP, Moto2 and Moto3 Grand Prix and of every WorldSBK round still to be
+raced, for search engines.
 
 Called by build_results_pages.py. A preview is written at the address of the results page of the
 same Grand Prix, results/<year>/motogp/<gp>.html: it is online months before the weekend and, once
 the MotoGP race is run (or cancelled), the results page takes its place at the same address.
+WorldSBK is the same: results/<year>/sbk/<round>.html, until Race 2.
 
 On the page: session times (track and central Europe), race forecast of the three classes after each
 session (data/forecast), last races at the same circuit, race pace and tyres of the last one.
@@ -34,17 +36,22 @@ ZONES = {
     "TH": "Asia/Bangkok", "QA": "Asia/Qatar", "BR": "America/Sao_Paulo", "AR": "America/Argentina/Buenos_Aires",
     "US": "America/Chicago", "PT": "Europe/Lisbon", "GB": "Europe/London", "JP": "Asia/Tokyo", "MY": "Asia/Kuala_Lumpur",
     "ID": "Asia/Makassar", "AU": "Australia/Melbourne", "IN": "Asia/Kolkata", "KZ": "Asia/Almaty", "FI": "Europe/Helsinki",
-    **{c: "Europe/Rome" for c in ("ES", "FR", "IT", "SM", "NL", "DE", "CZ", "AT", "HU")},
+    "CN": "Asia/Shanghai", **{c: "Europe/Rome" for c in ("ES", "FR", "IT", "SM", "NL", "DE", "CZ", "AT", "HU")},
 }
+# Country codes of WorldSBK
+COUNTRIES = {"AUS": "AU", "POR": "PT", "PRT": "PT", "ESP": "ES", "NED": "NL", "NLD": "NL", "CZE": "CZ", "ITA": "IT", "SMR": "SM", "GBR": "GB",
+             "FRA": "FR", "CHN": "CN", "HUN": "HU", "GER": "DE", "DEU": "DE", "AUT": "AT", "ARG": "AR", "QAT": "QA", "INA": "ID", "IDN": "ID", "USA": "US"}
 CIRCUIT_ZONES = {"adelaide": "Australia/Adelaide"}
 # Words that do not tell one circuit from another
-COMMON = set("""circuit circuito autodromo autodrom automotodrom international internacional internazionale grand prix
+COMMON = set("""circuit circuito autodromo autodrom automotodrom international internacional internazionale gran grand prix
 park resort world street ring raceway speedway the of de del della di do da la le mans-bugatti tt gp marco simoncelli
 angel nieto ricardo ayrton senna petronas creditas mobility pertamina red bull""".split())
 SESSIONS = {"FP1": "Free Practice 1", "FP2": "Free Practice 2", "FP3": "Free Practice 3", "PR": "Practice",
-            "SPQ": "Sprint Qualifying", "Q1": "Qualifying 1", "Q2": "Qualifying 2", "SPR": "Sprint", "WUP": "Warm Up", "RAC": "Race"}
+            "SPQ": "Sprint Qualifying", "Q1": "Qualifying 1", "Q2": "Qualifying 2", "SPR": "Sprint", "WUP": "Warm Up", "RAC": "Race",
+            "SP": "Superpole", "RC1": "Race 1", "SPRC": "Superpole Race", "RC2": "Race 2"}
+SBK_RACES = [("race1", "Race 1", "RC1"), ("spr", "Superpole Race", "SPRC"), ("race2", "Race 2", "RC2")]
 AFTER = {"fp1": "Free Practice 1", "fp2": "Free Practice 2", "fp3": "Free Practice 3", "pr": "Practice", "spq": "Sprint Qualifying",
-         "q": "Qualifying", "sprint": "Sprint", "wup": "Warm Up"}
+         "q": "Qualifying", "sprint": "Sprint", "wup": "Warm Up", "sp": "Superpole", "race1": "Race 1", "spr": "Superpole Race"}
 TYRES = {"S": "soft", "M": "medium", "H": "hard"}
 ROWS = 10
 
@@ -59,6 +66,13 @@ def preview_path(year, short):
     return f"results/{year}/motogp/{re.sub(r'[^a-z0-9]+', '-', name.lower())}.html" if name else None
 
 
+def sbk_preview_path(year, place):
+    """The same for a WorldSBK round; place = short name given by the official API ("Phillip Island")."""
+    s = unicodedata.normalize("NFKD", place or "").encode("ascii", "ignore").decode().lower()
+    slug = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return f"results/{year}/sbk/{slug}.html" if slug else None
+
+
 # ------------------------------------------------------------------ helpers --
 def words(circuit):
     s = unicodedata.normalize("NFKD", circuit or "").encode("ascii", "ignore").decode().lower()
@@ -70,7 +84,7 @@ def zone(ev):
         if key in (ev.get("circuit") or "").lower():
             return ZoneInfo(name)
     try:
-        return ZoneInfo(ZONES[ev.get("country")])
+        return ZoneInfo(ZONES[COUNTRIES.get(ev.get("country"), ev.get("country"))])
     except (KeyError, ZoneInfoNotFoundError):
         return None
 
@@ -167,24 +181,25 @@ def wet(d):
 
 
 # ----------------------------------------------------------------- sections --
-def timetable(R, ev):
+def timetable(R, ev, title, classes):
     rows = []
-    for cls, label in CLASSES:
+    for cls, label in classes:
         for s in (ev["series"].get(cls) or {}).get("sessions") or []:
             if s.get("start"):
                 rows.append((s["start"], label, SESSIONS.get(s.get("code"), s.get("name") or s.get("code") or ""), s.get("code")))
-    title = f"{ev['name']} GP {ev['year']} session times"
+    title = f"{title} session times"
+    many = len(classes) > 1
     if not rows:
         return (f'<section class="res-card"><h2>{R.esc(title)}</h2><div class="res-list"><p>The session times are not published yet. '
                 f"They appear here as soon as they are official.</p></div></section>")
     rows.sort()
     track = ev["tz"] and any(clock(r[0], ev["tz"]) != clock(r[0], EUROPE) for r in rows)
     body = "".join(
-        f'<tr{" class=" + chr(34) + "race" + chr(34) if code in ("RAC", "SPR") else ""}><td class="name">{label}</td><td>{R.esc(what)}</td>'
+        "<tr>" + (f'<td class="name">{label}</td><td>{R.esc(what)}</td>' if many else f'<td class="name">{R.esc(what)}</td>')
         + f'<td class="time"><time datetime="{iso}">{clock(iso, EUROPE)}</time></td>'
-        + (f'<td class="time">{clock(iso, ev["tz"])}</td>' if track else "") + "</tr>" for iso, label, what, code in rows)
+        + (f'<td class="time">{clock(iso, ev["tz"])}</td>' if track else "") + "</tr>" for iso, label, what, _ in rows)
     return (f'<section class="res-card"><h2>{R.esc(title)}</h2><div class="res-scroll"><table class="res-table" id="gp-times"><thead><tr>'
-            f'<th class="name">Class</th><th>Session</th><th class="time">Central Europe</th>' + ('<th class="time">Track time</th>' if track else "")
+            + ('<th class="name">Class</th><th>Session</th>' if many else '<th class="name">Session</th>') + '<th class="time">Central Europe</th>' + ('<th class="time">Track time</th>' if track else "")
             + f'</tr></thead><tbody>{body}</tbody></table></div></section>'
             + '<p class="res-note">Central Europe is the time of Italy, Germany, France and Spain.</p>' + LOCAL_TIME)
 
@@ -204,7 +219,7 @@ LOCAL_TIME = """<script>
     var c = document.createElement(tag);
     c.className = 'time';
     c.textContent = value;
-    row.insertBefore(c, row.cells[2]);
+    row.insertBefore(c, row.querySelector('.time'));
   }
   add(table.tHead.rows[0], 'th', 'Your time');
   times.forEach(function (t) { add(t.closest('tr'), 'td', text(t)); });
@@ -379,7 +394,7 @@ def preview_page(R, ev, prev_ev, next_ev, years):
                     ("Last winner here", rider(last_race[0]) if last else "", str(last["year"]) if last else ""),
                     ("Fastest race lap", R.lap_str(fl.get("sec")) if fl else "", f"{fl.get('rider')}, {last['year']}" if fl else ""),
                     ("Top speed", f"{speed.get('kmh')} km/h" if speed else "", f"{speed.get('rider')}, {last['year']}" if speed else "")]),
-            *weekend_results(R, ev), *(forecast_section(R, ev, found) if found else []), timetable(R, ev),
+            *weekend_results(R, ev), *(forecast_section(R, ev, found) if found else []), timetable(R, ev, gp_title, CLASSES),
             *([] if found else forecast_section(R, ev, found)), *pace_section(R, past), *tyre_section(R, ev, past), *history(R, ev, past)]
     links = []
     if ev["round"]:
@@ -403,9 +418,154 @@ def preview_page(R, ev, prev_ev, next_ev, years):
                                "motogp", img, ld))
 
 
-def upcoming_table(R, year, events):
+# ---------------------------------------------------------------- WorldSBK --
+def sbk_past(R, years):
+    """Every WorldSBK round of the archive, latest first."""
+    return [e for year in years for e in reversed(R.sbk_events(year, calendar_io.load_calendar(year)))]
+
+
+def upcoming_sbk(R, archive):
+    """{year: [preview event]} in date order. archive = sbk_past()."""
+    known = {}
+    for e in reversed(archive):
+        known[e["code"]] = e["name"]
+    out = {}
+    for e in (R.load("data/schedule.json") or {}).get("events", []):
+        if e.get("kind") != "race" or e.get("series") != "sbk" or not e.get("start") or not e.get("end"):
+            continue
+        year, short = int(e["start"][:4]), e["short"]
+        name = e.get("place") or known.get(short)
+        path = sbk_preview_path(year, name)
+        if not path:
+            continue
+        done = next((x for x in archive if (x["year"], x["code"]) == (year, short)), None)
+        races = {k: R.sbk_rows(done["static"].get(k)) if done else [] for k, _, _ in SBK_RACES}
+        cancelled = any(s.get("code") == "RC2" and "CANCEL" in (s.get("status") or "").upper() for s in e.get("sessions") or [])
+        if races["race2"] or cancelled:
+            continue
+        tz = zone(e)
+        out.setdefault(year, []).append({
+            "year": year, "short": short, "name": name, "slug": path.rsplit("/", 1)[1][:-5], "path": path, "series": {"sbk": e}, "done": done,
+            "races": races, "circuit": e.get("circuit") or "", "country": e.get("country") or "", "official": e.get("name") or "", "tz": tz,
+            "start": local_day(e["start"], tz) if e.get("sessions") else e["start"][:10], "end": e["end"][:10], "preview": True})
+    for events in out.values():
+        events.sort(key=lambda e: e["end"])
+    return out
+
+
+def sbk_wet(race):
+    return "wet" in ((race.get("kpi") or {}).get("weather") or "").lower()
+
+
+def sbk_page(R, ev, prev_ev, next_ev, archive):
+    year = ev["year"]
+    title = f"WorldSBK {ev['name']} {year}"
+    mine = words(ev["circuit"])
+    past = [e for e in archive if e is not ev["done"] and mine & words(e["info"].get("circuit")) and R.sbk_rows(e["static"].get("race2") or e["static"].get("race1"))]
+    dates = R.date_range(ev["start"], ev["end"])
+    starts = {s.get("code"): s["start"] for s in ev["series"]["sbk"].get("sessions") or [] if s.get("start")}
+    targets = (R.load(f"data/forecast/sbk/{year}/{ev['short']}.json") or {}).get("targets") or {}
+    found = [(k, label, targets[k]["stages"][-1]) for k, label, _ in SBK_RACES
+             if (targets.get(k) or {}).get("stages") and not targets[k].get("actual") and not targets[k].get("cancelled") and not ev["races"][k]]
+
+    sents = [f"The {ev['name']} round of WorldSBK {year} is at {ev['circuit']}, {dates}."]
+    for k, label, code in SBK_RACES:
+        if code in starts and k != "spr":
+            t = utc(starts[code])
+            same = not ev["tz"] or clock(starts[code], ev["tz"]) == clock(starts[code], EUROPE)
+            sents.append(f"{label} starts on {t.astimezone(EUROPE).strftime('%A')} at {t.astimezone(EUROPE).strftime('%H:%M')} central European time"
+                         + ("." if same else f", {t.astimezone(ev['tz']).strftime('%H:%M')} at the track."))
+    last = past[0] if past else None
+    won = {k: rider(rows[0]) for k, _, _ in SBK_RACES if last for rows in [R.sbk_rows(last["static"].get(k))] if rows and rows[0][0] == 1}
+    if len(won) == 3:
+        sents.append(f"{won['race1']} won all three races here in {last['year']}." if len(set(won.values())) == 1 else
+                     f"Winners here in {last['year']}: {won['race1']} in Race 1, {won['spr']} in the Superpole Race, {won['race2']} in Race 2.")
+    elif not past:
+        sents.append(f"There are no races at this circuit in the archive, which starts in {min(e['year'] for e in archive)}.")
+    for _, label, stage in found:
+        a, b, c = (r["rider"] for r in stage["riders"][:3])
+        sents.append(f"{label} forecast after {AFTER.get(stage['after'], stage['after'])}: {a} first, ahead of {b} and {c}.")
+
+    stats = [(k, label, (last["stats"].get(k) or {})) for k, label, _ in SBK_RACES] if last else []
+    laps = [x["kpi"]["fastestLap"] for _, _, x in stats if (x.get("kpi") or {}).get("fastestLap")]
+    speeds = [x["kpi"]["topSpeed"] for _, _, x in stats if (x.get("kpi") or {}).get("topSpeed")]
+    fl, speed = min(laps, key=lambda x: x["sec"], default={}), max(speeds, key=lambda x: x["kmh"], default={})
+    body = [f'<p class="res-intro">{R.esc(" ".join(sents))}</p>',
+            R.kpis([(label, clock(starts[code], EUROPE) if code in starts else "", "Central Europe") for _, label, code in SBK_RACES]
+                   + [("Last winner here", won.get("race2") or won.get("race1") or "", str(last["year"]) if last else ""),
+                      ("Fastest race lap", R.lap_str(fl.get("sec")) if fl else "", f"{fl.get('rider')}, {last['year']}" if fl else ""),
+                      ("Top speed", f"{speed.get('kmh')} km/h" if speed else "", f"{speed.get('rider')}, {last['year']}" if speed else "")])]
+
+    # The weekend so far
+    body += [R.table(f"{label} – {title}", ev["races"][k], R.COLS, limit=ROWS) for k, label, _ in SBK_RACES]
+    pole = sorted([dict(r, pos=R.ipos(r)) for r in (ev["done"] or {"static": {}})["static"].get("sp") or [] if R.ipos(r)], key=lambda r: r["pos"])[:3]
+    if pole:
+        body.append('<p class="res-note"><b>Superpole:</b> ' + R.esc(", ".join(f"{r['pos']}. {r['rider']} {r.get('time')}" for r in pole)) + "</p>")
+    for _, label, stage in found:
+        body.append(R.table(f"{label} forecast – {title}", [(r["pos"], r["rider"], R.lap_str(r.get("pace")), pct(r.get("win")), pct(r.get("podium"))) for r in stage["riders"]],
+                            [("Pos", "num"), ("Rider", "name"), ("Race pace", "time"), ("Win", "num"), ("Podium", "num")], limit=ROWS))
+        body.append(f'<p class="res-note">Forecast for a dry race, updated after {AFTER.get(stage["after"], stage["after"])}.</p>')
+    body.append(timetable(R, ev, title, [("sbk", "WorldSBK")]))
+    if not found and not any(ev["races"].values()):
+        text = ("<p>The forecast of race pace and finishing places for the three races appears here after the first practice session and is updated "
+                "after every session.</p>")
+        for y in range(year, year - 3, -1):
+            t = (R.load(f"data/forecast_scores/sbk/{y}.json") or {}).get("totals") or {}
+            if all((t.get(k) or {}).get("places") is not None for k, _, _ in SBK_RACES):
+                text += f"<p>Average error of the race forecasts in {y}: " + ", ".join(f"{label} {t[k]['places']:.1f} places" for k, label, _ in SBK_RACES) + ".</p>"
+                break
+        body.append(f'<section class="res-card"><h2>{R.esc(title)} forecast</h2><div class="res-list">{text}'
+                    '<p><a href="/forecast.html?cat=sbk">How good the forecasts are</a></p></div></section>')
+
+    # Average lap of the last dry race here: a long one and the Superpole Race
+    for kinds in (("race2", "race1"), ("spr",)):
+        for p, k in ((p, k) for p in past for k in kinds):
+            race = p["stats"].get(k) or {}
+            riders = sorted((r for r in race.get("riders") or [] if r.get("avgPace") and r.get("pos")), key=lambda r: r["avgPace"])
+            if len(riders) < 5 or sbk_wet(race):
+                continue
+            best = riders[0]["avgPace"]
+            body.append(R.table(f"Race pace – {p['name']} {p['year']}, {dict((a, b) for a, b, _ in SBK_RACES)[k]}",
+                                [(i + 1, r["rider"], R.lap_str(r["avgPace"]), f"+{r['avgPace'] - best:.3f}" if i else "", R.lap_str(r.get("bestLap")), f"P{r['pos']}")
+                                 for i, r in enumerate(riders)],
+                                [("#", "num"), ("Rider", "name"), ("Average lap", "time"), ("Gap", "time"), ("Best lap", "time"), ("Result", "num")], limit=ROWS))
+            break
+    rows = ""
+    for p in past:
+        for k, label, _ in SBK_RACES:
+            res, race = R.sbk_rows(p["static"].get(k)), p["stats"].get(k) or {}
+            if not res or res[0][0] != 1:
+                continue
+            lap = (race.get("kpi") or {}).get("fastestLap") or {}
+            pace = next((r.get("avgPace") for r in race.get("riders") or [] if r.get("rider") == rider(res[0])), None)
+            rows += (f'<tr><td class="name"><a href="/results/{p["year"]}/sbk/{p["slug"]}.html">{R.esc(p["name"])} {p["year"]}</a></td><td>{label}</td>'
+                     f'<td class="name">{R.esc(rider(res[0]))}</td><td class="time">{R.lap_str(pace)}</td>'
+                     f'<td>{R.esc(" ".join(x for x in (lap.get("rider"), R.lap_str(lap.get("sec"))) if x))}</td><td>{"Wet" if sbk_wet(race) else "Dry"}</td></tr>')
+    if rows:
+        body.append('<section class="res-card"><h2>WorldSBK: last races at this circuit</h2><div class="res-scroll"><table class="res-table"><thead><tr>'
+                    '<th class="name">Round</th><th>Race</th><th class="name">Winner</th><th class="time">Winner’s race pace</th><th>Fastest lap</th><th>Conditions</th>'
+                    f"</tr></thead><tbody>{rows}</tbody></table></div></section>")
+    links = [f'<a class="page-link" href="/event_sbk.html?year={year}&amp;round={ev["short"]}">Full analysis: lap times, sectors, stints →</a>'] if ev["done"] else []
+    links += ['<a class="page-link" href="/calendar.html">Race calendar</a>',
+              '<a class="page-link" href="/practice.html?cat=sbk">How riders and manufacturers work</a>']
+    body += ['<div class="res-links">' + "".join(links) + "</div>", R.prev_next(prev_ev, next_ev, "sbk", year)]
+
+    img = R.og_image(f"img/og/{year}-sbk-{ev['slug']}.png", R.COLORS["sbk"], f"WorldSBK · {year}", ev["name"], f"{ev['circuit']} · {dates}", [],
+                     note="Session times, race pace, forecast")
+    desc = f"{title}, {dates}: session times, race pace and forecast of Race 1, Superpole Race and Race 2 at {ev['circuit']}."
+    ld = {"name": title, "sport": "Motorcycle racing", "startDate": ev["start"], "endDate": ev["end"],
+          "eventStatus": "https://schema.org/EventScheduled",
+          "location": {"@type": "Place", "name": ev["circuit"], "address": {"@type": "PostalAddress", "addressCountry": ev["country"]}},
+          "superEvent": {"@type": "SportsEvent", "name": f"FIM Superbike World Championship {year}"}}
+    R.write(ev["path"], R.page(ev["path"], f"{title}: times, race pace and forecast · Overrevving", desc, f"{title} preview",
+                               f"{R.esc(ev['official'])} · {R.esc(ev['circuit'])} · {dates}", "\n".join(b for b in body if b),
+                               [("Overrevving", "/"), ("Results", "/results/"), (str(year), f"/results/{year}/"), (f"WorldSBK {ev['name']}", None)],
+                               "sbk", img, ld))
+
+
+def upcoming_table(R, title, column, events):
     """List of the previews, for the season page."""
-    rows = "".join(f'<tr><td class="name"><a href="/{e["path"]}">{R.esc(e["name"])} GP</a></td><td class="time">{R.date_range(e["start"], e["end"])}</td>'
-                   f'<td>{R.esc(e["circuit"])}</td></tr>' for e in events)
-    return (f'<section class="res-card"><h2>Next Grands Prix of {year}: times, race pace and forecasts</h2><div class="res-scroll"><table class="res-table">'
-            f'<thead><tr><th class="name">Grand Prix</th><th class="time">Date</th><th>Circuit</th></tr></thead><tbody>{rows}</tbody></table></div></section>') if rows else ""
+    rows = "".join(f'<tr><td class="name"><a href="/{e["path"]}">{R.esc(e["name"])}{" GP" if "/motogp/" in e["path"] else ""}</a></td>'
+                   f'<td class="time">{R.date_range(e["start"], e["end"])}</td><td>{R.esc(e["circuit"])}</td></tr>' for e in events)
+    return (f'<section class="res-card"><h2>{title}: times, race pace and forecasts</h2><div class="res-scroll"><table class="res-table">'
+            f'<thead><tr><th class="name">{column}</th><th class="time">Date</th><th>Circuit</th></tr></thead><tbody>{rows}</tbody></table></div></section>') if rows else ""
