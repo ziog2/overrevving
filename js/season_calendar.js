@@ -77,9 +77,9 @@
     }
   }
 
-  // Static preview of a MotoGP, Moto2 or Moto3 Grand Prix (build_gp_previews.py)
-  window.gpPreviewHref = function (year, name) {
-    return 'results/' + year + '/motogp/' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.html';
+  // Static preview of a Grand Prix or, with series 'sbk', of a WorldSBK round (build_gp_previews.py)
+  window.gpPreviewHref = function (year, name, series) {
+    return 'results/' + year + '/' + (series || 'motogp') + '/' + name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.html';
   };
 
   // Renders now, then again with the winners read from data/grid/<year>/<cat>.json.
