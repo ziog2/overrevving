@@ -7,7 +7,140 @@
   "hash": "9c2338837f6a",
   "text": "The championship lead changed hands five times before Martin seized it at Aragon and never let go. Martin's steady pace earned a ten-point advantage over Bagnaia at the season’s end. Martin finished the campaign with 508 points, edging out Bagnaia who stayed just behind. Bagnaia’s early leads from Qatar, Germany and Austria showed Bagnaia speed, yet the consistency of Martin’s podium finishes kept the title out of reach. Marquez’s climb to third highlighted a strong return, while Ducati’s constructor tally dwarfed the competition. Across twenty rounds the battle between Ducati and KTM shaped the story, with Ducati pulling well clear."
  },
- "riders": {},
+ "riders": {
+  "Jorge Martin": {
+   "round": 20,
+   "version": 5,
+   "hash": "9d596db37db7",
+   "text": "Martin led the championship from start to finish, securing the top spot. A 10-point margin over Bagnaia reflected consistent pace, highlighted by 3 main-race victories and a best weekend in France that yielded 37 points. Martin also left only 2 main races without points."
+  },
+  "Francesco Bagnaia": {
+   "round": 20,
+   "version": 5,
+   "hash": "a57083b8ea35",
+   "text": "Bagnaia finished second, just 10 points shy of the champion. Consistency produced 11 main-race wins and a best Italian weekend that delivered 37 points, while 3 main races ended without points. Bagnaia also beat teammate Bastianini in qualifying."
+  },
+  "Marc Marquez": {
+   "round": 20,
+   "version": 5,
+   "hash": "c0968c49ac02",
+   "text": "Marquez climbed to third, sitting 116 points behind the leader. He secured 3 main-race wins and improved sharply in the second half, scoring 213 points compared with 179 in the first. Marquez also left 3 main races without points."
+  },
+  "Enea Bastianini": {
+   "round": 20,
+   "version": 5,
+   "hash": "8c45879492b5",
+   "text": "Bastianini rode a consistently paced season, scoring at the same speed from start to finish. Bastianini's two main race wins and nine podiums highlighted the campaign, while the Great Britain weekend delivered 37 points. Average gains of 1.95 positions per main race kept Bastianini moving up the grid despite two races without points."
+  },
+  "Brad Binder": {
+   "round": 20,
+   "version": 5,
+   "hash": "27607d7a323d",
+   "text": "Binder kept a steady rhythm throughout the campaign, never changing his speed between events. Binder's sole main race podium, a Qatar weekend delivering 29 points, and an average gain of 3.44 positions per race lifted him to fifth on the main-race points ranking despite two scoreless outings."
+  },
+  "Pedro Acosta": {
+   "round": 20,
+   "version": 5,
+   "hash": "a43bbf439137",
+   "text": "Acosta delivered five main race podiums and secured a pole, showing strong qualifying pace overall. Acosta's first half yielded 122 points, but the second part dropped to 93, reflecting a slower finish to the campaign."
+  },
+  "Maverick Viñales": {
+   "round": 20,
+   "version": 5,
+   "hash": "eb80afe3155e",
+   "text": "Viñales claimed one main race win and added two sprint victories, demonstrating speed across formats. Viñales' strong first half produced 130 points, yet the latter stage fell to 60, marking a sharp decline despite an impressive weekend in the Americas."
+  },
+  "Alex Marquez": {
+   "round": 20,
+   "version": 5,
+   "hash": "d0908e88003c",
+   "text": "Marquez finished the season eighth in the championship and claimed a single main-race podium. Marquez posted his best weekend in Malaysia with 19 points, and the last four rounds placed him fifth on points, outpacing his overall standing."
+  },
+  "Franco Morbidelli": {
+   "round": 20,
+   "version": 5,
+   "hash": "df789d9a7063",
+   "text": "Morbidelli ended the year ninth in the standings without any wins, podiums or poles. Morbidelli’s second half delivered 112 points compared with 61 in the first, while his best weekend in Indonesia added 18 points."
+  },
+  "Fabio Di Giannantonio": {
+   "round": 20,
+   "version": 5,
+   "hash": "a65e07518fdf",
+   "text": "Di Giannantonio closed the campaign tenth overall, never reaching a win, podium or pole. Di Giannantonio scored 104 points early but only 61 later, and his top weekend in the Netherlands yielded 18 points, showing a clear drop in form as the calendar progressed."
+  },
+  "Aleix Espargaro": {
+   "round": 20,
+   "version": 5,
+   "hash": "1e9de8eda7b5",
+   "text": "Espargaro finished the year eleventh, securing one sprint win and two poles. Espargaro amassed 99 points early but only 64 later, while his best weekend in Catalonia delivered 25 points, highlighting a decline in the latter half of the campaign."
+  },
+  "Marco Bezzecchi": {
+   "round": 20,
+   "version": 5,
+   "hash": "b9ae1f38d806",
+   "text": "Bezzecchi proved stronger in main races, sitting eighth among all riders on points. Bezzecchi’s second half surged with ninety-two points, while the opening half yielded sixty-one. Bezzecchi’s brightest weekend came in Indonesia, where seventeen points were collected."
+  },
+  "Fabio Quartararo": {
+   "round": 20,
+   "version": 5,
+   "hash": "6612e4eeea00",
+   "text": "Quartararo climbed on average 2.06 places per main race, showing steady progress. Quartararo’s second half delivered sixty-four points compared with forty-nine in the opening half. Quartararo’s top performance arrived in Malaysia, where fifteen points were amassed."
+  },
+  "Jack Miller": {
+   "round": 20,
+   "version": 5,
+   "hash": "34f80fd33a02",
+   "text": "Miller proved stronger in sprints, ranking eleventh while main races placed him fourteenth. Miller left eight main races without points, yet his pace stayed consistent all season. Miller’s best weekend unfolded in Portugal, delivering sixteen points."
+  },
+  "Miguel Oliveira": {
+   "round": 20,
+   "version": 5,
+   "hash": "14851799ea03",
+   "text": "Oliveira’s second half slipped to twenty-four points after a stronger first half of fifty-one. Oliveira’s brightest weekend arrived in Germany, where nineteen points were secured. Oliveira climbed an average of 2.17 grid positions per main race, indicating steady improvement."
+  },
+  "Raul Fernandez": {
+   "round": 20,
+   "version": 5,
+   "hash": "d7415a94e455",
+   "text": "Fernandez finished the season in 16 place, never reaching a win, podium or pole. Fernandez left 9 main races without points, yet performed better in the main class, ranking 14 among point-scorers. Fernandez’s brightest result came at Catalonia, where he collected 10 points."
+  },
+  "Johann Zarco": {
+   "round": 20,
+   "version": 5,
+   "hash": "91a5df4d8c98",
+   "text": "Zarco ended the campaign 17th overall, without wins, podiums or poles. Zarco left 6 main races without points, yet the latter half delivered a strong 41 points surge. The standout weekend in Indonesia added 9 points to the tally."
+  },
+  "Alex Rins": {
+   "round": 20,
+   "version": 5,
+   "hash": "08e50df75a72",
+   "text": "Rins wrapped the season 18th in the standings, with no wins, podiums or poles. Rins left 9 main races without points, but the latter half produced 23 points, a notable improvement. The best performance came in Malaysia, where Rins secured 8 points."
+  },
+  "Takaaki Nakagami": {
+   "round": 20,
+   "version": 5,
+   "hash": "e99452b294d6",
+   "text": "Nakagami concluded the year 19th overall, without any wins, podiums or poles. Nakagami left 8 main races without points, yet the second half yielded 20 points, a clear upswing. The top weekend at Aragon produced 5 points, the highest single-event haul."
+  },
+  "Augusto Fernandez": {
+   "round": 20,
+   "version": 5,
+   "hash": "8f28336cc2a1",
+   "text": "Fernandez placed 20 in the final standings, without a win, podium or pole. Fernandez failed to score in 13 main races, but still managed an average gain of 3.69 grid spots per race. Fernandez’s top weekend was in Malaysia, delivering 6 points."
+  },
+  "Joan Mir": {
+   "round": 20,
+   "version": 5,
+   "hash": "20333ebce1a5",
+   "text": "Mir ended the campaign in 21 place, never achieving a win, podium or pole. Mir missed points in 12 main races, yet improved on average by 5.22 positions from grid to finish. Mir’s best weekend unfolded in Spain, where he secured 5 points."
+  },
+  "Luca Marini": {
+   "round": 20,
+   "version": 5,
+   "hash": "17d3f7bb5552",
+   "text": "Marini finished the year in 22 spot, without any win, podium or pole. Marini recorded zero points in 13 main races, but lifted his average finish by 3.76 places over his starting grid. Marini’s highest weekend tally came at Emilia Romagna, delivering 4 points."
+  }
+ },
  "model": "gpt-oss-120b",
- "updated": "2026-12-30T13:18:08Z"
+ "updated": "2026-12-30T20:29:38Z"
 }
