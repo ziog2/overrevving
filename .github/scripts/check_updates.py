@@ -2,9 +2,10 @@
 """
 Watchdog of the automatic updates: tells the owner when the data stop.
 
-Opens a GitHub issue (label "avviso-dati") assigned to the owner of the repository: GitHub
+Opens a GitHub issue (label "avviso-dati") that mentions the owner of the repository: GitHub
 sends it by email and to its phone app, so no address or extra account is needed here.
-One issue for each problem, closed by itself with a comment when the problem is over.
+One issue for each problem, closed by itself when the problem is over: two emails in all.
+A problem is reported only if it is still there at a second look, RECHECK seconds later.
 
 Problems
   avvii              cron-job.org no longer starts the workflows (token expired, job disabled)
@@ -49,6 +50,7 @@ FAIL_LIMIT = timedelta(hours=1)          # one failure is usually a hiccup: the 
 SUCCESS_LIMIT = {NEWS: timedelta(hours=3), RESULTS: timedelta(hours=36)}  # results: once a day Mon-Thu
 DEPLOY_LIMIT = timedelta(minutes=90)
 MUTE = timedelta(hours=24)
+RECHECK = 600
 
 # Session that must be in data/rounds/<year>/<series>/<code>.json when the weekend is over
 LAST_RACE = {"motogp": ("race",), "moto2": ("race",), "moto3": ("race",), "sbk": ("race2",),
@@ -89,8 +91,28 @@ def rome(d):
     return d.astimezone(ROME).strftime("%d/%m/%Y alle %H:%M")
 
 
-def runs(workflow, query):
-    return api(f"/actions/workflows/{workflow}/runs?{query}")["workflow_runs"]
+def runs(workflow):
+    """Latest runs of a workflow, newest first.
+
+    GitHub sometimes answers with a list that is hours or days old (30 December 2026: eight false
+    alarms). An old list only lacks runs, so several lists are joined, with the run that started this check."""
+    found = []
+    for query in ("per_page=100", "event=workflow_dispatch&per_page=30", "status=success&per_page=30"):
+        found += api(f"/actions/workflows/{workflow}/runs?{query}")["workflow_runs"]
+    found += [r for r in api("/actions/runs?per_page=100")["workflow_runs"] + trigger_run()
+              if (r.get("path") or "").split("@")[0].endswith("/" + workflow)]
+    by_id = {}
+    for r in sorted(found, key=lambda r: r["updated_at"]):
+        by_id[r["id"]] = r
+    return sorted(by_id.values(), key=lambda r: r["created_at"], reverse=True)
+
+
+def trigger_run():
+    try:
+        with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
+            return [json.load(f)["workflow_run"]]
+    except (KeyError, OSError, ValueError):
+        return []
 
 
 # ------------------------------------------------------------------- checks --
@@ -102,7 +124,7 @@ def check_starts():
         # cron-job.org starts the results only from Friday to Sunday (Italian time)
         if wf == RESULTS and ((NOW - START_LIMIT).astimezone(ROME).weekday() < 4 or NOW.astimezone(ROME).weekday() < 4):
             continue
-        last = runs(wf, "event=workflow_dispatch&per_page=1")
+        last = [r for r in runs(wf) if r["event"] == "workflow_dispatch"]
         if not last or NOW - utc(last[0]["created_at"]) > START_LIMIT:
             late[wf] = rome(utc(last[0]["created_at"])) if last else "mai"
     if not late:
@@ -123,7 +145,7 @@ Nel frattempo il sito si aggiorna solo con gli avvii di riserva di GitHub, poche
 def check_runs():
     out = {}
     for wf in (NEWS, RESULTS):
-        done = [r for r in runs(wf, "status=completed&per_page=30") if r["conclusion"] not in ("cancelled", "skipped")]
+        done = [r for r in runs(wf) if r["status"] == "completed" and r["conclusion"] not in ("cancelled", "skipped")]
         failed = []
         for r in done:
             if r["conclusion"] == "success":
@@ -134,7 +156,7 @@ def check_runs():
 
 [Ultimo errore]({failed[0]['html_url']})""")
             continue
-        good = runs(wf, "status=success&per_page=1")
+        good = [r for r in done if r["conclusion"] == "success"]
         if not good or NOW - utc(good[0]["updated_at"]) > SUCCESS_LIMIT[wf]:
             when = rome(utc(good[0]["updated_at"])) if good else "mai"
             out[f"fermo:{wf}"] = (f"Aggiornamento fermo: {NAMES[wf]}", f"""L'ultimo aggiornamento riuscito di {NAMES[wf]} è: {when}.
@@ -145,7 +167,7 @@ def check_runs():
 
 def check_steps():
     """Steps with continue-on-error leave the run green: their errors are only in its annotations."""
-    last = runs(RESULTS, "status=success&per_page=3")
+    last = [r for r in runs(RESULTS) if r["conclusion"] == "success"][:3]
     for r in last:
         job = api(f"/actions/runs/{r['id']}/jobs")["jobs"][0]["id"]
         if not any(a["annotation_level"] == "failure" for a in api(f"/check-runs/{job}/annotations")):
@@ -233,15 +255,15 @@ def marker(key):
 
 
 def open_issue(key, title, text):
-    issue = api("/issues", {"title": f"⚠️ {title}", "labels": [LABEL], "assignees": [OWNER],
+    issue = api("/issues", {"title": f"⚠️ {title}", "labels": [LABEL],
                             "body": f"@{OWNER} {text}\n\n_Controllo automatico: si chiude da sola quando il problema è risolto._\n{marker(key)}"})
     print("  aperta", issue["html_url"])
     return issue
 
 
-def close_issue(issue, comment):
-    api(f"/issues/{issue['number']}/comments", {"body": comment})
-    api(f"/issues/{issue['number']}", {"state": "closed", "body": f"{issue['body']}\n{SOLVED}"}, "PATCH")
+def close_issue(issue, note):
+    # The note goes in the text: a comment would be one more email besides the one of the closing
+    api(f"/issues/{issue['number']}", {"state": "closed", "body": f"{note}\n\n{issue['body']}\n{SOLVED}"}, "PATCH")
     print("  chiusa", issue["html_url"])
 
 
@@ -261,7 +283,8 @@ def sync(problems, checked):
             close_issue(i, "✅ Risolto: il controllo non trova più il problema.")
 
 
-def main():
+def look():
+    """(problems, kinds of check done, races checked)"""
     problems, done, races = {}, set(), set()
     checks = [({"avvii"}, check_starts), ({"errori", "fermo"}, check_runs), ({"parti"}, check_steps),
               ({"sito"}, check_site), ({"risultati"}, lambda: check_results(races))]
@@ -271,13 +294,33 @@ def main():
             done |= kinds
         except (OSError, KeyError, IndexError, ValueError, TypeError) as e:
             print(f"::warning::Controllo {'/'.join(sorted(kinds))} non riuscito: {e!r}")
+    if "avvii" in problems:  # nothing starts, so nothing ends either: one report is enough
+        problems = {k: v for k, v in problems.items() if not k.startswith("fermo:")}
+        done.discard("fermo")
+    return problems, done, races
+
+
+def main():
+    global NOW
+    problems, done, races = look()
+    if problems and "--dry-run" not in sys.argv:
+        print("Da confermare:", ", ".join(problems), flush=True)
+        time.sleep(RECHECK)
+        NOW = datetime.now(timezone.utc)
+        first = problems
+        problems, done, races = look()
+        # New at the second look: neither reported nor closed, the next run decides
+        unsure = set(problems) - set(first)
+        problems = {k: v for k, v in problems.items() if k in first}
+    else:
+        unsure = set()
     for key, (title, _) in problems.items():
         print("PROBLEMA", key, "-", title)
     if not problems:
         print("Nessun problema nei controlli riusciti:", ", ".join(sorted(done)) or "nessuno")
     if "--dry-run" in sys.argv:
         return
-    sync(problems, lambda key: key in races if key.startswith("risultati:") else key.partition(":")[0] in done)
+    sync(problems, lambda key: key not in unsure and (key in races if key.startswith("risultati:") else key.partition(":")[0] in done))
     if "--test" in sys.argv:
         issue = open_issue("prova", "Prova dell'avviso", "Questa è solo una prova: gli aggiornamenti funzionano. Se ti è arrivata un'email, l'avviso è a posto.")
         close_issue(issue, "✅ Prova finita.")

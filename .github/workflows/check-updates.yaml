@@ -1,7 +1,7 @@
 name: Avviso se i dati si fermano
 
 # Controlla che gli aggiornamenti partano, finiscano bene e arrivino sul sito.
-# Se qualcosa si ferma apre una segnalazione (issue) assegnata al proprietario del
+# Se qualcosa si ferma apre una segnalazione (issue) che cita il proprietario del
 # repository: GitHub la manda via email. Si chiude da sola quando tutto riparte.
 on:
   # Dopo ogni aggiornamento...
@@ -37,7 +37,7 @@ jobs:
       github.event_name != 'workflow_run' || github.event.workflow_run.name != 'Aggiorna classifiche Motorsport ed Eventi'
       || github.event.workflow_run.conclusion != 'success' || github.event.workflow_run.event == 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20  # un problema viene ricontrollato dopo 10 minuti
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
