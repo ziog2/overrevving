@@ -1,0 +1,64 @@
+{
+ "season": 2024,
+ "category": "f1",
+ "general": {
+  "round": 24,
+  "version": 5,
+  "hash": "6059244b9925",
+  "text": "Verstappen led the championship after every round, and the 24-round season ended with 437 points, a margin that left the title unchallenged. Norris stayed the closest challenger, adding several race wins and a sprint triumph that kept the title fight alive and demonstrated McLaren’s resurgence. Leclerc delivered strong podium runs for Ferrari, bolstering the team’s campaign and proving the Italian squad could still contest at the front. Piastri secured a race win that highlighted McLaren’s depth, while Red Bull’s dominance was underscored by 9 victories, showing the contrast between driver brilliance and constructor standings. Overall the season showcased 7 different race winners, reinforcing how competitive the grid remained beyond the champion’s clear edge and hinting at future battles."
+ },
+ "riders": {
+  "Max Verstappen": {
+   "round": 24,
+   "version": 5,
+   "hash": "084e8fc38959",
+   "text": "Verstappen secured nine race wins and fourteen podiums, adding a best weekend haul of thirty-three points. Verstappen left one race without points and saw his second half produce fewer points than the first half. Verstappen remained dominant throughout the campaign, outperforming his teammate in qualifying and races."
+  },
+  "Lando Norris": {
+   "round": 24,
+   "version": 5,
+   "hash": "388ed11613a2",
+   "text": "Norris achieved four race wins and secured his best weekend with twenty-six points. Norris left one race without points but improved in the second half, gathering two hundred three points compared with the first half. Norris also out-qualified his teammate on several occasions, demonstrating strong pace."
+  },
+  "Charles Leclerc": {
+   "round": 24,
+   "version": 5,
+   "hash": "ecad645cf588",
+   "text": "Leclerc recorded three race wins and delivered his best weekend with thirty points. Leclerc left three races without points and turned the season around, earning two hundred six points in the second half. Leclerc consistently out-paced his teammate, gaining positions on average."
+  },
+  "Oscar Piastri": {
+   "round": 24,
+   "version": 5,
+   "hash": "898a8cb1a4bd",
+   "text": "Piastri claimed two race wins and posted his best weekend with twenty-five points. Piastri left one race without points but surged in the second half, collecting one hundred sixty-eight points. Piastri often qualified behind his teammate, yet remained competitive throughout the year."
+  },
+  "Carlos Sainz": {
+   "version": 5,
+   "round": 24,
+   "text": "",
+   "tries": 2,
+   "failed": "c11694aaed99",
+   "error": "The statement that Sainz started the season in fifth place is not supported by the facts, which only indicate he finished the season in fifth place."
+  },
+  "George Russell": {
+   "round": 24,
+   "version": 5,
+   "hash": "949e8d6a7247",
+   "text": "Finishing sixth overall, Russell turned a strong second half into a surge of one-hundred-thirty-four points. Russell’s two wins, highlighted by a thirty-point Austrian weekend, lifted him to second on the points tally over the final four rounds."
+  },
+  "Lewis Hamilton": {
+   "round": 24,
+   "version": 5,
+   "hash": "9b54165bc809",
+   "text": "Hamilton secured seventh in the standings, matching his season-long pace despite three races without points. Hamilton’s two victories and a best British weekend delivering twenty-five points highlighted the consistency that kept him in contention throughout the year."
+  },
+  "Sergio Pérez": {
+   "round": 24,
+   "version": 5,
+   "hash": "6056deb3d4c3",
+   "text": "Pérez ended the campaign eighth overall, yet endured eight races without points. Pérez’s best weekend in China produced twenty-one points, but the first half yielded one-hundred-eighteen points compared with just thirty-four later, leaving him scrambling for results in the final stretch."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-31T23:08:51Z"
+}
