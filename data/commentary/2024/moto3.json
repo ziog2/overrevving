@@ -45,22 +45,108 @@
    "text": "Fernandez stayed consistent all year, converting his best weekend in Indonesia into 20 points. Fernandez averaged a climb of 1.06 positions per main race while adding 3 podiums to his tally. Fernandez nevertheless left 3 main races without points, a gap that kept his championship standing behind the early pace."
   },
   "Jose Antonio Rueda": {
-   "version": 5,
    "round": 20,
-   "text": "",
-   "tries": 1,
-   "failed": "a48c726f9223",
-   "error": "the best weekend is only the best of that rider, not of the championship: season’s highest"
+   "version": 5,
+   "hash": "a48c726f9223",
+   "text": "Rueda finished the season 7 overall and captured a single race win. Rueda's Aragon weekend delivered his highest haul of 25 points, while the second half added 92 points compared with 65 earlier, showing a strong late surge. Rueda's consistent qualifying strength turned into podiums."
   },
   "Angel Piqueras": {
+   "round": 20,
+   "version": 5,
+   "hash": "ed27a4a13899",
+   "text": "Piqueras closed the campaign 8 in the standings, adding a solitary victory and a pole. Piqueras' San Marino weekend produced a peak 25 points, while the latter half contributed 93 points versus 60 earlier, evidencing a clear improvement. Piqueras' qualifying sharpness helped offset later race challenges."
+  },
+  "Joel Kelso": {
+   "round": 20,
+   "version": 5,
+   "hash": "e336f7da59eb",
+   "text": "Kelso ended the season 9 overall, securing a sole pole but only two points-free races. Kelso's Portugal outing yielded his top score of 11 points, and the latter half added 74 points compared with 64 earlier, indicating a modest upward trend despite an average loss of positions."
+  },
+  "Taiyo Furusato": {
+   "round": 20,
+   "version": 5,
+   "hash": "86c57cce9f74",
+   "text": "Furusato finished the year 10 in the tally, collecting three podiums and a pole. Furusato's Germany weekend delivered a season-best 20 points, while the second half contributed 83 points versus 54 in the opening half, reflecting a strong climb aided by a three-position average gain."
+  },
+  "Ryusei Yamanaka": {
+   "round": 20,
+   "version": 5,
+   "hash": "d33466bdd630",
+   "text": "Yamanaka finished the season ranked 11, managed a single main-race podium and saw the second half deliver only 49 points, a sharp drop from earlier form. Yamanaka’s best weekend came in Italy with 16 points, lifting him ahead of the championship position in the last 4 rounds."
+  },
+  "Luca Lunetta": {
+   "round": 20,
+   "version": 5,
+   "hash": "0d26f27ca3b6",
+   "text": "Lunetta ended the year in 12, collected two main-race podiums and turned the second half into a strong 78-point surge. Lunetta’s best weekend unfolded in Thailand with 20 points, pushing him above the overall ranking in the final quartet."
+  },
+  "Stefano Nepa": {
+   "round": 20,
+   "version": 5,
+   "hash": "7f54c6362aa0",
+   "text": "Nepa placed 13 in the final tally, endured five point-free races and saw the latter half slump to just 42 points after a stronger start. Nepa’s best weekend arrived in Australia delivering 13 points, showing the peak of an uneven campaign."
+  },
+  "Tatsuki Suzuki": {
+   "round": 20,
+   "version": 5,
+   "hash": "b30f4222761c",
+   "text": "Suzuki closed the campaign in 14, endured four point-free outings yet maintained a steady rhythm throughout. Suzuki’s best weekend unfolded in the Americas with 10 points, and he regularly lifted himself four places from grid to finish."
+  },
+  "Jacob Roulstone": {
+   "round": 20,
+   "version": 5,
+   "hash": "09774e33c266",
+   "text": "Roulstone gained 1.88 positions per main race on average, yet left six races without points. Roulstone scored 44 points in the first half but only 22 points in the second half. Roulstone's best weekend came at Americas, and team-mate Holgado beat Roulstone in qualifying and the races."
+  },
+  "Matteo Bertelle": {
+   "round": 20,
+   "version": 5,
+   "hash": "d938ce85e06b",
+   "text": "Bertelle gained 1.94 positions per main race on average, but left seven races without points. Bertelle earned 20 points in the first half and improved to 37 points in the second half. Bertelle's best weekend was at Emilia Romagna, and team-mate Almansa was beaten by Bertelle in qualifying and the races."
+  },
+  "Joel Esteban": {
+   "round": 20,
+   "version": 5,
+   "hash": "1b6d1e2c5655",
+   "text": "Esteban gained 3.31 positions per main race on average, yet left eight races without points. Esteban collected 41 points in the first half but only 4 points in the second half. Esteban's best weekend occurred at France."
+  },
+  "Riccardo Rossi": {
+   "round": 20,
+   "version": 5,
+   "hash": "71b61ee0ecb7",
+   "text": "Rossi gained 3.33 positions per main race on average, yet left thirteen races without points. Rossi scored 18 points in the first half and fell to 15 points in the second half. Rossi's best weekend was at Qatar, and team-mate Dettwiler was beaten by Rossi in qualifying and the races."
+  },
+  "Filippo Farioli": {
+   "round": 20,
+   "version": 5,
+   "hash": "ad934dc19794",
+   "text": "Farioli entered the 2024 campaign ranked 19, yet never reached a win, podium or pole. After 11 races without points, the second half delivered 18 points, highlighted by a 7-point haul at Catalonia. Lunetta out-qualified Farioli and finished ahead in the races, with both riders scoring points."
+  },
+  "Scott Ogden": {
    "version": 5,
    "round": 20,
    "text": "",
    "tries": 1,
-   "failed": "ed27a4a13899",
-   "error": "the best weekend is only the best of that rider, not of the championship: season’s biggest"
+   "failed": "6f37bb05ed22",
+   "error": "Claim that teammate Vicente Perez out‑qualified Ogden contradicts facts that Ogden beat Perez in qualifying (3‑2)."
+  },
+  "Nicola Carraro": {
+   "version": 5,
+   "round": 20,
+   "text": "",
+   "tries": 1,
+   "failed": "c31ab9e6404c",
+   "error": "Claim that teammate Stefano Nepa out‑finished Carraro is not supported; facts only state both finished on points, not that Nepa finished ahead."
+  },
+  "David Almansa": {
+   "version": 5,
+   "round": 20,
+   "text": "",
+   "tries": 1,
+   "failed": "92ef88da7445",
+   "error": "Claim that teammate Matteo Bertelle finished ahead of Almansa is not supported; facts only state both finished on points."
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-31T13:39:27Z"
+ "updated": "2026-12-31T20:40:32Z"
 }
