@@ -1,0 +1,66 @@
+{
+ "season": 2024,
+ "category": "moto3",
+ "general": {
+  "round": 20,
+  "version": 5,
+  "hash": "9d4fdef971e9",
+  "text": "The championship spanned 20 rounds, with the overall lead changing 2 times before a final lock-in. Alonso grabbed the opening lead in Qatar, lost it briefly to Holgado in Portugal, and retook it in Catalonia to stay ahead. Alonso’s season produced 14 wins, a margin no other rider could match. The variety of winners – 6 different riders across the year – highlighted the competitive depth. Holgado’s lone victory and steady podium finishes kept him near the top, yet the gap widened as the season progressed."
+ },
+ "riders": {
+  "David Alonso": {
+   "round": 20,
+   "version": 5,
+   "hash": "2edc75f2db01",
+   "text": "Alonso turned every start into points, never finishing a main race empty-handed. Alonso collected 14 wins and 7 poles, capping the season with a 25-point Qatar weekend. Alonso averaged a 1.5-position climb from grid to finish, underscoring the consistent pace across all rounds."
+  },
+  "Daniel Holgado": {
+   "round": 20,
+   "version": 5,
+   "hash": "ece3199f0844",
+   "text": "Holgado turned 1 win into a steady campaign, never missing points beyond one race. Holgado amassed 8 podiums and delivered a 25-point surge at Portugal, matching the season’s uniform rhythm. Holgado gained an average 2.5-position jump from grid to finish, highlighting the climb each weekend."
+  },
+  "Collin Veijer": {
+   "round": 20,
+   "version": 5,
+   "hash": "e32b12099f30",
+   "text": "Veijer secured 9 podiums and turned 1 win into a consistent threat, even as four races ended empty-handed. Veijer’s average loss of 1.22 positions per race tempered the 25-point Spanish high. Veijer finished the year third overall, showing resilience after a tougher second half and keeping pace with the leading pack."
+  },
+  "Ivan Ortola": {
+   "round": 20,
+   "version": 5,
+   "hash": "36ea8dd0de19",
+   "text": "Ortola claimed 2 wins and gathered 6 poles, yet three races ended without points. Ortola’s peak arrived at the Dutch round with a 25-point haul, while an average loss of 1.56 positions per race balanced the season. Ortola finished fourth, keeping a steady rhythm despite a slower second half and staying competitive each weekend."
+  },
+  "David Muñoz": {
+   "round": 20,
+   "version": 5,
+   "hash": "6dbf54630964",
+   "text": "Muñoz kept a steady rhythm all season, turning a best weekend in Spain into 20 points. Muñoz improved on the grid, gaining an average of 3.24 positions per main race while collecting 4 podiums. Muñoz left 5 main races without points, which kept the championship gap wide despite beating team-mate Joel Kelso in the races."
+  },
+  "Adrian Fernandez": {
+   "round": 20,
+   "version": 5,
+   "hash": "12222d6efd8a",
+   "text": "Fernandez stayed consistent all year, converting his best weekend in Indonesia into 20 points. Fernandez averaged a climb of 1.06 positions per main race while adding 3 podiums to his tally. Fernandez nevertheless left 3 main races without points, a gap that kept his championship standing behind the early pace."
+  },
+  "Jose Antonio Rueda": {
+   "version": 5,
+   "round": 20,
+   "text": "",
+   "tries": 1,
+   "failed": "a48c726f9223",
+   "error": "the best weekend is only the best of that rider, not of the championship: season’s highest"
+  },
+  "Angel Piqueras": {
+   "version": 5,
+   "round": 20,
+   "text": "",
+   "tries": 1,
+   "failed": "ed27a4a13899",
+   "error": "the best weekend is only the best of that rider, not of the championship: season’s biggest"
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-31T13:39:27Z"
+}
