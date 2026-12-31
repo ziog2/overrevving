@@ -123,30 +123,48 @@
    "text": "Farioli entered the 2024 campaign ranked 19, yet never reached a win, podium or pole. After 11 races without points, the second half delivered 18 points, highlighted by a 7-point haul at Catalonia. Lunetta out-qualified Farioli and finished ahead in the races, with both riders scoring points."
   },
   "Scott Ogden": {
-   "version": 5,
    "round": 20,
-   "text": "",
-   "tries": 1,
-   "failed": "6f37bb05ed22",
-   "error": "Claim that teammate Vicente Perez out‑qualified Ogden contradicts facts that Ogden beat Perez in qualifying (3‑2)."
+   "version": 5,
+   "hash": "6f37bb05ed22",
+   "text": "Ogden held the twentieth spot all season while fourteen main races yielded no points. Ogden kept a steady pace, never breaking into wins or podiums, and the best weekend in Thailand produced eight points. Ogden lost an average of 1.06 positions per race, highlighting a consistent drop from grid to finish."
   },
   "Nicola Carraro": {
-   "version": 5,
    "round": 20,
-   "text": "",
-   "tries": 1,
-   "failed": "c31ab9e6404c",
-   "error": "Claim that teammate Stefano Nepa out‑finished Carraro is not supported; facts only state both finished on points, not that Nepa finished ahead."
+   "version": 5,
+   "hash": "c31ab9e6404c",
+   "text": "Carraro occupied the twenty-first slot yet endured thirteen point-less races. Carraro’s season slumped in the latter half, delivering six points against a stronger first half, while the Spanish weekend offered his peak eight points. Carraro gained an average of 4.75 positions per race, showing clear progress from grid to finish."
   },
   "David Almansa": {
-   "version": 5,
    "round": 20,
-   "text": "",
-   "tries": 1,
-   "failed": "92ef88da7445",
-   "error": "Claim that teammate Matteo Bertelle finished ahead of Almansa is not supported; facts only state both finished on points."
+   "version": 5,
+   "hash": "92ef88da7445",
+   "text": "Almansa raced in number 22 and failed to score in 11 main races. Almansa turned the season around in the second half, gathering 16 points, with the best weekend in San Marino delivering 5 points. Almansa was beaten by teammate Matteo Bertelle in qualifying, yet both finished on points in the races."
+  },
+  "Xabi Zurutuza": {
+   "round": 20,
+   "version": 5,
+   "hash": "31968f0260ec",
+   "text": "Zurutuza occupied the twenty-third slot yet endured fourteen point-free outings. Zurutuza improved dramatically after the midpoint, adding ten points to a modest three-point start, while the Aragon weekend delivered his best eight points. Zurutuza gained an average of 3.93 positions per race, signalling steady progress."
+  },
+  "Vicente Perez": {
+   "round": 20,
+   "version": 5,
+   "hash": "8965dbf5e2a2",
+   "text": "Perez entered the championship in number 24 and missed points in 5 main races. Perez’s best weekend came in Portugal, where 3 points were scored, while Perez averaged a gain of 3.33 positions per race. Perez was beaten by teammate Scott Ogden in qualifying, yet Perez out-finished Ogden in the races, finishing ahead on points."
+  },
+  "Noah Dettwiler": {
+   "round": 20,
+   "version": 5,
+   "hash": "c3f05fb644b3",
+   "text": "Dettwiler competed in number 25 and went without points in 19 main races. Dettwiler’s strongest showing was the Americas weekend, yielding 2 points, and Dettwiler improved on average by 4.21 grid spots each race. Dettwiler was beaten by teammate Riccardo Rossi in qualifying, yet both managed to finish on points in the races."
+  },
+  "Tatchakorn Buasri": {
+   "round": 20,
+   "version": 5,
+   "hash": "e214cf7e97e8",
+   "text": "Buasri raced in number 26 and missed points in 18 main races. Buasri’s top weekend was Malaysia, producing 1 point, while Buasri averaged a climb of 3.33 positions per race. Buasri was beaten by teammate Taiyo Furusato in qualifying, yet both still finished on points in the races."
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-31T20:40:32Z"
+ "updated": "2026-12-31T22:42:17Z"
 }
