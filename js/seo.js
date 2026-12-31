@@ -1,6 +1,7 @@
 // Overrevving – search engine and social preview tags, shared by every public page.
 // Loaded in <head> (no defer, ~3 KB) so the canonical URL is in place before the page renders.
-//  - canonical URL + og:url: clean address, only the parameters that change the content (year, round, cat, test)
+//  - canonical URL + og:url: clean address, only the parameters that change the content (year, round, cat, test).
+//    A page that uses these parameters must have no <link rel="canonical"> in its HTML: Google reads it first and the two would differ
 //  - the same page in the other languages (/it/, /de/, /fr/: js/i18n.js): hreflang links, canonical of the language shown
 //  - SEO.update({title, description, event, breadcrumb}): page scripts call it once they know which
 //    GP / championship is shown; it sets <title>, description, Open Graph / Twitter text and schema.org JSON-LD.
