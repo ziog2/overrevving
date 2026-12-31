@@ -1,0 +1,98 @@
+{
+ "season": 2024,
+ "category": "moto2",
+ "general": {
+  "round": 20,
+  "version": 5,
+  "hash": "e30a6abcde63",
+  "text": "Ogura clinched the title with 274 points, 40 points clear of Canet. Canet logged multiple wins and poles but never erased the gap. Garcia led early, with the lead changing five times before Ogura seized it at round 13 and never gave it up. Lopez started the season in front but was overtaken after the first round, highlighting the early volatility. Kalex finished ahead of Boscoscuro in the constructors’ race, confirming the chassis edge across the twenty-round season. Aldeguer secured three wins and three poles, keeping the midfield fiercely contested. Gonzalez’s lone victory placed him solidly on the podium but did not threaten the leaders."
+ },
+ "riders": {
+  "Ai Ogura": {
+   "round": 20,
+   "version": 5,
+   "hash": "0fa2fd2642b8",
+   "text": "Ogura ran at a constant clip, turning three wins and eight podiums into a season-long surge. Ogura beat teammate Garcia in qualifying and races, and a Catalonia weekend delivered a 25-point haul, while Ogura averaged a gain of 4.5 positions per race."
+  },
+  "Aron Canet": {
+   "round": 20,
+   "version": 5,
+   "hash": "1c835df7ecd3",
+   "text": "Canet collected six poles and four wins, demonstrating a sharp qualifying edge and race-day pace. Canet turned the second half of the season into a 156-point surge, yet still loses an average of 1.67 positions per race, highlighting a late-season climb."
+  },
+  "Manuel Gonzalez": {
+   "round": 20,
+   "version": 5,
+   "hash": "cede4deb6ecc",
+   "text": "Gonzalez secured a solitary win and five podiums, giving him a steady presence. Gonzalez improved in the latter half, gathering 107 points, yet still loses an average of 1.55 positions per race, underscoring a modest rise despite occasional qualifying setbacks."
+  },
+  "Sergio Garcia": {
+   "round": 20,
+   "version": 5,
+   "hash": "71087b70506b",
+   "text": "Garcia earned two wins and five podiums, showing flashes of speed. Garcia however his form dipped sharply, netting only 31 points in the final half, though he still gains an average of 3.35 positions per race, reflecting a recovery despite earlier struggles."
+  },
+  "Fermin Aldeguer": {
+   "round": 20,
+   "version": 5,
+   "hash": "197cfdaf98d6",
+   "text": "Aldeguer claimed 3 main race wins and 5 podiums, delivering pace early in the season. He earned 3 poles yet left 6 main races without points, showing a drop in the second half. The rivalry with Lopez remained tight in qualifying and races."
+  },
+  "Alonso Lopez": {
+   "round": 20,
+   "version": 5,
+   "hash": "cf7567c790fc",
+   "text": "Lopez secured 1 main race win and added 5 podiums, keeping him in the hunt. He suffered 4 main races without points, and his best weekend produced 25 points, highlighting occasional brilliance. The second half yielded fewer points than the first, tightening his championship chase."
+  },
+  "Celestino Vietti": {
+   "round": 20,
+   "version": 5,
+   "hash": "c649c9d35b87",
+   "text": "Vietti earned 3 main race wins and 4 podiums, driving a strong pace. He added 2 poles and improves by 1.92 positions per race on average, showing racecraft. The second half of the season outperformed the first, lifting his overall standing."
+  },
+  "Jake Dixon": {
+   "round": 20,
+   "version": 5,
+   "hash": "2d2b1fd07647",
+   "text": "Dixon kept a steady rhythm, scoring at the same pace all season. Dixon’s two main race wins lifted him to number 8 despite seven races without points. Dixon’s best weekend in Great Britain delivered 25 points and beat teammate Izan Guevara in qualifying."
+  },
+  "Joe Roberts": {
+   "round": 20,
+   "version": 5,
+   "hash": "b4362f4db0cc",
+   "text": "Roberts finished the championship at number 9 despite a lone main race win. Roberts’ second part of the season produced only 30 points, a sharp drop from the first half. Roberts’ best weekend in Italy delivered 25 points and he out-qualified teammate Marcos Ramirez, showing he could still extract top form."
+  },
+  "Tony Arbolino": {
+   "round": 20,
+   "version": 5,
+   "hash": "da8ab3a7d23c",
+   "text": "Arbolino climbed to number 10, backed by three podium finishes and a pole. Arbolino’s second half surged to 99 points, far exceeding the first half’s output. Arbolino’s best weekend in Aragon yielded 20 points and he topped teammate Filip Salac in qualifying, confirming his late-season pace."
+  },
+  "Marcos Ramirez": {
+   "round": 20,
+   "version": 5,
+   "hash": "6dc1f637ac3c",
+   "text": "Ramirez surged in the latter half, earning 71 points compared with 45 earlier, showing clear improvement. The Thailand weekend delivered his sole podium and a 16-point haul, highlighting peak performance. Over the final four rounds Ramirez ranked fifth on points, outpacing his overall championship slot."
+  },
+  "Somkiat Chantra": {
+   "round": 20,
+   "version": 5,
+   "hash": "52dab1302699",
+   "text": "Chantra struggled in the second half, dropping to 48 points from 56, indicating a dip in form. The Thailand outing yielded his best 13-point weekend, yet he still lacked podiums. Averaging a five-place climb each race, Chantra finished eighth on points across the final quartet, surpassing his overall rank."
+  },
+  "Albert Arenas": {
+   "round": 20,
+   "version": 5,
+   "hash": "59536ce315ab",
+   "text": "Arenas saw a sharp decline, scoring only 24 points after a 56-point first half, highlighting inconsistency. His top weekend in Spain produced 11 points, but eight races without scores hurt momentum. Over the last four rounds Arenas placed 17th on points, trailing his overall championship standing."
+  },
+  "Diogo Moreira": {
+   "round": 20,
+   "version": 5,
+   "hash": "5abbaf983386",
+   "text": "Moreira turned the tide, amassing 60 points in the latter half versus just 20 early, signaling a strong comeback. The Solidarity weekend delivered his best 16-point haul and a podium. In the final quartet Moreira ranked third on points, outshining his overall 14th place finish."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2026-12-31T08:11:39Z"
+}
