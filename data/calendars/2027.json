@@ -46,7 +46,7 @@
       {"round": 20, "name": "Payerne", "date": "2027-10-03", "circuit": "Combremont-le-Petit", "code": "PAY"}
     ],
     "sx450": [
-      {"round": 1, "name": "Angel Stadium, CA", "date": "2027-01-09", "circuit": "Angel Stadium, CA", "code": "ANG"},
+      {"round": 1, "name": "Anaheim 1", "date": "2027-01-09", "circuit": "Angel Stadium, CA", "code": "A1"},
       {"round": 2, "name": "San Diego", "date": "2027-01-16", "circuit": "Snapdragon Stadium, San Diego, CA", "code": "SD"},
       {"round": 3, "name": "Anaheim 2", "date": "2027-01-23", "circuit": "Angel Stadium, CA", "code": "A2"},
       {"round": 4, "name": "San Antonio", "date": "2027-01-30", "circuit": "Alamodome, San Antonio, TX", "code": "SA"},
@@ -77,7 +77,7 @@
       {"round": 10, "name": "Salt Lake City", "date": "2027-05-15", "circuit": "Rice-Eccles Stadium, Salt Lake City, UT", "code": "SLC"}
     ],
     "sx250w": [
-      {"round": 1, "name": "Angel Stadium, CA", "date": "2027-01-09", "circuit": "Angel Stadium, CA", "code": "ANG"},
+      {"round": 1, "name": "Anaheim 1", "date": "2027-01-09", "circuit": "Angel Stadium, CA", "code": "A1"},
       {"round": 2, "name": "San Diego", "date": "2027-01-16", "circuit": "Snapdragon Stadium, San Diego, CA", "code": "SD"},
       {"round": 3, "name": "Anaheim 2", "date": "2027-01-23", "circuit": "Angel Stadium, CA", "code": "A2"},
       {"round": 4, "name": "San Antonio", "date": "2027-01-30", "circuit": "Alamodome, San Antonio, TX", "code": "SA"},

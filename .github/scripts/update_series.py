@@ -289,15 +289,15 @@ def parse_mx_calendar(html):
         if len(tds) < 2:
             continue
         rnd = strip_tags(tds[0])
-        name = re.search(r'itemprop="name"[^>]*>([^<]+)<', tds[1])
+        name = re.search(r'itemprop="name"[^>]*>(.*?)</span>', tds[1], re.S)  # the name of the next and past rounds is a link
         end = re.search(r'itemprop="endDate"[^>]*content="([\d-]+)"', tr) or re.search(r'itemprop="startDate"[^>]*content="([\d-]+)"', tr)
-        loc = re.search(r'itemprop="location".*?itemprop="name"[^>]*>([^<]+)<', tds[1], re.S)
+        loc = re.search(r'itemprop="location".*?itemprop="name"[^>]*>(.*?)</span>', tds[1], re.S)
         if not (rnd.isdigit() and name and end):
             continue
         if year and int(end.group(1)[:4]) != year:  # the page can also list the season before
             continue
-        rows.append({"round": int(rnd), "name": unescape(name.group(1)).strip(),
-                     "date": end.group(1), "location": unescape(loc.group(1)).strip() if loc else None})
+        rows.append({"round": int(rnd), "name": strip_tags(name.group(1)),
+                     "date": end.group(1), "location": strip_tags(loc.group(1)) if loc else None})
     return year, rows
 
 
