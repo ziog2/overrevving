@@ -45,20 +45,30 @@
    "text": "Coenen finished high in the championship, highlighted by five Grand Prix victories and eight podium finishes. The Andalucian round produced Coenen's best haul with 60 points, yet the latter half of the year saw only 117 points, a sharp drop from earlier form."
   },
   "Ruben Fernandez": {
-   "version": 5,
    "round": 19,
-   "text": "",
-   "tries": 1,
-   "failed": "cf550b14ed61",
-   "error": "the same surname twice in a sentence"
+   "version": 5,
+   "hash": "cf550b14ed61",
+   "text": "Fernandez ended the season seventh in the championship, keeping a uniform pace throughout. Fernandez's Great Britain round produced 46 points, his best weekend. Fernandez fell 13 places on points in the last four rounds compared with his overall standing. Fernandez improved 1.38 positions per main race on average from qualifying to finish."
   },
   "Maxime Renaux": {
    "round": 19,
    "version": 5,
    "hash": "c58d0dbb135c",
    "text": "Renaux achieved 2 Grand Prix podiums during the campaign. Italy provided Renaux's best weekend with 44 points, yet the second half yielded only 144 points compared with 305 in the first half. Qualifying performances kept Renaux competitive despite the drop in later results."
+  },
+  "Pauls Jonass": {
+   "round": 19,
+   "version": 5,
+   "hash": "f0560e2b29d3",
+   "text": "Jonass never claimed a win or podium, yet the Sweden weekend produced his highest haul of 39 points. Jonass left three main races without points, improved to 238 points in second half versus 200 earlier, and rose five places on points over final four rounds despite teammate Romain Febvre ahead in qualifying and races."
+  },
+  "Kay de Wolf": {
+   "round": 19,
+   "version": 5,
+   "hash": "c187173813b8",
+   "text": "de Wolf secured four podiums and a fastest qualifying time, with his best Flanders weekend delivering 53 points. de Wolf excelled in qualifying, ranking seventh on points, yet slipped to tenth in the main races and saw his tally drop from 273 points early to 155 in the latter half, leaving one race without points."
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2027-01-01T05:16:41Z"
+ "updated": "2027-01-01T11:20:41Z"
 }

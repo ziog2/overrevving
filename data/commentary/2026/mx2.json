@@ -1,0 +1,38 @@
+{
+ "season": 2026,
+ "category": "mx2",
+ "general": {
+  "round": 19,
+  "version": 5,
+  "hash": "62d902f2ad38",
+  "text": "Across 19 rounds the MX2 title swung through four lead changes before settling. Farres took the lead in round twelve and finished 36 points ahead of the nearest rival. Farres recorded six Grand Prix victories. McLellan secured five wins. Coenen added four wins. Triumph amassed 1037 points to lead the constructors battle. Längenfelder opened the season in the championship lead. McLellan captured the lead in round two. Längenfelder reclaimed it in round three. Coenen assumed control in round seven. Farres held the lead from round twelve to the finish, sealing the championship. The pattern of early swaps and a late-season surge defined a volatile campaign."
+ },
+ "riders": {
+  "Guillem Farres": {
+   "round": 19,
+   "version": 5,
+   "hash": "bec16b854a3f",
+   "text": "Farres clinched the championship with six Grand Prix victories and thirteen podium finishes, showing dominant form across the calendar. Farres excelled in the second half of the season, adding 519 points and delivering a season-high 60 points at the Portugal weekend."
+  },
+  "Camden McLellan": {
+   "round": 19,
+   "version": 5,
+   "hash": "1b45b05c9d94",
+   "text": "McLellan secured second place with five Grand Prix wins and thirteen podiums, maintaining a consistent challenge throughout the year. McLellan improved in the latter half, scoring 495 points and capping the season with a 60-point haul at the Flanders weekend."
+  },
+  "Sacha Coenen": {
+   "round": 19,
+   "version": 5,
+   "hash": "ba5cc72d7108",
+   "text": "Coenen finished third with four Grand Prix wins and eight podiums, highlighting a solid campaign. Coenen dominated qualifying, topping the QR leaderboard with six wins, and overall the Trentino weekend produced a season-high 60 points."
+  },
+  "Liam Everts": {
+   "round": 19,
+   "version": 5,
+   "hash": "ca7868e2773f",
+   "text": "Everts secured fourth overall with seven Grand Prix podiums and 1 Qualifying Race win, proving he could still fight at the front. Everts turned the season around in the latter half, gathering 441 points and capping it with a 53-point performance at the Sweden weekend."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2027-01-01T11:26:56Z"
+}
