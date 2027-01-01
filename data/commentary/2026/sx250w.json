@@ -1,0 +1,74 @@
+{
+ "season": 2026,
+ "category": "sx250w",
+ "general": {
+  "round": 10,
+  "version": 5,
+  "hash": "9e340cef5f06",
+  "text": "The 10-round championship saw the lead change only once, with the early advantage belonging to Anstie. Deegan seized the lead in round two and never let it go, staying firmly in charge. Deegan’s 8 wins and fastest qualifying times underscored his dominance. Kitchen’s two fast qualifiers kept him near the chase but left him 56 points behind, exposing the size of the gap. Only 2 different riders ever won a main event throughout the season, highlighting how few could challenge the frontrunner. DiFrancesco collected three podiums without a win, showing depth in the field overall."
+ },
+ "riders": {
+  "Haiden Deegan": {
+   "round": 10,
+   "version": 5,
+   "hash": "d85f64c1f8e9",
+   "text": "Deegan turned every round into a winning showcase, collecting eight main event victories, eight podiums and eight fastest qualifying times. Deegan’s best weekend at San Diego delivered 25 points, a peak that underscored a season that never left a main event without points."
+  },
+  "Levi Kitchen": {
+   "round": 10,
+   "version": 5,
+   "hash": "bae0ffb71d67",
+   "text": "Kitchen amassed five main event podiums and recorded two fastest qualifying times, a blend of consistency and outright speed. Kitchen’s best weekend in Houston produced 22 points, yet an average loss of 1.4 positions per main event kept the championship chase tight."
+  },
+  "Max Anstie": {
+   "round": 10,
+   "version": 5,
+   "hash": "f2b95d42ed84",
+   "text": "Anstie captured one main event win and added three podiums, proving a steady presence throughout the ten-round series. Anstie’s best weekend at Anaheim delivered 25 points, and an average gain of 1.8 positions per race illustrated progress despite being out-qualified by Deegan."
+  },
+  "Ryder DiFrancesco": {
+   "round": 10,
+   "version": 5,
+   "hash": "c4621dfdeb1d",
+   "text": "DiFrancesco earned three podium finishes, keeping a consistent point flow across every main event. DiFrancesco’s best weekend at Anaheim produced 20 points, yet the second half of the season dropped to 75 points after a stronger first half of 89 points."
+  },
+  "Max Vohland": {
+   "round": 10,
+   "version": 5,
+   "hash": "d60665eb273d",
+   "text": "Vohland held steady at number 5, never missing points in any main event and staying level with his teammate at qualifying 5-5. Averaging a gain of 1.6 positions per race, his best weekend at Anaheim 2 yielded 17 points, yet he finished 87 points behind the leader."
+  },
+  "Hunter Yoder": {
+   "round": 10,
+   "version": 5,
+   "hash": "d25ca9e4554c",
+   "text": "Yoder finished sixth in the championship, keeping the same pace all season. Yoder never left an event without points, yet had no wins, podiums or fastest qualifying. Yoder’s best weekend was Anaheim 2 with fifteen points, level with Vohland in qualifying at five-five, yet Vohland finished ahead 1-9 in mains and Yoder stayed on points."
+  },
+  "Cameron McAdoo": {
+   "round": 10,
+   "version": 5,
+   "hash": "0f0b0fa82cb4",
+   "text": "McAdoo ended the season at number 7, collecting three podiums but also leaving one main event empty of points. His first half produced 80 points while the latter half slipped to 27, and the San Diego weekend delivered his best 22 points."
+  },
+  "Michael Mosiman": {
+   "round": 10,
+   "version": 5,
+   "hash": "27b1b303f188",
+   "text": "Mosiman finished at number 8, earning two podiums and never missing points in any main event. He opened the season with 91 points but managed only 16 in the latter half, with his top weekend at Anaheim 2 delivering 22 points."
+  },
+  "Parker Ross": {
+   "round": 10,
+   "version": 5,
+   "hash": "3715e138ffaf",
+   "text": "Ross finished ninth in the championship without a win, podium or fastest qualifying, and missed points in one main event. Ross’s season split sharply, scoring 57 points early and 33 later, while the best weekend at Anaheim 2 gave 13 points. Ross beat Lux in the main events, but lost in qualifying."
+  },
+  "Lux Turner": {
+   "round": 10,
+   "version": 5,
+   "hash": "984199d7e4ef",
+   "text": "Turner finished tenth in the championship, never missing points in a main event and without a win, podium or fastest qualifying. Turner improved in the second half, adding 47 points versus 39 in the first, and the best weekend at Denver yielded 16 points. Turner beat Ross in qualifying, but Ross won the main events."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2027-01-01T23:48:04Z"
+}
