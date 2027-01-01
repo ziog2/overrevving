@@ -33,12 +33,10 @@
    "text": "Piastri claimed two race wins and posted his best weekend with twenty-five points. Piastri left one race without points but surged in the second half, collecting one hundred sixty-eight points. Piastri often qualified behind his teammate, yet remained competitive throughout the year."
   },
   "Carlos Sainz": {
-   "version": 5,
    "round": 24,
-   "text": "",
-   "tries": 2,
-   "failed": "c11694aaed99",
-   "error": "The statement that Sainz started the season in fifth place is not supported by the facts, which only indicate he finished the season in fifth place."
+   "version": 5,
+   "hash": "c11694aaed99",
+   "text": "Sainz closed the season in position 5, delivering steady pace throughout. Two race wins and a best weekend in Australia with 25 points highlighted his effort, yet three races ended without points. He matched teammate Charles Leclerc in sprint finishes, while qualifying remained a fraction slower."
   },
   "George Russell": {
    "round": 24,
@@ -57,8 +55,92 @@
    "version": 5,
    "hash": "6056deb3d4c3",
    "text": "Pérez ended the campaign eighth overall, yet endured eight races without points. Pérez’s best weekend in China produced twenty-one points, but the first half yielded one-hundred-eighteen points compared with just thirty-four later, leaving him scrambling for results in the final stretch."
+  },
+  "Fernando Alonso": {
+   "round": 24,
+   "version": 5,
+   "hash": "3927f97731a3",
+   "text": "Alonso finished the campaign in position 9, yet never reached a podium. Ten races slipped by without points, and his form fell from 45 points early to 25 later. The Saudi Arabia weekend yielded a modest 10 points, while he out-qualified teammate Lance Stroll on several occasions."
+  },
+  "Pierre Gasly": {
+   "round": 24,
+   "version": 5,
+   "hash": "4f29c034de73",
+   "text": "Gasly ended the year in position 10, collecting a solitary podium. Fourteen races yielded no points, but a surge to 36 points in the latter half contrasted with just six earlier. His standout Brazil weekend produced 17 points, while he consistently edged teammate Esteban Ocon in sprint showdowns."
+  },
+  "Nico Hülkenberg": {
+   "round": 24,
+   "version": 5,
+   "hash": "d62c012872ca",
+   "text": "Hülkenberg closed the season in position 11, never claiming a win or podium. Fourteen races passed without points, and his tally slipped to 19 in the latter half from 22 earlier. The Austrian weekend offered a modest 8 points, while he out-qualified teammate Kevin Magnussen on several occasions."
+  },
+  "Yuki Tsunoda": {
+   "round": 24,
+   "version": 5,
+   "hash": "79ef0bd4df43",
+   "text": "Tsunoda finished the season ranked twelfth, yet endured fifteen races without points. The first half delivered twenty points, while the latter half slipped to ten, highlighting a sharp decline. Despite frequent qualifying edges over Ricciardo, the average loss of positions per race kept the results modest."
+  },
+  "Lance Stroll": {
+   "round": 24,
+   "version": 5,
+   "hash": "87273e0ba04a",
+   "text": "Stroll closed the year in thirteenth place, having endured seventeen point-free races. The opening half amassed twenty-three points, but the final stretch yielded only one, underscoring a steep drop. Sprint victories over Alonso contrasted with qualifying setbacks, leaving the overall tally modest."
+  },
+  "Esteban Ocon": {
+   "round": 24,
+   "version": 5,
+   "hash": "6d72328a91aa",
+   "text": "Ocon secured fourteenth overall, highlighted by a single podium and eighteen races without points. The early segment produced only three points, while the latter surge added twenty, flipping the performance curve. Qualifying edges over Gasly complemented a strong finish in Brazil, keeping the season lively."
+  },
+  "Kevin Magnussen": {
+   "round": 24,
+   "version": 5,
+   "hash": "ba3a69c3fe7c",
+   "text": "Magnussen ended the campaign in fifteenth place, after seventeen races without points. The opening half delivered five points, but the latter half surged to eleven, showing clear improvement. Sprint strength placed him eleventh among point-scorers, while race pace lagged, keeping the overall picture mixed."
+  },
+  "Alexander Albon": {
+   "round": 24,
+   "version": 5,
+   "hash": "bc64bafce6fd",
+   "text": "Albon finished the season in 16th place with no wins, podiums or poles. Albon went through 19 races without points before scoring a 6-point haul in Azerbaijan. Albon usually posted a 0.303-second advantage over Logan in qualifying."
+  },
+  "Daniel Ricciardo": {
+   "round": 24,
+   "version": 5,
+   "hash": "f676b092f501",
+   "text": "Ricciardo ended the year ranked 17th with no wins, podiums or poles. Ricciardo failed to score in 15 races but captured a 5-point peak in Miami. Ricciardo typically lagged by 0.179-seconds to Yuki in qualifying."
+  },
+  "Franco Colapinto": {
+   "round": 24,
+   "version": 5,
+   "hash": "0827bf971993",
+   "text": "Colapinto concluded the campaign in 19th place without wins, podiums or poles. Colapinto endured seven races without points but achieved a 4-point surge in Azerbaijan. Colapinto averaged a 3.67-position climb from grid to finish each race."
+  },
+  "Guanyu Zhou": {
+   "round": 24,
+   "version": 5,
+   "hash": "6cd2045c4d88",
+   "text": "Zhou finished the season ranked 20, with no wins, podiums or poles. Zhou endured 23 races without points but salvaged a best weekend in Qatar delivering 4 points. Zhou was consistently slower to his teammate in qualifying, yet he beat Bottas on points."
+  },
+  "Liam Lawson": {
+   "round": 24,
+   "version": 5,
+   "hash": "2690114eb838",
+   "text": "Lawson closed the campaign at 21, still searching for wins, podiums or poles. Lawson suffered only 4 races without points, and his brightest moment came in the United States where he collected 2 points. Lawson stayed competitive throughout the final stretch."
+  },
+  "Valtteri Bottas": {
+   "round": 24,
+   "version": 5,
+   "hash": "416e9b861a42",
+   "text": "Bottas finished the season 22nd in the championship, never reaching a podium, a win or a pole. The driver left 24 races without points, yet consistently proved quicker in qualifying, usually 0.482 seconds faster, beating Zhou 21 times to three. In the sprints both ended equal on three places."
+  },
+  "Logan Sargeant": {
+   "round": 24,
+   "version": 5,
+   "hash": "6ee765db0354",
+   "text": "Sargeant wrapped the season in 23, without a win, podium or pole. Sargeant recorded 14 races without points, yet his sprint pace produced a 2-1 edge over Albon. Sargeant remained slower to Albon in qualifying, but kept fighting for every position."
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2026-12-31T23:08:51Z"
+ "updated": "2027-01-01T05:13:59Z"
 }
