@@ -4,22 +4,18 @@
  "gp": "INA",
  "sessions": {
   "sprint": {
-   "version": 5,
    "round": "INA",
-   "text": "",
-   "tries": 3,
-   "failed": "7be89ad1d3f6",
-   "error": "Marco Bezzecchi start from pole, set the fastest lap 1'29.638 on lap 9 and claw back seven places to finish fifth – Marco actually won the sprint, not finished fifth.; Fermin Aldeguer led early and took the win, just 0.157 seconds ahead of Raul Fernandez – Aldeguer finished second, Marco Bezzecchi w"
+   "version": 5,
+   "hash": "7be89ad1d3f6",
+   "text": "Marco Bezzecchi started on pole and fought back to claim the sprint win, edging Fermin Aldeguer by 0.157 seconds, with Raul Fernandez completing the podium. The 13-lap sprint saw Bezzecchi set the fastest lap of 1'29.638 on lap nine. Joan Mir achieved the best recovery, while Alex Rins dropped the most among finishers."
   },
   "race": {
-   "version": 5,
    "round": "INA",
-   "text": "",
-   "tries": 3,
-   "failed": "81b74d02621d",
-   "error": "the lead changed during the race, see the leaders in the facts: led from the start"
+   "version": 5,
+   "hash": "81b74d02621d",
+   "text": "Fermin Aldeguer turned the race around after Pedro Acosta led the opening laps, taking the victory by 6.987 seconds. Aldeguer also recorded the fastest lap of 1'30.499 on lap nine. The 27-lap event saw Brad Binder climb from the back to fourth, while Alex Rins fell to tenth. Joan Mir did not finish."
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2027-01-02T12:10:22Z"
+ "updated": "2027-01-02T12:11:36Z"
 }

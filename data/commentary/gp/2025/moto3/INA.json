@@ -1,0 +1,17 @@
+{
+ "season": 2025,
+ "category": "moto3",
+ "gp": "INA",
+ "sessions": {
+  "race": {
+   "version": 5,
+   "round": "INA",
+   "text": "",
+   "tries": 2,
+   "failed": "0ad8ac1f561b",
+   "error": "not in the facts: final lap; first name alone, use the surname: Adrian"
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2027-01-02T12:12:48Z"
+}

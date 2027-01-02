@@ -1,0 +1,15 @@
+{
+ "season": 2025,
+ "category": "moto2",
+ "gp": "INA",
+ "sessions": {
+  "race": {
+   "round": "INA",
+   "version": 5,
+   "hash": "245cfbfb25ea",
+   "text": "Diogo Moreira started from pole and took the win, finishing 7.261 seconds clear of Izan Guevara. Guevara had led the first lap. Aron Canet climbed from 21 on the grid to claim third place, the best recovery of the race. Tony Arbolino suffered the biggest drop among finishers, moving from 12 to 16."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2027-01-02T12:12:05Z"
+}
