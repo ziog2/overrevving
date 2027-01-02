@@ -1,0 +1,17 @@
+{
+ "season": 2025,
+ "category": "moto3",
+ "gp": "MAL",
+ "sessions": {
+  "race": {
+   "version": 5,
+   "round": "MAL",
+   "text": "",
+   "tries": 1,
+   "failed": "d6a3b93db903",
+   "error": "pole-sitter David Almanya took third (incorrect name, should be David Almansa); Almanya took the second (incorrect name, should be Almansa)"
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2027-01-02T05:59:27Z"
+}

@@ -1,0 +1,15 @@
+{
+ "season": 2025,
+ "category": "moto2",
+ "gp": "MAL",
+ "sessions": {
+  "race": {
+   "round": "MAL",
+   "version": 5,
+   "hash": "b09ba3ddae50",
+   "text": "Jake Dixon surged from third on the grid to claim victory, finishing 2.035 seconds ahead of David Alonso started from sixth. Barry Baltus completed the podium from second on the grid. Over the 11-lap distance the lead switched from Daniel Holgado on lap one to Dixon on lap three, and Dixon also set the fastest lap."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2027-01-02T05:58:56Z"
+}

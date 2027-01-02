@@ -4,14 +4,12 @@
  "gp": "POR",
  "sessions": {
   "race": {
-   "version": 5,
    "round": "POR",
-   "text": "",
-   "tries": 3,
-   "failed": "14d9ad15f5c1",
-   "error": "first name alone, use the surname: Maximo; first name alone, use the surname: Taiyo"
+   "version": 5,
+   "hash": "14d9ad15f5c1",
+   "text": "Maximo Quiles won the race from 4 on the grid, 1.663 seconds ahead of Angel Piqueras who started 3 on the grid. Taiyo Furusato finished third after starting 11 on the grid. Joel Kelso led early but finished seventh. The dry track saw 19 laps contested."
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2027-01-02T05:57:02Z"
+ "updated": "2027-01-02T05:57:49Z"
 }
