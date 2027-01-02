@@ -1,7 +1,7 @@
 {
   "season": 2026,
   "category": "sx250w",
-  "lastUpdated": "2027-01-02 05:47:52 · Auto-update",
+  "lastUpdated": "2027-01-02 07:46:19 · Auto-update",
   "calendar": [
     {
       "round": 1,
@@ -103,12 +103,11 @@
         25,
         25,
         25,
-        25,
+        22,
         25,
         25,
         18
-      ],
-      "adjustment": -3
+      ]
     },
     {
       "name": "Levi Kitchen",
@@ -181,15 +180,14 @@
         15,
         14,
         17,
-        18,
+        15,
         16,
         15,
         14,
         12,
         12,
         16
-      ],
-      "adjustment": -3
+      ]
     },
     {
       "name": "Hunter Yoder",
@@ -815,7 +813,7 @@
   "constructors": [
     {
       "name": "Yamaha",
-      "pts": 245,
+      "pts": 242,
       "history": [
         25,
         50,
@@ -823,10 +821,10 @@
         100,
         125,
         150,
-        175,
-        200,
-        225,
-        245
+        172,
+        197,
+        222,
+        242
       ],
       "rider": "Haiden Deegan"
     },
@@ -936,7 +934,7 @@
   "teams": [
     {
       "name": "Monster Energy Yamaha Star Racing",
-      "pts": 538,
+      "pts": 535,
       "history": [
         60,
         122,
@@ -944,10 +942,10 @@
         240,
         297,
         358,
-        398,
-        430,
-        490,
-        538
+        395,
+        427,
+        487,
+        535
       ],
       "rider": "Haiden Deegan"
     },
@@ -970,18 +968,18 @@
     },
     {
       "name": "ClubMX Yamaha",
-      "pts": 270,
+      "pts": 267,
       "history": [
         29,
         44,
         76,
-        109,
-        140,
-        169,
-        193,
-        213,
-        240,
-        270
+        106,
+        137,
+        166,
+        190,
+        210,
+        237,
+        267
       ],
       "rider": "Max Vohland"
     },
