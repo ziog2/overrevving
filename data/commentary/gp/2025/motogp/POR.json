@@ -1,0 +1,21 @@
+{
+ "season": 2025,
+ "category": "motogp",
+ "gp": "POR",
+ "sessions": {
+  "sprint": {
+   "round": "POR",
+   "version": 5,
+   "hash": "5d18c6a76003",
+   "text": "Alex Marquez took the sprint win, finishing 0.120 seconds ahead of Pedro Acosta. Acosta, starting from second, claimed second place while pole-sitter Marco Bezzecchi ended third. The 12-lap sprint saw Acosta set the fastest lap of 1'37.937. Fermin Aldeguer recorded the best recovery, climbing 5 places. Jack Miller dropped to fourteenth. Joan Mir did not finish. The track was dry."
+  },
+  "race": {
+   "round": "POR",
+   "version": 5,
+   "hash": "154ec259d5e4",
+   "text": "Marco Bezzecchi dominated, winning from pole and finishing 2.583 seconds ahead of Alex Marquez. Marquez, starting from fifth, secured second and Pedro Acosta took third from second on grid. Over the 25-lap race Bezzecchi led every lap and Acosta posted fastest lap of 1'38.237. Brad Binder achieved best recovery, gaining 9 places. Jack Miller dropped to twelfth. Francesco Bagnaia and Joan Mir did not finish. Track was dry."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2027-01-02T05:55:19Z"
+}

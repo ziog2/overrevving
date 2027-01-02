@@ -1,0 +1,21 @@
+{
+ "season": 2025,
+ "category": "motogp",
+ "gp": "VAL",
+ "sessions": {
+  "sprint": {
+   "round": "VAL",
+   "version": 5,
+   "hash": "1cbb18d1bdff",
+   "text": "Alex Marquez turned the 13-lap sprint into a dominant display, leading every lap and finishing 1.149 seconds ahead of Pedro Acosta. Marquez started from second on the grid while Acosta came from fifth. Fabio Di Giannantonio completed the podium from third. Brad Binder climbed from 15 on the grid to eighth, the day’s best recovery."
+  },
+  "race": {
+   "round": "VAL",
+   "version": 5,
+   "hash": "8683daa78355",
+   "text": "Marco Bezzecchi secured a perfect win from pole, leading every lap of the 27-lap race and holding off Raul Fernandez by 0.686 seconds. Fernandez moved up from fourth on the grid to second. Fabio Di Giannantonio rounded out the podium from third. Enea Bastianini rose from 20 on the grid to tenth, the top recovery, while Alex Marquez fell from second to sixth, the biggest drop."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2027-01-02T05:53:39Z"
+}

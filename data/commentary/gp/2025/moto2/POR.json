@@ -1,0 +1,15 @@
+{
+ "season": 2025,
+ "category": "moto2",
+ "gp": "POR",
+ "sessions": {
+  "race": {
+   "round": "POR",
+   "version": 5,
+   "hash": "45a91b92b923",
+   "text": "Diogo Moreira won from pole, beating Collin Veijer by 0.090 seconds after a 21-lap race. Veijer, who started third, led briefly before Moreira retook the lead. Veijer set the fastest lap of 1'41.225. Albert Arenas rose from 16 to eighth, while Alonso Lopez dropped from 12 to nineteenth. David Alonso posted the best average pace. Jake Dixon, among the first twelve starters, did not finish. The track was dry."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2027-01-02T05:55:55Z"
+}

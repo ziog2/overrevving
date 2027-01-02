@@ -1,0 +1,15 @@
+{
+ "season": 2025,
+ "category": "moto2",
+ "gp": "VAL",
+ "sessions": {
+  "race": {
+   "round": "VAL",
+   "version": 5,
+   "hash": "067b90138df9",
+   "text": "Izan Guevara won the race after leading every lap, finishing 0.717 seconds ahead of Daniel Holgado. Holgado started from pole. Ivan Ortola recorded the fastest lap of 1'32.773. Jake Dixon produced the best recovery, climbing from 17 on the grid to sixth place. The dry track saw 22 laps contested."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2027-01-02T05:54:13Z"
+}

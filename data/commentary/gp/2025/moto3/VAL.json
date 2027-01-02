@@ -1,0 +1,15 @@
+{
+ "season": 2025,
+ "category": "moto3",
+ "gp": "VAL",
+ "sessions": {
+  "race": {
+   "round": "VAL",
+   "version": 5,
+   "hash": "ffbbb3c17425",
+   "text": "Adrian Fernandez claimed victory from pole, edging Alvaro Carpe by a narrow margin. Carpe started sixth and moved up to second, while Taiyo Furusato, from ninth on the grid, completed the podium. Over 20 laps the lead changed after lap one, when David Almansa yielded to Fernandez on lap two. The dry track kept the action smooth."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2027-01-02T05:54:37Z"
+}
