@@ -1,0 +1,25 @@
+{
+ "season": 2025,
+ "category": "motogp",
+ "gp": "INA",
+ "sessions": {
+  "sprint": {
+   "version": 5,
+   "round": "INA",
+   "text": "",
+   "tries": 3,
+   "failed": "7be89ad1d3f6",
+   "error": "Marco Bezzecchi start from pole, set the fastest lap 1'29.638 on lap 9 and claw back seven places to finish fifth – Marco actually won the sprint, not finished fifth.; Fermin Aldeguer led early and took the win, just 0.157 seconds ahead of Raul Fernandez – Aldeguer finished second, Marco Bezzecchi w"
+  },
+  "race": {
+   "version": 5,
+   "round": "INA",
+   "text": "",
+   "tries": 3,
+   "failed": "81b74d02621d",
+   "error": "the lead changed during the race, see the leaders in the facts: led from the start"
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2027-01-02T12:10:22Z"
+}

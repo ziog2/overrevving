@@ -1,0 +1,15 @@
+{
+ "season": 2025,
+ "category": "moto3",
+ "gp": "AUS",
+ "sessions": {
+  "race": {
+   "round": "AUS",
+   "version": 5,
+   "hash": "c7cd7b519d7d",
+   "text": "Jose Antonio Rueda won the race after starting from 2 on the grid, beating Joel Kelso by 0.829 seconds. Kelso, from pole, led early before Rueda took the lead and held it. Alvaro Carpe, from 6, finished third. The dry race was 21 laps, with David Almansa making the best recovery and Marco Morelli the biggest drop."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2027-01-02T12:08:38Z"
+}

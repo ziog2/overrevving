@@ -1,0 +1,15 @@
+{
+ "season": 2025,
+ "category": "moto2",
+ "gp": "AUS",
+ "sessions": {
+  "race": {
+   "round": "AUS",
+   "version": 5,
+   "hash": "80ced865587a",
+   "text": "Senna Agius claimed victory, leading from start to finish on a dry track. Agius finished 3.684 seconds ahead of David Alonso, while Diogo Moreira, who started from pole, took third place. The race featured Albert Arenas’s fastest lap of 1'30.253 on lap two, and the field completed 23 laps in total."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2027-01-02T12:08:05Z"
+}

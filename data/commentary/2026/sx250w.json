@@ -35,8 +35,8 @@
   "Max Vohland": {
    "round": 10,
    "version": 5,
-   "hash": "2a7d08e8e3cc",
-   "text": "Vohland never left a main event without points, yet the season lacked wins, podiums or fastest qualifiers. Houston delivered his best haul of 18 points, but the second half produced only 69 versus 80 early on. Overall Vohland sits five places down, 87 points behind the leader."
+   "hash": "d60665eb273d",
+   "text": "Vohland never left a main event without points and was level with teammate Hunter Yoder in qualifying each weekend (5-5). He gained an average of 1.6 positions per main event, and his top weekend was Anaheim 2 with 17 points. No wins, podiums or fastest qualifying times came, leaving him 87 points behind leader Haiden Deegan."
   },
   "Hunter Yoder": {
    "round": 10,
@@ -70,5 +70,5 @@
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2027-01-02T05:53:09Z"
+ "updated": "2027-01-02T12:06:29Z"
 }

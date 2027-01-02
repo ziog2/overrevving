@@ -59,8 +59,8 @@
   "Derek Kelley": {
    "round": 10,
    "version": 5,
-   "hash": "e0f464af0c42",
-   "text": "Kelley finished ninth, never achieving a win, podium or fastest qualifying time, and left one main event without points. Kelley improved in second half, earning fifty-five points versus thirty-nine earlier, topped by fifteen-point Salt Lake City weekend, yet lost an average of 1.44 positions per race, out-qualified Henry Miller 7-3 but finished behind him 3-5."
+   "hash": "3a05ed01f76d",
+   "text": "Kelley entered the championship in number 9 and finished without a win, podium or fastest qualifying time. Kelley improved in the second half, scoring 50 points versus 39 early on, and the best weekend at Salt Lake City yielded 15 points, showing the only bright spot of the season."
   },
   "Nicholas Romano": {
    "round": 10,
@@ -70,5 +70,5 @@
   }
  },
  "model": "gpt-oss-120b",
- "updated": "2027-01-02T05:52:37Z"
+ "updated": "2027-01-02T12:06:03Z"
 }

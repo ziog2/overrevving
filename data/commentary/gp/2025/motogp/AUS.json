@@ -1,0 +1,21 @@
+{
+ "season": 2025,
+ "category": "motogp",
+ "gp": "AUS",
+ "sessions": {
+  "sprint": {
+   "round": "AUS",
+   "version": 5,
+   "hash": "6df94f7f73dd",
+   "text": "Marco Bezzecchi claimed the Sprint on a dry track, starting from second and finishing 3.149 seconds ahead of Raul Fernandez. Fernandez led the opening lap before Bezzecchi took over at lap 10. The 13-lap sprint saw Bezzecchi set the fastest lap of 1'27.122. Enea Bastianini climbed from twentieth on the grid to tenth, while Francesco Bagnaia dropped from eleventh to nineteenth."
+  },
+  "race": {
+   "round": "AUS",
+   "version": 5,
+   "hash": "0fd58c88b635",
+   "text": "Raul Fernandez took the race win on a dry circuit, moving from fourth on the grid to finish 1.418 seconds clear of Fabio Di Giannantonio. Fernandez seized the lead at lap 5 after Marco Bezzecchi led the opening lap. The 27-lap event featured a fastest lap of 1'27.782 by Alex Marquez. Enea Bastianini surged from twentieth on the grid into the top ten."
+  }
+ },
+ "model": "gpt-oss-120b",
+ "updated": "2027-01-02T12:07:28Z"
+}
